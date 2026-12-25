@@ -1,13 +1,7 @@
-# MedSutra — Android App (Locked Dark Mode Spec)
+# MedSutra — Android App (v23 Locked Catalog)
 
-Android WebView wrapper (`com.dipanshu.neet2027`) for **MedSutra** (CCH, NEET, MBBS) with 29 permanently bundled offline HTML study modules, locked Dark Mode UI, Antigravity-only chapter add/delete purge lock (`medsutra-locked-v4`), online-first loading with 6-second timeout fallback, in-app IndexedDB + Cache Storage downloads, built-in offline PDF viewer, file picker, and `hi-IN` / `en-IN` `speechSynthesis`.
+Android WebView wrapper (`com.dipanshu.neet2027`) for **MedSutra** (CCH, NEET, MBBS) importing the complete `medsutra-blogger-theme-v23.xml` catalog (`29` QUESTION HTML modules, `20` Google Drive BOOK `/preview` PDFs, `14` YouTube LECTURE `/embed/` videos), locked Dark Mode UI, Antigravity-only add/delete purge lock (`medsutra-v23-locked-v5`), online-first loading with 6-second timeout fallback, in-app IndexedDB + Cache Storage downloads, built-in offline PDF viewer, file picker, and `hi-IN` / `en-IN` `speechSynthesis`.
 
 ## Prebuilt APK (`apk-downloads` branch)
-- `MedSutra-debug.apk` (`4,290,549` bytes) — SHA-256: `4b79ebf8fc6e7cda1b51f8ad31c53eb7d6a7cd3528c9b216cf712fd477b329a6`
-- `MedSutra-debug-apk.zip` (`4,290,683` bytes) — SHA-256: `8d273a353c09112cd84deb5eff7ed3618bf174fb954d3a3e82e6f5a335d30424`
-
-## Build
-```bash
-cd android
-./gradlew assembleDebug --no-daemon
-```
+- `MedSutra-debug.apk` (`4,316,964` bytes) — SHA-256: `f79016797bf0c1f77a1da05dcec5c5f193a3c5aee74e9d29cef97bf316455732`
+- `MedSutra-debug-apk.zip` (`4,317,098` bytes) — SHA-256: `5ba79a02b5638714aba39ca6ca71edf3fe0cb0170cd07e501bfec46326697f28`

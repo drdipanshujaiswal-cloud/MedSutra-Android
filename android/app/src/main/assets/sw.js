@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medsutra-locked-v4';
+const CACHE_NAME = 'medsutra-v23-locked-v5';
 const ASSETS = [
   "./",
   "./index.html",
