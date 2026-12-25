@@ -1048,7 +1048,6 @@
 
   <!-- Hidden Local Pickers -->
   <input type="file" id="local-pdf-input" class="hidden-input" accept="application/pdf,.pdf" />
-  <input type="file" id="import-module-input" class="hidden-input" accept=".html,.htm,.zip,text/html,application/zip" multiple />
 
   <!-- QUESTION HTML Module Viewer -->
   <div class="viewer-overlay" id="viewer-overlay">
@@ -1066,7 +1065,6 @@
 
     <div class="viewer-toolbar">
       <button type="button" class="btn" id="viewer-save-offline-btn">Save Offline</button>
-      <button type="button" class="btn outline" id="viewer-save-file-btn">Save File</button>
       <button type="button" class="btn outline" id="viewer-annotate-btn">Annotate</button>
       <button type="button" class="btn outline" id="viewer-retry-btn">Retry</button>
     </div>
@@ -1081,7 +1079,6 @@
       <textarea id="annotate-input" placeholder="Write an offline annotation (English or हिन्दी)..."></textarea>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button type="button" class="btn" id="annotate-save-btn">Save Annotation</button>
-        <button type="button" class="btn outline" id="annotate-export-btn">Export Notes</button>
         <button type="button" class="btn outline" id="annotate-speak-btn">Read Note</button>
       </div>
       <div id="annotate-list" style="display:grid; gap:6px;"></div>
@@ -1108,7 +1105,6 @@
     </div>
   </div>
 
-  <input type="file" id="pdf-ann-import-input" class="hidden-input" accept=".json,application/json" />
 
   <!-- PDF / NcertVault Reader Overlay -->
   <div class="pdf-reader-overlay" id="pdf-reader-overlay">
@@ -1132,8 +1128,6 @@
       <button type="button" class="pdf-act-btn" data-ptool="laser">Laser</button>
       <button type="button" class="pdf-act-btn" data-ptool="erase">Erase</button>
       <button type="button" class="pdf-act-btn" id="pdf-reset-strokes">Reset</button>
-      <button type="button" class="pdf-act-btn" id="pdf-export-strokes">Export JSON</button>
-      <button type="button" class="pdf-act-btn" id="pdf-import-strokes">Import JSON</button>
     </div>
 
     <div class="pdf-stage" id="pdf-stage">
@@ -1183,7 +1177,7 @@
       var LS_PDF_ANN = 'medsutra_pdf_ann_v1';
       var DB_NAME = 'medsutra_offline_db';
       var DB_VERSION = 3;
-      var CACHE_NAME = 'medsutra-v23-locked-v7';
+      var CACHE_NAME = 'medsutra-v23-locked-v8';
 
       var state = {
         nav: 'HOME',
@@ -1209,7 +1203,6 @@
       var topBackBtn = document.getElementById('top-back-btn');
       var topStatusChip = document.getElementById('top-status-chip');
       var pdfInput = document.getElementById('local-pdf-input');
-      var importInput = document.getElementById('import-module-input');
 
       var viewerOverlay = document.getElementById('viewer-overlay');
       var viewerTitle = document.getElementById('viewer-title');
@@ -1516,26 +1509,6 @@
         });
       }
 
-      function exportFile(filename, mimeType, content) {
-        if (window.AndroidApp && typeof window.AndroidApp.saveFile === 'function') {
-          window.AndroidApp.saveFile(filename, mimeType, content);
-          return;
-        }
-        try {
-          var blob = new Blob([content], { type: mimeType });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          a.href = url;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-          showToast('Saved ' + filename);
-        } catch (e) {
-          showToast('Export failed');
-        }
-      }
 
       function pickTtsLang(text) {
         if (/[\u0900-\u097F]/.test(String(text || ''))) return 'hi-IN';
@@ -1559,74 +1532,6 @@
         window.speechSynthesis.speak(u);
       }
 
-      /* Import HTML or ZIP into IndexedDB */
-      function extractHtmlTitle(html, fallback) {
-        var m = String(html || '').slice(0, 20000).match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-        return m ? m[1].replace(/\s+/g, ' ').trim() || fallback : fallback;
-      }
-      function saveImportedHtml(chapterId, file, title, html) {
-        var cleanFile = String(file || 'module.html').replace(/[\u200b\ufeff]/g, '').trim();
-        var rec = {
-          id: 'imp_' + chapterId + '_' + cleanFile,
-          chapterId: chapterId,
-          file: cleanFile,
-          title: title || extractHtmlTitle(html, cleanFile),
-          html: html,
-          size: html.length,
-          savedAt: Date.now()
-        };
-        return idbPut('imported_modules', rec);
-      }
-      function handleImportFiles(fileList) {
-        var files = Array.prototype.slice.call(fileList || []);
-        var chapterId = state.importTargetChapterId || 'bio-ch01';
-        if (!files.length) return;
-        Promise.all(files.map(function (file) {
-          var low = file.name.toLowerCase();
-          if (low.endsWith('.zip')) {
-            return new Promise(function (resolve) {
-              var reader = new FileReader();
-              reader.onload = function () {
-                if (!window.AndroidApp || typeof window.AndroidApp.extractZipEntriesJson !== 'function') {
-                  showToast('ZIP import requires Android APK');
-                  resolve(0);
-                  return;
-                }
-                try {
-                  var entries = JSON.parse(window.AndroidApp.extractZipEntriesJson(String(reader.result || '')) || '[]');
-                  Promise.all(entries.map(function (e) {
-                    return saveImportedHtml(chapterId, e.file, e.title, e.html);
-                  })).then(function () { resolve(entries.length); });
-                } catch (e) { resolve(0); }
-              };
-              reader.onerror = function () { resolve(0); };
-              reader.readAsDataURL(file);
-            });
-          }
-          if (low.endsWith('.html') || low.endsWith('.htm')) {
-            return new Promise(function (resolve) {
-              var reader = new FileReader();
-              reader.onload = function () {
-                var html = String(reader.result || '');
-                saveImportedHtml(chapterId, file.name, extractHtmlTitle(html, file.name), html)
-                  .then(function () { resolve(1); })
-                  .catch(function () { resolve(0); });
-              };
-              reader.onerror = function () { resolve(0); };
-              reader.readAsText(file);
-            });
-          }
-          return Promise.resolve(0);
-        })).then(function (counts) {
-          var total = counts.reduce(function (a, b) { return a + b; }, 0);
-          if (total > 0) {
-            showToast('Imported ' + total + (total === 1 ? ' module' : ' modules') + ' into IndexedDB');
-            hydrateOfflineState();
-          } else {
-            showToast('No valid HTML files found');
-          }
-        });
-      }
 
       /* Navigation */
       function switchNav(nav) {
@@ -1699,7 +1604,7 @@
 
       function openModule(chapter, mod) {
         if (!mod.available) {
-          showToast(mod.label + ' is pending — use Import HTML / ZIP on Home to add it.');
+          showToast(mod.label + ' is pending.');
           return;
         }
         state.activeModule = { chapter: chapter, mod: mod };
@@ -1831,7 +1736,6 @@
       var pdfLocalOpenBtn = document.getElementById('pdf-local-open-btn');
       var pdfLocalPickBtn = document.getElementById('pdf-local-pick-btn');
       var pdfLocalRemoveBtn = document.getElementById('pdf-local-remove-btn');
-      var pdfAnnImportInput = document.getElementById('pdf-ann-import-input');
 
       function resizePdfCanvas() {
         var stage = document.getElementById('pdf-stage');
@@ -2044,31 +1948,6 @@
         persistPdfStrokes();
         drawPdfAnnotations();
         showToast('Annotations cleared');
-      });
-      document.getElementById('pdf-export-strokes').addEventListener('click', function () {
-        var fname = pdfReader.docKey.replace(/[^a-zA-Z0-9._-]/g, '_') + '_annotations.json';
-        exportFile(fname, 'application/json', JSON.stringify({ docKey: pdfReader.docKey, strokes: pdfReader.strokes }, null, 2));
-      });
-      document.getElementById('pdf-import-strokes').addEventListener('click', function () {
-        pdfAnnImportInput.value = '';
-        pdfAnnImportInput.click();
-      });
-      pdfAnnImportInput.addEventListener('change', function (ev) {
-        var f = ev.target.files && ev.target.files[0];
-        if (!f) return;
-        var r = new FileReader();
-        r.onload = function () {
-          try {
-            var parsed = JSON.parse(String(r.result || '{}'));
-            var arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.strokes) ? parsed.strokes : null);
-            if (!arr) throw new Error('bad');
-            pdfReader.strokes = arr;
-            persistPdfStrokes();
-            drawPdfAnnotations();
-            showToast('Imported ' + arr.length + ' strokes');
-          } catch (e) { showToast('Invalid annotations JSON'); }
-        };
-        r.readAsText(f);
       });
 
       function pdfPointerPos(ev) {
@@ -2509,7 +2388,7 @@ screenEl.innerHTML =
             var m = state._currentQCards[Number(btn.getAttribute('data-q-dl'))];
             if (!m) return;
             if (!m.available) {
-              showToast(m.label + ' not bundled yet — use Import HTML / ZIP on Home.');
+              showToast(m.label + ' is pending.');
               return;
             }
             btn.disabled = true;
@@ -2594,7 +2473,6 @@ screenEl.innerHTML =
         reader.readAsDataURL(file);
       });
 
-      importInput.addEventListener('change', function (ev) { handleImportFiles(ev.target.files); });
 
       /* Viewer listeners */
       document.getElementById('viewer-close-btn').addEventListener('click', closeModuleViewer);
@@ -2615,13 +2493,6 @@ screenEl.innerHTML =
           viewerSaveOfflineBtn.textContent = 'Saved Offline';
           showToast('Saved to IndexedDB & Cache Storage');
         }).catch(function () { showToast('Save failed'); });
-      });
-      document.getElementById('viewer-save-file-btn').addEventListener('click', function () {
-        if (!state.activeModule) return;
-        var m = state.activeModule.mod;
-        getModuleHtml(m).then(function (html) {
-          exportFile(m.file || (m.label + '.html'), 'text/html', html);
-        }).catch(function () { showToast('Export failed'); });
       });
       document.getElementById('viewer-annotate-btn').addEventListener('click', function () {
         annotateTray.classList.toggle('open');
@@ -2659,15 +2530,6 @@ screenEl.innerHTML =
           saveJson(LS_NOTES_FALLBACK, map);
           showToast('Saved to localStorage');
           loadAnnotations(modKey);
-        });
-      });
-      document.getElementById('annotate-export-btn').addEventListener('click', function () {
-        if (!state.activeModule) return;
-        var m = state.activeModule.mod;
-        var modKey = m.id || m.href;
-        idbGetAll('annotations').then(function (all) {
-          exportFile((m.file || m.label).replace(/\.html$/i, '') + '_notes.json', 'application/json',
-            JSON.stringify(all.filter(function (n) { return n.moduleId === modKey; }), null, 2));
         });
       });
       document.getElementById('annotate-speak-btn').addEventListener('click', function () {
