@@ -1,4 +1,4 @@
-# MedSutra Prebuilt Debug APK Downloads (Locked Spec v4)
+# MedSutra Prebuilt Debug APK Downloads (v23 Locked Catalog)
 
-- **MedSutra-debug.apk** (`4,290,549` bytes) — SHA-256: `4b79ebf8fc6e7cda1b51f8ad31c53eb7d6a7cd3528c9b216cf712fd477b329a6`
-- **MedSutra-debug-apk.zip** (`4,290,683` bytes) — SHA-256: `8d273a353c09112cd84deb5eff7ed3618bf174fb954d3a3e82e6f5a335d30424`
+- **MedSutra-debug.apk** (`4,316,964` bytes) — SHA-256: `f79016797bf0c1f77a1da05dcec5c5f193a3c5aee74e9d29cef97bf316455732`
+- **MedSutra-debug-apk.zip** (`4,317,098` bytes) — SHA-256: `5ba79a02b5638714aba39ca6ca71edf3fe0cb0170cd07e501bfec46326697f28`
