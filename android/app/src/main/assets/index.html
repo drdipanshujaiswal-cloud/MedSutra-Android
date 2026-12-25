@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>MedSutra</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --purple-border: #ddd6fe;
+
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --green-border: #bbf7d0;
+
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --pending-bg: #fef3c7;
+      --pending-text: #92400e;
+      --live-bg: #ccfbf1;
+      --live-text: #115e59;
+      --nav-h: 62px;
+      --top-h: 58px;
+      --radius: 14px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #131c31;
+        --surface-2: #1a2640;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #253352;
+        --teal-soft: #0f2f2e;
+        --teal-border: #115e59;
+        --blue-soft: #102447;
+        --blue-border: #1d4ed8;
+        --purple-soft: #231845;
+        --purple-border: #5b21b6;
+        --amber-soft: #332008;
+        --amber-border: #92400e;
+        --emerald-soft: #0a2d22;
+        --emerald-border: #047857;
+        --green-soft: #0b2c19;
+        --green-border: #15803d;
+        --red-soft: #361217;
+        --red-border: #991b1b;
+        --pending-bg: #3b2806;
+        --pending-text: #fcd34d;
+        --live-bg: #134e4a;
+        --live-text: #5eead4;
+        --shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    /* Color Themes for Cards */
+    .tone-teal    { --c: var(--teal);    --c-soft: var(--teal-soft);    --c-border: var(--teal-border); }
+    .tone-blue    { --c: var(--blue);    --c-soft: var(--blue-soft);    --c-border: var(--blue-border); }
+    .tone-purple  { --c: var(--purple);  --c-soft: var(--purple-soft);  --c-border: var(--purple-border); }
+    .tone-amber   { --c: var(--amber);   --c-soft: var(--amber-soft);   --c-border: var(--amber-border); }
+    .tone-emerald { --c: var(--emerald); --c-soft: var(--emerald-soft); --c-border: var(--emerald-border); }
+    .tone-green   { --c: var(--green);   --c-soft: var(--green-soft);   --c-border: var(--green-border); }
+    .tone-red     { --c: var(--red);     --c-soft: var(--red-soft);     --c-border: var(--red-border); }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: var(--top-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.3);
+    }
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .back-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .status-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--live-bg);
+      color: var(--live-text);
+      border: 0;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .status-chip.online {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    /* Main Screen */
+    main.screen {
+      flex: 1;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 14px calc(var(--nav-h) + 26px);
+    }
+
+    /* Home Grid: CCH + NEET (2-col), MBBS (full width) */
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .home-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--c);
+      border-radius: 16px;
+      padding: 15px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      min-height: 128px;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .home-card.full {
+      grid-column: 1 / -1;
+      min-height: 92px;
+      flex-direction: row;
+      align-items: center;
+    }
+    .home-card:active {
+      transform: scale(0.985);
+      border-color: var(--c);
+    }
+    .home-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .home-card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--c-soft);
+      color: var(--c);
+      border: 1px solid var(--c-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+    .home-card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text);
+    }
+    .home-card-meta {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--c);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .home-card-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .chev {
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Resume & Utility Panels */
+    .resume-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .resume-meta { min-width: 0; }
+    .resume-kicker {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    .resume-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .resume-sub { font-size: 0.75rem; color: var(--muted); }
+
+    .section-kicker {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 14px 2px 8px;
+    }
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .panel-card h3 { margin: 0 0 4px; font-size: 0.9rem; font-weight: 800; }
+    .panel-card p { margin: 0 0 10px; font-size: 0.77rem; color: var(--muted); }
+    .form-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 7px; }
+    .text-input, .select-input {
+      flex: 1;
+      min-width: 140px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      background: var(--surface-2);
+      color: var(--text);
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--teal); }
+
+    /* Subject Index Header */
+    .subject-index-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .si-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+    .si-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--c-soft);
+      color: var(--c);
+      border: 1px solid var(--c-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+    .si-kicker {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    .si-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.15;
+    }
+    .si-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .si-search {
+      width: 158px;
+      max-width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px 8px 30px;
+      font-size: 0.8rem;
+      background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E") no-repeat 9px center;
+      color: var(--text);
+      outline: none;
+    }
+    .si-search:focus { border-color: var(--teal); }
+
+    /* Track Filter Pills */
+    .track-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 10px;
+      margin-bottom: 6px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .track-scroll::-webkit-scrollbar { display: none; }
+    .track-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .track-pill.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+
+    /* Chapter Rows */
+    .chapter-rows {
+      display: grid;
+      gap: 9px;
+    }
+    .chapter-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .chapter-row:active { border-color: var(--teal); transform: scale(0.992); }
+    .ch-row-left { min-width: 0; }
+    .ch-row-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .ch-row-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Chapter Heading & Segmented Tabs */
+    .chapter-heading {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .chapter-heading .kicker {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    .chapter-heading h2 {
+      margin: 2px 0 2px;
+      font-size: 1.14rem;
+      font-weight: 800;
+    }
+    .chapter-heading p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .segmented-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .seg-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    /* 2-Column Color-Coded Module Cards (QUESTION & BOOK) */
+    .cards-2col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .deck-card {
+      background: var(--surface);
+      border: 1px solid var(--c-border);
+      border-top: 3px solid var(--c);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .deck-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .deck-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--c-soft);
+      color: var(--c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.72rem;
+      flex-shrink: 0;
+    }
+    .state-badge {
+      font-size: 0.61rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--pending-bg);
+      color: var(--pending-text);
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+    .state-badge.ready {
+      background: var(--live-bg);
+      color: var(--live-text);
+    }
+    .state-badge.lec {
+      background: var(--c-soft);
+      color: var(--c);
+      border: 1px solid var(--c-border);
+    }
+    .deck-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.2;
+    }
+    .deck-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .deck-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: auto;
+    }
+
+    /* LECTURE Cards */
+    .lecture-list {
+      display: grid;
+      gap: 10px;
+    }
+    .lecture-card {
+      background: var(--surface);
+      border: 1px solid var(--c-border);
+      border-left: 4px solid var(--c);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .lecture-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: var(--teal);
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .btn.tone-btn {
+      background: var(--c);
+      color: #ffffff;
+    }
+    .btn.outline {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn.danger {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+    .btn:active { opacity: 0.86; }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 26px 18px;
+      text-align: center;
+    }
+    .empty-state h3 { margin: 8px 0 4px; font-size: 0.98rem; }
+    .empty-state p { margin: 0 0 14px; font-size: 0.82rem; color: var(--muted); }
+
+    /* Bottom Navigation: 4 tabs with active teal UNDERLINE */
+    nav.bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      height: var(--nav-h);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .nav-item {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-item::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 20%;
+      right: 20%;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: transparent;
+    }
+    .nav-item.active {
+      color: var(--teal);
+    }
+    .nav-item.active::after {
+      background: var(--teal);
+    }
+
+    /* Viewer Overlay (QUESTION HTML + BOOK/LECTURE Preview Sheets) */
+    .viewer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+    }
+    .viewer-overlay.open { display: flex; }
+    .viewer-top {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .viewer-title-wrap { flex: 1; min-width: 0; }
+    .viewer-title { font-size: 0.9rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .viewer-sub { font-size: 0.7rem; color: var(--muted); }
+    .viewer-toolbar {
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 10px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .annotate-tray {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 44vh;
+      overflow-y: auto;
+    }
+    .annotate-tray.open { display: flex; }
+    .tag-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .tag-chip.active { background: var(--teal); border-color: var(--teal); color: #ffffff; }
+    .annotate-tray textarea {
+      width: 100%;
+      min-height: 62px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .note-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+    }
+    .note-item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+    .viewer-frame-wrap { flex: 1; position: relative; background: #ffffff; }
+    .viewer-frame { width: 100%; height: 100%; border: 0; display: block; }
+    .viewer-error {
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .viewer-error.show { display: flex; }
+
+    /* Modal Sheet for BOOK / LECTURE Preview */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 20px 20px 0 0;
+      padding: 16px 16px 24px;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.2);
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sheet-head h3 { margin: 0; font-size: 1.04rem; font-weight: 800; }
+    .preview-frame {
+      width: 100%;
+      height: 320px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #000000;
+      margin-bottom: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + 14px);
+      transform: translateX(-50%);
+      z-index: 120;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; }
+    input[type="file"].hidden-input { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <button type="button" class="back-btn" id="top-back-btn" style="display:none;" aria-label="Back">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+      </div>
+      <div class="brand-title">MedSutra</div>
+    </div>
+    <button type="button" class="status-chip" id="top-status-chip">Offline Ready</button>
+  </header>
+
+  <!-- Main Content -->
+  <main class="screen" id="app-screen"></main>
+
+  <!-- 4-Tab Bottom Bar with active teal underline -->
+  <nav class="bottom-nav" aria-label="Primary Navigation">
+    <button type="button" class="nav-item active" data-nav="HOME">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="nav-item" data-nav="CCH">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/></svg>
+      <span>CCH</span>
+    </button>
+    <button type="button" class="nav-item" data-nav="NEET">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4l4 8a3 3 0 01-2.7 4.4H7.7A3 3 0 015 15l4-8V3z"/><path d="M7.5 14h9"/></svg>
+      <span>NEET</span>
+    </button>
+    <button type="button" class="nav-item" data-nav="MBBS">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+      <span>MBBS</span>
+    </button>
+  </nav>
+
+  <!-- Hidden Local Pickers -->
+  <input type="file" id="local-pdf-input" class="hidden-input" accept="application/pdf,.pdf" />
+  <input type="file" id="import-module-input" class="hidden-input" accept=".html,.htm,.zip,text/html,application/zip" multiple />
+
+  <!-- QUESTION HTML Module Viewer -->
+  <div class="viewer-overlay" id="viewer-overlay">
+    <div class="viewer-top">
+      <button type="button" class="back-btn" id="viewer-close-btn" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="viewer-title-wrap">
+        <div class="viewer-title" id="viewer-title">Module</div>
+        <div class="viewer-sub" id="viewer-sub">Offline Module</div>
+      </div>
+      <button type="button" class="btn outline" id="viewer-lang-btn">en-IN</button>
+      <button type="button" class="btn outline" id="viewer-tts-btn">Speak</button>
+    </div>
+
+    <div class="viewer-toolbar">
+      <button type="button" class="btn" id="viewer-save-offline-btn">Save Offline</button>
+      <button type="button" class="btn outline" id="viewer-save-file-btn">Save File</button>
+      <button type="button" class="btn outline" id="viewer-annotate-btn">Annotate</button>
+      <button type="button" class="btn outline" id="viewer-retry-btn">Retry</button>
+    </div>
+
+    <div class="annotate-tray" id="annotate-tray">
+      <div class="tag-row" id="annotate-tags">
+        <button type="button" class="tag-chip active" data-tag="Important">Important</button>
+        <button type="button" class="tag-chip" data-tag="Formula">Formula</button>
+        <button type="button" class="tag-chip" data-tag="Doubt">Doubt</button>
+        <button type="button" class="tag-chip" data-tag="Revise">Revise</button>
+      </div>
+      <textarea id="annotate-input" placeholder="Write an offline annotation (English or हिन्दी)..."></textarea>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn" id="annotate-save-btn">Save Annotation</button>
+        <button type="button" class="btn outline" id="annotate-export-btn">Export Notes</button>
+        <button type="button" class="btn outline" id="annotate-speak-btn">Read Note</button>
+      </div>
+      <div id="annotate-list" style="display:grid; gap:6px;"></div>
+    </div>
+
+    <div class="viewer-frame-wrap">
+      <iframe class="viewer-frame" id="viewer-frame" title="Study Module"></iframe>
+      <div class="viewer-error" id="viewer-error">
+        <h3>Module failed to load</h3>
+        <p style="font-size:0.84rem; color:var(--muted); margin:6px 0 14px;">Tap Retry to reload this module.</p>
+        <button type="button" class="btn" id="viewer-error-retry-btn">Retry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOK / LECTURE Preview Modal Sheet -->
+  <div class="sheet-backdrop" id="preview-sheet">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="sheet-title">Preview</h3>
+        <button type="button" class="btn outline" id="sheet-close-btn">Close</button>
+      </div>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      var DATA = {"snapshot": "medsutra-snapshot-2026-12-25", "autoSync": false, "subjects": [{"id": "CCH", "name": "CCH", "subtitle": "Certificate in Community Health", "searchPlaceholder": "Search CCH chap...", "homeStats": "449 · 1 CHAPTER · 1 LIVE", "accent": "teal", "tracks": ["All Tracks", "Basic Life Sciences", "Maternal & Child Health Care", "Prevention & Management of Diseases and Emergency"], "chapters": [{"id": "cch-449-01", "code": "449", "track": "Basic Life Sciences", "title": "Human Anatomy & Physiology", "subtitle": "आधारभूत जीव विज्ञान (पाठ 1)", "questions": [{"key": "biocode", "label": "BioCode", "subtitle": "Concept notes", "color": "teal", "href": "", "file": "", "title": "BioCode", "sizeKB": 0, "available": false}, {"key": "sonicbook", "label": "SonicBook", "subtitle": "Audio guide", "color": "blue", "href": "./Chapters/1.-Human-Anatomy-and-Physiology/Human_Anatomy_and_Physiology_sonic_book.html", "file": "Human_Anatomy_and_Physiology_sonic_book.html", "title": "अध्याय 1: मानव शरीर रचना एवं क्रिया-विज्ञान — Master Sonic Book (सभी 6 बैच: माइंड मैप + पृष्ठ 1–62)", "sizeKB": 286.5, "available": true}, {"key": "examarena", "label": "ExamArena", "subtitle": "Practice tests", "color": "purple", "href": "", "file": "", "title": "ExamArena", "sizeKB": 0, "available": false}, {"key": "linelens", "label": "LineLens", "subtitle": "Line breakdown", "color": "amber", "href": "./Chapters/1.-Human-Anatomy-and-Physiology/Human_Anatomy_and_Physiology_LineLens.html", "file": "Human_Anatomy_and_Physiology_LineLens.html", "title": "BOOK_FLOW — LINE Master | आधारभूत जीव विज्ञान (पाठ 1)", "sizeKB": 91.5, "available": true}, {"key": "memokey", "label": "MemoKey", "subtitle": "Recall cues", "color": "emerald", "href": "./Chapters/1.-Human-Anatomy-and-Physiology/Human_Anatomy_and_Physiology_MemoKey.html", "file": "Human_Anatomy_and_Physiology_MemoKey.html", "title": "BOOK_FLOW — MNEMONIC Master | आधारभूत जीव विज्ञान (पाठ 1)", "sizeKB": 41.9, "available": true}, {"key": "pyqvault", "label": "PYQVault", "subtitle": "PYQ archive", "color": "red", "href": "", "file": "", "title": "PYQVault", "sizeKB": 0, "available": false}], "lectures": [{"key": "human-anatomy-physiology", "label": "Human Anatomy and Physiology", "subtitle": "Core CCH 449 video lecture", "color": "teal", "embedUrl": "https://www.youtube.com/embed/RVhl3r012SU"}], "lectureNotesHref": "./Chapters/1.-Human-Anatomy-and-Physiology/Human_Anatomy_and_Physiology_sonic_book.html", "lectureNotesLabel": "Open Bundled SonicBook Notes"}]}, {"id": "NEET", "name": "NEET", "subtitle": "NEET UG 2027 Preparation", "searchPlaceholder": "Search NEET chap...", "homeStats": "4 CHAPTERS · 4 LIVE", "accent": "blue", "tracks": ["All Tracks", "Biology", "Physics", "Chemistry"], "chapters": [{"id": "bio-ch01", "code": "CH01", "track": "Biology", "title": "जीव जगत", "subtitle": "The Living World · Biology", "questions": [{"key": "biocode", "label": "BioCode", "subtitle": "Concept notes", "color": "teal", "href": "./Chapters/CH01/CH01_Jeev_Jagat_BioCode.html", "file": "CH01_Jeev_Jagat_BioCode.html", "title": "अध्याय 1: जीव जगत — BIO_HACK_FLOW (Master)", "sizeKB": 87.1, "available": true}, {"key": "sonicbook", "label": "SonicBook", "subtitle": "Audio guide", "color": "blue", "href": "./Chapters/CH01/CH01_Jeev_Jagat_SonicBook.html", "file": "CH01_Jeev_Jagat_SonicBook.html", "title": "अध्याय 1: जीव जगत — Master Batch (NCERT Line-by-Line)", "sizeKB": 96.2, "available": true}, {"key": "examarena", "label": "ExamArena", "subtitle": "Practice tests", "color": "purple", "href": "./Chapters/CH01/CH01_Jeev_Jagat_ExamArena.html", "file": "CH01_Jeev_Jagat_ExamArena.html", "title": "जीव जगत — NEET UG 2027 CBT — Master (सभी 124 प्रश्न)", "sizeKB": 221.1, "available": true}, {"key": "linelens", "label": "LineLens", "subtitle": "Line breakdown", "color": "amber", "href": "./Chapters/CH01/CH01_Jeev_Jagat_LineLens.html", "file": "CH01_Jeev_Jagat_LineLens.html", "title": "NCERT_FLOW — अध्याय 1: जीव जगत (LINE Master)", "sizeKB": 55.5, "available": true}, {"key": "memokey", "label": "MemoKey", "subtitle": "Recall cues", "color": "emerald", "href": "./Chapters/CH01/CH01_Jeev_Jagat_MemoKey.html", "file": "CH01_Jeev_Jagat_MemoKey.html", "title": "NCERT_FLOW — अध्याय 1: जीव जगत (MNEMONIC Master)", "sizeKB": 54.4, "available": true}, {"key": "pyqvault", "label": "PYQVault", "subtitle": "PYQ archive", "color": "red", "href": "./Chapters/CH01/CH01_Jeev_Jagat_PYQVault.html", "file": "CH01_Jeev_Jagat_PYQVault.html", "title": "जीव जगत - Batch 1 | NEET UG 2027 CBT_FLOW", "sizeKB": 61.3, "available": true}], "lectures": [{"key": "mind-map", "label": "Mind Map", "subtitle": "Visual chapter overview", "color": "emerald", "embedUrl": "https://www.youtube.com/embed/i3d0FgFfGw8"}, {"key": "ncert-line-by-line", "label": "NCERT Line by Line", "subtitle": "Detailed chapter walkthrough", "color": "teal", "embedUrl": "https://www.youtube.com/embed/xVUxkMdovus"}, {"key": "one-shot", "label": "One Shot", "subtitle": "Complete rapid revision", "color": "purple", "embedUrl": "https://www.youtube.com/embed/-ZLjAIHR9hM2"}], "lectureNotesHref": "./Chapters/CH01/CH01_Jeev_Jagat_SonicBook.html", "lectureNotesLabel": "Open Bundled SonicBook Notes"}, {"id": "bio-ch02", "code": "CH02", "track": "Biology", "title": "जीव जगत का वर्गीकरण", "subtitle": "Biological Classification · Biology", "questions": [{"key": "biocode", "label": "BioCode", "subtitle": "Concept notes", "color": "teal", "href": "./Chapters/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_BioCode.html", "file": "CH02_Jeev_Jagat_Ka_Vargikaran_BioCode.html", "title": "जीव जगत का वर्गीकरण — Master (BIO_HACK_FLOW)", "sizeKB": 302.0, "available": true}, {"key": "sonicbook", "label": "SonicBook", "subtitle": "Audio guide", "color": "blue", "href": "./Chapters/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_SonicBook.html", "file": "CH02_Jeev_Jagat_Ka_Vargikaran_SonicBook.html", "title": "अध्याय 2: जीव जगत का वर्गीकरण — MASTER BATCH (100% Complete)", "sizeKB": 140.2, "available": true}, {"key": "examarena", "label": "ExamArena", "subtitle": "Practice tests", "color": "purple", "href": "./Chapters/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_ExamArena.html", "file": "CH02_Jeev_Jagat_Ka_Vargikaran_ExamArena.html", "title": "जीव जगत का वर्गीकरण — Master (CBT_FLOW)", "sizeKB": 291.4, "available": true}, {"key": "linelens", "label": "LineLens", "subtitle": "Line breakdown", "color": "amber", "href": "./Chapters/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_LineLens.html", "file": "CH02_Jeev_Jagat_Ka_Vargikaran_LineLens.html", "title": "अध्याय 2: जीव जगत का वर्गीकरण — LINE Master", "sizeKB": 94.4, "available": true}, {"key": "memokey", "label": "MemoKey", "subtitle": "Recall cues", "color": "emerald", "href": "./Chapters/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_MemoKey.html", "file": "CH02_Jeev_Jagat_Ka_Vargikaran_MemoKey.html", "title": "अध्याय 2: जीव जगत का वर्गीकरण — MNEMONIC Master", "sizeKB": 92.2, "available": true}, {"key": "pyqvault", "label": "PYQVault", "subtitle": "PYQ archive", "color": "red", "href": "./Chapters/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_PYQVault.html", "file": "CH02_Jeev_Jagat_Ka_Vargikaran_PYQVault.html", "title": "जीव जगत का वर्गीकरण — Master (Q1–Q141) • NEET UG 2027 CBT", "sizeKB": 185.0, "available": true}], "lectures": [], "lectureNotesHref": "./Chapters/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_SonicBook.html", "lectureNotesLabel": "Open Bundled SonicBook Notes"}, {"id": "bio-ch03", "code": "CH03", "track": "Biology", "title": "वनस्पति जगत", "subtitle": "Plant Kingdom · Biology", "questions": [{"key": "biocode", "label": "BioCode", "subtitle": "Concept notes", "color": "teal", "href": "./Chapters/CH03/Plant_Kingdom_BioCode.html", "file": "Plant_Kingdom_BioCode.html", "title": "Control Room • अध्याय 3: वनस्पति जगत (Master Deck)", "sizeKB": 272.9, "available": true}, {"key": "sonicbook", "label": "SonicBook", "subtitle": "Audio guide", "color": "blue", "href": "./Chapters/CH03/Plant_Kingdom_sonicbook.html", "file": "Plant_Kingdom_sonicbook.html", "title": "अध्याय 3: वनस्पति जगत — Master Sonic Book (100% Line-by-Line)", "sizeKB": 120.4, "available": true}, {"key": "examarena", "label": "ExamArena", "subtitle": "Practice tests", "color": "purple", "href": "./Chapters/CH03/Plant_Kingdom_ExamArena.html", "file": "Plant_Kingdom_ExamArena.html", "title": "वनस्पति जगत — Master CBT (सभी 201 प्रश्न • NEET UG 2027)", "sizeKB": 278.1, "available": true}, {"key": "linelens", "label": "LineLens", "subtitle": "Line breakdown", "color": "amber", "href": "./Chapters/CH03/Plant_Kingdom_LineLens.html", "file": "Plant_Kingdom_LineLens.html", "title": "अध्याय 3: वनस्पति जगत — LINE_Master", "sizeKB": 85.4, "available": true}, {"key": "memokey", "label": "MemoKey", "subtitle": "Recall cues", "color": "emerald", "href": "./Chapters/CH03/Plant_Kingdom_MemoKey.html", "file": "Plant_Kingdom_MemoKey.html", "title": "अध्याय 3: वनस्पति जगत — MNEMONIC_Master", "sizeKB": 62.6, "available": true}, {"key": "pyqvault", "label": "PYQVault", "subtitle": "PYQ archive", "color": "red", "href": "./Chapters/CH03/Plant_Kingdom_PYQVault.html", "file": "Plant_Kingdom_PYQVault.html", "title": "वनस्पति जगत — Master (Q1–Q98) | NEET UG 2027 CBT", "sizeKB": 149.4, "available": true}], "lectures": [], "lectureNotesHref": "./Chapters/CH03/Plant_Kingdom_sonicbook.html", "lectureNotesLabel": "Open Bundled SonicBook Notes"}, {"id": "bio-ch04", "code": "CH04", "track": "Biology", "title": "प्राणी जगत", "subtitle": "Animal Kingdom · Biology", "questions": [{"key": "biocode", "label": "BioCode", "subtitle": "Concept notes", "color": "teal", "href": "./Chapters/CH04/Biology_Animal_Kingdom_BioCode.html", "file": "Biology_Animal_Kingdom_BioCode.html", "title": "Biology_Animal_Kingdom — Master Deck (Q1–Q430) | NEET UG 2027", "sizeKB": 240.6, "available": true}, {"key": "sonicbook", "label": "SonicBook", "subtitle": "Audio guide", "color": "blue", "href": "./Chapters/CH04/Animal_Kingdom_sonic_book.html", "file": "Animal_Kingdom_sonic_book.html", "title": "Master: अध्याय 4 — प्राणि जगत (Animal Kingdom) | NCERT Line-by-Line", "sizeKB": 145.8, "available": true}, {"key": "examarena", "label": "ExamArena", "subtitle": "Practice tests", "color": "purple", "href": "./Chapters/CH04/Animal_Kingdom_ExamArena.html", "file": "Animal_Kingdom_ExamArena.html", "title": "प्राणि जगत - Master (SVG Fixed)", "sizeKB": 103.6, "available": true}, {"key": "linelens", "label": "LineLens", "subtitle": "Line breakdown", "color": "amber", "href": "./Chapters/CH04/Animal_Kingdom_LineLens.html", "file": "Animal_Kingdom_LineLens.html", "title": "LINE_Master — प्राणि जगत (NCERT_FLOW)", "sizeKB": 40.8, "available": true}, {"key": "memokey", "label": "MemoKey", "subtitle": "Recall cues", "color": "emerald", "href": "./Chapters/CH04/Animal_Kingdom_MemoKey.html", "file": "Animal_Kingdom_MemoKey.html", "title": "MNEMONIC_Master — प्राणि जगत (NCERT_FLOW)", "sizeKB": 38.1, "available": true}, {"key": "pyqvault", "label": "PYQVault", "subtitle": "PYQ archive", "color": "red", "href": "./Chapters/CH04/Animal_Kingdom_PYQVault.html", "file": "Animal_Kingdom_PYQVault.html", "title": "प्राणी जगत — Master Deck (Batch 1 + 2) (NEET UG 2027 CBT_FLOW)", "sizeKB": 47.5, "available": true}], "lectures": [], "lectureNotesHref": "./Chapters/CH04/Animal_Kingdom_sonic_book.html", "lectureNotesLabel": "Open Bundled SonicBook Notes"}]}, {"id": "MBBS", "name": "MBBS", "subtitle": "MBBS 1st Professional", "searchPlaceholder": "Search MBBS chap...", "homeStats": "1 CHAPTER · 1 LIVE", "accent": "purple", "tracks": ["All Tracks", "Anatomy", "Physiology", "Biochemistry"], "chapters": [{"id": "mbbs-ch01", "code": "CH01", "track": "Anatomy", "title": "Osteology of Head & Neck", "subtitle": "MBBS1 · Stage 1 & Stage 2 Master", "questions": [{"key": "biocode", "label": "BioCode", "subtitle": "Concept notes", "color": "teal", "href": "", "file": "", "title": "BioCode", "sizeKB": 0, "available": false}, {"key": "sonicbook", "label": "SonicBook", "subtitle": "Audio guide", "color": "blue", "href": "./Osteology_of_Head_and_NeckSonicBook.html", "file": "Osteology_of_Head_and_NeckSonicBook.html", "title": "Anatomy: Osteology of Head and Neck — Stage 1 Master (Complete Line-by-Line)", "sizeKB": 116.8, "available": true}, {"key": "examarena", "label": "ExamArena", "subtitle": "Practice tests", "color": "purple", "href": "", "file": "", "title": "ExamArena", "sizeKB": 0, "available": false}, {"key": "linelens", "label": "LineLens", "subtitle": "Line breakdown", "color": "amber", "href": "", "file": "", "title": "LineLens", "sizeKB": 0, "available": false}, {"key": "memokey", "label": "MemoKey", "subtitle": "Recall cues", "color": "emerald", "href": "", "file": "", "title": "MemoKey", "sizeKB": 0, "available": false}, {"key": "pyqvault", "label": "PYQVault", "subtitle": "PYQ archive", "color": "red", "href": "", "file": "", "title": "PYQVault", "sizeKB": 0, "available": false}], "extraModules": [{"key": "sonicnotes", "label": "SonicNotes", "subtitle": "MBBS Exam Notes", "color": "emerald", "href": "./Osteology_of_Head_and_NeckSonicNotes.html", "file": "Osteology_of_Head_and_NeckSonicNotes.html", "title": "Anatomy: Osteology of Head and Neck — Stage 2 Master (MBBS Exam Notes Master)", "sizeKB": 40.3, "available": true}], "lectures": [{"key": "osteology-head-neck", "label": "Osteology of Head and Neck", "subtitle": "MBBS1 Anatomy video lecture", "color": "purple", "embedUrl": "https://www.youtube.com/embed/XhJytwUZX18"}], "lectureNotesHref": "./Osteology_of_Head_and_NeckSonicNotes.html", "lectureNotesLabel": "Open Bundled SonicNotes"}]}], "bookCards": [{"key": "ncertvault", "label": "NcertVault", "subtitle": "NCERT textbook", "color": "teal", "drivePreviewUrl": ""}, {"key": "notecraft", "label": "NoteCraft", "subtitle": "Structured notes", "color": "blue", "drivePreviewUrl": ""}, {"key": "biocodesol", "label": "BioCodeSol", "subtitle": "Concept solutions", "color": "green", "drivePreviewUrl": ""}, {"key": "examarenasol", "label": "ExamArenaSol", "subtitle": "Test solutions", "color": "purple", "drivePreviewUrl": ""}, {"key": "pyqvaultsol", "label": "PYQVaultSol", "subtitle": "PYQ solutions", "color": "red", "drivePreviewUrl": ""}]};
+      var LS_RESUME = 'medsutra_resume_v1';
+      var LS_PREVIEW_URLS = 'medsutra_preview_urls_v2';
+      var LS_TTS_LANG = 'medsutra_tts_lang_v1';
+      var LS_NOTES_FALLBACK = 'medsutra_notes_fallback_v1';
+      var DB_NAME = 'medsutra_offline_db';
+      var DB_VERSION = 2;
+      var CACHE_NAME = 'medsutra-snapshot-v3';
+
+      var state = {
+        nav: 'HOME',
+        selectedTrack: 'All Tracks',
+        searchQuery: '',
+        chapterId: null,
+        chapterTab: 'QUESTION',
+        savedModules: {},       // href or id -> { savedAt, size }
+        importedModules: {},    // chapterId -> [moduleObj]
+        savedBooks: {},         // bookStorageKey -> { name, size, savedAt }
+        previewUrls: loadJson(LS_PREVIEW_URLS, {}), // storageKey -> url
+        activeModule: null,
+        activeAnnotationTag: 'Important',
+        pdfTargetKey: null,
+        importTargetChapterId: 'bio-ch01',
+        ttsLang: (function () { try { return localStorage.getItem(LS_TTS_LANG) || 'en-IN'; } catch (e) { return 'en-IN'; } })()
+      };
+
+      var dbInstance = null;
+      var toastTimer = null;
+
+      var screenEl = document.getElementById('app-screen');
+      var topBackBtn = document.getElementById('top-back-btn');
+      var topStatusChip = document.getElementById('top-status-chip');
+      var pdfInput = document.getElementById('local-pdf-input');
+      var importInput = document.getElementById('import-module-input');
+
+      var viewerOverlay = document.getElementById('viewer-overlay');
+      var viewerTitle = document.getElementById('viewer-title');
+      var viewerSub = document.getElementById('viewer-sub');
+      var viewerFrame = document.getElementById('viewer-frame');
+      var viewerError = document.getElementById('viewer-error');
+      var viewerSaveOfflineBtn = document.getElementById('viewer-save-offline-btn');
+      var viewerLangBtn = document.getElementById('viewer-lang-btn');
+      var annotateTray = document.getElementById('annotate-tray');
+      var annotateInput = document.getElementById('annotate-input');
+      var annotateList = document.getElementById('annotate-list');
+
+      var previewSheet = document.getElementById('preview-sheet');
+      var sheetTitle = document.getElementById('sheet-title');
+      var sheetBody = document.getElementById('sheet-body');
+
+      function loadJson(key, fallback) {
+        try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; } catch (e) { return fallback; }
+      }
+      function saveJson(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+      }
+      function formatSize(bytes) {
+        if (!bytes) return '0 KB';
+        if (bytes >= 1048576) return (bytes / 1048576).toFixed(2) + ' MB';
+        return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+      }
+      function isOnline() {
+        if (window.AndroidApp && typeof window.AndroidApp.isNetworkAvailable === 'function') {
+          try { return !!window.AndroidApp.isNetworkAvailable(); } catch (e) {}
+        }
+        return !!navigator.onLine;
+      }
+      function isOfflineFallback() {
+        if (window.AndroidApp && typeof window.AndroidApp.isOfflineFallback === 'function') {
+          try { return !!window.AndroidApp.isOfflineFallback(); } catch (e) {}
+        }
+        return location.hostname === 'appassets.androidplatform.net';
+      }
+      function getSubject(id) {
+        return DATA.subjects.find(function (s) { return s.id === id; }) || null;
+      }
+      function getAllChapters() {
+        var list = [];
+        DATA.subjects.forEach(function (s) {
+          s.chapters.forEach(function (c) { list.push({ subject: s, chapter: c }); });
+        });
+        return list;
+      }
+      function normalizeChapterId(id) {
+        var map = { 'cch-449': 'cch-449-01', 'neet-ch01': 'bio-ch01', 'neet-ch02': 'bio-ch02', 'neet-ch03': 'bio-ch03', 'neet-ch04': 'bio-ch04' };
+        return map[id] || id;
+      }
+      function getAvailableTabs(chapter) {
+        var tabs = [];
+        var qPool = (chapter.questions || []).concat(chapter.extraModules || []).concat(state.importedModules[chapter.id] || []);
+        if (qPool.length > 0) tabs.push('QUESTION');
+        if ((DATA.bookCards || []).length > 0) tabs.push('BOOK');
+        if (chapter.lectures && chapter.lectures.length > 0) tabs.push('LECTURE');
+        return tabs;
+      }
+      function findChapter(chapterId) {
+        for (var i = 0; i < DATA.subjects.length; i++) {
+          var s = DATA.subjects[i];
+          for (var j = 0; j < s.chapters.length; j++) {
+            if (s.chapters[j].id === normalizeChapterId(chapterId)) return { subject: s, chapter: s.chapters[j] };
+          }
+        }
+        return null;
+      }
+
+      function cardIconCode(label) {
+        var map = {
+          BioCode: 'BC', SonicBook: 'SB', ExamArena: 'EA',
+          LineLens: 'LL', MemoKey: 'MK', PYQVault: 'PQ',
+          SonicNotes: 'SN', NcertVault: 'NV', NoteCraft: 'NC',
+          BioCodeSol: 'BS', ExamArenaSol: 'ES', PYQVaultSol: 'PS',
+          'NCERT Line by Line': 'NL', 'Mind Map': 'MM', Podcast: 'PD', 'One Shot': '1S', 'Human Anatomy and Physiology': 'AP', 'Osteology of Head and Neck': 'OH'
+        };
+        return map[label] || String(label || 'M').slice(0, 2).toUpperCase();
+      }
+
+      function toEmbedUrl(rawUrl, kind) {
+        var u = String(rawUrl || '').trim();
+        if (!u || !/^https:\/\//i.test(u)) return '';
+        if (kind === 'book') {
+          var g = u.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+          if (g) return 'https://drive.google.com/file/d/' + g[1] + '/preview';
+          return u;
+        }
+        if (kind === 'lecture') {
+          var y1 = u.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/i);
+          if (y1) return 'https://www.youtube.com/embed/' + y1[1];
+          var y2 = u.match(/[?&]v=([A-Za-z0-9_-]{6,})/i);
+          if (y2) return 'https://www.youtube.com/embed/' + y2[1];
+          return u;
+        }
+        return u;
+      }
+
+      /* IndexedDB */
+      function openDb() {
+        return new Promise(function (resolve, reject) {
+          if (dbInstance) return resolve(dbInstance);
+          if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
+          var req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = function () {
+            var db = req.result;
+            if (!db.objectStoreNames.contains('modules')) db.createObjectStore('modules', { keyPath: 'id' });
+            if (!db.objectStoreNames.contains('imported_modules')) db.createObjectStore('imported_modules', { keyPath: 'id' });
+            if (!db.objectStoreNames.contains('books')) db.createObjectStore('books', { keyPath: 'chapterId' });
+            if (!db.objectStoreNames.contains('annotations')) db.createObjectStore('annotations', { keyPath: 'id' });
+          };
+          req.onsuccess = function () { dbInstance = req.result; resolve(dbInstance); };
+          req.onerror = function () { reject(req.error); };
+        });
+      }
+      function idbPut(store, obj) {
+        return openDb().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction(store, 'readwrite');
+            tx.objectStore(store).put(obj);
+            tx.oncomplete = function () { resolve(true); };
+            tx.onerror = function () { reject(tx.error); };
+          });
+        });
+      }
+      function idbGet(store, key) {
+        return openDb().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction(store, 'readonly');
+            var req = tx.objectStore(store).get(key);
+            req.onsuccess = function () { resolve(req.result || null); };
+            req.onerror = function () { reject(req.error); };
+          });
+        });
+      }
+      function idbGetAll(store) {
+        return openDb().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction(store, 'readonly');
+            var req = tx.objectStore(store).getAll();
+            req.onsuccess = function () { resolve(req.result || []); };
+            req.onerror = function () { reject(req.error); };
+          });
+        });
+      }
+      function idbDelete(store, key) {
+        return openDb().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction(store, 'readwrite');
+            tx.objectStore(store).delete(key);
+            tx.oncomplete = function () { resolve(true); };
+            tx.onerror = function () { reject(tx.error); };
+          });
+        });
+      }
+
+      function hydrateOfflineState() {
+        return Promise.all([
+          idbGetAll('modules').catch(function () { return []; }),
+          idbGetAll('imported_modules').catch(function () { return []; }),
+          idbGetAll('books').catch(function () { return []; })
+        ]).then(function (res) {
+          state.savedModules = {};
+          res[0].forEach(function (m) {
+            state.savedModules[m.id] = { savedAt: m.savedAt, size: m.size };
+          });
+          state.importedModules = {};
+          res[1].forEach(function (m) {
+            if (!state.importedModules[m.chapterId]) state.importedModules[m.chapterId] = [];
+            state.importedModules[m.chapterId].push({
+              id: m.id,
+              chapterId: m.chapterId,
+              file: m.file,
+              label: m.title || m.file,
+              subtitle: 'Imported HTML',
+              title: m.title || m.file,
+              color: 'blue',
+              sizeKB: Math.max(1, Math.round((m.size || 0) / 1024)),
+              source: 'imported',
+              available: true
+            });
+          });
+          state.savedBooks = {};
+          res[2].forEach(function (b) {
+            state.savedBooks[b.chapterId] = { name: b.name, size: b.size, savedAt: b.savedAt };
+          });
+          render();
+        });
+      }
+
+      function exportFile(filename, mimeType, content) {
+        if (window.AndroidApp && typeof window.AndroidApp.saveFile === 'function') {
+          window.AndroidApp.saveFile(filename, mimeType, content);
+          return;
+        }
+        try {
+          var blob = new Blob([content], { type: mimeType });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          showToast('Saved ' + filename);
+        } catch (e) {
+          showToast('Export failed');
+        }
+      }
+
+      function pickTtsLang(text) {
+        if (/[\u0900-\u097F]/.test(String(text || ''))) return 'hi-IN';
+        return state.ttsLang || 'en-IN';
+      }
+      function speakText(text, forceLang) {
+        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+          showToast('speechSynthesis unavailable');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        var chosen = forceLang || pickTtsLang(text);
+        u.lang = chosen;
+        var voices = window.speechSynthesis.getVoices ? (window.speechSynthesis.getVoices() || []) : [];
+        var exact = voices.find(function (v) { return v.lang && v.lang.toLowerCase() === chosen.toLowerCase(); });
+        var prefix = voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf(chosen.slice(0, 2).toLowerCase()) === 0; });
+        if (exact) u.voice = exact;
+        else if (prefix) u.voice = prefix;
+        u.onerror = function () { showToast('TTS error (' + chosen + ')'); };
+        window.speechSynthesis.speak(u);
+      }
+
+      /* Import HTML or ZIP into IndexedDB */
+      function extractHtmlTitle(html, fallback) {
+        var m = String(html || '').slice(0, 20000).match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+        return m ? m[1].replace(/\s+/g, ' ').trim() || fallback : fallback;
+      }
+      function saveImportedHtml(chapterId, file, title, html) {
+        var cleanFile = String(file || 'module.html').replace(/[\u200b\ufeff]/g, '').trim();
+        var rec = {
+          id: 'imp_' + chapterId + '_' + cleanFile,
+          chapterId: chapterId,
+          file: cleanFile,
+          title: title || extractHtmlTitle(html, cleanFile),
+          html: html,
+          size: html.length,
+          savedAt: Date.now()
+        };
+        return idbPut('imported_modules', rec);
+      }
+      function handleImportFiles(fileList) {
+        var files = Array.prototype.slice.call(fileList || []);
+        var chapterId = state.importTargetChapterId || 'bio-ch01';
+        if (!files.length) return;
+        Promise.all(files.map(function (file) {
+          var low = file.name.toLowerCase();
+          if (low.endsWith('.zip')) {
+            return new Promise(function (resolve) {
+              var reader = new FileReader();
+              reader.onload = function () {
+                if (!window.AndroidApp || typeof window.AndroidApp.extractZipEntriesJson !== 'function') {
+                  showToast('ZIP import requires Android APK');
+                  resolve(0);
+                  return;
+                }
+                try {
+                  var entries = JSON.parse(window.AndroidApp.extractZipEntriesJson(String(reader.result || '')) || '[]');
+                  Promise.all(entries.map(function (e) {
+                    return saveImportedHtml(chapterId, e.file, e.title, e.html);
+                  })).then(function () { resolve(entries.length); });
+                } catch (e) { resolve(0); }
+              };
+              reader.onerror = function () { resolve(0); };
+              reader.readAsDataURL(file);
+            });
+          }
+          if (low.endsWith('.html') || low.endsWith('.htm')) {
+            return new Promise(function (resolve) {
+              var reader = new FileReader();
+              reader.onload = function () {
+                var html = String(reader.result || '');
+                saveImportedHtml(chapterId, file.name, extractHtmlTitle(html, file.name), html)
+                  .then(function () { resolve(1); })
+                  .catch(function () { resolve(0); });
+              };
+              reader.onerror = function () { resolve(0); };
+              reader.readAsText(file);
+            });
+          }
+          return Promise.resolve(0);
+        })).then(function (counts) {
+          var total = counts.reduce(function (a, b) { return a + b; }, 0);
+          if (total > 0) {
+            showToast('Imported ' + total + (total === 1 ? ' module' : ' modules') + ' into IndexedDB');
+            hydrateOfflineState();
+          } else {
+            showToast('No valid HTML files found');
+          }
+        });
+      }
+
+      /* Navigation */
+      function switchNav(nav) {
+        if (state.nav !== nav) {
+          state.selectedTrack = 'All Tracks';
+          state.searchQuery = '';
+        }
+        state.nav = nav;
+        state.chapterId = null;
+        render();
+        window.scrollTo(0, 0);
+      }
+
+      function openChapter(chapterId) {
+        var found = findChapter(chapterId);
+        if (!found) return;
+        state.nav = found.subject.id;
+        state.chapterId = chapterId;
+        state.importTargetChapterId = chapterId;
+        var _avTabs = getAvailableTabs(found.chapter); if (_avTabs.indexOf(state.chapterTab) === -1) state.chapterTab = _avTabs[0] || 'QUESTION';
+        saveJson(LS_RESUME, {
+          subjectId: found.subject.id,
+          chapterId: found.chapter.id,
+          chapterTitle: found.chapter.code + ' · ' + found.chapter.title,
+          updatedAt: Date.now()
+        });
+        render();
+        window.scrollTo(0, 0);
+      }
+
+      /* Module Viewer */
+      function loadCachedModuleHtml(mod) {
+        var modKey = mod.id || mod.href;
+        if (mod.source === 'imported') {
+          return idbGet('imported_modules', mod.id).then(function (rec) {
+            return (rec && rec.html) ? { html: rec.html, origin: 'IndexedDB' } : null;
+          }).catch(function () { return null; });
+        }
+        return idbGet('modules', modKey).then(function (rec) {
+          if (rec && rec.html) return { html: rec.html, origin: 'IndexedDB' };
+          if ('caches' in window && mod.href) {
+            return caches.match(mod.href).then(function (resp) {
+              if (!resp) return null;
+              return resp.text().then(function (html) {
+                return html ? { html: html, origin: 'Cache Storage' } : null;
+              });
+            }).catch(function () { return null; });
+          }
+          return null;
+        }).catch(function () { return null; });
+      }
+
+      function renderViewerContent(mod) {
+        loadCachedModuleHtml(mod).then(function (cached) {
+          if (cached && cached.html) {
+            viewerFrame.removeAttribute('src');
+            viewerFrame.srcdoc = cached.html;
+            viewerSub.textContent = (state.activeModule ? state.activeModule.chapter.code + ' · ' : '') +
+              (mod.sizeKB || 0) + ' KB · ' + cached.origin;
+            return;
+          }
+          if (mod.source === 'imported') {
+            viewerError.classList.add('show');
+            return;
+          }
+          viewerFrame.removeAttribute('srcdoc');
+          viewerFrame.src = mod.href;
+        });
+      }
+
+      function openModule(chapter, mod) {
+        if (!mod.available) {
+          showToast(mod.label + ' is pending — use Import HTML / ZIP on Home to add it.');
+          return;
+        }
+        state.activeModule = { chapter: chapter, mod: mod };
+        var modKey = mod.id || mod.href;
+        viewerTitle.textContent = mod.label || mod.title;
+        viewerSub.textContent = chapter.code + ' · ' + chapter.title + ' · ' + (mod.sizeKB || 0) + ' KB';
+        viewerError.classList.remove('show');
+        annotateTray.classList.remove('open');
+        viewerLangBtn.textContent = state.ttsLang;
+        viewerSaveOfflineBtn.textContent = (mod.source === 'imported' || state.savedModules[modKey]) ? 'READY (Offline)' : 'Save Offline';
+
+        saveJson(LS_RESUME, {
+          subjectId: state.nav,
+          chapterId: chapter.id,
+          chapterTitle: chapter.code + ' · ' + chapter.title,
+          moduleKey: modKey,
+          moduleTitle: mod.label || mod.title,
+          updatedAt: Date.now()
+        });
+
+        viewerOverlay.classList.add('open');
+        renderViewerContent(mod);
+        loadAnnotations(modKey);
+      }
+
+      function closeModuleViewer() {
+        viewerOverlay.classList.remove('open');
+        viewerFrame.removeAttribute('srcdoc');
+        viewerFrame.src = 'about:blank';
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        state.activeModule = null;
+        render();
+      }
+
+      function getModuleHtml(mod) {
+        return loadCachedModuleHtml(mod).then(function (cached) {
+          if (cached && cached.html) return cached.html;
+          if (mod.source === 'imported') throw new Error('Missing');
+          return fetch(mod.href).then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.text();
+          });
+        });
+      }
+
+      function saveModuleOffline(mod) {
+        if (mod.source === 'imported') return Promise.resolve(true);
+        return fetch(mod.href).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.text();
+        }).then(function (html) {
+          var now = Date.now();
+          var jobs = [idbPut('modules', { id: mod.href, title: mod.title, href: mod.href, html: html, size: html.length, savedAt: now })];
+          if ('caches' in window) {
+            jobs.push(caches.open(CACHE_NAME).then(function (c) {
+              return c.put(mod.href, new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+            }));
+          }
+          return Promise.all(jobs).then(function () {
+            state.savedModules[mod.href] = { savedAt: now, size: html.length };
+            return true;
+          });
+        });
+      }
+
+      function loadAnnotations(moduleKey) {
+        idbGetAll('annotations').then(function (all) {
+          var notes = all.filter(function (n) { return n.moduleId === moduleKey; })
+                         .sort(function (a, b) { return b.createdAt - a.createdAt; });
+          renderAnnotationList(notes);
+        }).catch(function () {
+          var map = loadJson(LS_NOTES_FALLBACK, {});
+          renderAnnotationList(map[moduleKey] || []);
+        });
+      }
+
+      function renderAnnotationList(notes) {
+        if (!notes.length) {
+          annotateList.innerHTML = '<div style="font-size:0.76rem;color:var(--muted);">No annotations saved yet.</div>';
+          return;
+        }
+        annotateList.innerHTML = notes.map(function (n) {
+          return '<div class="note-item">' +
+            '<div class="note-item-head">' +
+              '<span class="state-badge ready">' + esc(n.tag) + '</span>' +
+              '<button type="button" class="btn danger" data-del-note="' + esc(n.id) + '" style="padding:2px 7px;font-size:0.68rem;">Delete</button>' +
+            '</div>' +
+            '<div>' + esc(n.text) + '</div>' +
+          '</div>';
+        }).join('');
+        annotateList.querySelectorAll('[data-del-note]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            idbDelete('annotations', btn.getAttribute('data-del-note')).finally(function () {
+              if (state.activeModule) loadAnnotations(state.activeModule.mod.id || state.activeModule.mod.href);
+            });
+          });
+        });
+      }
+
+      /* BOOK & LECTURE Sheets */
+      function openBookSheet(chapter, bookCard) {
+        var key = 'book_' + chapter.id + '_' + bookCard.key;
+        var saved = state.savedBooks[key];
+        var savedUrl = state.previewUrls[key] || bookCard.drivePreviewUrl || '';
+        var onlineNow = isOnline();
+        var embedUrl = onlineNow ? toEmbedUrl(savedUrl, 'book') : '';
+
+        sheetTitle.textContent = bookCard.label + ' · ' + chapter.code;
+        var html = '';
+        if (embedUrl) {
+          html += '<iframe class="preview-frame" src="' + esc(embedUrl) + '" title="' + esc(bookCard.label) + '"></iframe>';
+        }
+        if (saved) {
+          html += '<div class="panel-card" style="margin-bottom:10px;">' +
+            '<h3>Local PDF Ready</h3>' +
+            '<p>' + esc(saved.name) + ' · ' + esc(formatSize(saved.size)) + ' (IndexedDB)</p>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn" id="sheet-open-pdf">Open Local PDF</button>' +
+              '<button type="button" class="btn outline" id="sheet-pick-pdf">Replace PDF</button>' +
+              '<button type="button" class="btn danger" id="sheet-del-pdf">Remove</button>' +
+            '</div>' +
+          '</div>';
+        } else {
+          html += '<div class="panel-card" style="margin-bottom:10px;">' +
+            '<h3>Offline Only — Add local PDF</h3>' +
+            '<p>' + esc(onlineNow ? 'Pick a local PDF for offline viewing in the built-in reader, or add an optional Google Drive / PDF link below.' : 'Offline mode: online preview is paused. Pick a local PDF from device storage.') + '</p>' +
+            '<button type="button" class="btn" id="sheet-pick-pdf">Add Local PDF</button>' +
+          '</div>';
+        }
+        if (onlineNow) {
+          html += '<div class="panel-card" style="margin-bottom:0;">' +
+            '<h3>Optional Online Preview URL</h3>' +
+            '<div class="form-row">' +
+              '<input type="url" class="text-input" id="sheet-url-input" placeholder="https://drive.google.com/file/d/.../view" value="' + esc(savedUrl) + '" />' +
+              '<button type="button" class="btn" id="sheet-save-url">Save</button>' +
+            '</div>' +
+          '</div>';
+        }
+        sheetBody.innerHTML = html;
+        previewSheet.classList.add('open');
+
+        var pickBtn = document.getElementById('sheet-pick-pdf');
+        if (pickBtn) pickBtn.addEventListener('click', function () {
+          state.pdfTargetKey = key;
+          pdfInput.value = '';
+          pdfInput.click();
+        });
+        var openBtn = document.getElementById('sheet-open-pdf');
+        if (openBtn) openBtn.addEventListener('click', function () {
+          idbGet('books', key).then(function (rec) {
+            if (!rec || !rec.dataUrl) { showToast('PDF not found'); return; }
+            if (window.AndroidApp && window.AndroidApp.openLocalPdf) window.AndroidApp.openLocalPdf(rec.name, rec.dataUrl);
+            else showToast('PDF viewer unavailable');
+          });
+        });
+        var delBtn = document.getElementById('sheet-del-pdf');
+        if (delBtn) delBtn.addEventListener('click', function () {
+          idbDelete('books', key).then(function () {
+            delete state.savedBooks[key];
+            previewSheet.classList.remove('open');
+            showToast('Local PDF removed');
+            render();
+          });
+        });
+        var saveUrlBtn = document.getElementById('sheet-save-url');
+        if (saveUrlBtn) saveUrlBtn.addEventListener('click', function () {
+          var v = (document.getElementById('sheet-url-input').value || '').trim();
+          if (v && !/^https:\/\//i.test(v)) { showToast('Use an https:// URL'); return; }
+          state.previewUrls[key] = v;
+          saveJson(LS_PREVIEW_URLS, state.previewUrls);
+          openBookSheet(chapter, bookCard);
+        });
+      }
+
+      function openLectureSheet(chapter, lecCard) {
+        var key = 'lec_' + chapter.id + '_' + lecCard.key;
+        var savedUrl = state.previewUrls[key] || lecCard.embedUrl || '';
+        var onlineNow = isOnline();
+        var embedUrl = onlineNow ? toEmbedUrl(savedUrl, 'lecture') : '';
+
+        sheetTitle.textContent = lecCard.label + ' · ' + chapter.code;
+        var html = '';
+        if (embedUrl) {
+          html += '<iframe class="preview-frame" src="' + esc(embedUrl) + '" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen title="' + esc(lecCard.label) + '"></iframe>';
+        }
+        html += '<div class="panel-card" style="margin-bottom:10px;">' +
+          '<h3>Offline Only — No streaming</h3>' +
+          '<p>' + esc(onlineNow ? 'Add a YouTube link below for online viewing, or open the bundled local notes offline.' : 'You are offline. Video streaming is paused; open the bundled local notes below.') + '</p>' +
+          (chapter.lectureNotesHref ? '<button type="button" class="btn" id="sheet-open-notes">' + esc(chapter.lectureNotesLabel || 'Open Bundled Notes') + '</button>' : '') +
+        '</div>';
+        if (onlineNow) {
+          html += '<div class="panel-card" style="margin-bottom:0;">' +
+            '<h3>Optional YouTube / Lecture URL</h3>' +
+            '<div class="form-row">' +
+              '<input type="url" class="text-input" id="sheet-lec-url" placeholder="https://www.youtube.com/watch?v=..." value="' + esc(savedUrl) + '" />' +
+              '<button type="button" class="btn" id="sheet-save-lec-url">Save</button>' +
+            '</div>' +
+          '</div>';
+        }
+        sheetBody.innerHTML = html;
+        previewSheet.classList.add('open');
+
+        var notesBtn = document.getElementById('sheet-open-notes');
+        if (notesBtn) notesBtn.addEventListener('click', function () {
+          previewSheet.classList.remove('open');
+          var pool = chapter.questions.concat(chapter.extraModules || []);
+          var found = pool.find(function (m) { return m.href === chapter.lectureNotesHref; });
+          if (found) openModule(chapter, found);
+        });
+        var saveBtn = document.getElementById('sheet-save-lec-url');
+        if (saveBtn) saveBtn.addEventListener('click', function () {
+          var v = (document.getElementById('sheet-lec-url').value || '').trim();
+          if (v && !/^https:\/\//i.test(v)) { showToast('Use an https:// URL'); return; }
+          state.previewUrls[key] = v;
+          saveJson(LS_PREVIEW_URLS, state.previewUrls);
+          openLectureSheet(chapter, lecCard);
+        });
+      }
+
+      /* Chrome & Renders */
+      function updateChrome() {
+        document.querySelectorAll('.nav-item').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-nav') === state.nav);
+        });
+        var onlineNow = isOnline();
+        var fallback = isOfflineFallback();
+        if (onlineNow && !fallback) {
+          topStatusChip.textContent = 'Online';
+          topStatusChip.classList.add('online');
+        } else {
+          topStatusChip.textContent = 'Offline Ready';
+          topStatusChip.classList.remove('online');
+        }
+        topBackBtn.style.display = state.chapterId ? 'flex' : 'none';
+      }
+
+      function chevSvg() {
+        return '<span class="chev"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>';
+      }
+
+      function renderHome() {
+        var cch = getSubject('CCH');
+        var neet = getSubject('NEET');
+        var mbbs = getSubject('MBBS');
+
+        var resume = loadJson(LS_RESUME, null);
+        var resumeHtml = '';
+        if (resume && findChapter(resume.chapterId)) {
+          resumeHtml = '<div class="resume-card" id="resume-card">' +
+            '<div class="resume-meta">' +
+              '<div class="resume-kicker">Continue Studying</div>' +
+              '<div class="resume-title">' + esc(resume.moduleTitle || resume.chapterTitle) + '</div>' +
+              '<div class="resume-sub">' + esc(resume.subjectId + ' · ' + resume.chapterTitle) + '</div>' +
+            '</div>' + chevSvg() +
+          '</div>';
+        }
+
+        var chapterOptions = getAllChapters().map(function (p) {
+          return '<option value="' + esc(p.chapter.id) + '"' + (p.chapter.id === state.importTargetChapterId ? ' selected' : '') + '>' +
+            esc(p.subject.name + ' · ' + p.chapter.code + ' — ' + p.chapter.title) +
+          '</option>';
+        }).join('');
+
+        screenEl.innerHTML =
+          '<div class="home-grid">' +
+            '<div class="home-card tone-' + cch.accent + '" data-open-subject="CCH">' +
+              '<div class="home-card-top">' +
+                '<div class="home-card-icon">CCH</div>' + chevSvg() +
+              '</div>' +
+              '<div>' +
+                '<h3 class="home-card-title">CCH</h3>' +
+                '<div class="home-card-meta">' + esc(cch.homeStats) + '</div>' +
+                '<div class="home-card-sub">Basic Life Sciences</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="home-card tone-' + neet.accent + '" data-open-subject="NEET">' +
+              '<div class="home-card-top">' +
+                '<div class="home-card-icon">NEET</div>' + chevSvg() +
+              '</div>' +
+              '<div>' +
+                '<h3 class="home-card-title">NEET</h3>' +
+                '<div class="home-card-meta">' + esc(neet.homeStats) + '</div>' +
+                '<div class="home-card-sub">Biology · Physics · Chem</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="home-card full tone-' + mbbs.accent + '" data-open-subject="MBBS">' +
+              '<div style="display:flex;align-items:center;gap:12px;min-width:0;">' +
+                '<div class="home-card-icon">MBBS</div>' +
+                '<div>' +
+                  '<h3 class="home-card-title">MBBS</h3>' +
+                  '<div class="home-card-meta">' + esc(mbbs.homeStats) + '</div>' +
+                  '<div class="home-card-sub">Anatomy · Physiology · Biochemistry</div>' +
+                '</div>' +
+              '</div>' + chevSvg() +
+            '</div>' +
+          '</div>' +
+          resumeHtml +
+          '<div class="section-kicker">External Downloads &amp; Offline Import</div>' +
+          '<div class="panel-card">' +
+            '<h3>Import HTML / ZIP into IndexedDB</h3>' +
+            '<p>Add new chapters without rebuilding the APK, or download external files using Android DownloadManager.</p>' +
+            '<div class="form-row">' +
+              '<select class="select-input" id="home-import-ch">' + chapterOptions + '</select>' +
+              '<button type="button" class="btn" id="home-import-btn">Import HTML / ZIP</button>' +
+            '</div>' +
+            '<div class="form-row">' +
+              '<input type="url" class="text-input" id="home-dl-url" placeholder="https://... (.html, .zip, or .pdf)" />' +
+              '<button type="button" class="btn outline" id="home-dl-btn">Download</button>' +
+            '</div>' +
+          '</div>';
+
+        screenEl.querySelectorAll('[data-open-subject]').forEach(function (card) {
+          card.addEventListener('click', function () { switchNav(card.getAttribute('data-open-subject')); });
+        });
+
+        var resumeEl = document.getElementById('resume-card');
+        if (resumeEl && resume) {
+          resumeEl.addEventListener('click', function () {
+            openChapter(normalizeChapterId(resume.chapterId));
+            var found = findChapter(resume.chapterId);
+            if (found && resume.moduleKey) {
+              var all = found.chapter.questions.concat(found.chapter.extraModules || []).concat(state.importedModules[normalizeChapterId(resume.chapterId)] || []);
+              var m = all.find(function (x) { return (x.id || x.href) === resume.moduleKey; });
+              if (m && m.available) openModule(found.chapter, m);
+            }
+          });
+        }
+
+        var chSel = document.getElementById('home-import-ch');
+        if (chSel) chSel.addEventListener('change', function () { state.importTargetChapterId = chSel.value; });
+        var impBtn = document.getElementById('home-import-btn');
+        if (impBtn) impBtn.addEventListener('click', function () {
+          state.importTargetChapterId = chSel ? chSel.value : 'bio-ch01';
+          importInput.value = '';
+          importInput.click();
+        });
+        var dlBtn = document.getElementById('home-dl-btn');
+        if (dlBtn) dlBtn.addEventListener('click', function () {
+          var url = (document.getElementById('home-dl-url').value || '').trim();
+          if (!/^https?:\/\//i.test(url)) { showToast('Enter a valid http(s) URL'); return; }
+          if (!isOnline()) { showToast('Offline — connect to download'); return; }
+          if (window.AndroidApp && window.AndroidApp.downloadExternal) {
+            var mime = url.toLowerCase().indexOf('.zip') !== -1 ? 'application/zip' :
+                       url.toLowerCase().indexOf('.pdf') !== -1 ? 'application/pdf' : 'text/html';
+            window.AndroidApp.downloadExternal(url, mime);
+          } else {
+            window.open(url, '_blank');
+          }
+        });
+      }
+
+      function renderSubject(subject) {
+        var tracksHtml = subject.tracks.map(function (t) {
+          return '<button type="button" class="track-pill' + (state.selectedTrack === t ? ' active' : '') + '" data-track="' + esc(t) + '">' + esc(t) + '</button>';
+        }).join('');
+
+        var q = state.searchQuery.trim().toLowerCase();
+        var filtered = subject.chapters.filter(function (c) {
+          var trackOk = state.selectedTrack === 'All Tracks' || c.track === state.selectedTrack;
+          if (!trackOk) return false;
+          if (!q) return true;
+          return (c.code + ' ' + c.title + ' ' + c.subtitle + ' ' + c.track).toLowerCase().indexOf(q) !== -1;
+        });
+
+        var rowsHtml = '';
+        if (!filtered.length) {
+          rowsHtml = '<div class="empty-state">' +
+            '<h3>No matching chapters</h3>' +
+            '<p>No chapters found for <strong>' + esc(state.selectedTrack) + '</strong>' + (q ? ' matching "' + esc(q) + '"' : '') + '.</p>' +
+            '<button type="button" class="btn" id="show-all-tracks-btn">Show All Tracks</button>' +
+          '</div>';
+        } else {
+          rowsHtml = '<div class="chapter-rows">' + filtered.map(function (ch) {
+            return '<div class="chapter-row" data-open-chapter="' + esc(ch.id) + '">' +
+              '<div class="ch-row-left">' +
+                '<div class="ch-row-title">' + esc(ch.code + ' · ' + ch.title) + '</div>' +
+                '<div class="ch-row-sub">' + esc(ch.subtitle) + '</div>' +
+              '</div>' + chevSvg() +
+            '</div>';
+          }).join('') + '</div>';
+        }
+
+        screenEl.innerHTML =
+          '<div class="subject-index-header tone-' + subject.accent + '">' +
+            '<div class="si-left">' +
+              '<div class="si-icon">' + esc(subject.id) + '</div>' +
+              '<div style="min-width:0;">' +
+                '<div class="si-kicker">SUBJECT INDEX</div>' +
+                '<h2 class="si-title">' + esc(subject.name) + '</h2>' +
+                '<div class="si-sub">' + esc(subject.subtitle) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<input type="search" class="si-search" id="subject-search" placeholder="' + esc(subject.searchPlaceholder) + '" value="' + esc(state.searchQuery) + '" />' +
+          '</div>' +
+          '<div class="track-scroll">' + tracksHtml + '</div>' +
+          rowsHtml;
+
+        var searchInput = document.getElementById('subject-search');
+        if (searchInput) {
+          searchInput.addEventListener('input', function () {
+            state.searchQuery = searchInput.value;
+            var pos = searchInput.selectionStart;
+            render();
+            var next = document.getElementById('subject-search');
+            if (next) {
+              next.focus();
+              try { next.setSelectionRange(pos, pos); } catch (e) {}
+            }
+          });
+        }
+        screenEl.querySelectorAll('[data-track]').forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            state.selectedTrack = pill.getAttribute('data-track');
+            render();
+          });
+        });
+        var showAllBtn = document.getElementById('show-all-tracks-btn');
+        if (showAllBtn) showAllBtn.addEventListener('click', function () {
+          state.selectedTrack = 'All Tracks';
+          state.searchQuery = '';
+          render();
+        });
+        screenEl.querySelectorAll('[data-open-chapter]').forEach(function (row) {
+          row.addEventListener('click', function () { openChapter(row.getAttribute('data-open-chapter')); });
+        });
+      }
+
+      function renderChapter(subject, chapter) {
+        var avTabs = getAvailableTabs(chapter);
+        if (avTabs.indexOf(state.chapterTab) === -1) state.chapterTab = avTabs[0] || 'QUESTION';
+        var segHtml =
+          '<div class="segmented-tabs" style="grid-template-columns:repeat(' + avTabs.length + ', 1fr);">' +
+            avTabs.map(function (t) {
+              return '<button type="button" class="seg-btn' + (state.chapterTab === t ? ' active' : '') + '" data-tab="' + t + '">' + t + '</button>';
+            }).join('') +
+          '</div>';
+
+        var bodyHtml = '';
+
+        if (state.chapterTab === 'QUESTION') {
+          var qCards = chapter.questions.concat(chapter.extraModules || []).concat(state.importedModules[chapter.id] || []);
+          bodyHtml = '<div class="cards-2col">' + qCards.map(function (m, idx) {
+            var isImp = m.source === 'imported';
+            var isSaved = isImp || (m.href && !!state.savedModules[m.href]);
+            var badgeText = isSaved ? 'READY' : 'PENDING';
+            var badgeCls = isSaved ? 'state-badge ready' : 'state-badge';
+            return '<div class="deck-card tone-' + esc(m.color) + '">' +
+              '<div class="deck-top">' +
+                '<div class="deck-icon">' + esc(cardIconCode(m.label)) + '</div>' +
+                '<span class="' + badgeCls + '">' + badgeText + '</span>' +
+              '</div>' +
+              '<div>' +
+                '<h3 class="deck-title">' + esc(m.label) + '</h3>' +
+                '<p class="deck-sub">' + esc(m.subtitle) + '</p>' +
+              '</div>' +
+              '<div class="deck-actions">' +
+                '<button type="button" class="btn tone-btn" data-q-open="' + idx + '">Open Preview</button>' +
+                '<button type="button" class="btn outline" data-q-dl="' + idx + '">Download</button>' +
+              '</div>' +
+            '</div>';
+          }).join('') + '</div>';
+          state._currentQCards = qCards;
+        } else if (state.chapterTab === 'BOOK') {
+          // 2-col cards with PENDING badge + Open Preview ONLY
+          bodyHtml = '<div class="cards-2col">' + DATA.bookCards.map(function (b) {
+            var key = 'book_' + chapter.id + '_' + b.key;
+            var hasLocal = !!state.savedBooks[key];
+            return '<div class="deck-card tone-' + esc(b.color) + '">' +
+              '<div class="deck-top">' +
+                '<div class="deck-icon">' + esc(cardIconCode(b.label)) + '</div>' +
+                '<span class="state-badge' + (hasLocal ? ' ready' : '') + '">' + (hasLocal ? 'LOCAL' : 'PENDING') + '</span>' +
+              '</div>' +
+              '<div>' +
+                '<h3 class="deck-title">' + esc(b.label) + '</h3>' +
+                '<p class="deck-sub">' + esc(b.subtitle) + '</p>' +
+              '</div>' +
+              '<div class="deck-actions">' +
+                '<button type="button" class="btn tone-btn" data-book-open="' + esc(b.key) + '">Open Preview</button>' +
+              '</div>' +
+            '</div>';
+          }).join('') + '</div>';
+        } else {
+          // LECTURE tab with chapter heading like "CH01 · जीव जगत", LECTURE badge + Open Lecture
+          bodyHtml = '<div class="lecture-list">' + (chapter.lectures || []).map(function (l) {
+            return '<div class="lecture-card tone-' + esc(l.color) + '">' +
+              '<div class="lecture-left">' +
+                '<div class="deck-icon">' + esc(cardIconCode(l.label)) + '</div>' +
+                '<div style="min-width:0;">' +
+                  '<span class="state-badge lec">LECTURE</span>' +
+                  '<h3 class="deck-title" style="margin-top:4px;">' + esc(l.label) + '</h3>' +
+                  '<p class="deck-sub">' + esc(l.subtitle) + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<button type="button" class="btn tone-btn" data-lec-open="' + esc(l.key) + '">Open Lecture</button>' +
+            '</div>';
+          }).join('') + '</div>';
+        }
+
+        screenEl.innerHTML =
+          '<div class="chapter-heading">' +
+            '<div class="kicker">' + esc(subject.name + ' · ' + chapter.track) + '</div>' +
+            '<h2>' + esc(chapter.code + ' · ' + chapter.title) + '</h2>' +
+            '<p>' + esc(chapter.subtitle) + '</p>' +
+          '</div>' +
+          segHtml +
+          bodyHtml;
+
+        screenEl.querySelectorAll('[data-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.chapterTab = btn.getAttribute('data-tab');
+            render();
+          });
+        });
+
+        screenEl.querySelectorAll('[data-q-open]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var m = state._currentQCards[Number(btn.getAttribute('data-q-open'))];
+            if (m) openModule(chapter, m);
+          });
+        });
+
+        screenEl.querySelectorAll('[data-q-dl]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var m = state._currentQCards[Number(btn.getAttribute('data-q-dl'))];
+            if (!m) return;
+            if (!m.available) {
+              showToast(m.label + ' not bundled yet — use Import HTML / ZIP on Home.');
+              return;
+            }
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+            saveModuleOffline(m).then(function () {
+              showToast(m.label + ' saved offline (READY)');
+              render();
+            }).catch(function () {
+              btn.disabled = false;
+              btn.textContent = 'Download';
+              showToast('Could not save offline');
+            });
+          });
+        });
+
+        screenEl.querySelectorAll('[data-book-open]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var bk = DATA.bookCards.find(function (b) { return b.key === btn.getAttribute('data-book-open'); });
+            if (bk) openBookSheet(chapter, bk);
+          });
+        });
+
+        screenEl.querySelectorAll('[data-lec-open]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var lc = (chapter.lectures || []).find(function (l) { return l.key === btn.getAttribute('data-lec-open'); });
+            if (lc) openLectureSheet(chapter, lc);
+          });
+        });
+      }
+
+      function render() {
+        updateChrome();
+        if (state.chapterId) {
+          var found = findChapter(state.chapterId);
+          if (found) { renderChapter(found.subject, found.chapter); return; }
+          state.chapterId = null;
+        }
+        if (state.nav === 'HOME') renderHome();
+        else {
+          var subj = getSubject(state.nav);
+          if (subj) renderSubject(subj);
+          else renderHome();
+        }
+      }
+
+      /* Global listeners */
+      document.querySelectorAll('.nav-item').forEach(function (btn) {
+        btn.addEventListener('click', function () { switchNav(btn.getAttribute('data-nav')); });
+      });
+      topBackBtn.addEventListener('click', function () {
+        if (state.chapterId) { state.chapterId = null; render(); window.scrollTo(0, 0); }
+      });
+      topStatusChip.addEventListener('click', function () {
+        if (window.AndroidApp && isOfflineFallback() && isOnline()) window.AndroidApp.retryOnline();
+        else showToast(isOnline() ? 'Online — GitHub Pages ready' : 'Offline Ready — bundled hub');
+      });
+      window.addEventListener('online', render);
+      window.addEventListener('offline', render);
+
+      document.getElementById('sheet-close-btn').addEventListener('click', function () {
+        previewSheet.classList.remove('open');
+      });
+      previewSheet.addEventListener('click', function (ev) {
+        if (ev.target === previewSheet) previewSheet.classList.remove('open');
+      });
+
+      pdfInput.addEventListener('change', function (ev) {
+        var file = ev.target.files && ev.target.files[0];
+        var key = state.pdfTargetKey;
+        if (!file || !key) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          var rec = { chapterId: key, name: file.name, size: file.size, dataUrl: String(reader.result || ''), savedAt: Date.now() };
+          idbPut('books', rec).then(function () {
+            state.savedBooks[key] = { name: rec.name, size: rec.size, savedAt: rec.savedAt };
+            previewSheet.classList.remove('open');
+            showToast('Local PDF saved offline');
+            render();
+          }).catch(function () { showToast('PDF too large for IndexedDB'); });
+        };
+        reader.readAsDataURL(file);
+      });
+
+      importInput.addEventListener('change', function (ev) { handleImportFiles(ev.target.files); });
+
+      /* Viewer listeners */
+      document.getElementById('viewer-close-btn').addEventListener('click', closeModuleViewer);
+      viewerLangBtn.addEventListener('click', function () {
+        state.ttsLang = state.ttsLang === 'en-IN' ? 'hi-IN' : 'en-IN';
+        viewerLangBtn.textContent = state.ttsLang;
+        try { localStorage.setItem(LS_TTS_LANG, state.ttsLang); } catch (e) {}
+        showToast('TTS: ' + state.ttsLang);
+      });
+      document.getElementById('viewer-tts-btn').addEventListener('click', function () {
+        if (!state.activeModule) return;
+        var txt = state.activeModule.mod.title || state.activeModule.mod.label;
+        speakText(txt, pickTtsLang(txt));
+      });
+      viewerSaveOfflineBtn.addEventListener('click', function () {
+        if (!state.activeModule) return;
+        saveModuleOffline(state.activeModule.mod).then(function () {
+          viewerSaveOfflineBtn.textContent = 'Saved Offline';
+          showToast('Saved to IndexedDB & Cache Storage');
+        }).catch(function () { showToast('Save failed'); });
+      });
+      document.getElementById('viewer-save-file-btn').addEventListener('click', function () {
+        if (!state.activeModule) return;
+        var m = state.activeModule.mod;
+        getModuleHtml(m).then(function (html) {
+          exportFile(m.file || (m.label + '.html'), 'text/html', html);
+        }).catch(function () { showToast('Export failed'); });
+      });
+      document.getElementById('viewer-annotate-btn').addEventListener('click', function () {
+        annotateTray.classList.toggle('open');
+      });
+      function retryViewer() {
+        if (!state.activeModule) return;
+        viewerError.classList.remove('show');
+        renderViewerContent(state.activeModule.mod);
+        showToast('Reloaded');
+      }
+      document.getElementById('viewer-retry-btn').addEventListener('click', retryViewer);
+      document.getElementById('viewer-error-retry-btn').addEventListener('click', retryViewer);
+      viewerFrame.addEventListener('error', function () { viewerError.classList.add('show'); });
+
+      document.getElementById('annotate-tags').querySelectorAll('.tag-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          state.activeAnnotationTag = chip.getAttribute('data-tag');
+          document.querySelectorAll('#annotate-tags .tag-chip').forEach(function (c) { c.classList.toggle('active', c === chip); });
+        });
+      });
+      document.getElementById('annotate-save-btn').addEventListener('click', function () {
+        if (!state.activeModule) return;
+        var text = annotateInput.value.trim();
+        if (!text) { showToast('Enter a note first'); return; }
+        var modKey = state.activeModule.mod.id || state.activeModule.mod.href;
+        var note = { id: 'note_' + Date.now() + '_' + Math.floor(Math.random() * 1000), moduleId: modKey, tag: state.activeAnnotationTag, text: text, createdAt: Date.now() };
+        annotateInput.value = '';
+        idbPut('annotations', note).then(function () {
+          showToast('Annotation saved');
+          loadAnnotations(modKey);
+        }).catch(function () {
+          var map = loadJson(LS_NOTES_FALLBACK, {});
+          if (!map[modKey]) map[modKey] = [];
+          map[modKey].unshift(note);
+          saveJson(LS_NOTES_FALLBACK, map);
+          showToast('Saved to localStorage');
+          loadAnnotations(modKey);
+        });
+      });
+      document.getElementById('annotate-export-btn').addEventListener('click', function () {
+        if (!state.activeModule) return;
+        var m = state.activeModule.mod;
+        var modKey = m.id || m.href;
+        idbGetAll('annotations').then(function (all) {
+          exportFile((m.file || m.label).replace(/\.html$/i, '') + '_notes.json', 'application/json',
+            JSON.stringify(all.filter(function (n) { return n.moduleId === modKey; }), null, 2));
+        });
+      });
+      document.getElementById('annotate-speak-btn').addEventListener('click', function () {
+        var text = annotateInput.value.trim();
+        speakText(text || 'Write a note to hear it read aloud.', pickTtsLang(text));
+      });
+
+      window.__medsutraHandleBack = function () {
+        if (previewSheet.classList.contains('open')) { previewSheet.classList.remove('open'); return true; }
+        if (viewerOverlay.classList.contains('open')) { closeModuleViewer(); return true; }
+        if (state.chapterId) { state.chapterId = null; render(); return true; }
+        if (state.nav !== 'HOME') { switchNav('HOME'); return true; }
+        return false;
+      };
+
+      if ('serviceWorker' in navigator && location.hostname !== 'appassets.androidplatform.net') {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      }
+
+      render();
+      hydrateOfflineState();
+    })();
+  </script>
+</body>
+</html>

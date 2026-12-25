@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>जीव जगत का वर्गीकरण — Master (Q1–Q141) • NEET UG 2027 CBT</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --accent-2027: #b45309;
+    --pyq-bg: #eef2ff;
+    --pyq-ink: #3730a3;
+    --ncert-bg: #dcfce7;
+    --ncert-ink: #166534;
+    --ncert-border: #86efac;
+    --kw-bg: #fef3c7;
+    --kw-ink: #78350f;
+    --ok-bg: #dcfce7;
+    --ok-border: #16a34a;
+    --bad-bg: #fee2e2;
+    --bad-border: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 14px 36px;
+  }
+  .top-toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .brand-pill {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #ffffff;
+    background: var(--primary-dark);
+    padding: 5px 13px;
+    border-radius: 999px;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-active {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+  }
+  .btn-danger {
+    background: #b91c1c;
+    color: #ffffff;
+    border-color: #b91c1c;
+  }
+  .btn-danger:hover { background: #991b1b; }
+  .control-wrapper {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  }
+  .control-wrapper.hidden { display: none; }
+  .control-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .control-title {
+    font-weight: 800;
+    font-size: 0.92rem;
+    letter-spacing: 0.03em;
+    color: var(--primary-dark);
+  }
+  .control-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .tts-status {
+    font-size: 0.8rem;
+    color: #0369a1;
+    background: #e0f2fe;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .timer-box {
+    font-weight: 800;
+    font-size: 0.92rem;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+    padding: 4px 10px;
+    border-radius: 8px;
+    display: none;
+  }
+  .timer-box.show { display: inline-block; }
+  .filter-note {
+    margin-top: 10px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    padding: 8px 11px;
+    font-size: 0.84rem;
+    color: #334155;
+    border-radius: 0 8px 8px 0;
+  }
+  .sci-box {
+    margin-top: 10px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    display: none;
+  }
+  .sci-box.show { display: block; }
+  .sci-item { margin-bottom: 5px; color: #1e293b; }
+  .sci-item:last-child { margin-bottom: 0; }
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 18px 20px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .q-num {
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--primary-dark);
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+  .badge-type {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+  }
+  .badge-pyq {
+    background: var(--pyq-bg);
+    color: var(--pyq-ink);
+    border: 1px solid #a5b4fc;
+  }
+  .badge-2027 {
+    background: var(--accent-2027);
+    color: #ffffff;
+    border: 1px solid #92400e;
+  }
+  .q-text {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 14px;
+  }
+  .diagram-box {
+    margin: 0 auto 16px;
+    max-width: 380px;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+  .diagram-caption {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #334155;
+    margin-top: 6px;
+  }
+  .kw {
+    background: var(--kw-bg);
+    color: var(--kw-ink);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 800;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 1rem;
+    color: #0f172a;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    font-family: inherit;
+  }
+  .opt-btn:hover {
+    border-color: var(--primary);
+    background: #eff6ff;
+  }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: #dbeafe;
+    font-weight: 700;
+  }
+  .opt-btn.correct {
+    border-color: var(--ok-border);
+    background: var(--ok-bg);
+    color: #14532d;
+    font-weight: 700;
+  }
+  .opt-btn.wrong {
+    border-color: var(--bad-border);
+    background: var(--bad-bg);
+    color: #7f1d1d;
+    font-weight: 700;
+  }
+  .opt-key {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #1e293b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .answer-panel {
+    margin-top: 16px;
+    border-top: 1.5px dashed #cbd5e1;
+    padding-top: 14px;
+    display: none;
+  }
+  .answer-panel.show { display: block; }
+  .ans-line {
+    font-weight: 800;
+    font-size: 1rem;
+    color: #1e3a8a;
+    margin-bottom: 8px;
+  }
+  .changed-tag {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    margin-left: 6px;
+  }
+  .ncert-box {
+    background: var(--ncert-bg);
+    color: var(--ncert-ink);
+    border: 1.5px solid var(--ncert-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.96rem;
+  }
+  .ncert-label {
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .ref-line {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #86efac;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #14532d;
+  }
+  .nav-footer {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .palette-drawer {
+    margin-top: 12px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    display: none;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .palette-drawer.show { display: block; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+    gap: 6px;
+  }
+  .pal-btn {
+    padding: 6px 0;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .pal-btn.current { outline: 2px solid var(--primary); background: #dbeafe; }
+  .pal-btn.answered { background: #bfdbfe; border-color: #3b82f6; }
+  .pal-btn.rev-ok { background: #bbf7d0; border-color: #16a34a; }
+  .pal-btn.rev-bad { background: #fecaca; border-color: #dc2626; }
+  .scorecard {
+    background: #ffffff;
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .scorecard.show { display: block; }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .score-tile {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  .score-tile .val { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); }
+  .score-tile .lbl { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+  body.focus-mode .top-toggle-row,
+  body.focus-mode .control-wrapper { display: none !important; }
+  .focus-exit {
+    display: none;
+    margin-bottom: 10px;
+  }
+  body.focus-mode .focus-exit { display: inline-block; }
+  @media (max-width: 600px) {
+    .q-text { font-size: 1.03rem; }
+    .opt-btn { font-size: 0.95rem; padding: 10px 11px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <button id="exitFocusBtn" class="btn btn-active focus-exit" type="button">Focus Question: Close</button>
+
+  <div class="top-toggle-row">
+    <span class="brand-pill">जीव जगत का वर्गीकरण • Master Set (Q1–Q141)</span>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <button id="toggleBarBtn" class="btn" type="button">Hide</button>
+    </div>
+  </div>
+
+  <div id="controlWrapper" class="control-wrapper">
+    <div class="control-header">
+      <span class="control-title">Control Room • Master Assessment (NEET UG 2027)</span>
+      <span id="timerDisplay" class="timer-box">Time: 141:00</span>
+    </div>
+
+    <div class="control-grid">
+      <button id="modeRevBtn" class="btn btn-active" type="button">Revision</button>
+      <button id="modeTestBtn" class="btn" type="button">Test</button>
+      <button id="submitTestBtn" class="btn btn-danger" type="button" style="display:none;">Submit Test</button>
+      <button id="muteBtn" class="btn" type="button" aria-pressed="true">Unmute</button>
+      <label style="font-size:0.84rem; font-weight:700; display:inline-flex; align-items:center; gap:4px;">
+        Speed:
+        <select id="speedSel" class="btn" style="padding:4px 6px;">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="2">2.0x</option>
+          <option value="2.5">2.5x</option>
+          <option value="3">3.0x</option>
+        </select>
+      </label>
+      <span id="ttsStatus" class="tts-status">TTS: Muted</span>
+      <button id="restartBtn" class="btn" type="button">Restart</button>
+      <button id="focusBtn" class="btn" type="button">Focus Question</button>
+      <button id="paletteToggleBtn" class="btn" type="button">Open</button>
+      <button id="sciToggleBtn" class="btn" type="button">अध्याय के वैज्ञानिक: Open</button>
+    </div>
+
+    <div id="paletteDrawer" class="palette-drawer">
+      <div style="font-size:0.8rem; font-weight:700; color:#475569; margin-bottom:6px;">Master Question Navigator (1–141)</div>
+      <div id="paletteGrid" class="palette-grid"></div>
+    </div>
+
+    <div id="sciBox" class="sci-box"></div>
+    <div id="filterNoteBox" class="filter-note"></div>
+  </div>
+
+  <div id="scoreCard" class="scorecard">
+    <div style="font-weight:800; color:#1e3a8a; font-size:1rem;">Master Test Result (+4 / -1 NEET CBT)</div>
+    <div class="score-grid">
+      <div class="score-tile"><div class="val" id="scTotal">0</div><div class="lbl">Number (Score)</div></div>
+      <div class="score-tile"><div class="val" id="scRight" style="color:#16a34a;">0</div><div class="lbl">Right (+4)</div></div>
+      <div class="score-tile"><div class="val" id="scWrong" style="color:#dc2626;">0</div><div class="lbl">Wrong (-1)</div></div>
+      <div class="score-tile"><div class="val" id="scUnatt">0</div><div class="lbl">Unattempted (0)</div></div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-meta">
+      <span id="qCounter" class="q-num">प्रश्न 1 / 141</span>
+      <div id="badgeRow" class="badge-row"></div>
+    </div>
+
+    <div id="qText" class="q-text"></div>
+    <div id="diagramContainer"></div>
+    <div id="optionsList" class="options-list"></div>
+
+    <div id="answerPanel" class="answer-panel">
+      <div id="ansLine" class="ans-line"></div>
+      <div class="ncert-box">
+        <span class="ncert-label">NCERT Line</span>
+        <div id="ncertText"></div>
+        <div id="refText" class="ref-line"></div>
+      </div>
+    </div>
+
+    <div class="nav-footer">
+      <button id="prevBtn" class="btn" type="button">Previous Page</button>
+      <span id="modeHint" style="font-size:0.82rem; color:#475569; font-weight:600;">Mode: Revision</span>
+      <button id="nextBtn" class="btn btn-primary" type="button">Next Page</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const FILTER_NOTE = "सिलेबस फ़िल्टर नोट (NCERT Reprint 2026-27 व NMC NEET UG 2027 पाठ्यक्रम के अनुसार): अपलोड किए गए 170 प्रश्नों में से अध्याय 2 (जीव जगत का वर्गीकरण) के सभी 141 वैध पाठ्यक्रम-आधारित PYQ (प्रश्न 1–141, जीवाणुभोजी आरेख DIA-1 सहित) इस Master सेट में संकलित किए गए हैं। अन्य अध्यायों से मिश्रित अथवा पाठ्यक्रम-बाह्य 29 प्रश्नों को हटाया गया है: (1) पादप जगत (अध्याय 3) व आवृतबीजी जनन के प्रश्न (Q74 अजोला, Q123 जातिवृत्तीय वर्गीकरण, Q124 फ्यूकस मैनिटॉल, Q130 साल्विनिया/मार्केन्शिया चित्र, Q133 जलकुंभी/कारा चित्र, Q138 पाइनस, Q140 कायिक प्रवर्धन, Q141 लिवरवर्ट्स/साल्विनिया/पाइनस कथन, Q142 सिलैजिनेला बीज स्वभाव, Q143 मार्केन्शिया चित्र, Q148 पादप स्वपोषी सूची), (2) जंतु जगत (अध्याय 4) व मिश्रित अपवाद सारणी (Q150 रोध प्रकूट/मार्सुपियल/कस्क्यूटा, Q152 कीट/इकाइनोडर्मेटा), तथा (3) मानव स्वास्थ्य व रोग (अध्याय 8), जैव विकास (अध्याय 7), वंशागति/जैव प्रौद्योगिकी व पारिस्थितिकी के बाह्य-अध्याय प्रश्न (Q4, Q6, Q13, Q17, Q18, Q23, Q27, Q28, Q51, Q81, Q88, Q98, Q111, Q120, Q131)।";
+const SCIENTISTS = [{"name": "आर. एच. व्हिटेकर (R. H. Whittaker — 1969)", "role": "पाँच जगत वर्गीकरण पद्धति (मोनेरा, प्रोटिस्टा, फंजाई, प्लांटी, एनिमेलिया) के प्रतिपादक।"}, {"name": "दिमित्री इवानोवस्की (Dmitri Ivanowsky — 1892)", "role": "तम्बाकू के मोजेक रोग के रोगाणु (विषाणु) की पहचान की जो जीवाणु-प्रूफ फ़िल्टर से भी निकल जाते हैं।"}, {"name": "एम. डब्ल्यू. बेजेरिंक (M. W. Beijerinck — 1898)", "role": "संक्रमित तम्बाकू के पौधों के रस को संक्रामक जीवित तरल (Contagium vivum fluidum) कहा।"}, {"name": "डब्ल्यू. एम. स्टेनली (W. M. Stanley — 1935)", "role": "बताया कि विषाणुओं को रवेदार (क्रिस्टलीय) बनाया जा सकता है और इस रवे में मुख्यतः प्रोटीन होता है।"}, {"name": "टी. ओ. डाइनर (T. O. Diener — 1971)", "role": "वाइरॉयड (Viroid) की खोज की, जो विषाणुओं से छोटा मुक्त कम आण्विक भार वाला RNA संक्रामक कारक है और आलू के तर्कुकंद (Potato spindle tuber) रोग का कारण बनता है।"}];
+const QUESTIONS = [{"id": 1, "type": "MCQ", "pyq": "1989", "y2027": false, "q": "अफ्रीकन स्लीपिंग सिकनेस (सोने की बीमारी) किस जीव से होती है?", "opts": ["ट्रिपेनोसोमा क्रूजी", "ट्रिपेनोसोमा रोडेसिएन्स", "ट्रिपेनोसोमा टेनगेला", "ट्रिपेनोसोमा गैम्बियन्स"], "ans": 3, "changed": false, "reason": "", "ncert": "कशाभी प्रोटोजोआ परजीवी होते हैं, जिनसे निद्रालु व्याधि (स्लीपिंग सिकनेस) नामक बीमारी होती है। उदाहरण: ट्रिपेनोसोमा (Trypanosoma gambiense)।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जीव जगत का वर्गीकरण), पृष्ठ 16"}, {"id": 2, "type": "MCQ", "pyq": "1989", "y2027": false, "q": "स्लीपिंग सिकनेस (निद्रालु व्याधि) की बीमारी का वाहक है:", "opts": ["घरेलू मक्खी", "सी-सी मक्खी (Tsetse fly)", "रेत मक्खी (सैंड फ्लाई)", "फल मक्खी"], "ans": 1, "changed": false, "reason": "", "ncert": "कशाभी प्रोटोजोआ ट्रिपेनोसोमा का संचरण सी-सी मक्खी (Glossina palpalis) द्वारा होता है, जिससे निद्रालु व्याधि होती है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (प्रोटिस्टा - प्रोटोजोआ), पृष्ठ 16"}, {"id": 3, "type": "MCQ", "pyq": "1989", "y2027": true, "q": "ट्रिपेनोसोमा किस समूह/वर्ग में आता है?", "opts": ["सारकोडिना (अमीबीय)", "जूफ्लैजेलेटा (कशाभी प्रोटोजोआ)", "सिलियाटा (पक्ष्माभी)", "स्पोरोजोआ"], "ans": 1, "changed": false, "reason": "", "ncert": "कशाभी प्रोटोजोआ (Flagellated protozoans) के शरीर पर कशाभ (flagella) पाए जाते हैं। उदाहरण: ट्रिपेनोसोमा।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत प्रोटिस्टा), पृष्ठ 16"}, {"id": 4, "type": "MCQ", "pyq": "1989", "y2027": false, "q": "सी-सी मक्खी (Tsetse fly) के काटने से मानव तक कौन-सा परजीवी पहुँच सकता है?", "opts": ["लेशमानिया डोनोवानी", "ट्रिपेनोसोमा गैम्बियन्स", "एंटअमीबा हिस्टोलिटिका", "प्लाज्मोडियम वाइवेक्स"], "ans": 1, "changed": false, "reason": "", "ncert": "कशाभी प्रोटोजोआ परजीवी ट्रिपेनोसोमा (Trypanosoma gambiense) सी-सी मक्खी के काटने से मानव में निद्रालु व्याधि उत्पन्न करता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (प्रोटोजोआ), पृष्ठ 16"}, {"id": 5, "type": "MCQ", "pyq": "1989", "y2027": true, "q": "लाइकेन $SO_{2}$ प्रदूषण को दर्शाता है, क्योंकि:", "opts": ["ये शैवाल तथा कवक के बीच सहजीवी समूह बनाते हैं।", "दूसरों से तेजी से वृद्धि करते हैं।", "ये $SO_{2}$ (प्रदूषण) के प्रति अत्यधिक संवेदनशील होते हैं।", "यह $SO_{2}$ वाले वातावरण में वृद्धि करते हैं।"], "ans": 2, "changed": false, "reason": "", "ncert": "लाइकेन प्रदूषण के बहुत अच्छे संकेतक हैं — वे प्रदूषित क्षेत्रों ($SO_{2}$ युक्त वातावरण) में नहीं उगते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (लाइकेन), पृष्ठ 21"}, {"id": 6, "type": "MCQ", "pyq": "1990", "y2027": true, "q": "जगत मोनेरा में इनमें से कौन-सा जीव सम्मिलित है?", "opts": ["अमीबा", "एशेरिकिया (Escherichia)", "जेलीडियम", "स्पाइरोगाइरा"], "ans": 1, "changed": false, "reason": "", "ncert": "सभी प्रोकैरियोटिक जीवों जैसे जीवाणु (उदाहरण: एशेरिकिया कोलाई), नील-हरित शैवाल व माइकोप्लाज्मा को जगत मोनेरा में रखा गया है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 12-13"}, {"id": 7, "type": "MCQ", "pyq": "1990, 2001", "y2027": false, "q": "ग्राम पॉजिटिव (+) तथा ग्राम निगेटिव (-) जीवाणु में मुख्य अंतर किसकी संरचना में होता है?", "opts": ["कोशिका भित्ति", "प्लाज्मा झिल्ली", "जीवद्रव्य", "कशाभिका (फ्लैजला)"], "ans": 0, "changed": false, "reason": "", "ncert": "जीवाणुओं को कोशिका आवरण (मुख्यतः कोशिका भित्ति की संरचना व ग्राम अभिरंजन प्रक्रिया) में भिन्नता के आधार पर ग्राम धनात्मक व ग्राम ऋणात्मक में बाँटा जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 13"}, {"id": 8, "type": "MCQ", "pyq": "1990", "y2027": false, "q": "पैरामीशियम में आनुवंशिकीय सूचना मुख्यतः किसमें संचित होती है?", "opts": ["सूक्ष्म केन्द्रक (Micronucleus)", "दीर्घ केन्द्रक (Macronucleus)", "सूक्ष्म केन्द्रक तथा दीर्घ केन्द्रक दोनों में", "माइटोकॉन्ड्रिया में"], "ans": 0, "changed": false, "reason": "", "ncert": "पक्ष्माभी प्रोटोजोआ (जैसे पैरामीशियम) में केन्द्रकीय द्विरूपता पाई जाती है, जहाँ सूक्ष्म केन्द्रक जनन एवं आनुवंशिक सूचना का वहन करता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (पक्ष्माभी प्रोटोजोआ), पृष्ठ 16"}, {"id": 9, "type": "MCQ", "pyq": "1990", "y2027": true, "q": "जगत प्रोटिस्टा में किस प्रकार के पोषण वाले जीव आते हैं?", "opts": ["केवल विषमपोषी", "केवल रसायन-विषमपोषी", "केवल स्वपोषी", "उपरोक्त सभी (स्वपोषी एवं विषमपोषी दोनों)"], "ans": 3, "changed": false, "reason": "", "ncert": "प्रोटिस्टा जगत के सदस्य मुख्य रूप से जलीय होते हैं तथा इनमें प्रकाशसंश्लेषी स्वपोषी (जैसे डायटम, डाइनोफ्लैजिलेट) एवं विषमपोषी दोनों प्रकार का पोषण पाया जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत प्रोटिस्टा), पृष्ठ 14"}, {"id": 10, "type": "MCQ", "pyq": "1990", "y2027": false, "q": "ट्रिपेनोसोमा के बारे में क्या सत्य है?", "opts": ["बहुरूपी (Polymorphic)", "एकपोषीय", "विकल्पी परजीवी", "रोगजनक नहीं हैं"], "ans": 0, "changed": false, "reason": "", "ncert": "कशाभी प्रोटोजोआ ट्रिपेनोसोमा एक अविकल्पी द्विपोषदीय तथा बहुरूपी परजीवी है जो निद्रालु व्याधि उत्पन्न करता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (प्रोटोजोआ), पृष्ठ 16"}, {"id": 11, "type": "MCQ", "pyq": "1990", "y2027": true, "q": "प्लाज्मोडियम (मलेरिया परजीवी) प्रोटोजोआ के किस वर्ग में आता है?", "opts": ["सारकोडिना", "सिलियाटा", "स्पोरोजोआ", "डाइनोफाइसी"], "ans": 2, "changed": false, "reason": "", "ncert": "स्पोरोजोआ (Sporozoans) में वे विविध जीव आते हैं जिनके जीवन चक्र में संक्रमण करने योग्य बीजाणु जैसी अवस्था पाई जाती है। सबसे कुख्यात प्लाज्मोडियम (मलेरिया परजीवी) है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (स्पोरोजोआ), पृष्ठ 16"}, {"id": 12, "type": "MCQ", "pyq": "1990, 1994", "y2027": false, "q": "एक अप्रकाशसंश्लेषी वायवीय मिट्टी में नाइट्रोजन स्थिरीकरण करने वाला जीवाणु है:", "opts": ["राइजोबियम (सहजीवी)", "क्लोस्ट्रीडियम (अवायवीय)", "एजोटोबैक्टर (स्वतंत्रजीवी वायवीय)", "क्लेबसीला"], "ans": 2, "changed": false, "reason": "", "ncert": "विषमपोषी जीवाणु प्रकृति में बहुतायत में पाए जाते हैं और नाइट्रोजन स्थिरीकरण (जैसे मुक्तजीवी एजोटोबैक्टर व सहजीवी राइजोबियम) में महत्वपूर्ण भूमिका निभाते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (यूबैक्टीरिया - विषमपोषी बैक्टीरिया), पृष्ठ 13-14"}, {"id": 13, "type": "MCQ", "pyq": "1990", "y2027": true, "q": "अवशोषी विषमपोषी पोषण किसके द्वारा प्रदर्शित होता है?", "opts": ["शैवाल", "कवक (Fungi)", "ब्रायोफाइटा", "टेरिडोफाइटा"], "ans": 1, "changed": false, "reason": "", "ncert": "अधिकांश कवक विषमपोषी होते हैं और वे मृत सबस्ट्रेट से घुलनशील कार्बनिक पदार्थों को अवशोषित कर लेते हैं, अतः इन्हें मृतजीवी कहते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत फंजाई / कवक), पृष्ठ 16"}, {"id": 14, "type": "MCQ", "pyq": "1991", "y2027": true, "q": "ऐसे जीवों का नाम बताइए जो सूर्य से प्रत्यक्ष या अप्रत्यक्ष ऊर्जा नहीं लेते हों:", "opts": ["रसायन संश्लेषी स्वपोषी जीवाणु", "रोगजनक जीवाणु", "सहजीवी जीवाणु", "मोल्ड (कवक)"], "ans": 0, "changed": false, "reason": "", "ncert": "रसायन संश्लेषी स्वपोषी जीवाणु नाइट्रेट, नाइट्राइट तथा अमोनिया जैसे अकार्बनिक पदार्थों को ऑक्सीकृत कर उनसे मुक्त ऊर्जा का उपयोग अपने ATP उत्पादन के लिए करते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (यूबैक्टीरिया), पृष्ठ 13"}, {"id": 15, "type": "MCQ", "pyq": "1991", "y2027": false, "q": "अफ्रीकन निद्रा बीमारी (Sleeping sickness) किसके कारण होती है?", "opts": ["सी-सी मक्खी द्वारा छोड़े गए प्लाज्मोडियम वाइवेक्स के कारण", "बेड-बग द्वारा छोड़े गए ट्रिपेनोसोमा लीवसी के कारण", "ग्लोसिना पालपेलिस (सी-सी मक्खी) द्वारा छोड़े गए ट्रिपेनोसोमा गैम्बियन्स के कारण", "घर की मक्खी द्वारा छोड़े गए एंटअमीबा जिन्जिवैलिस के कारण"], "ans": 2, "changed": false, "reason": "", "ncert": "कशाभी प्रोटोजोआ ट्रिपेनोसोमा गैम्बियन्स से निद्रालु व्याधि (स्लीपिंग सिकनेस) होती है, जिसका वाहक ग्लोसिना पालपेलिस (सी-सी मक्खी) है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (प्रोटोजोआ), पृष्ठ 16"}, {"id": 16, "type": "MCQ", "pyq": "1991, 1992", "y2027": false, "q": "जीवाणु में वास्तविक लैंगिक पीढ़ी एकान्तरण नहीं होता है, क्योंकि:", "opts": ["इसमें न तो सिनगैमी (युग्मक संलयन) होता है न ही अर्द्धसूत्री विभाजन", "विभेदित गुणसूत्र अनुपस्थित होता है", "इसमें संयुग्मन नहीं होता है", "इसमें आनुवंशिक पदार्थ का आदान-प्रदान नहीं होता है"], "ans": 0, "changed": false, "reason": "", "ncert": "जीवाणु मुख्य रूप से विखंडन द्वारा प्रजनन करते हैं तथा आद्य प्रकार के DNA स्थानान्तरण द्वारा लैंगिक प्रजनन करते हैं; इनमें वास्तविक युग्मक संलयन व अर्द्धसूत्री विभाजन नहीं होता।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 14"}, {"id": 17, "type": "MCQ", "pyq": "1991, 2002", "y2027": false, "q": "अमीबा तथा पैरामीशियम में जल संतुलन (परासरण नियमन) किसके द्वारा होता है?", "opts": ["कूटपाद द्वारा", "केन्द्रक द्वारा", "संकुचनशील रसधानी (Contractile vacuole) द्वारा", "सामान्य सतह द्वारा"], "ans": 2, "changed": false, "reason": "", "ncert": "अलवणजलीय प्रोटोजोआ (जैसे अमीबा व पैरामीशियम) में अतिरिक्त जल के निष्कासन व परासरण नियमन हेतु संकुचनशील रसधानी पाई जाती है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (प्रोटोजोआ), पृष्ठ 16"}, {"id": 18, "type": "MCQ", "pyq": "1992", "y2027": true, "q": "वे जीव जो वायु में $SO_{2}$ प्रदूषण को प्रदर्शित करते हैं:", "opts": ["मॉस", "लाइकेन", "मशरूम", "पफबॉल"], "ans": 1, "changed": false, "reason": "", "ncert": "लाइकेन प्रदूषण के बहुत अच्छे संकेतक हैं — वे प्रदूषित क्षेत्रों ($SO_{2}$ युक्त वायु) में नहीं उगते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (लाइकेन), पृष्ठ 21"}, {"id": 19, "type": "MCQ", "pyq": "1993", "y2027": false, "q": "एशेरिकिया कोलाई (E. coli) का उपयोग जीव विज्ञान के प्रयोगों में अत्यधिक किया जाता है क्योंकि यह:", "opts": ["आसानी से संवर्धित (Culture) किया जा सकता है।", "केवल पहाड़ों पर मिलता है।", "एक यूकैरियोटिक जीव है।", "केवल विषाणु पर उगता है।"], "ans": 0, "changed": false, "reason": "", "ncert": "जीवाणु अत्यंत सरल संरचना वाले प्रोकैरियोट हैं जो साधारण पोषक माध्यम में तीव्रता से विभाजित होकर सरलता से संवर्धित किए जा सकते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 12-13"}, {"id": 20, "type": "MCQ", "pyq": "1993", "y2027": true, "q": "जीनोफोर (जीवाणु जीनोम या न्यूक्लीयॉइड) किसका बना होता है?", "opts": ["हिस्टोन तथा नॉन-हिस्टोन प्रोटीन द्वारा", "RNA तथा हिस्टोन द्वारा", "एकल, दो धागे वाले (ds) वृत्ताकार DNA द्वारा", "एकल एक धागे वाले DNA द्वारा"], "ans": 2, "changed": false, "reason": "", "ncert": "मोनेरा जगत के प्रोकैरियोटिक जीवों में सुस्पष्ट केन्द्रक झिल्ली व हिस्टोन प्रोटीन का अभाव होता है; इनका आनुवंशिक पदार्थ नग्न द्विरज्जुकी वृत्ताकार DNA होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 12"}, {"id": 21, "type": "MCQ", "pyq": "1994", "y2027": false, "q": "रिवर्स ट्रांसक्रिप्टेज (Reverse transcriptase) एन्जाइम है:", "opts": ["RNA आश्रित RNA पॉलीमरेज", "DNA आश्रित RNA पॉलीमरेज", "DNA आश्रित DNA पॉलीमरेज", "RNA आश्रित DNA पॉलीमरेज"], "ans": 3, "changed": false, "reason": "", "ncert": "पश्चविषाणुओं (Retroviruses) में RNA आश्रित DNA पॉलीमरेज (रिवर्स ट्रांसक्रिप्टेज) पाया जाता है जो RNA टेम्पलेट से DNA का संश्लेषण करता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (विषाणु), पृष्ठ 20"}, {"id": 22, "type": "MCQ", "pyq": "1994", "y2027": true, "q": "टोबैको मोजेक वायरस (TMV) का आनुवंशिक पदार्थ (जीन) है:", "opts": ["दो धागों वाली RNA (dsRNA)", "एक धागे वाली RNA (ssRNA)", "दो धागों वाली DNA (dsDNA)", "केवल प्रोटीन का बना हुआ"], "ans": 1, "changed": false, "reason": "", "ncert": "पादपों को संक्रमित करने वाले अधिकतर विषाणुओं (जैसे टोबैको मोजेक वायरस — TMV) में एकल लड़ी वाला RNA (ssRNA) आनुवंशिक पदार्थ होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (विषाणु), पृष्ठ 20"}, {"id": 23, "type": "MCQ", "pyq": "1994", "y2027": false, "q": "जीवाणु में पाया जाने वाला अतिरिक्त वृत्ताकार DNA जो जेनेटिक इंजीनियरिंग में उपयोग होता है:", "opts": ["प्लाज्मिड", "माइटोकॉण्ड्रियॉन", "गॉल्जी उपकरण", "लोमासोम"], "ans": 0, "changed": false, "reason": "", "ncert": "अनेक जीवाणुओं में मुख्य जीनोमिक DNA के अतिरिक्त छोटे वृत्ताकार DNA अणु पाए जाते हैं जिन्हें प्लाज्मिड कहते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 12-13"}, {"id": 24, "type": "MCQ", "pyq": "1994", "y2027": false, "q": "तापीय नीले-हरे शैवाल (सायनोबैक्टीरिया) में उच्च तापमान सहन करने की क्षमता मुख्यतः किसके कारण होती है?", "opts": ["कोशिका भित्ति की संरचना", "कोशिका आकार", "माइटोकॉन्ड्रिया की संरचना", "उनके प्रोटीन में विशेष होमोपोलर बंधनों एवं जिलेटिनस आवरण के कारण"], "ans": 3, "changed": false, "reason": "", "ncert": "सायनोबैक्टीरिया (नील-हरित शैवाल) की कॉलोनी प्रायः जिलेटिनस आवरण से ढकी रहती है और इनके प्रोटीन उच्च ताप पर विकृत नहीं होते।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (यूबैक्टीरिया), पृष्ठ 13"}, {"id": 25, "type": "MCQ", "pyq": "1994", "y2027": false, "q": "असहजीवी (स्वतंत्रजीवी) नाइट्रोजन स्थिरीकरण करने वाला जीवाणु है:", "opts": ["एजोटोबैक्टर (Azotobacter)", "स्यूडोमोनास", "मृदा कवक", "राइजोबियम"], "ans": 0, "changed": false, "reason": "", "ncert": "एजोटोबैक्टर एक मुक्तजीवी नाइट्रोजन स्थिरीकरण करने वाला जीवाणु है, जबकि राइजोबियम लेग्यूम पादपों की जड़ों में सहजीवी होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (यूबैक्टीरिया), पृष्ठ 13-14"}, {"id": 26, "type": "MCQ", "pyq": "1994", "y2027": false, "q": "रिकेटसी (Rickettsiae) एक समूह बनाता है जो किसके अन्तर्गत आता है?", "opts": ["जीवाणु (मोनेरा)", "विषाणु", "जीवाणु तथा विषाणु के बीच का स्वतंत्र प्रोकैरियोटिक समूह", "कवक"], "ans": 2, "changed": false, "reason": "", "ncert": "रिकेटसी सूक्ष्म अविकल्पी अंतःकोशिकीय प्रोकैरियोटिक जीव हैं जो लक्षणों में जीवाणुओं तथा विषाणुओं के मध्य स्थिति दर्शाते हैं (मोनेरा जगत के अंतर्गत अध्ययनित)।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 12-13"}, {"id": 27, "type": "MCQ", "pyq": "1994", "y2027": false, "q": "वायुमंडलीय नाइट्रोजन स्थिरीकरण करने वाले मृदा के जीव मुख्यतः किसमें आते हैं?", "opts": ["मॉस", "जीवाणु (मोनेरा)", "हरे शैवाल", "मृदीय कवक"], "ans": 1, "changed": false, "reason": "", "ncert": "नाइट्रोजन स्थिरीकरण की क्षमता केवल प्रोकैरियोटिक जीवों (जगत मोनेरा के जीवाणुओं एवं सायनोबैक्टीरिया) में पाई जाती है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 13"}, {"id": 28, "type": "MCQ", "pyq": "1994", "y2027": true, "q": "प्रोटिस्टा (यूकैरियोटिक) जीनोम में होता है:", "opts": ["केन्द्रक झिल्ली से घिरा न्यूक्लियोप्रोटीन (हिस्टोन सहित DNA)", "मुक्त नग्न न्यूक्लिक अम्ल", "बिना झिल्ली वाला प्रोकैरियोटिक जीनोम", "केवल एकल रज्जुकी RNA"], "ans": 0, "changed": false, "reason": "", "ncert": "यूकैरियोटिक होने के कारण प्रोटिस्टा की कोशिका में एक सुसंगठित केन्द्रक (केन्द्रक झिल्ली युक्त) तथा झिल्लीबद्ध कोशिकांग पाए जाते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत प्रोटिस्टा), पृष्ठ 14"}, {"id": 29, "type": "MCQ", "pyq": "1994", "y2027": false, "q": "प्रोटिस्ट्स अपना भोजन किस रूप में ग्रहण कर सकते हैं?", "opts": ["प्रकाशसंश्लेषी, सहजीवी और प्राणिसमभोजी (सभी विधियों से)", "केवल प्रकाशसंश्लेषी", "केवल रसायन संश्लेषी", "केवल प्राणिसमभोजी"], "ans": 0, "changed": false, "reason": "", "ncert": "जगत प्रोटिस्टा के सदस्यों में प्रकाशसंश्लेषी (जैसे डायटम), मिश्रपोषी (जैसे यूग्लीना) तथा प्राणिसमभोजी/परजीवी (जैसे प्रोटोजोआ) विविध पोषण विधियाँ मिलती हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत प्रोटिस्टा), पृष्ठ 14-16"}, {"id": 30, "type": "MCQ", "pyq": "1994", "y2027": false, "q": "यूस्टिलैगो (Ustilago) द्वारा पौधों में होने वाली बीमारी को स्मट (कंड) कहते हैं क्योंकि:", "opts": ["ये अनाजों पर परजीवी होते हैं", "इसके माइसीलियम काले होते हैं", "ये बीजाणुओं का सूटी पिण्ड बनाते हैं", "संक्रमित भाग (पुष्प/दाने) काले चूर्ण जैसा हो जाता है"], "ans": 3, "changed": false, "reason": "", "ncert": "बेसिडियोमाइसीटीज के सदस्य यूस्टिलैगो (कंड/स्मट कवक) से संक्रमित बालियों व दानों के स्थान पर काले रंग का कंड चूर्ण बन जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (बेसिडियोमाइसीटीज), पृष्ठ 18"}, {"id": 31, "type": "MCQ", "pyq": "1994", "y2027": true, "q": "क्लैविसेप्स परप्यूरिया (Claviceps purpurea) कौन-सी बीमारी करने वाला कवक है?", "opts": ["जौ का स्मट", "गेहूँ का स्मट", "राई का अरगॉट (Ergot of rye)", "मटर का पाउडरी मिल्ड्यू"], "ans": 2, "changed": false, "reason": "", "ncert": "क्लैविसेप्स (Claviceps) एस्कोमाइसीटीज वर्ग का परजीवी कवक है जो राई में अरगॉट रोग उत्पन्न करता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (एस्कोमाइसीटीज), पृष्ठ 18"}, {"id": 32, "type": "MCQ", "pyq": "1994", "y2027": false, "q": "अपघटक (Decomposers) वे जीव हैं जो:", "opts": ["रासायनिक पदार्थों को जटिल बनाते हैं", "मृत कार्बनिक पदार्थों को क्रमबद्ध चरणों में सरल अकार्बनिक पदार्थों में विघटित करते हैं", "केवल जीवित पौधों को नष्ट करते हैं", "प्रकाश संश्लेषण करते हैं"], "ans": 1, "changed": false, "reason": "", "ncert": "विषमपोषी जीवाणु तथा मृतजीवी कवक प्रकृति में प्रमुख अपघटक हैं जो मृत कार्बनिक पदार्थों को सरल अकार्बनिक तत्वों में विघटित करते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (मोनेरा व फंजाई), पृष्ठ 13, 16"}, {"id": 33, "type": "MCQ", "pyq": "1994, 2003", "y2027": true, "q": "माइकोराइजा (कवकमूल) क्या प्रदर्शित करता है?", "opts": ["एंटागोनिज्म (विरोध)", "एंडेमिज्म", "सहजीविता (Symbiosis)", "परजीविता"], "ans": 2, "changed": false, "reason": "", "ncert": "कवक उच्चवर्गीय पौधों की जड़ों के साथ सहजीवी संबंध बनाकर रहते हैं जिसे कवकमूल (माइकोराइजा) कहते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत फंजाई), पृष्ठ 16"}, {"id": 34, "type": "MCQ", "pyq": "1994, 2003", "y2027": false, "q": "प्रतिजैविक (Antibiotic) शब्द का प्रयोग सबसे पहले किसने किया?", "opts": ["अलेक्जेंडर फ्लेमिंग", "लुई पाश्चर", "सेलमैन वाक्समैन (Waksman)", "जोसेफ लिस्टर"], "ans": 2, "changed": false, "reason": "", "ncert": "प्रथम प्रतिजैविक पेनिसिलिन की खोज फ्लेमिंग ने कवक पेनिसिलियम नोटेटम से की थी, जबकि 'प्रतिजैविक' (Antibiotic) शब्द वाक्समैन ने प्रतिपादित किया।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (यूबैक्टीरिया व फंजाई), पृष्ठ 14, 17"}, {"id": 35, "type": "MCQ", "pyq": "1995", "y2027": true, "q": "प्लाज्मिड (Plasmid) क्या है?", "opts": ["श्वसन में सहायता करने वाला अंगक", "केन्द्रक में पाया जाने वाला गुणसूत्र", "जीवाणु की कोशिका भित्ति का घटक", "जीवाणुओं में मुख्य जीनोमिक DNA के अतिरिक्त पाया जाने वाला छोटा वृत्ताकार DNA"], "ans": 3, "changed": false, "reason": "", "ncert": "जीवाणुओं में जीनोमिक DNA के अतिरिक्त छोटे वृत्ताकार DNA अणु पाए जाते हैं जिन्हें प्लाज्मिड कहते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 12-13"}, {"id": 36, "type": "MCQ", "pyq": "1995", "y2027": true, "q": "इनमें से किस जीव में पादप तथा जंतु दोनों के गुण पाए जाते हैं?", "opts": ["जीवाणु", "यूग्लीना (Euglena)", "माइकोप्लाज्मा", "पैरामीशियम"], "ans": 1, "changed": false, "reason": "", "ncert": "सूर्य के प्रकाश की उपस्थिति में यूग्लीनॉइड (जैसे यूग्लीना) प्रकाशसंश्लेषी (पादप सदृश) होते हैं, लेकिन प्रकाश न होने पर अन्य सूक्ष्मजीवों का शिकार कर परपोषी (जंतु सदृश) की तरह व्यवहार करते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (यूग्लीनॉइड), पृष्ठ 15"}, {"id": 37, "type": "MCQ", "pyq": "1995", "y2027": false, "q": "अलवणजलीय प्रोटोजोआ में संकुचनशील रसधानी किसमें मदद करती है?", "opts": ["गति में", "भोजन के पाचन में", "जल के परासरण नियमन में", "लैंगिक प्रजनन में"], "ans": 2, "changed": false, "reason": "", "ncert": "अलवणजलीय प्रोटोजोआ में संकुचनशील रसधानी कोशिका के भीतर जल संतुलन एवं परासरण नियमन में सहायता करती है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (प्रोटोजोआ), पृष्ठ 16"}, {"id": 38, "type": "MCQ", "pyq": "1995", "y2027": false, "q": "दीर्घ तथा सूक्ष्म केन्द्रक (केन्द्रकीय द्विरूपता) किसका मुख्य लक्षण है?", "opts": ["पैरामीशियम तथा वर्टीसिला", "ओपेलिना तथा निक्टोथाइरस", "हाइड्रा तथा बैलेन्टिडियम", "केवल अमीबा"], "ans": 0, "changed": false, "reason": "", "ncert": "पक्ष्माभी प्रोटोजोआ (जैसे पैरामीशियम व वर्टीसिला) में दो प्रकार के केन्द्रक — दीर्घ केन्द्रक (कायिक) तथा सूक्ष्म केन्द्रक (जनन) पाए जाते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (पक्ष्माभी प्रोटोजोआ), पृष्ठ 16"}, {"id": 39, "type": "MCQ", "pyq": "1995", "y2027": false, "q": "अमीबा में अतिरिक्त जल व उत्सर्जी पदार्थों का निष्कासन किसके द्वारा होता है?", "opts": ["लोबोपोडिया", "यूरॉइड भाग", "कोशिका भित्ति", "संकुचनशील रसधानी द्वारा"], "ans": 3, "changed": false, "reason": "", "ncert": "अमीबा जैसे अलवणजलीय अमीबीय प्रोटोजोआ में संकुचनशील रसधानी परासरण नियमन व उत्सर्जन में सहायक होती है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (अमीबीय प्रोटोजोआ), पृष्ठ 16"}, {"id": 40, "type": "MCQ", "pyq": "1995", "y2027": true, "q": "वे जीव जो एल्कोहॉल के किण्वन (ब्रेड तथा बीयर बनाने) में उपयोग होते हैं:", "opts": ["स्यूडोमोनास", "पेनिसिलियम", "एस्परजिलस", "सैकेरोमाइसीज (यीस्ट)"], "ans": 3, "changed": false, "reason": "", "ncert": "एककोशिकीय कवक यीस्ट (सैकेरोमाइसीज सेरेविसी) का उपयोग ब्रेड तथा बीयर (एल्कोहॉल किण्वन) बनाने में किया जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत फंजाई), पृष्ठ 16"}, {"id": 41, "type": "MATCH", "pyq": "1995", "y2027": false, "q": "पादप रोग एवं रोगजनक कवकों के निम्नलिखित युग्मों में से कौन-सा सही सुमेलित नहीं है?", "opts": ["जड़ों में गाँठ उत्पन्न करने वाली बीमारी — मेलाइडोगाइन जैवेनिका (सूत्रकृमि)", "बाजरे का स्मट रोग — टोलीस्पोरियम पेनीसिलरी", "जौ का आच्छादित स्मट — यूस्टिलैगो न्यूडा (यह श्लथ कंड करता है; आच्छादित कंड U. hordei से होता है)", "आलू की विलंबित अंगमारी — फाइटोफ्थोरा इन्फेस्टैन्स"], "ans": 2, "changed": false, "reason": "", "ncert": "कवक पादपों में अनेक रोग उत्पन्न करते हैं; यूस्टिलैगो न्यूडा श्लथ कंड (Loose smut) उत्पन्न करता है जबकि आच्छादित कंड यूस्टिलैगो हॉर्डी से होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत फंजाई - बेसिडियोमाइसीटीज), पृष्ठ 17-18"}, {"id": 42, "type": "MCQ", "pyq": "1995", "y2027": true, "q": "सरसों (क्रूसीफेरी कुल) में श्वेत किट्ट (White rust) रोग किस कवक के द्वारा होता है?", "opts": ["क्लैविसेप्स", "ऑल्टरनेरिया", "फाइटोफ्थोरा", "एल्ब्यूगो (Albugo candida)"], "ans": 3, "changed": false, "reason": "", "ncert": "फाइकोमाइसीटीज वर्ग का परजीवी कवक एल्ब्यूगो (Albugo) सरसों पर श्वेत किट्ट रोग उत्पन्न करता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (फाइकोमाइसीटीज), पृष्ठ 17"}, {"id": 43, "type": "MCQ", "pyq": "1996", "y2027": false, "q": "एजोटोबैक्टर तथा बैसिलस पॉलीमिक्सा किसके उदाहरण हैं?", "opts": ["सहजीवी नाइट्रोजन स्थिरीकरण करने वाले जीवाणु", "असहजीवी (स्वतंत्रजीवी) नाइट्रोजन स्थिरीकरण करने वाले जीवाणु", "अमोनीकरण करने वाले जीवाणु", "मानव रोगजनक जीवाणु"], "ans": 1, "changed": false, "reason": "", "ncert": "विषमपोषी जीवाणु मृदा में स्वतंत्र रूप से रहकर (असहजीवी) वायुमंडलीय नाइट्रोजन का स्थिरीकरण कर मृदा की उर्वरता बढ़ाते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (यूबैक्टीरिया), पृष्ठ 13-14"}, {"id": 44, "type": "MCQ", "pyq": "1996", "y2027": false, "q": "जीवाणु में सेक्स फैक्टर (संयुग्मन कारक) क्या है?", "opts": ["गुणसूत्री रेप्लीकॉन", "F-रेप्लीकॉन (F-प्लाज्मिड)", "राइबोसोमल RNA", "कोशिका भित्ति"], "ans": 1, "changed": false, "reason": "", "ncert": "जीवाणुओं में आद्य प्रकार के DNA स्थानान्तरण (संयुग्मन) में F-कारक (F-प्लाज्मिड) महत्वपूर्ण भूमिका निभाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 14"}, {"id": 45, "type": "MCQ", "pyq": "1996", "y2027": false, "q": "इन्फ्लुएंजा विषाणु में आनुवंशिक पदार्थ होता है:", "opts": ["DNA", "RNA", "DNA तथा RNA दोनों", "केवल प्रोटीन और न्यूक्लिक अम्ल नहीं"], "ans": 1, "changed": false, "reason": "", "ncert": "विषाणुओं में प्रोटीन के अतिरिक्त आनुवंशिक पदार्थ होता है जो या तो RNA अथवा DNA होता है (इन्फ्लुएंजा विषाणु में RNA होता है)। किसी भी विषाणु में दोनों एक साथ नहीं होते।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (विषाणु), पृष्ठ 20"}, {"id": 46, "type": "MCQ", "pyq": "1996", "y2027": true, "q": "जीवाणु के गुणसूत्र (जीनोम) में न्यूक्लिक अम्ल बहुलक होते हैं:", "opts": ["रैखिक DNA के अणु", "वृत्ताकार DNA के अणु", "दो प्रकार के DNA तथा RNA", "रैखिक RNA अणु"], "ans": 1, "changed": false, "reason": "", "ncert": "जगत मोनेरा के जीवाणु प्रोकैरियोट होते हैं जिनमें आनुवंशिक पदार्थ नग्न वृत्ताकार द्विरज्जुकी DNA के रूप में पाया जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 12"}, {"id": 47, "type": "MCQ", "pyq": "1996", "y2027": false, "q": "इण्टरफेरॉन (Interferons) होते हैं:", "opts": ["एण्टीवायरल प्रोटीन (विषाणुरोधी ग्लाइकोप्रोटीन)", "एण्टीबैक्टीरियल प्रोटीन", "एण्टीफंगल प्रोटीन", "कवक कोशिका भित्ति घटक"], "ans": 0, "changed": false, "reason": "", "ncert": "विषाणु संक्रमित पोषी कोशिकाएँ इण्टरफेरॉन नामक विषाणुरोधी प्रोटीन स्रावित करती हैं जो समीपस्थ असंक्रमित कोशिकाओं को विषाणु संक्रमण से बचाती हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (विषाणु), पृष्ठ 20"}, {"id": 48, "type": "STATEMENT", "pyq": "1996", "y2027": true, "q": "लाइकेन के बारे में निम्नलिखित में से कौन-सा कथन सत्य नहीं है?", "opts": ["इनके शरीर शैवाल (शैवालांश) तथा कवक (कवकांश) के सहजीवी संगठन से बने होते हैं।", "कुछ आर्कटिक क्षेत्र में रेनडियर को भोजन प्रदान करते हैं।", "इनका उपयोग $SO_{2}$ प्रदूषण संकेतक के रूप में किया जाता है।", "ये बहुत तेजी से वृद्धि करते हैं (लगभग 2 cm प्रति वर्ष)।"], "ans": 3, "changed": false, "reason": "", "ncert": "लाइकेन अत्यंत धीमी गति से वृद्धि करने वाले सहजीवी जीव हैं जो चट्टानों पर भी उगते हैं; ये तीव्र वृद्धि नहीं करते।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (लाइकेन), पृष्ठ 21"}, {"id": 49, "type": "MCQ", "pyq": "1996", "y2027": true, "q": "माइकोराइजा (कवकमूल) क्या है?", "opts": ["एक सहजीवी संगठन जो उच्चवर्गीय पादपों की जड़ों तथा कवक के बीच होता है।", "एक सहजीवी संगठन जो शैवाल तथा कवक के बीच होता है।", "एक कवक जो उच्च पौधे की जड़ में परजीविता प्रदर्शित करता है।", "एक संगठन जो राइजोबियम तथा मटर कुल के पौधे की जड़ों में होता है।"], "ans": 0, "changed": false, "reason": "", "ncert": "कवक उच्चवर्गीय पौधों की जड़ों के साथ सहजीवी संबंध बनाकर रहते हैं जिसे कवकमूल (माइकोराइजा) कहते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत फंजाई), पृष्ठ 16"}, {"id": 50, "type": "MCQ", "pyq": "1997", "y2027": false, "q": "जीवाणु की कोशिका में पाए जाने वाले प्लाज्मिड होते हैं:", "opts": ["वृत्ताकार दो धागे वाले, कुण्डलित DNA अणु", "वृत्ताकार दो धागे वाले, कुण्डलित RNA अणु", "रैखिक दो धागे वाले, कुण्डलित DNA अणु", "रैखिक दो धागे वाले, कुण्डलित RNA अणु"], "ans": 0, "changed": false, "reason": "", "ncert": "जीवाणुओं में मुख्य जीनोमिक DNA के अतिरिक्त छोटे वृत्ताकार द्विरज्जुकी DNA अणु पाए जाते हैं जिन्हें प्लाज्मिड कहते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 12-13"}, {"id": 51, "type": "STATEMENT", "pyq": "1997", "y2027": true, "q": "इनमें से कौन-सा कथन विषाणु (Virus) के लिए सही है?", "opts": ["विषाणु में अपना स्वतंत्र उपापचय तंत्र होता है।", "विषाणु में आनुवंशिक पदार्थ के रूप में DNA या RNA होता है।", "विषाणु विकल्पी परजीवी (Facultative parasite) हैं।", "विषाणु को प्रतिजैविक द्वारा आसानी से मारा जा सकता है।"], "ans": 1, "changed": false, "reason": "", "ncert": "विषाणु अविकल्पी परजीवी हैं; इनमें प्रोटीन के अतिरिक्त आनुवंशिक पदार्थ होता है जो या तो RNA अथवा DNA होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (विषाणु), पृष्ठ 20"}, {"id": 52, "type": "MCQ", "pyq": "1997", "y2027": true, "q": "अधिकतर लाइकेन किन घटकों से बने होते हैं?", "opts": ["नीले-हरे शैवाल तथा बेसिडियोमाइसीटीज से", "हरे/नीले-हरे शैवाल तथा एस्कोमाइसीटीज से", "लाल शैवाल तथा एस्कोमाइसीटीज से", "भूरे शैवाल तथा फाइकोमाइसीटीज से"], "ans": 1, "changed": false, "reason": "", "ncert": "लाइकेन शैवाल (शैवालांश — हरित शैवाल या सायनोबैक्टीरिया) तथा कवक (कवकांश — मुख्यतः एस्कोमाइसीटीज) के सहजीवी सहवास हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (लाइकेन), पृष्ठ 21"}, {"id": 53, "type": "MCQ", "pyq": "1997, 1998", "y2027": false, "q": "जीवाणु एशेरिकिया कोलाई में उपस्थित आनुवंशिक पदार्थ होता है:", "opts": ["एक धागे वाला DNA", "केवल राइबोस शर्करा", "दो धागे वाला वृत्ताकार DNA", "एक धागे वाला RNA"], "ans": 2, "changed": false, "reason": "", "ncert": "जीवाणु प्रोकैरियोट हैं जिनका आनुवंशिक पदार्थ बिना केन्द्रक झिल्ली के दो धागे वाले वृत्ताकार DNA का बना होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 12"}, {"id": 54, "type": "MCQ", "pyq": "1998", "y2027": false, "q": "दो जीवाणु जो जेनेटिक इंजीनियरिंग के प्रयोगों में काफी उपयोगी हैं:", "opts": ["एशेरिकिया (E. coli) तथा एग्रोबैक्टीरियम", "नाइट्रोबैक्टर तथा एजोटोबैक्टर", "राइजोबियम तथा डिप्लोकोकस", "नाइट्रोसोमोनास तथा क्लेबसीला"], "ans": 0, "changed": false, "reason": "", "ncert": "विषमपोषी जीवाणुओं (जैसे E. coli व Agrobacterium tumefaciens) का उपयोग आधुनिक जैव प्रौद्योगिकी एवं आनुवंशिक अभियांत्रिकी में बहुतायत से होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (यूबैक्टीरिया), पृष्ठ 14"}, {"id": 55, "type": "MCQ", "pyq": "1998", "y2027": false, "q": "कार्बन चक्र में विषमपोषी जीवाणुओं की मुख्य भूमिका है:", "opts": ["प्रकाश संश्लेषण", "रसायन संश्लेषण", "मृत कार्बनिक पदार्थों का पाचन तथा अपघटन (विखंडन)", "नाइट्रोजन युक्त यौगिक का स्वांगीकरण"], "ans": 2, "changed": false, "reason": "", "ncert": "विषमपोषी जीवाणु प्रकृति में बहुतायत में पाए जाते हैं और इनमें से अधिकतर महत्वपूर्ण अपघटक (मृत कार्बनिक पदार्थों को विघटित करने वाले) होते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (यूबैक्टीरिया), पृष्ठ 13-14"}, {"id": 56, "type": "MCQ", "pyq": "1998", "y2027": true, "q": "कुछ ऐसे जीव ज्ञात हैं जो $100-105^{\\circ}C$ तापमान पर वृद्धि तथा गुणन करते हैं; वे किस वर्ग में आते हैं?", "opts": ["समुद्री आद्यजीवाणु (आर्कीबैक्टीरिया / थर्मोएसिडोफाइल्स)", "सामान्य यूबैक्टीरिया", "गर्म झरने वाले हरे शैवाल", "मृदीय कवक"], "ans": 0, "changed": false, "reason": "", "ncert": "आद्यजीवाणु (Archaebacteria) अत्यंत कठिन वासस्थानों जैसे अत्यधिक लवणीय क्षेत्र (हैलोफी), गर्म झरने (थर्मोएसिडोफी) तथा कच्छ क्षेत्र (मीथेनोजेन) में पाए जाते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (आद्यजीवाणु), पृष्ठ 13"}, {"id": 57, "type": "MCQ", "pyq": "1998", "y2027": false, "q": "ट्रान्सडक्शन (पारक्रमण) विधि में आनुवंशिक सूचनाएँ एक जीवाणु से दूसरे में किस विधि द्वारा स्थानान्तरित होती हैं?", "opts": ["संयुग्मन नलिका द्वारा", "बैक्टीरियोफेज (जीवाणुभोजी विषाणु) की मध्यस्थता द्वारा", "सीधे वातावरण से DNA ग्रहण कर", "दाता तथा ग्राही के भौतिक सम्पर्क द्वारा"], "ans": 1, "changed": false, "reason": "", "ncert": "जीवाणुओं में एक जीवाणु से दूसरे जीवाणु में आद्य प्रकार के DNA स्थानान्तरण (ट्रान्सडक्शन में जीवाणुभोजी द्वारा) द्वारा लैंगिक प्रजनन होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा व विषाणु), पृष्ठ 14, 20"}, {"id": 58, "type": "MCQ", "pyq": "1998", "y2027": true, "q": "पक्सीनिया (Puccinia) गेहूँ के पत्तों पर कौन-सी बीजाणु अवस्थाएँ बनाता है?", "opts": ["यूरेडिया तथा एसिया, गेहूँ के पत्तों पर", "यूरेडिया (Uredia) तथा टेलिया (Telia), गेहूँ के पत्तों पर", "यूरेडिया तथा एसिया, बारबेरी के पत्तों पर", "यूरेडिया तथा पिकनिया, बारबेरी के पत्तों पर"], "ans": 1, "changed": false, "reason": "", "ncert": "बेसिडियोमाइसीटीज का सदस्य पक्सीनिया (किट्ट फंगस) गेहूँ में काला किट्ट रोग उत्पन्न करता है और गेहूँ पर यूरीडोस्पोर व टेल्यूटोस्पोर बनाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (बेसिडियोमाइसीटीज), पृष्ठ 18"}, {"id": 59, "type": "MCQ", "pyq": "1998", "y2027": false, "q": "किस सूक्ष्म जीव (कवक) का उपयोग साइट्रिक अम्ल के उत्पादन के लिए औद्योगिक स्तर पर किया जाता है?", "opts": ["पेनिसिलियम साइट्रिनम", "एस्परजिलस नाइजर (Aspergillus niger)", "राइजोपस नाइग्रिकैन्स", "लैक्टोबैसिलस बुल्गैरिकस"], "ans": 1, "changed": false, "reason": "", "ncert": "एस्कोमाइसीटीज वर्ग का कवक एस्परजिलस (Aspergillus) औद्योगिक महत्व का प्रमुख कवक है जिसका उपयोग साइट्रिक अम्ल उत्पादन में होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (एस्कोमाइसीटीज), पृष्ठ 18"}, {"id": 60, "type": "MCQ", "pyq": "1998", "y2027": true, "q": "यीस्ट सैकेरोमाइसीज सेरेविसी का उपयोग किसके औद्योगिक उत्पादन में किया जाता है?", "opts": ["साइट्रिक अम्ल", "टेट्रासाइक्लिन", "इथेनॉल (एल्कोहॉल)", "ब्यूटेनॉल"], "ans": 2, "changed": false, "reason": "", "ncert": "एककोशिकीय कवक यीस्ट (सैकेरोमाइसीज सेरेविसी) का उपयोग रोटी (ब्रेड) तथा बीयर/इथेनॉल बनाने के लिए किया जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत फंजाई - एस्कोमाइसीटीज), पृष्ठ 16-18"}, {"id": 61, "type": "MCQ", "pyq": "1999", "y2027": true, "q": "निम्न में से किस सायनोबैक्टीरिया जीव द्वारा धान के खेत की उपज बढ़ जाती है?", "opts": ["एनाबीना (Anabaena)", "बैसिलस पोपिली", "सेस्बानिया", "बैसिलस पॉलीमिक्सा"], "ans": 0, "changed": false, "reason": "", "ncert": "कुछ सायनोबैक्टीरिया (जैसे नॉस्टॉक तथा एनाबीना) अपनी विशिष्ट कोशिका हेटरोसिस्ट द्वारा पर्यावरणीय नाइट्रोजन को स्थिर कर मृदा उर्वरता व फसल उपज बढ़ाते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (यूबैक्टीरिया - सायनोबैक्टीरिया), पृष्ठ 13"}, {"id": 62, "type": "MCQ", "pyq": "1999", "y2027": false, "q": "प्रकाश संश्लेषी जीवाणुओं के वर्णक किन रचनाओं में होते हैं?", "opts": ["अवर्णी लवक", "हरित लवक (क्लोरोप्लास्ट)", "वर्णी लवक", "क्रोमेटोफोर (Chromatophores)"], "ans": 3, "changed": false, "reason": "", "ncert": "प्रोकैरियोटिक प्रकाशसंश्लेषी जीवाणुओं में झिल्लीबद्ध हरित लवक अनुपस्थित होता है; प्रकाशसंश्लेषी वर्णक प्लाज्मा झिल्ली के अंतर्वलन क्रोमेटोफोर में स्थित होते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 12-13"}, {"id": 63, "type": "MCQ", "pyq": "1999", "y2027": true, "q": "पूर्व केन्द्रकीय (प्रोकैरियोटिक) कोशिका का आनुवंशिक पदार्थ है:", "opts": ["रैखिक DNA, हिस्टोन के साथ", "वृत्ताकार DNA, हिस्टोन के साथ", "रैखिक DNA, बिना हिस्टोन के", "वृत्ताकार DNA, बिना हिस्टोन के"], "ans": 3, "changed": false, "reason": "", "ncert": "मोनेरा जगत के जीव प्रोकैरियोटिक होते हैं जिनमें केन्द्रक झिल्ली व हिस्टोन प्रोटीन रहित वृत्ताकार DNA आनुवंशिक पदार्थ होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 12"}, {"id": 64, "type": "MCQ", "pyq": "2000", "y2027": true, "q": "निम्नलिखित में से किसमें एन्जाइम पूर्णतः अनुपस्थित होते हैं?", "opts": ["सायनोबैक्टीरिया में", "विषाणु (Virus) में", "शैवाल में", "कवक में"], "ans": 1, "changed": false, "reason": "", "ncert": "विषाणु अकोशिकीय जीव हैं जिनकी संरचना जीवित कोशिका के बाहर रवेदार होती है; इनमें स्वयं का उपापचयी तंत्र एवं एन्जाइम अनुपस्थित होते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (विषाणु), पृष्ठ 20"}, {"id": 65, "type": "MCQ", "pyq": "2000", "y2027": true, "q": "एक विषाणु को सजीव कह सकते हैं क्योंकि:", "opts": ["यह स्पर्श के प्रति अनुक्रिया करता है।", "यह स्वतंत्र श्वसन करता है।", "यह पोषद कोशिका के अंदर जनन/गुणन करता है।", "यह रवेदार रूप में रह सकता है।"], "ans": 2, "changed": false, "reason": "", "ncert": "एक बार जब विषाणु किसी कोशिका को संक्रमित कर देता है, तब यह मेजबान कोशिका की मशीनरी का उपयोग अपनी प्रतिकृति बनाने (जनन) में करता है, जो इसका सजीव लक्षण है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (विषाणु), पृष्ठ 20"}, {"id": 66, "type": "MCQ", "pyq": "2000", "y2027": true, "q": "कवक (Fungi) द्वारा संचित मुख्य भोज्य पदार्थ है:", "opts": ["ग्लाइकोजन तथा तेल बूँदें", "स्टार्च (मंड)", "सुक्रोज", "सेलुलोज"], "ans": 0, "changed": false, "reason": "", "ncert": "कवकों की कोशिका भित्ति काइटिन तथा पॉलीसैकेराइड की बनी होती है एवं इनका संचित भोज्य पदार्थ ग्लाइकोजन तथा तेल होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत फंजाई), पृष्ठ 16"}, {"id": 67, "type": "MCQ", "pyq": "2000", "y2027": true, "q": "गेहूँ में ब्लैक रस्ट (काला किट्ट) रोग किस कवक के द्वारा होता है?", "opts": ["पक्सीनिया (Puccinia graminis)", "म्यूकर", "एस्परजिलस", "राइजोपस"], "ans": 0, "changed": false, "reason": "", "ncert": "बेसिडियोमाइसीटीज वर्ग के परजीवी कवक पक्सीनिया (किट्ट फंगस) के कारण गेहूँ में किट्ट (रस्ट) रोग होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (बेसिडियोमाइसीटीज), पृष्ठ 18"}, {"id": 68, "type": "MCQ", "pyq": "2000", "y2027": false, "q": "इथेनॉल का औद्योगिक उत्पादन शर्करा/मंड से किस कवक द्वारा होता है?", "opts": ["सैकेरोमाइसीज (यीस्ट)", "लैक्टोबैसिलस", "एजोटोबैक्टर", "पेनिसिलियम"], "ans": 0, "changed": false, "reason": "", "ncert": "एककोशिकीय कवक यीस्ट (सैकेरोमाइसीज सेरेविसी) का उपयोग ब्रेड तथा बीयर (इथेनॉल) बनाने में किया जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत फंजाई), पृष्ठ 16"}, {"id": 69, "type": "MCQ", "pyq": "2001", "y2027": false, "q": "इण्टरफेरॉन्स का संश्लेषण पोषी कोशिका द्वारा किसके संक्रमण के विरुद्ध होता है?", "opts": ["माइकोप्लाज्मा", "जीवाणु", "विषाणु (Virus)", "कवक"], "ans": 2, "changed": false, "reason": "", "ncert": "विषाणु से संक्रमित कोशिकाएँ विषाणुरोधी प्रोटीन इण्टरफेरॉन का स्राव करती हैं जो अन्य स्वस्थ कोशिकाओं को विषाणु संक्रमण से बचाती हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (विषाणु), पृष्ठ 20"}, {"id": 70, "type": "STATEMENT", "pyq": "2001", "y2027": true, "q": "सायनोबैक्टीरिया (नील-हरित शैवाल) के लिए क्या सत्य है?", "opts": ["नाइट्रोजीनेज के साथ ऑक्सीजेनिक प्रकाश संश्लेषण करने वाले स्वपोषी", "बिना नाइट्रोजीनेज के ऑक्सीजेनिक जीव", "नाइट्रोजीनेज के साथ अनॉक्सीजेनिक जीव", "केवल विषमपोषी परजीवी"], "ans": 0, "changed": false, "reason": "", "ncert": "सायनोबैक्टीरिया (नील-हरित शैवाल) में हरे पौधों की तरह क्लोरोफिल 'a' पाया जाता है और ये ऑक्सीजेनिक प्रकाश संश्लेषी स्वपोषी होते हैं; इनमें से कुछ (नॉस्टॉक, एनाबीना) हेटरोसिस्ट की सहायता से नाइट्रोजन स्थिरीकरण भी करते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (यूबैक्टीरिया), पृष्ठ 13"}, {"id": 71, "type": "STATEMENT", "pyq": "2001", "y2027": true, "q": "आद्यजीवाणु (Archaebacteria) के लिए निम्नलिखित में से क्या सत्य है?", "opts": ["सभी हेलोफाइल्स होते हैं", "सभी प्रकाश संश्लेषी हैं", "सभी केवल मृत जीवाश्म हैं", "ये सबसे प्राचीन जीवित प्राक्‌केन्द्रकी जीव हैं जो कठिन वासस्थानों में रहते हैं"], "ans": 3, "changed": false, "reason": "", "ncert": "आद्यजीवाणु (Archaebacteria) विशिष्ट प्रकार के प्राचीन जीवाणु हैं जो अत्यंत कठिन वासस्थानों (लवणीय क्षेत्र, गर्म झरने, कच्छ क्षेत्र) में जीवित रहते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (आद्यजीवाणु), पृष्ठ 13"}, {"id": 72, "type": "MCQ", "pyq": "2001", "y2027": false, "q": "कॉलीफ्लावर मोजैक वायरस (Cauliflower mosaic virus) में आनुवंशिक पदार्थ होता है:", "opts": ["एक धागे वाला ssRNA", "दो धागे वाला dsRNA", "दो धागे वाला dsDNA", "एक धागे वाला ssDNA"], "ans": 2, "changed": false, "reason": "", "ncert": "सामान्यतः पादप विषाणुओं में एकल लड़ी वाला RNA होता है, परन्तु कॉलीफ्लावर मोजैक वायरस इसका अपवाद है जिसमें द्विरज्जुकी DNA (dsDNA) पाया जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (विषाणु), पृष्ठ 20"}, {"id": 73, "type": "STATEMENT", "pyq": "2001", "y2027": false, "q": "प्लाज्मिड के लिए क्या सत्य है?", "opts": ["जीनीय स्थानान्तरण (जैव प्रौद्योगिकी) में प्लाज्मिड का उपयोग वाहक के रूप में काफी अधिक होता है", "ये विषाणुओं के भीतर पाए जाते हैं", "प्लाज्मिड कोशिका की सामान्य वृद्धि के लिए अनिवार्य है", "ये मुख्य गुणसूत्री DNA के अनिवार्य भाग हैं"], "ans": 0, "changed": false, "reason": "", "ncert": "जीवाणुओं में जीनोमिक DNA के अतिरिक्त छोटे वृत्ताकार DNA अणु पाए जाते हैं जिन्हें प्लाज्मिड कहते हैं; ये जीवाणुओं में विशिष्ट लक्षण (जैसे प्रतिजैविक प्रतिरोध) प्रदान करते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 12-13"}, {"id": 74, "type": "MCQ", "pyq": "2001", "y2027": true, "q": "प्रकृति में प्रमुख पादप/कार्बनिक अपघटक (Decomposers) किन जगतों से संबंधित हैं?", "opts": ["मोनेरा तथा कवक (Fungi)", "कवक तथा प्लांटी", "प्रोटिस्टा तथा एनिमेलिया", "एनिमेलिया तथा मोनेरा"], "ans": 0, "changed": false, "reason": "", "ncert": "विषमपोषी जीवाणु (जगत मोनेरा) तथा मृतजीवी कवक (जगत फंजाई) प्रकृति के मुख्य अपघटक हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (मोनेरा व फंजाई), पृष्ठ 13, 16"}, {"id": 75, "type": "MCQ", "pyq": "2001", "y2027": false, "q": "परजीवी कवक के एधेसिव पैड या कवक तंतु पोषी के ऊतक को किसकी सहायता से भेदते हैं?", "opts": ["यांत्रिक दाब तथा एन्जाइमों द्वारा", "केवल हुक द्वारा", "केवल प्रकाश ऊर्जा द्वारा", "केवल परासरण द्वारा"], "ans": 0, "changed": false, "reason": "", "ncert": "कवक बाह्य कोशिकीय पाचक एन्जाइमों का स्राव करते हैं तथा यांत्रिक दाब एवं एन्जाइमी क्रिया द्वारा पोषी ऊतक से पोषण अवशोषित करते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत फंजाई), पृष्ठ 16"}, {"id": 76, "type": "MCQ", "pyq": "2002", "y2027": true, "q": "गोबर गैस संयंत्र (बायोगैस प्लांट) में किस प्रकार के जीवाणुओं का उपयोग किया जाता है?", "opts": ["मीथेनोजेन्स (Methanogens)", "नाइट्रिफाइंग जीवाणु", "अमोनीफाइंग जीवाणु", "डीनाइट्रिफाइंग जीवाणु"], "ans": 0, "changed": false, "reason": "", "ncert": "मीथेनोजेन अनेक रूमिनेंट पशुओं (जैसे गाय एवं भैंस) की आंत्र में पाए जाते हैं तथा इनके गोबर से मीथेन (जैव गैस) का उत्पादन करते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (आद्यजीवाणु), पृष्ठ 13"}, {"id": 77, "type": "MCQ", "pyq": "2002", "y2027": true, "q": "जीवाणु में प्लाज्मिड है:", "opts": ["अतिरिक्त गुणसूत्रीय वृत्ताकार DNA पदार्थ", "मुख्य जीनोमिक DNA", "अक्रियाशील RNA", "केन्द्रक झिल्ली घटक"], "ans": 0, "changed": false, "reason": "", "ncert": "जीवाणुओं में मुख्य जीनोमिक DNA के अतिरिक्त छोटे वृत्ताकार DNA अणु पाए जाते हैं जिन्हें प्लाज्मिड कहते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 12-13"}, {"id": 78, "type": "STATEMENT", "pyq": "2002", "y2027": false, "q": "जीवाणु के ट्रान्सडक्शन (Transduction) के लिए कौन-सा कथन सत्य है?", "opts": ["एक जीवाणु से दूसरे जीवाणु में विषाणु (बैक्टीरियोफेज) द्वारा आनुवंशिक पदार्थ का स्थानान्तरण", "एक जीवाणु से दूसरे जीवाणु में संयुग्मन नलिका द्वारा DNA का स्थानान्तरण", "जीवाणु द्वारा वातावरण से नग्न DNA प्रत्यक्ष रूप में ग्रहण करना", "केवल द्विविखंडन द्वारा कोशिका विभाजन"], "ans": 0, "changed": false, "reason": "", "ncert": "जीवाणुओं में एक जीवाणु से दूसरे जीवाणु में आद्य प्रकार के DNA स्थानान्तरण (जीवाणुभोजी विषाणु द्वारा ट्रान्सडक्शन) से आनुवंशिक पुनर्योजन होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा व विषाणु), पृष्ठ 14, 20"}, {"id": 79, "type": "MCQ", "pyq": "2002", "y2027": false, "q": "इनमें से कौन-सा कवक अनाज के संचय के समय विषाक्त टॉक्सिन (एफ्लाटॉक्सिन) स्रावित करता है?", "opts": ["एस्परजिलस (Aspergillus flavus)", "सैकेरोमाइसीज", "म्यूकर", "एगैरिकस"], "ans": 0, "changed": false, "reason": "", "ncert": "एस्कोमाइसीटीज वर्ग का कवक एस्परजिलस नम अनाजों व बीजों पर उगकर विषाक्त पदार्थ उत्पन्न करता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (एस्कोमाइसीटीज), पृष्ठ 18"}, {"id": 80, "type": "MCQ", "pyq": "2002", "y2027": false, "q": "कौन-सी कवक बीमारी संक्रमित बीज तथा पुष्पों द्वारा फैलती है?", "opts": ["गेहूँ का श्लथ कंड (Loose smut of wheat — यूस्टिलैगो)", "मक्का का स्टंट रोग", "तंबाकू का मोजैक रोग", "आलू का जीवाणु सड़न रोग"], "ans": 0, "changed": false, "reason": "", "ncert": "बेसिडियोमाइसीटीज का परजीवी कवक यूस्टिलैगो (कंड फंगस) अनाजों में कंड (स्मट) रोग उत्पन्न करता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (बेसिडियोमाइसीटीज), पृष्ठ 18"}, {"id": 81, "type": "MCQ", "pyq": "2002", "y2027": true, "q": "ब्रेड के निर्माण के समय $CO_{2}$ निकलने से यह छिद्रयुक्त व मुलायम हो जाता है, यह किसके द्वारा होता है?", "opts": ["यीस्ट (सैकेरोमाइसीज सेरेविसी)", "जीवाणु", "विषाणु", "प्रोटोजोआ"], "ans": 0, "changed": false, "reason": "", "ncert": "एककोशिकीय कवक यीस्ट का उपयोग रोटी (ब्रेड) तथा बीयर बनाने के लिए किया जाता है; किण्वन से मुक्त $CO_{2}$ ब्रेड को छिद्रयुक्त बनाती है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत फंजाई), पृष्ठ 16"}, {"id": 82, "type": "MCQ", "pyq": "2003", "y2027": false, "q": "अमीबा में पुटीभवन (Encystment) का मुख्य कार्य है:", "opts": ["उत्सर्जी पदार्थों से छुटकारा पाना", "विपरीत भौतिक व प्रतिकूल पर्यावरणीय परिस्थितियों में जीवित बने रहना", "केवल भोजन का पाचन करना", "कशाभिका का निर्माण करना"], "ans": 1, "changed": false, "reason": "", "ncert": "अमीबीय प्रोटोजोआ प्रतिकूल परिस्थितियों में अपने चारों ओर सुरक्षात्मक आवरण (पुटी/सिस्ट) बनाकर जीवित बने रहते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (अमीबीय प्रोटोजोआ), पृष्ठ 16"}, {"id": 83, "type": "MCQ", "pyq": "2003", "y2027": true, "q": "पाँच जगत वर्गीकरण पद्धति के अनुसार आद्यजीवाणु (Archaebacteria) तथा नाइट्रोजन स्थिरीकरण करने वाले जीवों को किस जगत में रखा गया है?", "opts": ["मोनेरा (Monera)", "प्लांटी", "फंजाई", "प्रोटिस्टा"], "ans": 0, "changed": false, "reason": "", "ncert": "पाँच जगत वर्गीकरण में सभी प्रोकैरियोटिक जीवों (आद्यजीवाणु, यूबैक्टीरिया एवं नाइट्रोजन स्थिरीकरण करने वाले सायनोबैक्टीरिया) को जगत मोनेरा में रखा गया है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (पाँच जगत वर्गीकरण व मोनेरा), पृष्ठ 11-13"}, {"id": 84, "type": "MCQ", "pyq": "2003", "y2027": true, "q": "विषाणु को जीवित कोशिका से बाहर निकालने पर यह जीवित गुण प्रदर्शित नहीं कर सकता है क्योंकि:", "opts": ["इसे वृद्धि तथा गुणन के लिए जीवित पोषी कोशिका की उपापचयी मशीनरी की आवश्यकता होती है", "इसमें DNA तथा RNA दोनों एक साथ आवश्यक होते हैं", "इसे बाह्य भोजन अणुओं की आवश्यकता होती है", "इसे श्वसन के लिए ऑक्सीजन की आवश्यकता होती है"], "ans": 0, "changed": false, "reason": "", "ncert": "विषाणु अकोशिकीय जीव हैं जिनकी संरचना जीवित कोशिका के बाहर रवेदार होती है; ये केवल पोषी कोशिका की मशीनरी का उपयोग कर प्रतिकृति बनाते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (विषाणु), पृष्ठ 20"}, {"id": 85, "type": "MCQ", "pyq": "2003", "y2027": false, "q": "जीवाणु की कोशिका में मुख्य गुणसूत्री DNA सामान्यतः:", "opts": ["रैखिक तथा वृत्ताकार दोनों होता है", "हमेशा एकल वृत्ताकार द्विरज्जुकी DNA होता है", "हमेशा रैखिक RNA होता है", "हिस्टोन प्रोटीन से लिपटा होता है"], "ans": 1, "changed": false, "reason": "", "ncert": "मोनेरा जगत के प्रोकैरियोटिक जीवाणुओं में आनुवंशिक पदार्थ नग्न वृत्ताकार द्विरज्जुकी DNA के रूप में होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 12"}, {"id": 86, "type": "STATEMENT", "pyq": "2003", "y2027": true, "q": "विषाणु (Virus) के संबंध में निम्नलिखित में से कौन-सा कथन सही है?", "opts": ["विषाणु के न्यूक्लिक अम्ल को कैप्सिड कहा जाता है", "विषाणु का अपना स्वतंत्र उपापचय तंत्र होता है", "सभी विषाणुओं में RNA तथा DNA दोनों होते हैं", "विषाणु अविकल्पी परजीवी (Obligate parasites) होते हैं"], "ans": 3, "changed": false, "reason": "", "ncert": "विषाणु अविकल्पी परजीवी (obligate parasites) हैं। इनके प्रोटीन आवरण को कैप्सिड कहते हैं जो न्यूक्लिक अम्ल (RNA अथवा DNA) को संरक्षित रखता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (विषाणु), पृष्ठ 20"}, {"id": 87, "type": "MCQ", "pyq": "2003", "y2027": false, "q": "टोबैको मोजैक वायरस (TMV) छड़ाकार/नलिकारूपी तंतुवत होता है जिसका लगभग आकार है:", "opts": ["$700 \\times 30\\text{ nm}$", "$300 \\times 10\\text{ nm}$", "$300 \\times 5\\text{ nm}$", "$300 \\times 18\\text{–}20\\text{ nm}$"], "ans": 3, "changed": true, "reason": "मूल प्रश्न पत्र में इकाई त्रुटिवश mm छपी थी; वास्तविक मान 300 nm लंबाई × 18–20 nm व्यास है।", "ncert": "टोबैको मोजैक वायरस (TMV) एक कुंडलित छड़ाकार विषाणु है जिसकी लंबाई लगभग 300 nm तथा व्यास लगभग 18–20 nm होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (विषाणु - चित्र 2.6 अ), पृष्ठ 20"}, {"id": 88, "type": "MATCH", "pyq": "2004", "y2027": false, "q": "निम्नलिखित में से कौन-सा जोड़ा सही रूप से युग्मित नहीं है?", "opts": ["स्ट्रेप्टोमाइसीज — प्रतिजैविक (एंटीबायोटिक) उत्पादन", "सेरेशिया — ड्रग एडिक्शन", "स्पाइरुलिना — एककोशिकीय प्रोटीन (SCP)", "राइजोबियम — जैव उर्वरक (नाइट्रोजन स्थिरीकरण)"], "ans": 1, "changed": false, "reason": "", "ncert": "विषमपोषी जीवाणु मानव के लिए अत्यंत उपयोगी हैं — इनसे प्रतिजैविक (जैसे स्ट्रेप्टोमाइसीज से) बनाए जाते हैं तथा राइजोबियम लेग्यूम जड़ों में नाइट्रोजन स्थिरीकरण करता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (यूबैक्टीरिया), पृष्ठ 14"}, {"id": 89, "type": "STATEMENT", "pyq": "2004", "y2027": false, "q": "कौन-सा कथन रीट्रोवायरस (पश्चविषाणु) के लिए सही नहीं है?", "opts": ["रीट्रोवायरस के जीवन चक्र की किसी भी अवस्था में DNA उपस्थित नहीं रहता है", "रीट्रोवायरस में RNA आश्रित DNA पॉलीमरेज (रिवर्स ट्रांसक्रिप्टेज) के जीन होते हैं", "परिपक्व रीट्रोवायरस में आनुवंशिक पदार्थ RNA होता है", "रीट्रोवायरस विशिष्ट विषाणु समूह हैं जो पोषी में रिवर्स ट्रांसक्रिप्शन करते हैं"], "ans": 0, "changed": false, "reason": "", "ncert": "रीट्रोवायरस में आनुवंशिक पदार्थ RNA होता है जो पोषी कोशिका में प्रवेश कर रिवर्स ट्रांसक्रिप्टेज एन्जाइम द्वारा पूरक DNA का निर्माण करता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (विषाणु), पृष्ठ 20"}, {"id": 90, "type": "MCQ", "pyq": "2004", "y2027": false, "q": "सबसे अधिक अध्ययन की गई जीवाणु-पादप अंतःक्रिया है:", "opts": ["सायनोजीवाणु का जलीय फर्न के साथ सहजीवन", "एग्रोबैक्टीरियम ट्यूमीफेसिएन्स द्वारा द्विबीजपत्री पौधों में क्राउन गॉल निर्माण", "सामान्य मृदा अपघटन", "प्रोटिस्टा द्वारा प्रकाश संश्लेषण"], "ans": 1, "changed": false, "reason": "", "ncert": "विषमपोषी रोगजनक जीवाणु पादपों में रोग उत्पन्न करते हैं; एग्रोबैक्टीरियम ट्यूमीफेसिएन्स पादपों में क्राउन गॉल (अर्बुद) उत्पन्न करता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (यूबैक्टीरिया), पृष्ठ 14"}, {"id": 91, "type": "MCQ", "pyq": "2004", "y2027": true, "q": "लाइकेन शैवाल तथा कवक के बीच सबसे प्रसिद्ध समूह है, जिसमें कवक का शैवाल के साथ होता है:", "opts": ["एक मृतजीवीय संबंध", "एक अधिपादपीय संबंध", "एक परजीवीय संबंध", "एक सहजीवी (पारस्परिक लाभकारी) संबंध"], "ans": 3, "changed": false, "reason": "", "ncert": "लाइकेन शैवाल तथा कवक के सहजीवी सहवास हैं, जिनमें शैवाल कवक के लिए भोजन संश्लेषित करता है और कवक शैवाल को आश्रय, जल व खनिज अवशोषण देता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (लाइकेन), पृष्ठ 21"}, {"id": 92, "type": "MCQ", "pyq": "2004", "y2027": false, "q": "वे विषाणु जो जीवाणु को संक्रमित कर उसमें गुणन तथा कोशिका लयन (लाइसिस) करते हैं, उन्हें कहते हैं:", "opts": ["लाइसोजाइम", "लाइपोलिटिक", "लाइटिक जीवाणुभोजी (Lytic bacteriophages)", "प्राइऑन"], "ans": 2, "changed": false, "reason": "", "ncert": "जीवाणुभोजी (Bacteriophage) वे विषाणु हैं जो जीवाणुओं को संक्रमित करते हैं और प्रायः द्विरज्जुकी DNA युक्त होते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (विषाणु), पृष्ठ 20"}, {"id": 93, "type": "MCQ", "pyq": "2005", "y2027": false, "q": "ऑक्सोस्पोर (Auxospores) तथा हॉर्मोगोनिया/हॉर्मोसिस्ट क्रमशः किनके द्वारा बनते हैं?", "opts": ["कुछ डायटम तथा अनेक सायनोबैक्टीरिया द्वारा", "कुछ सायनोबैक्टीरिया तथा डायटम द्वारा", "कवक तथा लाइकेन द्वारा", "विषाणु तथा वाइरॉयड द्वारा"], "ans": 0, "changed": false, "reason": "", "ncert": "क्राइसोफाइट के सदस्य डायटम में कायिक विभाजन से घटते आकार की पुनः प्राप्ति हेतु ऑक्सोस्पोर बनते हैं, जबकि तंतुमय सायनोबैक्टीरिया में हॉर्मोगोनिया बनते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (मोनेरा व क्राइसोफाइट), पृष्ठ 13, 14"}, {"id": 94, "type": "STATEMENT", "pyq": "2005", "y2027": false, "q": "तंतुवत मृदा जीवाणु फ्रैंकिया (Frankia) के संबंध में एक को छोड़कर सभी कथन सत्य हैं; असत्य कथन चुनिए:", "opts": ["यह अनेक अ-लेग्यूम पौधों की जड़ों में नाइट्रोजन स्थिरीकारी गाँठ बनने को प्रेरित करता है", "यह मुक्त अवस्था में नाइट्रोजन का स्थिरीकरण बिल्कुल नहीं कर सकता है", "यह थैलीनुमा पुटिकाओं में नाइट्रोजीनेज एन्जाइम की रक्षा ऑक्सीजन से करता है", "यह मूलरोम द्वारा प्रवेश कर जड़ के कॉर्टेक्स में ग्रंथिका निर्माण प्रेरित करता है"], "ans": 1, "changed": false, "reason": "", "ncert": "फ्रैंकिया एक तंतुमय जीवाणु (जगत मोनेरा) है जो विशेष पुटिकाओं की सहायता से मुक्त अवस्था तथा सहजीवी दोनों रूपों में नाइट्रोजन स्थिरीकरण कर सकता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (यूबैक्टीरिया), पृष्ठ 13-14"}, {"id": 95, "type": "MCQ", "pyq": "2005", "y2027": false, "q": "जूट के रेशों को किण्वन द्वारा सड़ाने (Retting) की क्रिया में किस जीवाणु का उपयोग किया जाता है?", "opts": ["मीथोफिलिक जीवाणु", "ब्यूटिरिक अम्ल जीवाणु (Clostridium butyricum)", "हेलिकोबैक्टर पाइलोरी", "स्ट्रेप्टोकोकस लैक्टिस"], "ans": 1, "changed": false, "reason": "", "ncert": "विषमपोषी जीवाणुओं का उपयोग विभिन्न औद्योगिक व कृषि कार्यों जैसे जूट के रेशे अलग करने (रेटिंग) में किया जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (यूबैक्टीरिया), पृष्ठ 14"}, {"id": 96, "type": "MCQ", "pyq": "2005", "y2027": true, "q": "लाइकेन में शैवाल तथा कवक के बीच घनिष्ठ सहजीवी संबंध होता है। इसमें कवक:", "opts": ["शैवाल को आश्रय देता है तथा जल एवं खनिज अवशोषण में सहायता करता है", "प्रकाश संश्लेषण द्वारा शैवाल के लिए भोजन बनाता है", "वायुमंडलीय नाइट्रोजन का स्थिरीकरण करता है", "शैवाल के लिए ऑक्सीजन मुक्त करता है"], "ans": 0, "changed": false, "reason": "", "ncert": "लाइकेन में शैवाल कवक के लिए भोजन संश्लेषित करता है और कवक शैवाल के लिए आश्रय देता है तथा खनिज एवं जल का अवशोषण करता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (लाइकेन), पृष्ठ 21"}, {"id": 97, "type": "MCQ", "pyq": "2006", "y2027": true, "q": "अवपंक कवक (Slime mould) के बहुकेन्द्रकीय थैलॉइड शरीर (समुच्चय) को क्या कहते हैं?", "opts": ["प्लाज्मोडियम (Plasmodium)", "फलनकाय (Fruiting body)", "माइसीलियम", "प्रोटोनीमा"], "ans": 0, "changed": false, "reason": "", "ncert": "अनुकूल परिस्थितियों में अवपंक कवक समूह (समुच्चय) बनाते हैं जिसे प्लाज्मोडियम कहते हैं जो कई फीट तक लंबा हो सकता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (अवपंक कवक), पृष्ठ 15"}, {"id": 98, "type": "MCQ", "pyq": "2006", "y2027": false, "q": "रोटी के टुकड़े पर कवक म्यूकर (Mucor) की वृद्धि के लिए कौन-सी वातावरणीय परिस्थितियाँ आवश्यक हैं? (A) तापमान ~25°C, (B) तापमान ~5°C, (C) आपेक्षिक आर्द्रता ~5%, (D) आपेक्षिक आर्द्रता ~95%, (E) छायादार स्थान, (F) तेज प्रकाश।", "opts": ["A, D तथा E केवल", "B, D तथा E केवल", "B, C तथा F केवल", "A, C तथा E केवल"], "ans": 0, "changed": false, "reason": "", "ncert": "कवक नम एवं उष्ण (गर्म व आर्द्र) स्थानों पर आसानी से उगते हैं; यही कारण है कि हम भोजन को रेफ्रिजरेटर में रखकर कवक संक्रमण से बचाते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत फंजाई), पृष्ठ 16"}, {"id": 99, "type": "STATEMENT", "pyq": "2007", "y2027": true, "q": "माइकोप्लाज्मा (Mycoplasma) के संबंध में निम्नलिखित में से कौन-सा एक कथन गलत है?", "opts": ["इन्हें PPLO (प्ल्यूरो न्यूमोनिया सम जीव) भी कहते हैं", "कोशिका भित्ति न होने के कारण ये बहुरूपी (Pleomorphic) होते हैं", "ये पेनिसिलिन के प्रति संवेदनशील होते हैं", "ये पादपों तथा जंतुओं दोनों में रोग पैदा करते हैं"], "ans": 2, "changed": false, "reason": "", "ncert": "माइकोप्लाज्मा ऐसे जीवधारी हैं जिनमें कोशिका भित्ति बिल्कुल नहीं होती; कोशिका भित्ति के अभाव के कारण पेनिसिलिन इन पर अप्रभावी रहती है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा - माइकोप्लाज्मा), पृष्ठ 14"}, {"id": 100, "type": "MCQ", "pyq": "2007", "y2027": true, "q": "निम्नलिखित में से कौन-सा एक जोड़ा वर्ग बेसिडियोमाइसीटीज के अंतर्गत आता है?", "opts": ["पक्षी नीड कवक (Bird's nest fungi) तथा पफबॉल्स", "पफबॉल्स तथा क्लैविसेप्स", "पेजाइजा तथा स्टिंक हॉर्न", "मॉरकेला तथा छत्रक (मशरूम)"], "ans": 0, "changed": false, "reason": "", "ncert": "बेसिडियोमाइसीटीज के ज्ञात सामान्य प्रकार मशरूम, ब्रैकेट फंजाई अथवा पफबॉल (तथा पक्षी नीड कवक) हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (बेसिडियोमाइसीटीज), पृष्ठ 18"}, {"id": 101, "type": "MCQ", "pyq": "2007", "y2027": true, "q": "राई का अरगॉट (Ergot of rye) किसकी एक स्पीशीज के द्वारा होता है?", "opts": ["फाइटोफ्थोरा", "अन्सीन्यूला", "यूस्टिलैगो", "क्लैविसेप्स (Claviceps)"], "ans": 3, "changed": false, "reason": "", "ncert": "क्लैविसेप्स (Claviceps) एस्कोमाइसीटीज वर्ग का कवक है जो राई में अरगॉट रोग उत्पन्न करता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (एस्कोमाइसीटीज), पृष्ठ 18"}, {"id": 102, "type": "MCQ", "pyq": "2007", "y2027": true, "q": "निम्नलिखित में से कौन-सा एक अवपंक फफूँद (Slime mould) है?", "opts": ["राइजोपस", "फाइसैरम (Physarum)", "थायोबैसिलस", "एनाबीना"], "ans": 1, "changed": false, "reason": "", "ncert": "अवपंक कवक (जैसे फाइसैरम — Physarum) मृतजीवी प्रोटिस्ट हैं जो सड़ी-गली टहनियों तथा पत्तियों के साथ गति करते हुए जैविक पदार्थों का भक्षण करते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (अवपंक कवक), पृष्ठ 15"}, {"id": 103, "type": "STATEMENT", "pyq": "2008", "y2027": true, "q": "सजीव जीवधारियों के तीन-डोमेन वर्गीकरण (बैक्टीरिया, आर्कीया तथा यूकैरिया) की दृष्टि से आर्कीया के विषय में निम्नलिखित में से कौन-सा कथन सही है?", "opts": ["आर्कीया, यूकैरिया से सभी बातों में समान हैं", "आर्कीया में कुछ ऐसे विशिष्ट लक्षण (जैसे कोशिका भित्ति व झिल्ली संरचना) हैं जो अन्य प्रोकैरियोटों में नहीं पाए जाते", "आर्कीया, प्रोकैरियोटों तथा यूकैरियोटों दोनों से पूर्णतः भिन्न हैं", "आर्कीया में सुसंगठित केन्द्रक झिल्ली होती है"], "ans": 1, "changed": false, "reason": "", "ncert": "आद्यजीवाणु (आर्कीया) अन्य जीवाणुओं से इस बात में भिन्न होते हैं कि इनकी कोशिका भित्ति की संरचना भिन्न होती है और यही लक्षण इन्हें प्रतिकूल अवस्थाओं में जीवित रखता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (पाँच जगत वर्गीकरण व आद्यजीवाणु), पृष्ठ 11, 13"}, {"id": 104, "type": "MCQ", "pyq": "2008", "y2027": true, "q": "थर्मोकॉक्कस, मीथेनोकॉक्कस तथा मीथेनोबैक्टीरियम किसके उदाहरण हैं?", "opts": ["आर्कीबैक्टीरिया के, जिनके भीतर ऐसे प्रोटीन होते हैं जो सुकेंद्रकियों के क्रोड-हिस्टोनों के समान होते हैं", "आर्कीबैक्टीरिया के, जिनमें कोई हिस्टोन-समान प्रोटीन नहीं होता", "यूकैरियोटिक जीवाणुओं के, जिनमें माइटोकॉण्ड्रिया होते हैं", "सायनोबैक्टीरिया के, जिनमें हरित लवक होता है"], "ans": 0, "changed": false, "reason": "", "ncert": "थर्मोकॉक्कस, मीथेनोकॉक्कस व मीथेनोबैक्टीरियम आद्यजीवाणु (Archaebacteria) हैं जिनमें सुकेंद्रकियों के क्रोड-हिस्टोन के समजात प्रोटीन पाए जाते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (आद्यजीवाणु), पृष्ठ 13"}, {"id": 105, "type": "MCQ", "pyq": "2008", "y2027": false, "q": "निम्नलिखित में से किस एक की कोशिका भित्तियों में सेलुलोज एक प्रधान घटक होता है?", "opts": ["पाइथियम (Pythium — ऊमाइसीट)", "जैंथोमोनास", "स्यूडोमोनास", "सैकेरोमाइसीज"], "ans": 0, "changed": false, "reason": "", "ncert": "अधिकांश कवकों की कोशिका भित्ति काइटिन की बनी होती है, जबकि पाइथियम व फाइटोफ्थोरा जैसे जलीय कवकों (ऊमाइसीट्स) की भित्ति में सेलुलोज पाया जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत फंजाई - फाइकोमाइसीटीज), पृष्ठ 16-17"}, {"id": 106, "type": "MATCH", "pyq": "2009", "y2027": true, "q": "रोग एवं उसके रोग-कारक जीव का कौन-सा जोड़ा गलत मिलाया गया है?", "opts": ["सब्जियों की मूलगाँठ — मेलॉइडोगाइन स्पी.", "गेहूँ का काला किट्ट — पक्सीनिया ग्रैमिनिस", "गेहूँ का श्लथ कंड — यूस्टिलैगो नूडा", "आलू की विलंबित अंगमारी — ऑल्टरनेरिया सोलेनी (यह अगेती अंगमारी करता है; विलंबित अंगमारी फाइटोफ्थोरा इन्फेस्टैन्स से होती है)"], "ans": 3, "changed": false, "reason": "", "ncert": "कवक पादपों में रोग उत्पन्न करते हैं; आलू में विलंबित अंगमारी फाइटोफ्थोरा इन्फेस्टैन्स से होती है जबकि ऑल्टरनेरिया सोलेनी अगेती अंगमारी करता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (फाइकोमाइसीटीज व ड्यूटेरोमाइसीटीज), पृष्ठ 17-18"}, {"id": 107, "type": "MCQ", "pyq": "2010", "y2027": true, "q": "एकल कोशिकीय सुकेंद्रकी जीवधारी किस जगत में आते हैं?", "opts": ["प्रोटिस्टा (Protista)", "फंजाई", "आर्किया", "मोनेरा"], "ans": 0, "changed": false, "reason": "", "ncert": "सभी एककोशिकीय यूकैरियोटिक (सुकेंद्रकी) जीवों को जगत प्रोटिस्टा के अंतर्गत रखा गया है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत प्रोटिस्टा), पृष्ठ 14"}, {"id": 108, "type": "MCQ", "pyq": "2010", "y2027": false, "q": "मानवों में दाद (Ringworm) किससे पैदा होता है?", "opts": ["बैक्टीरिया से", "कवकों (Fungi) से", "नीमैटोडों से", "वायरसों से"], "ans": 1, "changed": false, "reason": "", "ncert": "विभिन्न कवक प्रजातियाँ (जैसे डर्मेटोफाइट कवक) पौधों तथा जंतुओं व मानवों में दाद जैसे रोग उत्पन्न करती हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत फंजाई), पृष्ठ 16"}, {"id": 109, "type": "MCQ", "pyq": "2010", "y2027": true, "q": "झिल्ली-परिसीमित अंगक निम्नलिखित में से किस एक में नहीं पाए जाते?", "opts": ["सैकेरोमाइसीज", "स्ट्रेप्टोकॉक्कस (Streptococcus)", "क्लैमाइडोमोनास", "प्लाज्मोडियम"], "ans": 1, "changed": false, "reason": "", "ncert": "स्ट्रेप्टोकॉक्कस एक जीवाणु (प्रोकैरियोट — जगत मोनेरा) है जिसमें झिल्लीबद्ध कोशिकांग अनुपस्थित होते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (पाँच जगत वर्गीकरण - तालिका 2.1), पृष्ठ 11"}, {"id": 110, "type": "MCQ", "pyq": "2010", "y2027": true, "q": "वायरस (विषाणु) के प्रोटीन आवरण को क्या नाम दिया जाता है?", "opts": ["कैप्सिड (Capsid)", "वाइरिऑन", "न्यूक्लियोप्रोटीन", "क्रोड"], "ans": 0, "changed": false, "reason": "", "ncert": "विषाणुओं के प्रोटीन के आवरण को कैप्सिड कहते हैं और यह छोटी-छोटी उप-इकाइयों जिन्हें पेटीकांशक (कैप्सोमियर) कहते हैं, से मिलकर बनता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (विषाणु), पृष्ठ 20"}, {"id": 111, "type": "MCQ", "pyq": "2010", "y2027": true, "q": "संक्रामक प्रोटीनें किनमें होती हैं?", "opts": ["जेमिनी वायरसों में", "प्राइऑन्स (Prions) में", "वाइरॉयड्स में", "अनुषंगी वायरसों में"], "ans": 1, "changed": false, "reason": "", "ncert": "आधुनिक चिकित्सा में कुछ संक्रामक न्यूरोलॉजिकल बीमारियाँ असामान्य रूप से फोल्ड की गई प्रोटीन (प्राइऑन्स — Prions) द्वारा प्रेषित पाई गई हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (प्राइऑन्स), पृष्ठ 21"}, {"id": 112, "type": "STATEMENT", "pyq": "2010 M", "y2027": true, "q": "कुछ जीवों की विशिष्टताओं से संबंधित निम्नलिखित कथनों (A-D) का सही समुच्चय चुनिए: (A) मीथेनोजेन दलदली क्षेत्रों में मीथेन पैदा करने वाले आद्यजीवाणु होते हैं। (B) नॉस्टॉक एक तंतुकी नील-हरित शैवाल होता है जो वायुमंडलीय नाइट्रोजन का स्थिरीकरण करता है। (C) रसायन-संश्लेषी स्वपोषी बैक्टीरिया ग्लूकोज से सेलुलोज का संश्लेषण करते हैं। (D) माइकोप्लाज्मा में कोशिका भित्ति नहीं होती और वे बिना ऑक्सीजन के जीवित रह सकते हैं।", "opts": ["(A), (B), (D)", "(B), (C)", "(A), (B), (C)", "(B), (C), (D)"], "ans": 0, "changed": false, "reason": "", "ncert": "मीथेनोजेन कच्छ क्षेत्र में मीथेन उत्पन्न करते हैं, नॉस्टॉक हेटरोसिस्ट द्वारा नाइट्रोजन स्थिरीकरण करता है, तथा माइकोप्लाज्मा में कोशिका भित्ति नहीं होती और ये बिना ऑक्सीजन जीवित रह सकते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 13-14"}, {"id": 113, "type": "DIA-1", "pyq": "2010 M", "y2027": true, "q": "नीचे एक जीवाणुभोजी (Bacteriophage) का चित्र दिया गया है। दिए गए विकल्पों में से किस एक में चारों भाग A, B, C तथा D ठीक पहचाने गए हैं?", "diagram": "bacteriophage", "opts": ["A: कॉलर, B: पुच्छ तंतु, C: शीर्ष, D: आच्छद", "A: पुच्छ तंतु, B: शीर्ष, C: आच्छद, D: कॉलर", "A: आच्छद, B: कॉलर, C: शीर्ष, D: पुच्छ तंतु", "A: शीर्ष (Head), B: आच्छद (Sheath), C: कॉलर (Collar), D: पुच्छ तंतु (Tail fibres)"], "ans": 3, "changed": false, "reason": "", "ncert": "जीवाणुभोजी (Bacteriophage) की संरचना में प्रमुख चार नामांकित भाग होते हैं: A — शीर्ष (Head), B — आच्छद (Sheath), C — कॉलर (Collar) तथा D — पुच्छ तंतु (Tail fibres)।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (विषाणु - चित्र 2.6 ब), पृष्ठ 20"}, {"id": 114, "type": "MCQ", "pyq": "2011", "y2027": false, "q": "इथेनॉल के उत्पादन के लिए मद्यनिर्माणशालाओं (डिस्टिलरीज) में सर्वाधिक सामान्यतः इस्तेमाल किया जाने वाला क्रियाधार (सब्स्ट्रेट) कौन-सा होता है?", "opts": ["मकई का आटा", "सोयाबीन का आटा", "चने का आटा", "शीरा (Molasses)"], "ans": 3, "changed": false, "reason": "", "ncert": "यीस्ट (सैकेरोमाइसीज सेरेविसी) द्वारा शर्करा युक्त शीरे (मोलासेस) के किण्वन से व्यापारिक स्तर पर इथेनॉल का उत्पादन किया जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत फंजाई), पृष्ठ 16"}, {"id": 115, "type": "MCQ", "pyq": "2011", "y2027": false, "q": "निम्नलिखित में से कौन-सा एक जैव उर्वरक (Biofertilizer) नहीं है?", "opts": ["एग्रोबैक्टीरियम (Agrobacterium)", "राइजोबियम", "नॉस्टॉक", "माइकोराइजा"], "ans": 0, "changed": false, "reason": "", "ncert": "राइजोबियम, नॉस्टॉक तथा माइकोराइजा पादपों को पोषण देने वाले सहजीवी/नाइट्रोजन स्थिरीकारी जीव हैं, जबकि एग्रोबैक्टीरियम एक पादप रोगजनक जीवाणु है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (मोनेरा व फंजाई), पृष्ठ 13-14, 16"}, {"id": 116, "type": "MCQ", "pyq": "2011", "y2027": true, "q": "इथेनॉल का व्यापारिक स्तर पर उत्पादन किसकी एक विशिष्ट स्पीशीज के माध्यम से कराया जाता है?", "opts": ["सैकेरोमाइसीज (Saccharomyces)", "क्लॉस्ट्रीडियम", "ट्राइकोडर्मा", "एस्परजिलस"], "ans": 0, "changed": false, "reason": "", "ncert": "एककोशिकीय कवक यीस्ट (सैकेरोमाइसीज सेरेविसी) का उपयोग ब्रेड तथा बीयर/इथेनॉल बनाने के लिए किया जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत फंजाई), पृष्ठ 16"}, {"id": 117, "type": "MCQ", "pyq": "2011", "y2027": true, "q": "निम्नलिखित में से कौन एक जीवधारी 'यूकैरियोटिक' (सुकेंद्रकी) कोशिकाओं का उदाहरण नहीं है?", "opts": ["पैरामीसियम कॉडेटम", "एशेरिकिया कोलाई (Escherichia coli)", "यूग्लीना विरिडिस", "अमीबा प्रोटियस"], "ans": 1, "changed": false, "reason": "", "ncert": "एशेरिकिया कोलाई एक जीवाणु (प्रोकैरियोटिक — जगत मोनेरा) है, जबकि अमीबा, पैरामीसियम तथा यूग्लीना एककोशिकीय यूकैरियोट (जगत प्रोटिस्टा) हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (मोनेरा व प्रोटिस्टा), पृष्ठ 12-16"}, {"id": 118, "type": "MCQ", "pyq": "2011", "y2027": true, "q": "मीथेनोजन कहे जाने वाले आद्यजीवाणु प्रचुर मात्रा में कहाँ पाए जाते हैं?", "opts": ["गंधक की चट्टानों में", "मवेशी बाड़ों (रूमिनेंट पशुओं के गोबर) व कच्छ क्षेत्रों में", "प्रदूषित सरिता में", "गर्म झरनों में"], "ans": 1, "changed": false, "reason": "", "ncert": "मीथेनोजेन अनेक रूमिनेंट पशुओं (जैसे गाय एवं भैंस) की आंत्र में पाए जाते हैं तथा इनके गोबर से मीथेन (जैव गैस) का उत्पादन करते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (आद्यजीवाणु), पृष्ठ 13"}, {"id": 119, "type": "MCQ", "pyq": "2012", "y2027": true, "q": "दूध से दही बनाने तथा एंटीबायोटिक्स के बनाने में सहायक सर्वाधिक प्रचुरता से पाए जाने वाले प्राक्‌केंद्रकियों को किस प्रकार श्रेणीगत किया जाता है?", "opts": ["सायनोबैक्टीरिया", "आर्कीबैक्टीरिया", "रससंश्लेषी स्वपोषी", "विषमपोषी बैक्टीरिया"], "ans": 3, "changed": false, "reason": "", "ncert": "विषमपोषी बैक्टीरिया प्रकृति में बहुतायत में पाए जाते हैं; ये दूध से दही बनाने, प्रतिजैविकों के उत्पादन तथा लेग्यूम जड़ों में नाइट्रोजन स्थिरीकरण में सहायक हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (यूबैक्टीरिया - विषमपोषी बैक्टीरिया), पृष्ठ 13-14"}, {"id": 120, "type": "MCQ", "pyq": "2012", "y2027": true, "q": "सायनोबैक्टीरिया किस एक अन्य नाम से भी जाने जाते हैं?", "opts": ["प्रोटिस्ट्स", "सुनहरे शैवाल", "अवपंक कवक", "नील-हरित शैवाल (Blue-green algae)"], "ans": 3, "changed": false, "reason": "", "ncert": "सायनोबैक्टीरिया (जिन्हें नील-हरित शैवाल भी कहते हैं) में हरे पौधों की तरह क्लोरोफिल 'a' पाया जाता है तथा ये प्रकाश संश्लेषी स्वपोषी होते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (यूबैक्टीरिया - सायनोबैक्टीरिया), पृष्ठ 13"}, {"id": 121, "type": "STATEMENT", "pyq": "2012", "y2027": true, "q": "वायरसों के विषय में कौन-सा एक कथन गलत है?", "opts": ["वे सभी अविकल्पी परजीवी होते हैं।", "इन सभी में कुंडलिनीय सममिति (Helical symmetry) होती है।", "इनमें पोषी कोशिका के भीतर न्यूक्लिक अम्लों तथा प्रोटीनों के संश्लेषण की क्षमता होती है।", "इन पर एंटीबायोटिक्स का प्रभाव नहीं होता।"], "ans": 1, "changed": false, "reason": "", "ncert": "विषाणुओं के कैप्सिड के कैप्सोमियर कुंडलिनीय अथवा बहुफलकीय ज्यामितीय रूप में व्यवस्थित रहते हैं; सभी में केवल कुंडलिनीय सममिति नहीं होती।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (विषाणु), पृष्ठ 20"}, {"id": 122, "type": "STATEMENT", "pyq": "2012", "y2027": true, "q": "निम्नलिखित में से कौन-सा एक जीव अथवा जीवों का जोड़ा सही वर्गिकी समूह के अंतर्गत बताया गया है?", "opts": ["पैरामीसियम तथा प्लाज्मोडियम उसी एक जगत में आते हैं जिसमें पेनिसिलियम आती है।", "लाइकेन एक संयुक्त जीव है जो एक शैवाल एवं एक प्रोटोजोअन के सहजीवी साहचर्य से बना होता है।", "ब्रेड तथा बीयर बनाने में इस्तेमाल किया जाने वाला यीस्ट एक कवक है।", "नॉस्टॉक तथा एनाबीना दोनों ही प्रोटिस्टा के उदाहरण हैं।"], "ans": 2, "changed": false, "reason": "", "ncert": "एककोशिकीय कवक यीस्ट का उपयोग रोटी (ब्रेड) तथा बीयर बनाने के लिए किया जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत फंजाई), पृष्ठ 16"}, {"id": 123, "type": "MCQ", "pyq": "2012 M", "y2027": true, "q": "पाँच-जगतीय वर्गीकरण में, क्लैमाइडोमोनास तथा क्लोरेला किस जगत में सम्मिलित किए गए हैं?", "opts": ["प्रोटिस्टा (Protista)", "केवल शैवाल वर्ग", "प्लांटी", "मोनेरा"], "ans": 0, "changed": false, "reason": "", "ncert": "पाँच जगत वर्गीकरण में सभी एककोशिकीय यूकैरियोटिक जीवों जैसे क्लैमाइडोमोनास तथा क्लोरेला (जिनमें कोशिका भित्ति होती है) को प्रोटिस्टा में रखा गया है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (पाँच जगत वर्गीकरण), पृष्ठ 12, 14"}, {"id": 124, "type": "MCQ", "pyq": "2013", "y2027": true, "q": "निम्नलिखित में से किसकी गहरे समुद्र जल या अति विषम वासस्थानों में पाए जाने की सबसे अधिक संभावना है?", "opts": ["यूबैक्टीरिया", "नील-हरित शैवाल", "मृतजीवी कवक", "आर्कीबैक्टीरिया (आद्यजीवाणु)"], "ans": 3, "changed": false, "reason": "", "ncert": "आद्यजीवाणु विशिष्ट प्रकार के जीवाणु होते हैं जो अत्यंत कठिन वासस्थानों जैसे अत्यधिक लवणीय क्षेत्र, गर्म झरने तथा गहरे समुद्री तापीय छिद्रों में पाए जाते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (आद्यजीवाणु), पृष्ठ 13"}, {"id": 125, "type": "STATEMENT", "pyq": "2014", "y2027": true, "q": "आर. एच. व्हिटेकर द्वारा प्रस्तावित पाँच जगत वर्गीकरण निम्नलिखित में से किस मुख्य मानदंड पर आधारित नहीं है?", "opts": ["सुपरिभाषित केन्द्रक की उपस्थिति और अनुपस्थिति (कोशिका संरचना)", "प्रजनन का ढंग", "पोषण का ढंग", "काय संगठन की जटिलता"], "ans": 0, "changed": false, "reason": "", "ncert": "व्हिटेकर द्वारा वर्गीकरण के लिए उपयोग किए गए प्रमुख मानदंडों में कोशिका संरचना, थैलस संरचना (काय संगठन), पोषण प्रक्रिया, प्रजनन तथा जातिवृत्तीय संबंध सम्मिलित थे (केवल पृथक रूप से केन्द्रक झिल्ली की उपस्थिति नहीं)।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (पाँच जगत वर्गीकरण), पृष्ठ 11"}, {"id": 126, "type": "MCQ", "pyq": "2014", "y2027": false, "q": "निम्नलिखित में से कौन-से कवक में विभ्रमक (हैलोसिनोजन) पदार्थ होते हैं?", "opts": ["मॉरकेला एस्कुलेंटा", "अमैनिटा मस्कैरिया (Amanita muscaria)", "न्यूरोस्पोरा जाति", "यूस्टिलैगो जाति"], "ans": 1, "changed": false, "reason": "", "ncert": "कुछ कवक प्रजातियाँ (जैसे टोडस्टूल / अमैनिटा मस्कैरिया) विषाक्त एवं विभ्रमक पदार्थ स्रावित करती हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत फंजाई - बेसिडियोमाइसीटीज), पृष्ठ 16-18"}, {"id": 127, "type": "MCQ", "pyq": "2014", "y2027": true, "q": "आद्यजीवाणु (आर्कीबैक्टीरिया), सुजीवाणुओं (यूबैक्टीरिया) से मुख्य रूप से किसमें भिन्न होते हैं?", "opts": ["कोशिका कला (कोशिका झिल्ली) व कोशिका भित्ति संरचना", "पोषण का ढंग", "कोशिका आकार", "प्रजनन का ढंग"], "ans": 0, "changed": false, "reason": "", "ncert": "आद्यजीवाणु अन्य जीवाणुओं से इस बात में भिन्न होते हैं कि इनकी कोशिका भित्ति (व शाखित लिपिड युक्त कोशिका झिल्ली) की संरचना भिन्न होती है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (आद्यजीवाणु), पृष्ठ 13"}, {"id": 128, "type": "MCQ", "pyq": "2014", "y2027": true, "q": "कुंडलित आर.एन.ए. (RNA) रज्जुक और पेटीकांशक (कैप्सोमियर) निम्नलिखित में से कौन दर्शाता है?", "opts": ["पोलियो विषाणु", "तम्बाकू मोजैक विषाणु (TMV)", "खसरा विषाणु", "पश्चविषाणु"], "ans": 1, "changed": false, "reason": "", "ncert": "तम्बाकू मोजैक विषाणु (TMV) में कुंडलित रूप से व्यवस्थित कैप्सोमियर (पेटीकांशक) तथा एकल लड़ी वाला RNA रज्जुक पाया जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (विषाणु - चित्र 2.6 अ), पृष्ठ 20"}, {"id": 129, "type": "MCQ", "pyq": "2014", "y2027": true, "q": "विषाणुओं (Viruses) में क्या होता है?", "opts": ["प्रोटीन आवरण (कैप्सिड) में परिबद्ध DNA अथवा RNA", "प्राक्‌केन्द्रकी केन्द्रक", "एकल गुणसूत्र एवं राइबोसोम", "DNA और RNA दोनों एक साथ"], "ans": 0, "changed": false, "reason": "", "ncert": "विषाणुओं में प्रोटीन के अतिरिक्त आनुवंशिक पदार्थ भी होता है जो या तो RNA अथवा DNA होता है और यह प्रोटीन आवरण कैप्सिड से घिरा रहता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (विषाणु), पृष्ठ 20"}, {"id": 130, "type": "MCQ", "pyq": "2014", "y2027": true, "q": "गतिमान जीवाणु किसके द्वारा गति करते हैं?", "opts": ["फिम्ब्रियाई (झालर)", "कशाभिका (Flagella)", "पक्ष्माभ", "पिलाई"], "ans": 1, "changed": false, "reason": "", "ncert": "यदि जीवाणु चलायमान (गतिमान) होते हैं तो उनमें कोशिका भित्ति से निकली पतली संरचना कशाभिका (Flagella) पाई जाती है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 12-13"}, {"id": 131, "type": "MCQ", "pyq": "2015", "y2027": true, "q": "अपूर्ण कवक (Imperfect fungi) जो कूड़े के अपघटक हैं और खनिजों के चक्रण में सहायता करते हैं, वे किस वर्ग से संबंधित हैं?", "opts": ["बेसिडियोमाइसिटीज", "फाइकोमाइसिटीज", "एस्कोमाइसिटीज", "ड्यूटेरोमाइसिटीज (Deuteromycetes)"], "ans": 3, "changed": false, "reason": "", "ncert": "ड्यूटेरोमाइसिटीज को प्रायः अपूर्ण कवक कहते हैं क्योंकि इनकी केवल अलैंगिक या कायिक प्रावस्था ही ज्ञात है; इसके अधिकांश सदस्य अपशिष्ट के अपघटक होते हैं और खनिज के चक्रण में सहायता करते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (ड्यूटेरोमाइसिटीज), पृष्ठ 18"}, {"id": 132, "type": "STATEMENT", "pyq": "2015, 2016", "y2027": true, "q": "क्राइसोफाइट, यूग्लीनॉइड, डाइनोफ्लैजिलेट और अवपंक फफूँद किस जगत में सम्मिलित हैं तथा किस समूह की कोशिका भित्ति दो पतली अतिव्यापी कवचों की बनी होती है?", "opts": ["जगत मोनेरा — डाइनोफ्लैजिलेट", "जगत प्रोटिस्टा — क्राइसोफाइट (डायटम)", "जगत फंजाई — यूग्लीनॉइड", "जगत प्लांटी — अवपंक कवक"], "ans": 1, "changed": false, "reason": "", "ncert": "क्राइसोफाइट, डाइनोफ्लैजिलेट, यूग्लीनॉइड, अवपंक कवक तथा प्रोटोजोआ सभी जगत प्रोटिस्टा में आते हैं; डायटम (क्राइसोफाइट) में कोशिका भित्ति साबुनी (साबुनदानी) की तरह दो पतले अतिव्यापी कवचों की बनी होती है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत प्रोटिस्टा), पृष्ठ 14-15"}, {"id": 133, "type": "MCQ", "pyq": "2015", "y2027": true, "q": "वह संरचना जो कुछ जीवाणुओं को चट्टानों या पोषी ऊतक से संयोजी होने (चिपकने) में सहायता करती है, क्या है?", "opts": ["झालर (फिम्ब्रियाई / Fimbriae)", "मीजोसोम", "होल्डफास्ट", "मूलाभास"], "ans": 0, "changed": false, "reason": "", "ncert": "झालर (फिम्ब्रियाई) छोटे शूक जैसे तंतु होते हैं जो जीवाणुओं को जलधारा में बहने वाली चट्टानों तथा पोषी ऊतकों से चिपकने में सहायता करते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत मोनेरा), पृष्ठ 12-13"}, {"id": 134, "type": "STATEMENT", "pyq": "2015", "y2027": true, "q": "निम्नलिखित में से गलत कथन को चुनिए:", "opts": ["प्रोटिस्टा में पोषण की विधियाँ प्रकाशसंश्लेषी एवं विषमपोषी होती हैं।", "कुछ कवक खाने योग्य होते हैं।", "मोनेरा जगत के जीवों में सुस्पष्ट केन्द्रककला उपस्थित होती है।", "जंतु जगत में कोशिका भित्ति अनुपस्थित होती है।"], "ans": 2, "changed": false, "reason": "", "ncert": "जगत मोनेरा के जीव प्रोकैरियोटिक होते हैं जिनमें केन्द्रक झिल्ली (केन्द्रककला) अनुपस्थित होती है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (पाँच जगत वर्गीकरण - तालिका 2.1), पृष्ठ 11"}, {"id": 135, "type": "STATEMENT", "pyq": "2015", "y2027": true, "q": "निम्नलिखित में से कौन-सा कथन गलत है?", "opts": ["म्यूकर (Mucor) में द्विकशाभिक चल बीजाणु (Biflagellate zoospores) होते हैं।", "अगुणित भ्रूणपोष अनावृतबीजी पादपों का प्रारूपिक लक्षण है।", "भूरे शैवालों में पर्णहरित a एवं c तथा फ्यूकोजैंथीन होता है।", "स्त्रीधानी ब्रायोफाइटा, टेरिडोफाइटा और अनावृतबीजी पादपों में पाई जाती है।"], "ans": 0, "changed": false, "reason": "", "ncert": "म्यूकर तथा राइजोपस (फाइकोमाइसीटीज) में अलैंगिक जनन अचल धानीबीजाणु (aplanospores) द्वारा होता है; इनमें द्विकशाभिक चलबीजाणु नहीं बनते।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (फाइकोमाइसीटीज), पृष्ठ 17"}, {"id": 136, "type": "MCQ", "pyq": "2015", "y2027": true, "q": "निम्नलिखित में से कौन एक पर्यावरण में $SO_{2}$ प्रदूषण का सबसे योग्य संकेतक है?", "opts": ["शंकुधारी", "शैवाल", "कवक", "लाइकेन (Lichens)"], "ans": 3, "changed": false, "reason": "", "ncert": "लाइकेन प्रदूषण के बहुत अच्छे संकेतक हैं — वे प्रदूषित क्षेत्रों ($SO_{2}$ युक्त वातावरण) में नहीं उगते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (लाइकेन), पृष्ठ 21"}, {"id": 137, "type": "STATEMENT", "pyq": "2015", "y2027": true, "q": "कवकों के संबंध में गलत कथन को चुनिए:", "opts": ["न्यूरोस्पोरा का उपयोग जैवरसायन तथा आनुवंशिक कार्यों में बहुत किया जाता है।", "मॉरेल और ट्रफेल विषैले छत्रक (Poisonous mushrooms) हैं।", "यीस्ट एककोशिकीय है और किण्वन में उपयोगी है।", "पेनिसिलियम बहुकोशिकीय है और प्रतिजैविक उत्पादित करता है।"], "ans": 1, "changed": false, "reason": "", "ncert": "एस्कोमाइसीटीज वर्ग के कई सदस्य जैसे मॉरेल (morels) तथा ट्रफेल (truffles) खाने योग्य होते हैं और इन्हें सुस्वादु भोजन समझा जाता है (ये विषैले नहीं होते)।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (एस्कोमाइसीटीज), पृष्ठ 18"}, {"id": 138, "type": "STATEMENT", "pyq": "2016", "y2027": true, "q": "निम्नलिखित में से कौन-सा कथन वाइरॉयड (Viroids) के विषय में गलत है?", "opts": ["उनमें प्रोटीन आवरण (कैप्सिड) का अभाव होता है।", "ये विषाणुओं से अपेक्षाकृत छोटे होते हैं।", "ये पादपों में संक्रमण करते हैं।", "उनका आर.एन.ए. (RNA) उच्च आण्विक भार वाला होता है।"], "ans": 3, "changed": false, "reason": "", "ncert": "वाइरॉयड विषाणुओं से भी छोटे होते हैं; इनमें प्रोटीन आवरण का अभाव होता है तथा इनका मुक्त RNA कम आण्विक भार (low molecular weight) वाला होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (वाइरॉयड), पृष्ठ 21"}, {"id": 139, "type": "MCQ", "pyq": "2016", "y2027": true, "q": "अधिकतर कवकों में कोशिका भित्ति का एक प्रमुख अवयव कौन-सा है?", "opts": ["काइटिन (Chitin)", "पेप्टिडोग्लाइकन", "सेलुलोज", "हेमीसेलुलोज"], "ans": 0, "changed": false, "reason": "", "ncert": "कवकों की कोशिका भित्ति काइटिन (chitin) तथा पॉलीसैकेराइड की बनी होती है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (जगत फंजाई), पृष्ठ 16"}, {"id": 140, "type": "STATEMENT", "pyq": "2016", "y2027": true, "q": "निम्नलिखित में से कौन-सा कथन गलत है?", "opts": ["सायनोबैक्टीरिया को नील-हरित शैवाल भी कहते हैं।", "स्वर्णिम शैवालों को डेस्मिड भी कहते हैं।", "यूबैक्टीरिया (सुजीवाणुओं) को असत्य जीवाणु भी कहा जाता है।", "फाइकोमाइसिटीज को शैवलीय कवक भी कहा जाता है।"], "ans": 2, "changed": false, "reason": "", "ncert": "हजारों यूबैक्टीरिया अथवा 'वास्तविक बैक्टीरिया' (True bacteria) की पहचान एक कठोर कोशिका भित्ति एवं एक कशाभ (चल जीवाणुओं में) द्वारा की जाती है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (यूबैक्टीरिया), पृष्ठ 13"}, {"id": 141, "type": "MCQ", "pyq": "2016", "y2027": true, "q": "एक नग्न चट्टान पर अनुक्रमण में सर्वप्रथम एक अग्रगामी जीव (Pioneer) के रूप में निम्नलिखित में से कौन आएगा?", "opts": ["लाइकेन (Lichens)", "लिवरवर्ट", "मॉस", "हरित शैवाल"], "ans": 0, "changed": false, "reason": "", "ncert": "लाइकेन नग्न चट्टानों पर उगकर अम्ल स्राव द्वारा चट्टान का अपक्षय करते हैं तथा पारिस्थितिक अनुक्रमण में अग्रगामी (पायनियर) जीव की भूमिका निभाते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 2 (लाइकेन), पृष्ठ 21"}];
+
+let idx = 0;
+let mode = 'revision';
+let testSubmitted = false;
+let userAnswers = new Array(QUESTIONS.length).fill(null);
+let timerSeconds = QUESTIONS.length * 60;
+let timerInterval = null;
+
+// Mobile/Tablet Safe Offline TTS
+let isMuted = true;
+let ttsSpeed = 1.0;
+let selectedVoice = null;
+let ttsTimer = null;
+
+const ttsStatusEl = document.getElementById('ttsStatus');
+const muteBtn = document.getElementById('muteBtn');
+const speedSel = document.getElementById('speedSel');
+
+function loadVoices() {
+  if (!('speechSynthesis' in window)) {
+    ttsStatusEl.textContent = 'TTS: Unsupported';
+    return;
+  }
+  const voices = window.speechSynthesis.getVoices() || [];
+  if (!voices.length) return;
+  selectedVoice =
+    voices.find(v => v.lang && v.lang.toLowerCase() === 'hi-in') ||
+    voices.find(v => v.lang && v.lang.toLowerCase().startsWith('hi')) ||
+    voices.find(v => v.name && v.name.toLowerCase().includes('hindi')) ||
+    voices.find(v => v.lang && v.lang.toLowerCase() === 'en-in') ||
+    voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en')) ||
+    voices[0];
+}
+
+if ('speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+document.addEventListener('touchstart', loadVoices, { once: true, passive: true });
+document.addEventListener('click', loadVoices, { once: true });
+
+function stopSpeech() {
+  if (ttsTimer) {
+    clearTimeout(ttsTimer);
+    ttsTimer = null;
+  }
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  ttsStatusEl.textContent = isMuted ? 'TTS: Muted' : 'TTS: Ready';
+}
+
+function speakHindi(text) {
+  if (isMuted || !('speechSynthesis' in window) || !text) return;
+  stopSpeech();
+  loadVoices();
+  ttsTimer = setTimeout(() => {
+    try {
+      window.speechSynthesis.cancel();
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'hi-IN';
+      if (selectedVoice) u.voice = selectedVoice;
+      u.rate = ttsSpeed;
+      u.onstart = () => { ttsStatusEl.textContent = 'TTS: Speaking'; };
+      u.onend = () => { ttsStatusEl.textContent = isMuted ? 'TTS: Muted' : 'TTS: Ready'; };
+      u.onerror = () => { ttsStatusEl.textContent = 'TTS: Ready'; };
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      ttsStatusEl.textContent = 'TTS: Ready';
+    }
+  }, 90);
+}
+
+muteBtn.addEventListener('click', () => {
+  isMuted = !isMuted;
+  muteBtn.textContent = isMuted ? 'Unmute' : 'Mute';
+  muteBtn.setAttribute('aria-pressed', String(isMuted));
+  if (isMuted) {
+    stopSpeech();
+  } else {
+    loadVoices();
+    ttsStatusEl.textContent = 'TTS: Ready';
+  }
+});
+
+speedSel.addEventListener('change', () => {
+  ttsSpeed = parseFloat(speedSel.value) || 1.0;
+});
+
+function highlightKeyWords(text) {
+  const keywords = [
+    'स्लीपिंग सिकनेस', 'निद्रालु व्याधि', 'ट्रिपेनोसोमा', 'लाइकेन', 'मोनेरा',
+    'प्रोटिस्टा', 'प्लाज्मोडियम', 'स्पोरोजोआ', 'एजोटोबैक्टर', 'कवक',
+    'रसायन संश्लेषी', 'जीनोफोर', 'रिवर्स ट्रांसक्रिप्टेज', 'टोबैको मोजेक वायरस',
+    'प्लाज्मिड', 'सायनोबैक्टीरिया', 'यूस्टिलैगो', 'क्लैविसेप्स', 'अपघटक',
+    'माइकोराइजा', 'प्रतिजैविक', 'यूग्लीना', 'सैकेरोमाइसीज', 'एल्ब्यूगो',
+    'इण्टरफेरॉन', 'विषाणु', 'आद्यजीवाणु', 'ट्रान्सडक्शन', 'पक्सीनिया',
+    'एस्परजिलस', 'एनाबीना', 'क्रोमेटोफोर', 'पूर्व केन्द्रकीय', 'ग्लाइकोजन',
+    'ब्लैक रस्ट', 'मीथेनोजेन्स', 'पुटीभवन', 'अविकल्पी परजीवी', 'अवपंक कवक',
+    'माइकोप्लाज्मा', 'बेसिडियोमाइसीटीज', 'फाइसैरम', 'कैप्सिड', 'प्राइऑन्स',
+    'जीवाणुभोजी', 'कशाभिका', 'ड्यूटेरोमाइसिटीज', 'क्राइसोफाइट', 'काइटिन', 'वाइरॉयड'
+  ];
+  let out = text;
+  let count = 0;
+  for (const kw of keywords) {
+    if (count >= 2) break;
+    if (out.includes(kw)) {
+      out = out.replace(kw, `<span class="kw">${kw}</span>`);
+      count++;
+    }
+  }
+  return out;
+}
+
+function getBacteriophageSVG() {
+  return `
+    <div class="diagram-box">
+      <svg viewBox="0 0 320 265" width="100%" height="235" xmlns="svg-ns" role="img" aria-label="जीवाणुभोजी आरेख">
+        <rect x="2" y="2" width="316" height="261" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+        <polygon points="160,18 202,42 202,90 160,114 118,90 118,42" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.2"/>
+        <line x1="160" y1="18" x2="160" y2="114" stroke="#3b82f6" stroke-width="1.2"/>
+        <line x1="118" y1="42" x2="202" y2="90" stroke="#3b82f6" stroke-width="1.2"/>
+        <line x1="202" y1="42" x2="118" y2="90" stroke="#3b82f6" stroke-width="1.2"/>
+        <rect x="146" y="114" width="28" height="8" rx="3" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
+        <rect x="150" y="122" width="20" height="66" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+        <line x1="150" y1="133" x2="170" y2="133" stroke="#475569" stroke-width="1.3"/>
+        <line x1="150" y1="144" x2="170" y2="144" stroke="#475569" stroke-width="1.3"/>
+        <line x1="150" y1="155" x2="170" y2="155" stroke="#475569" stroke-width="1.3"/>
+        <line x1="150" y1="166" x2="170" y2="166" stroke="#475569" stroke-width="1.3"/>
+        <line x1="150" y1="177" x2="170" y2="177" stroke="#475569" stroke-width="1.3"/>
+        <polygon points="142,188 178,188 184,196 136,196" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>
+        <polyline points="140,194 96,174 72,242" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+        <polyline points="148,196 112,188 94,248" fill="none" stroke="#1e293b" stroke-width="2"/>
+        <polyline points="155,196 132,202 120,250" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+        <polyline points="180,194 224,174 248,242" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+        <polyline points="172,196 208,188 226,248" fill="none" stroke="#1e293b" stroke-width="2"/>
+        <polyline points="165,196 188,202 200,250" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+        <line x1="196" y1="56" x2="245" y2="56" stroke="#0f172a" stroke-width="1.5"/>
+        <circle cx="262" cy="56" r="13" fill="#1d4ed8"/>
+        <text x="262" y="61" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">A</text>
+        <line x1="174" y1="118" x2="245" y2="118" stroke="#0f172a" stroke-width="1.5"/>
+        <circle cx="262" cy="118" r="13" fill="#1d4ed8"/>
+        <text x="262" y="123" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">C</text>
+        <line x1="150" y1="152" x2="78" y2="152" stroke="#0f172a" stroke-width="1.5"/>
+        <circle cx="60" cy="152" r="13" fill="#1d4ed8"/>
+        <text x="60" y="157" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">B</text>
+        <line x1="82" y1="216" x2="54" y2="216" stroke="#0f172a" stroke-width="1.5"/>
+        <circle cx="38" cy="216" r="13" fill="#1d4ed8"/>
+        <text x="38" y="221" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">D</text>
+      </svg>
+      <div class="diagram-caption">चित्र (DIA-1): जीवाणुभोजी (Bacteriophage) की संरचना</div>
+    </div>
+  `;
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `Time: ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerSeconds = QUESTIONS.length * 60;
+  const td = document.getElementById('timerDisplay');
+  td.textContent = formatTime(timerSeconds);
+  td.classList.add('show');
+  timerInterval = setInterval(() => {
+    timerSeconds--;
+    td.textContent = formatTime(Math.max(0, timerSeconds));
+    if (timerSeconds <= 0) {
+      clearInterval(timerInterval);
+      if (!testSubmitted) submitTest();
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  clearInterval(timerInterval);
+  document.getElementById('timerDisplay').classList.remove('show');
+}
+
+function submitTest() {
+  testSubmitted = true;
+  stopTimer();
+  stopSpeech();
+  let right = 0, wrong = 0, unatt = 0;
+  QUESTIONS.forEach((item, i) => {
+    const sel = userAnswers[i];
+    if (sel === null) unatt++;
+    else if (sel === item.ans) right++;
+    else wrong++;
+  });
+  const total = right * 4 - wrong * 1;
+  document.getElementById('scTotal').textContent = total;
+  document.getElementById('scRight').textContent = right;
+  document.getElementById('scWrong').textContent = wrong;
+  document.getElementById('scUnatt').textContent = unatt;
+  document.getElementById('scoreCard').classList.add('show');
+  document.getElementById('submitTestBtn').style.display = 'none';
+  renderQuestion();
+}
+
+function renderPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  QUESTIONS.forEach((item, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pal-btn';
+    b.textContent = item.id;
+    if (i === idx) b.classList.add('current');
+    const sel = userAnswers[i];
+    if (sel !== null) {
+      if (mode === 'test' && !testSubmitted) {
+        b.classList.add('answered');
+      } else {
+        b.classList.add(sel === item.ans ? 'rev-ok' : 'rev-bad');
+      }
+    }
+    b.addEventListener('click', () => {
+      stopSpeech();
+      idx = i;
+      renderQuestion();
+    });
+    grid.appendChild(b);
+  });
+}
+
+function renderQuestion() {
+  const item = QUESTIONS[idx];
+  document.getElementById('qCounter').textContent = `प्रश्न ${item.id} / ${QUESTIONS.length}`;
+
+  const badgeRow = document.getElementById('badgeRow');
+  badgeRow.innerHTML = '';
+  const typeBadge = document.createElement('span');
+  typeBadge.className = 'badge badge-type';
+  typeBadge.textContent = item.type;
+  badgeRow.appendChild(typeBadge);
+
+  if (item.pyq) {
+    const pyqBadge = document.createElement('span');
+    pyqBadge.className = 'badge badge-pyq';
+    pyqBadge.textContent = `PYQ • ${item.pyq}`;
+    badgeRow.appendChild(pyqBadge);
+  }
+  if (item.y2027) {
+    const b2027 = document.createElement('span');
+    b2027.className = 'badge badge-2027';
+    b2027.textContent = '2027';
+    badgeRow.appendChild(b2027);
+  }
+
+  document.getElementById('qText').innerHTML = highlightKeyWords(item.q);
+
+  const diagEl = document.getElementById('diagramContainer');
+  if (item.diagram === 'bacteriophage') {
+    diagEl.innerHTML = getBacteriophageSVG();
+  } else {
+    diagEl.innerHTML = '';
+  }
+
+  const optList = document.getElementById('optionsList');
+  optList.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  const chosen = userAnswers[idx];
+
+  item.opts.forEach((optText, oIdx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'opt-btn';
+
+    if (mode === 'revision') {
+      if (chosen !== null) {
+        if (oIdx === item.ans) btn.classList.add('correct');
+        else if (oIdx === chosen) btn.classList.add('wrong');
+      }
+    } else {
+      if (!testSubmitted) {
+        if (oIdx === chosen) btn.classList.add('selected');
+      } else {
+        if (oIdx === item.ans) btn.classList.add('correct');
+        else if (oIdx === chosen) btn.classList.add('wrong');
+      }
+    }
+
+    btn.innerHTML = `<span class="opt-key">${letters[oIdx]}</span><span>${optText}</span>`;
+    btn.addEventListener('click', () => {
+      if (mode === 'test' && testSubmitted) return;
+      userAnswers[idx] = oIdx;
+      renderQuestion();
+      if (mode === 'revision') {
+        const prefix = oIdx === item.ans ? '' : 'गलत। ';
+        const speakText = `${prefix}प्रश्न: ${item.q}। सही उत्तर: ${item.opts[item.ans]}। एनसीईआरटी पंक्ति: ${item.ncert}`;
+        speakHindi(speakText);
+      }
+    });
+    optList.appendChild(btn);
+  });
+
+  const ansPanel = document.getElementById('answerPanel');
+  const showAnswer = (mode === 'revision' && chosen !== null) || (mode === 'test' && testSubmitted);
+  if (showAnswer) {
+    ansPanel.classList.add('show');
+    const changedHtml = item.changed
+      ? `<span class="changed-tag">उत्तर बदला गया: ${item.reason}</span>`
+      : '';
+    document.getElementById('ansLine').innerHTML = `Answer: (${letters[item.ans]}) ${item.opts[item.ans]} ${changedHtml}`;
+    document.getElementById('ncertText').textContent = item.ncert;
+    document.getElementById('refText').textContent = `Reference: ${item.ref}`;
+  } else {
+    ansPanel.classList.remove('show');
+  }
+
+  document.getElementById('prevBtn').disabled = idx === 0;
+  document.getElementById('nextBtn').disabled = idx === QUESTIONS.length - 1;
+  document.getElementById('modeHint').textContent =
+    mode === 'revision'
+      ? 'Mode: Revision'
+      : (testSubmitted ? 'Mode: Test (Completed)' : 'Mode: Test (+4 / -1)');
+
+  renderPalette();
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => {
+  if (idx > 0) {
+    stopSpeech();
+    idx--;
+    renderQuestion();
+  }
+});
+
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if (idx < QUESTIONS.length - 1) {
+    stopSpeech();
+    idx++;
+    renderQuestion();
+  }
+});
+
+document.getElementById('toggleBarBtn').addEventListener('click', function () {
+  const cw = document.getElementById('controlWrapper');
+  const hidden = cw.classList.toggle('hidden');
+  this.textContent = hidden ? 'Show' : 'Hide';
+});
+
+document.getElementById('paletteToggleBtn').addEventListener('click', function () {
+  const pd = document.getElementById('paletteDrawer');
+  const open = pd.classList.toggle('show');
+  this.textContent = open ? 'Close' : 'Open';
+});
+
+document.getElementById('sciToggleBtn').addEventListener('click', function () {
+  const sb = document.getElementById('sciBox');
+  const open = sb.classList.toggle('show');
+  this.textContent = open ? 'अध्याय के वैज्ञानिक: Close' : 'अध्याय के वैज्ञानिक: Open';
+});
+
+document.getElementById('focusBtn').addEventListener('click', () => {
+  document.body.classList.add('focus-mode');
+});
+
+document.getElementById('exitFocusBtn').addEventListener('click', () => {
+  document.body.classList.remove('focus-mode');
+});
+
+document.getElementById('modeRevBtn').addEventListener('click', () => {
+  if (mode === 'revision') return;
+  stopSpeech();
+  stopTimer();
+  mode = 'revision';
+  testSubmitted = false;
+  userAnswers = new Array(QUESTIONS.length).fill(null);
+  idx = 0;
+  document.getElementById('modeRevBtn').classList.add('btn-active');
+  document.getElementById('modeTestBtn').classList.remove('btn-active');
+  document.getElementById('submitTestBtn').style.display = 'none';
+  document.getElementById('scoreCard').classList.remove('show');
+  renderQuestion();
+});
+
+document.getElementById('modeTestBtn').addEventListener('click', () => {
+  stopSpeech();
+  mode = 'test';
+  testSubmitted = false;
+  userAnswers = new Array(QUESTIONS.length).fill(null);
+  idx = 0;
+  document.getElementById('modeTestBtn').classList.add('btn-active');
+  document.getElementById('modeRevBtn').classList.remove('btn-active');
+  document.getElementById('submitTestBtn').style.display = 'inline-block';
+  document.getElementById('scoreCard').classList.remove('show');
+  startTimer();
+  renderQuestion();
+});
+
+document.getElementById('submitTestBtn').addEventListener('click', submitTest);
+
+document.getElementById('restartBtn').addEventListener('click', () => {
+  stopSpeech();
+  userAnswers = new Array(QUESTIONS.length).fill(null);
+  idx = 0;
+  testSubmitted = false;
+  document.getElementById('scoreCard').classList.remove('show');
+  if (mode === 'test') {
+    document.getElementById('submitTestBtn').style.display = 'inline-block';
+    startTimer();
+  }
+  renderQuestion();
+});
+
+const sciBoxEl = document.getElementById('sciBox');
+sciBoxEl.innerHTML = `<div style="font-weight:800; color:#1e3a8a; margin-bottom:6px;">अध्याय 2 (जीव जगत का वर्गीकरण) के प्रमुख वैज्ञानिक (NCERT Reprint 2026-27):</div>` +
+  SCIENTISTS.map(s => `<div class="sci-item"><strong>• ${s.name}:</strong> ${s.role}</div>`).join('');
+
+document.getElementById('filterNoteBox').textContent = FILTER_NOTE;
+renderQuestion();
+</script>
+</body>
+</html>

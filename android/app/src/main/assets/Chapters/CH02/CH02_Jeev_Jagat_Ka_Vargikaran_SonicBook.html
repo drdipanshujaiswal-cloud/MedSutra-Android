@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 2: जीव जगत का वर्गीकरण — MASTER BATCH (100% Complete)</title>
+<style>
+  :root {
+    --bg: #fdfaf3;
+    --page-bg: #ffffff;
+    --ink: #1e242b;
+    --muted: #52606d;
+    --border: #d8cfc0;
+    --accent: #1b4965;
+    --accent-soft: #eef5f9;
+    --pyq-red: #b91c1c;
+    --pyq-bg: #fee2e2;
+    --imp-yellow: #854d0e;
+    --imp-bg: #fef08a;
+    --mm-red: #dc2626;
+    --mm-yellow: #ca8a04;
+    --mm-green: #16a34a;
+    --active-bg: #e0f2fe;
+    --active-border: #0284c7;
+    --toolbar-h: 58px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    padding-top: calc(var(--toolbar-h) + 12px);
+    padding-bottom: 48px;
+  }
+  .toolbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    min-height: var(--toolbar-h);
+    background: #14364a;
+    color: #fff;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 16px;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .toolbar-title { font-size: 0.95rem; font-weight: 700; white-space: nowrap; }
+  .toolbar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .tb-btn, .tb-select {
+    background: #1f4e6b; color: #fff; border: 1px solid #3c789c;
+    border-radius: 4px; padding: 5px 10px; font-size: 0.85rem; cursor: pointer; font-family: inherit;
+  }
+  .tb-btn:hover { background: #2a668a; }
+  .tb-btn.active { background: #0284c7; border-color: #7dd3fc; }
+  .tb-btn.stop-btn { background: #991b1b; border-color: #f87171; }
+  .tb-btn.pyq-btn.active { background: #b91c1c; border-color: #fca5a5; }
+  .book-page {
+    max-width: 920px;
+    margin: 0 auto 28px auto;
+    background: var(--page-bg);
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    padding: 28px 36px 36px 36px;
+  }
+  .running-header {
+    display: flex; justify-content: space-between;
+    border-bottom: 1.5px solid var(--accent);
+    padding-bottom: 6px; margin-bottom: 18px;
+    font-size: 0.85rem; color: var(--muted); font-weight: 600;
+  }
+  .running-footer {
+    display: flex; justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 8px; margin-top: 24px;
+    font-size: 0.82rem; color: var(--muted);
+  }
+  .chapter-banner {
+    border-left: 6px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    cursor: pointer;
+  }
+  .chapter-num { font-size: 0.9rem; color: var(--accent); font-weight: 700; }
+  .chapter-title { font-size: 1.75rem; margin: 2px 0 0 0; color: #0f293a; }
+  .section-heading {
+    border-left: 5px solid var(--accent);
+    background: #f1f5f9;
+    border-top: 1px solid #cbd5e1;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 8px 14px;
+    margin: 22px 0 12px 0;
+    font-size: 1.25rem; font-weight: 700; color: #0f293a; cursor: pointer;
+  }
+  .sub-heading {
+    border-left: 4px solid #3c789c;
+    background: #f8fafc;
+    padding: 6px 12px;
+    margin: 16px 0 10px 0;
+    font-size: 1.08rem; font-weight: 700; color: #1e3a5f; cursor: pointer;
+  }
+  .book-para { position: relative; padding-left: 28px; margin: 10px 0; text-align: justify; font-size: 1.02rem; }
+  .para-play {
+    position: absolute; left: 0; top: 4px; width: 22px; height: 22px; padding: 0;
+    border: 1px solid #94a3b8; background: #f8fafc; color: var(--accent);
+    border-radius: 3px; font-size: 0.72rem; line-height: 1; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .para-play:hover { background: #e0f2fe; border-color: #0284c7; }
+  .line { cursor: pointer; scroll-margin-top: calc(var(--toolbar-h) + 80px); border-radius: 2px; padding: 0 2px; transition: background 0.15s; }
+  .line:hover { background: #f1f5f9; }
+  .speaking-active { background: var(--active-bg) !important; outline: 2px solid var(--active-border); }
+  .only-pyq-dim .line:not(.has-pyq) { opacity: 0.25; }
+  .kw-pyq { color: var(--pyq-red); background: var(--pyq-bg); font-weight: 700; padding: 0 3px; border-radius: 2px; }
+  .kw-imp { color: var(--imp-yellow); background: var(--imp-bg); font-weight: 700; padding: 0 3px; border-radius: 2px; }
+  .mm-legend {
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+    font-size: 0.88rem; padding: 8px 12px; border: 1px solid var(--border);
+    background: #faf6ee; margin-bottom: 14px;
+  }
+  .legend-dot { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+  .mm-node { cursor: pointer; }
+  .mm-node:hover rect { stroke-width: 2.8; }
+  .mm-node.speaking-active rect { stroke: #0284c7 !important; stroke-width: 3.5 !important; fill: #e0f2fe !important; }
+  .mm-wrap { width: 100%; overflow-x: auto; }
+  .mm-wrap svg { width: 100%; height: auto; display: block; }
+  table.ncert-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92rem; }
+  table.ncert-table th, table.ncert-table td { border: 1px solid #94a3b8; padding: 7px 9px; vertical-align: top; text-align: left; }
+  table.ncert-table th { background: #e2e8f0; color: #0f293a; font-weight: 700; }
+  table.ncert-table tr { cursor: pointer; scroll-margin-top: calc(var(--toolbar-h) + 80px); }
+  table.ncert-table tr:nth-child(even) td { background: #f8fafc; }
+  .svg-figure { border: 1px solid #cbd5e1; background: #fcfdff; padding: 12px; margin: 16px 0; text-align: center; }
+  .svg-caption { font-size: 0.9rem; font-weight: 700; color: var(--accent); margin-top: 8px; }
+  @media (max-width: 640px) {
+    .book-page { padding: 18px 16px 24px 16px; }
+    .chapter-title { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div class="toolbar-title">अध्याय 2: जीव जगत का वर्गीकरण — MASTER BATCH</div>
+  <div class="toolbar-controls">
+    <button id="btnVoice" class="tb-btn active" onclick="toggleVoice()">Voice On</button>
+    <select id="selSpeed" class="tb-select" onchange="setSpeed(this.value)" title="पढ़ने की गति">
+      <option value="0.75">0.75x</option>
+      <option value="1" selected>1.0x</option>
+      <option value="1.25">1.25x</option>
+      <option value="1.5">1.5x</option>
+      <option value="2">2.0x</option>
+      <option value="2.5">2.5x</option>
+      <option value="3">3.0x</option>
+    </select>
+    <button id="btnReadAll" class="tb-btn" onclick="readFullContent()">Read Full Chapter</button>
+    <button id="btnOnlyPyq" class="tb-btn pyq-btn" onclick="toggleOnlyPyq()">Only PYQ</button>
+    <button id="btnAutoScroll" class="tb-btn active" onclick="toggleAutoScroll()">Auto-Scroll: ON</button>
+    <button class="tb-btn stop-btn" onclick="stopSpeech()">Stop</button>
+  </div>
+</div>
+
+<!-- ==================== MIND MAP PAGE 1 ==================== -->
+<div class="book-page" id="page-mm-1">
+  <div class="running-header">
+    <span>अध्याय 2: जीव जगत का वर्गीकरण — माइंड मैप (पृष्ठ 1/2)</span>
+    <span>रेशनलाइज़्ड NCERT 2026–27 | NMC सिलेबस</span>
+  </div>
+  <div class="section-heading speakable" data-speech="माइंड मैप पृष्ठ एक: वर्गीकरण पद्धतियाँ और मॉनेरा जगत। NEET UG में इस अध्याय से औसतन दो से तीन प्रश्न प्रतिवर्ष पूछे जाते हैं।">
+    माइंड मैप (1/2): वर्गीकरण पद्धतियाँ &amp; मॉनेरा जगत (PYQ भार: ~2–3 प्रश्न/वर्ष)
+  </div>
+  <div class="mm-legend">
+    <strong>रंग-कोड लीजेंड:</strong>
+    <span><span class="legend-dot" style="background:var(--mm-red);"></span>अति महत्वपूर्ण / PYQ (लाल)</span>
+    <span><span class="legend-dot" style="background:var(--mm-yellow);"></span>महत्वपूर्ण / IMP (पीला)</span>
+    <span><span class="legend-dot" style="background:var(--mm-green);"></span>सामान्य तथ्य / संदर्भ (हरा)</span>
+    <span>—किसी भी बॉक्स पर क्लिक करें (`hi-IN` ऑडियो)</span>
+  </div>
+  <div class="mm-wrap">
+    <svg viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="माइंड मैप पृष्ठ 1">
+      <line x1="450" y1="220" x2="180" y2="85" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="450" y1="220" x2="720" y2="85" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="450" y1="220" x2="170" y2="255" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="450" y1="220" x2="730" y2="255" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="450" y1="220" x2="250" y2="395" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="450" y1="220" x2="650" y2="395" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4"/>
+      <g class="mm-node" data-speech="जीव जगत का वर्गीकरण। मुख्य शाखाएँ: अरस्तू और लीनियस, आर.एच. व्हिटेकर पाँच जगत, मॉनेरा, प्रोटिस्टा, फंजाई, प्लांटी और एनिमेलिया तथा वायरस, विरोइड, प्रिओन और लाइकेन।">
+        <rect x="330" y="175" width="240" height="86" rx="10" fill="#1b4965" stroke="#0f293a" stroke-width="2.5"/>
+        <text x="450" y="206" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">जीव जगत का वर्गीकरण</text>
+        <text x="450" y="229" text-anchor="middle" fill="#e0f2fe" font-size="12">NEET PYQ भार: ~2–3 प्रश्न/वर्ष</text>
+        <text x="450" y="247" text-anchor="middle" fill="#fef08a" font-size="11">NCERT 2026–27 | अध्याय 2</text>
+      </g>
+      <g class="mm-node" data-speech="अरस्तू और लीनियस की द्विजगत पद्धति। अरस्तू ने पादपों को वृक्ष, झाड़ी और शाक में तथा प्राणियों को लाल रक्त की उपस्थिति या अनुपस्थिति पर बाँटा। लीनियस ने प्लांटी और एनिमेलिया द्विजगत दिया।">
+        <rect x="20" y="20" width="280" height="120" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="2.2"/>
+        <text x="160" y="44" text-anchor="middle" fill="#854d0e" font-size="14" font-weight="700">1. प्रारंभिक वर्गीकरण (IMP)</text>
+        <text x="34" y="68" fill="#1e242b" font-size="12">• अरस्तू → वृक्ष, झाड़ी, शाक | लाल रक्त</text>
+        <text x="34" y="90" fill="#1e242b" font-size="12">• लीनियस → द्विजगत (प्लांटी, एनिमेलिया)</text>
+        <text x="34" y="112" fill="#1e242b" font-size="11">कमी: प्रोकैरियोट/यूकैरियोट भेद नहीं</text>
+        <text x="34" y="129" fill="#854d0e" font-size="10.5" font-weight="700">PYQ: 0–1 प्रश्न/वर्ष</text>
+      </g>
+      <g class="mm-node" data-speech="आर.एच. व्हिटेकर की पाँच जगत पद्धति, सन् 1969। पाँच मानदंड: कोशिका संरचना, शारीरिक संरचना, पोषण, प्रजनन और जातिवृत्तीय संबंध। छह जगत या तीन अनुक्षेत्र पद्धति भी प्रस्तावित है।">
+        <rect x="600" y="20" width="280" height="120" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+        <text x="740" y="44" text-anchor="middle" fill="#b91c1c" font-size="14" font-weight="700">2. पाँच जगत पद्धति (1969) (PYQ)</text>
+        <text x="614" y="68" fill="#1e242b" font-size="12">• आर.एच. व्हिटेकर (मॉनेरा→एनिमेलिया)</text>
+        <text x="614" y="90" fill="#1e242b" font-size="12">• 5 मानदंड: कोशिका, काय, पोषण,</text>
+        <text x="614" y="109" fill="#1e242b" font-size="12">  प्रजनन एवं जातिवृत्तीय संबंध</text>
+        <text x="614" y="129" fill="#b91c1c" font-size="10.5" font-weight="700">PYQ: 1 प्रश्न/वर्ष (तालिका 2.1 सहित)</text>
+      </g>
+      <g class="mm-node" data-speech="मॉनेरा जगत: सभी बैक्टीरिया। चार आकार: गोलाकार कोकस, छड़ाकार बैसिलस, कॉमा आकार विब्रियम और सर्पिलाकार स्पाइरिलम।">
+        <rect x="20" y="190" width="260" height="120" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+        <text x="150" y="214" text-anchor="middle" fill="#b91c1c" font-size="14" font-weight="700">3. मॉनेरा: आकार व लक्षण (PYQ)</text>
+        <text x="34" y="238" fill="#1e242b" font-size="12">• कोकस (गोलाकार), बैसिलस (छड़ाकार)</text>
+        <text x="34" y="258" fill="#1e242b" font-size="12">• विब्रियम (कॉमा), स्पाइरिलम (सर्पिलाकार)</text>
+        <text x="34" y="278" fill="#1e242b" font-size="12">• भित्ति: सेलूलोज रहित + अमीनो अम्ल</text>
+        <text x="34" y="298" fill="#b91c1c" font-size="10.5" font-weight="700">PYQ: 0–1 प्रश्न/वर्ष</text>
+      </g>
+      <g class="mm-node" data-speech="आद्य बैक्टीरिया: अत्यंत लवणीय हैलोफिल, गर्म झरने थर्मोएसिडोफिल और कच्छ क्षेत्र मेथेनोजेन। मेथेनोजेन गाय और भैंस की आंत्र में पाए जाते हैं और गोबर से मीथेन बनाते हैं।">
+        <rect x="620" y="190" width="260" height="120" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+        <text x="750" y="214" text-anchor="middle" fill="#b91c1c" font-size="14" font-weight="700">4. आद्य बैक्टीरिया (PYQ)</text>
+        <text x="634" y="238" fill="#1e242b" font-size="12">• हैलोफिल (अत्यधिक लवण)</text>
+        <text x="634" y="258" fill="#1e242b" font-size="12">• थर्मोएसिडोफिल (गर्म झरने)</text>
+        <text x="634" y="278" fill="#1e242b" font-size="12">• मेथेनोजेन → रूमिनेंट आंत्र → CH4</text>
+        <text x="634" y="298" fill="#b91c1c" font-size="10.5" font-weight="700">PYQ: 1 प्रश्न/वर्ष (उच्च भार)</text>
+      </g>
+      <g class="mm-node" data-speech="यूबैक्टीरिया या वास्तविक बैक्टीरिया। सायनोबैक्टीरिया में क्लोरोफिल ए होता है। नॉस्टॉक और एनाबीना हेटेरोसिस्ट द्वारा नाइट्रोजन स्थिर करते हैं।">
+        <rect x="100" y="340" width="290" height="115" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="2.2"/>
+        <text x="245" y="364" text-anchor="middle" fill="#854d0e" font-size="14" font-weight="700">5. यूबैक्टीरिया &amp; सायनोबैक्टीरिया</text>
+        <text x="114" y="388" fill="#1e242b" font-size="12">• सायनोबैक्टीरिया: क्लोरोफिल-a</text>
+        <text x="114" y="408" fill="#1e242b" font-size="12">• नॉस्टॉक, एनाबीना → हेटेरोसिस्ट (N₂)</text>
+        <text x="114" y="428" fill="#1e242b" font-size="12">• रोग: हैजा, टायफॉयड, टिटनेस, साइट्रस कैंकर</text>
+        <text x="114" y="446" fill="#854d0e" font-size="10.5" font-weight="700">PYQ: ~1 प्रश्न/2 वर्ष</text>
+      </g>
+      <g class="mm-node" data-speech="माइकोप्लाज्मा: कोशिका भित्ति बिल्कुल नहीं होती। सबसे छोटी जीवित कोशिकाएँ जो ऑक्सीजन के बिना भी जीवित रह सकती हैं।">
+        <rect x="510" y="340" width="290" height="115" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
+        <text x="655" y="364" text-anchor="middle" fill="#15803d" font-size="14" font-weight="700">6. माइकोप्लाज्मा (अपवाद / PYQ)</text>
+        <text x="524" y="388" fill="#1e242b" font-size="12">• कोशिका भित्ति: अनुपस्थित (नहीं होती)</text>
+        <text x="524" y="408" fill="#1e242b" font-size="12">• सबसे छोटी जीवित कोशिकाएँ</text>
+        <text x="524" y="428" fill="#1e242b" font-size="12">• बिना O₂ के जीवित, रोगजनक</text>
+        <text x="524" y="446" fill="#15803d" font-size="10.5" font-weight="700">Batch 2 में प्रोटिस्टा व फंजाई मैप</text>
+      </g>
+    </svg>
+  </div>
+  <div class="running-footer"><span>Batch 1 — माइंड मैप (पृष्ठ 1/2)</span><span>अध्याय 2.1 तक पूर्ण लाइन-बाय-लाइन</span></div>
+</div>
+
+<!-- ==================== PAGE 10 ==================== -->
+<div class="book-page" id="page-10">
+  <div class="running-header"><span>जीव विज्ञान — कक्षा 11</span><span>11081CH02 | पृष्ठ 10</span></div>
+  <div class="chapter-banner speakable" data-speech="अध्याय दो: जीव जगत का वर्गीकरण। उप-विषय: 2.1 मॉनेरा किंगडम, 2.2 प्रोटिस्टा किंगडम, 2.3 फंजाई किंगडम, 2.4 प्लांटी किंगडम, 2.5 ऐनिमेलिया किंगडम, 2.6 वायरस, विरोइड तथा लाइकेन।">
+    <div class="chapter-num">अध्याय 2</div>
+    <h1 class="chapter-title">जीव जगत का वर्गीकरण</h1>
+    <div style="font-size:0.9rem;margin-top:6px;color:#334155;">2.1 मॉनेरा किंगडम | 2.2 प्रोटिस्टा किंगडम | 2.3 फंजाई किंगडम | 2.4 प्लांटी किंगडम | 2.5 ऐनिमेलिया किंगडम | 2.6 वायरस, विरोइड तथा लाइकेन</div>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">सभ्यता के प्रारंभ से ही मानव ने सजीव प्राणियों के वर्गीकरण के अनेक प्रयास किए हैं।</span>
+    <span class="line">वर्गीकरण के ये प्रयास वैज्ञानिक मानदंडों की जगह सहज बुद्धि पर आधारित हमारे भोजन, वस्त्र एवं आवास जैसी सामान्य उपयोगिता के वस्तुओं के उपयोग की आवश्यकताओं पर आधारित थे।</span>
+    <span class="line has-pyq">इन प्रयासों में जीवों के वर्गीकरण के वैज्ञानिक मानदंडों का उपयोग सर्वप्रथम <span class="kw-pyq">अरस्तू</span> ने किया था।</span>
+    <span class="line has-pyq">उन्होंने पादपों को सरल आकारिक लक्षणों के आधार पर <span class="kw-pyq">वृक्ष, झाड़ी एवं शाक</span> में वर्गीकृत किया था।</span>
+    <span class="line has-pyq">जबकि उन्होंने प्राणियों का वर्गीकरण <span class="kw-pyq">लाल रक्त की उपस्थिति अथवा अनुपस्थिति</span> के आधार पर किया था।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line has-pyq"><span class="kw-pyq">लीनियस</span> के काल में सभी पादपों और प्राणियों के वर्गीकरण के लिए एक <span class="kw-pyq">द्विजगत पद्धति</span> विकसित की गई थी, जिसमें उन्हें क्रमशः <span class="kw-imp">प्लांटी (पादप)</span> एवं <span class="kw-imp">एनिमैलिया (प्राणि)</span> जगत में वर्गीकृत किया गया था।</span>
+    <span class="line">इस पद्धति के अनुसार <span class="kw-imp">यूकैरियोटी (ससीमकेंद्रकी) एवं प्रोकैरियोटी (असीमकेंद्रकी)</span>, <span class="kw-imp">एक कोशिक एवं बहुकोशिक</span> तथा <span class="kw-imp">प्रकाश संश्लेषी (हरित शैवाल) एवं अप्रकाश संश्लेषी (कवक)</span> के बीच विभेद स्थापित करना संभव नहीं था।</span>
+    <span class="line">पादपों एवं प्राणियों पर आधारित यह वर्गीकरण आसान एवं सरलता से समझे जाने के बावजूद बहुत से जीवधारियों को इनमें से किसी भी वर्ग में रखना संभव नहीं था।</span>
+    <span class="line">इसी कारण अत्यंत लंबे समय से चली आ रही वर्गीकरण की द्विजगत पद्धति अपर्याप्त सिद्ध हो रही थी।</span>
+    <span class="line">इसके अतिरिक्त, वर्गीकरण के लिए आकारिकी के साथ-साथ कोशिका संरचना, कोशिका भित्ति के लक्षण, पोषण की विधि, आवास, प्रजनन की विधि एवं विकासीय संबंधों को भी समाहित करने की आवश्यकता महसूस की जाने लगी।</span>
+    <span class="line">अतः समय के साथ-साथ सजीवों के वर्गीकरण की पद्धति में अनेक परिवर्तन आए हैं।</span>
+    <span class="line">पादप एवं प्राणी जगत के वर्गीकरण की इन कठिन पद्धतियों, जिनमें सम्मिलित समूहों/जीवधारियों में होने वाले परिवर्तन शामिल हैं, सदा ही समाविष्ट रहे हैं।</span>
+    <span class="line">इसके अतिरिक्त जीवधारियों के विभिन्न जगत की संख्या एवं उनके लक्षणों की विभिन्न वैज्ञानिकों द्वारा अलग-अलग व्याख्या की गई है।</span>
+  </div>
+  <div class="running-footer"><span>जीव जगत का वर्गीकरण</span><span>पृष्ठ 10</span></div>
+</div>
+
+<!-- ==================== PAGE 11 ==================== -->
+<div class="book-page" id="page-11">
+  <div class="running-header"><span>जीव जगत का वर्गीकरण</span><span>पृष्ठ 11</span></div>
+  <div class="sub-heading speakable" data-speech="तालिका 2.1 पाँच जीव-जगत के लक्षण।">तालिका 2.1 पाँच जीव-जगत के लक्षण</div>
+  <table class="ncert-table">
+    <thead>
+      <tr><th>लक्षण</th><th>मॉनेरा</th><th>प्रोटिस्टा</th><th>फंजाई</th><th>प्लांटी</th><th>ऐनिमेलिया</th></tr>
+    </thead>
+    <tbody>
+      <tr class="line has-pyq" data-speech="कोशिका प्रकार: मॉनेरा प्रोकैरियोटिक, प्रोटिस्टा यूकैरियोटिक, फंजाई यूकैरियोटिक, प्लांटी यूकैरियोटिक, ऐनिमेलिया यूकैरियोटिक।">
+        <td><strong>कोशिका प्रकार</strong></td><td><span class="kw-pyq">प्रोकैरियोटिक</span></td><td>यूकैरियोटिक</td><td>यूकैरियोटिक</td><td>यूकैरियोटिक</td><td>यूकैरियोटिक</td>
+      </tr>
+      <tr class="line has-pyq" data-speech="कोशिका भित्ति: मॉनेरा सेलूलोज रहित बहुशर्कराइड तथा एमीनो अम्ल। प्रोटिस्टा कुछ में उपस्थित। फंजाई सेल्युलोस रहित काइटिन युक्त। प्लांटी सेल्युलोस सहित उपस्थित। ऐनिमेलिया अनुपस्थित।">
+        <td><strong>कोशिका भित्ति</strong></td><td><span class="kw-pyq">सेलूलोज रहित (बहुशर्कराइड) + एमीनो अम्ल</span></td><td>कुछ में उपस्थित</td><td><span class="kw-pyq">उपस्थित (सेल्युलोस रहित) काइटिन युक्त</span></td><td><span class="kw-imp">उपस्थित (सेल्युलोस सहित)</span></td><td><span class="kw-imp">अनुपस्थित</span></td>
+      </tr>
+      <tr class="line" data-speech="केंद्रक झिल्ली: मॉनेरा में अनुपस्थित। प्रोटिस्टा, फंजाई, प्लांटी और ऐनिमेलिया में उपस्थित।">
+        <td><strong>केंद्रक झिल्ली</strong></td><td><span class="kw-imp">अनुपस्थित</span></td><td>उपस्थित</td><td>उपस्थित</td><td>उपस्थित</td><td>उपस्थित</td>
+      </tr>
+      <tr class="line has-pyq" data-speech="काय संरचना: मॉनेरा कोशिकीय। प्रोटिस्टा कोशिकीय। फंजाई बहुकोशिक या अदृढ़ ऊतक। प्लांटी ऊतक अंग ऊतकतंत्र। ऐनिमेलिया ऊतक अंग अंग तंत्र।">
+        <td><strong>काय संरचना</strong></td><td>कोशिकीय</td><td>कोशिकीय</td><td><span class="kw-pyq">बहुकोशिक / अदृढ़ ऊतक</span></td><td>ऊतक/अंग ऊतकतंत्र</td><td>ऊतक/अंग/अंग तंत्र</td>
+      </tr>
+      <tr class="line has-pyq" data-speech="पोषण की विधि: मॉनेरा स्वपोषी रसायन संश्लेषी एवं प्रकाशसंश्लेषी तथा परपोषी मृतपोषी एवं परजीवी। प्रोटिस्टा स्वपोषी प्रकाशसंश्लेषी तथा परपोषी। फंजाई परपोषी मृतपोषी एवं परजीवी। प्लांटी स्वपोषी प्रकाशसंश्लेषी। ऐनिमेलिया परपोषी प्राणि समभोजी एवं मृतपोषी इत्यादि।">
+        <td><strong>पोषण की विधि</strong></td><td><span class="kw-pyq">स्वपोषी (रसायन संश्लेषी एवं प्रकाशसंश्लेषी)</span> तथा परपोषी (मृतपोषी एवं परजीवी)</td><td>स्वपोषी (प्रकाशसंश्लेषी) तथा परपोषी</td><td><span class="kw-imp">परपोषी (मृतपोषी एवं परजीवी)</span></td><td>स्वपोषी (प्रकाशसंश्लेषी)</td><td>परपोषी (प्राणि समभोजी, मृतपोषी इत्यादि)</td>
+      </tr>
+      <tr class="line" data-speech="प्रजनन की विधि: मॉनेरा संयुग्मन। प्रोटिस्टा युग्मक संलयन एवं संयुग्मन। फंजाई निषेचन। प्लांटी निषेचन। ऐनिमेलिया निषेचन।">
+        <td><strong>प्रजनन की विधि</strong></td><td>संयुग्मन</td><td>युग्मक संलयन एवं संयुग्मन</td><td>निषेचन</td><td>निषेचन</td><td>निषेचन</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line has-pyq">सन् <span class="kw-pyq">1969 में आर.एच. व्हिटेकर</span> द्वारा एक पाँच जगत वर्गीकरण की पद्धति प्रस्तावित की गई थी।</span>
+    <span class="line">इस पद्धति के अंतर्गत सम्मिलित किए जाने वाले जगतों के नाम <span class="kw-imp">मॉनेरा, प्रोटिस्टा, फंजाई, प्लांटी एवं एनिमैलिया</span> हैं।</span>
+    <span class="line has-pyq"><span class="kw-pyq">कोशिका संरचना, शारीरिक संरचना, पोषण की प्रक्रिया, प्रजनन एवं जातिवृत्तीय संबंध</span> उनके वर्गीकरण की पद्धति के प्रमुख मानदंड थे।</span>
+    <span class="line">तालिका 2.1 में इन सभी जगतों के विभिन्न लक्षणों का एक तुलनात्मक विवरण दिया गया है।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">अब हम पाँच जगत वर्गीकरण से जुड़े मुद्दों एवं धारणाओं पर विचार करेंगे, जिससे वर्गीकरण की यह पद्धति प्रभावित है।</span>
+    <span class="line">इससे पहले की वर्गीकरण पद्धति के अंतर्गत बैक्टीरिया, नील-हरित शैवाल, (फंजाई) मॉस, फर्न, जिम्नोस्पर्म एवं एन्जिओस्पर्म को 'पादपों' के साथ रखा गया था।</span>
+    <span class="line">इस जगत के समस्त जीवों की कोशिकाओं में <span class="kw-imp">कोशिका भित्ति का उपस्थित रहना</span> एक समानता थी, जबकि उनके अन्य लक्षण एक दूसरे से एक दम अलग थे।</span>
+    <span class="line has-pyq">जीवन की <span class="kw-pyq">तीन अनुक्षेत्र पद्धतियाँ</span> भी प्रस्तावित की गई थीं, जिसमें मॉनेरा जगत् को दो अनुक्षेत्रों में वर्गीकृत किया गया तथा सारे यूकैरियोटिक जगत् को तीसरे अनुक्षेत्र में रखा गया।</span>
+    <span class="line">अतः एक <span class="kw-imp">षट्जगत् वर्गीकरण पद्धति</span> भी प्रस्तावित की गई।</span>
+    <span class="line">आप इस पद्धति के विषय में विस्तार से उच्च कक्षाओं में पढ़ेंगे।</span>
+    <span class="line">प्रोकैरियोटिक बैक्टीरिया तथा नील-हरित शैवाल या साइनोबैक्टीरिया को अन्य यूकैरियोटिक जीवों के साथ वर्गीकृत कर दिया गया।</span>
+    <span class="line has-pyq">इस पद्धति के अनुसार एक कोशिक जीवों को बहुकोशिक जीवों के साथ वर्गीकृत किया गया, जैसे- <span class="kw-pyq">क्लेमाइडोमोनास एवं स्पाइरोगायरा</span> शैवाल।</span>
+  </div>
+  <div class="running-footer"><span>जीव जगत का वर्गीकरण</span><span>पृष्ठ 11</span></div>
+</div>
+
+<!-- ==================== PAGE 12 ==================== -->
+<div class="book-page" id="page-12">
+  <div class="running-header"><span>जीव विज्ञान — कक्षा 11</span><span>पृष्ठ 12</span></div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line has-pyq">इस वर्गीकरण में कवकों जैसे परपोषी का, हरित पादपों जैसे स्वपोषी के बीच भी विभेद नहीं किया गया, जबकि कवकों की कोशिका भित्ति <span class="kw-pyq">काइटिन</span> की एवं हरित पादपों की <span class="kw-imp">सेलुलोस</span> की बनी होती है।</span>
+    <span class="line">इन्हीं लक्षणों को ध्यान में रखते हुए कवकों को एक अलग जगत 'फंजाई' के अंतर्गत रखा गया है।</span>
+    <span class="line">सभी प्रोकैरियोटिक जीवधारियों के साथ 'मॉनेरा' तथा एककोशिक जीवधारियों को प्रोटिस्टा जगत के अंतर्गत रखा गया है।</span>
+    <span class="line has-pyq">प्रोटिस्टा जगत के अंतर्गत कोशिका भित्तियुक्त <span class="kw-pyq">क्लैमाइडोमोनास एवं क्लोरेला</span> (जिन्हें पहले पादपों के अंतर्गत शैवाल में रखा गया था) <span class="kw-pyq">पैरामीशियम एवं अमीबा</span> (जिन्हें पहले प्राणि जगत में रखा गया था) के साथ रखा गया है, जिनमें कोशिका भित्ति नहीं पाई जाती है।</span>
+    <span class="line">इस प्रकार इस पद्धति में अनेक जीवधारियों को एक साथ रखा गया है, जिन्हें पहले की पद्धतियों में अलग-अलग रखा गया था।</span>
+    <span class="line">ऐसा वर्गीकरण के मानदंडों में परिवर्तन के कारण हुआ है।</span>
+    <span class="line">इस प्रकार के परिवर्तन भविष्य में भी हो सकते हैं, जो लक्षणों तथा विकासीय संबंधों के प्रति हमारी समझ में सुधार पर निर्भर होगी।</span>
+    <span class="line">समय के साथ-साथ वर्गीकरण की एक ऐसी पद्धति विकसित करने का प्रयास किया गया है जो न सिर्फ आकारिक, कायिक एवं प्रजनन संबंधी समानताओं पर आधारित हों, बल्कि <span class="kw-imp">जातिवृत्तीय हो और विकासीय संबंधों</span> पर भी आधारित हो।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">इस अध्याय में हम व्हिटेकर पद्धति के अंतर्गत मॉनेरा, प्रोटिस्टा एवं फंजाई के लक्षणों का अध्ययन करेंगे।</span>
+    <span class="line">प्लांटी एवं एनिमेलिया जगत, जिन्हें सामान्य भाषा में क्रमशः पादप एवं प्राणि जगत कहते हैं, की चर्चा आगे के दो अध्यायों में अलग-अलग करेंगे।</span>
+  </div>
+  <div class="section-heading speakable" data-speech="2.1 मॉनेरा जगत।">2.1 मॉनेरा जगत</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">सभी बैक्टीरिया मॉनेरा जगत के अंतर्गत आते हैं।</span>
+    <span class="line">ये सूक्ष्मजीवियों में सर्वाधिक संख्या में होते हैं और लगभग सभी स्थानों पर पाए जाते हैं।</span>
+    <span class="line">मुट्ठी भर मिट्टी में सैकड़ों प्रकार के बैक्टीरिया देखे गए हैं।</span>
+    <span class="line">ये गर्म जल के झरनों, मरूस्थल, बर्फ एवं गहरे समुद्र जैसे विषम एवं प्रतिकूल वास स्थानों, जहाँ दूसरे जीव मुश्किल से ही जीवित रह पाते हैं, में भी पाए जाते हैं।</span>
+    <span class="line">कई बैक्टीरिया तो अन्य जीवों पर या उनके भीतर परजीवी के रूप में रहते हैं।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line has-pyq">बैक्टीरिया को उनके आकार के आधार पर चार समूहों गोलाकार <span class="kw-pyq">कोकस (कोकाई)</span>, छड़ाकार <span class="kw-pyq">बैसिलस (बैसिलाई)</span>, कॉमा-आकार के <span class="kw-pyq">विब्रियम (विब्रियो)</span> तथा सर्पिलाकार <span class="kw-pyq">स्पाइरिलम (स्पाइरिला)</span> में बाँटा गया है (चित्र 2.1)।</span>
+  </div>
+  <div class="svg-figure">
+    <svg viewBox="0 0 760 150" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="विभिन्न आकार के बैक्टीरिया">
+      <circle cx="55" cy="55" r="7" fill="#d9b44a" stroke="#5f4b0b"/>
+      <circle cx="72" cy="48" r="7" fill="#d9b44a" stroke="#5f4b0b"/>
+      <circle cx="68" cy="68" r="7" fill="#d9b44a" stroke="#5f4b0b"/>
+      <circle cx="88" cy="60" r="7" fill="#d9b44a" stroke="#5f4b0b"/>
+      <circle cx="48" cy="76" r="7" fill="#d9b44a" stroke="#5f4b0b"/>
+      <text x="70" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#1e242b">कोकाई (गोलाकार)</text>
+      <rect x="190" y="38" width="66" height="16" rx="8" fill="#c9b484" stroke="#5f4b0b"/>
+      <rect x="208" y="62" width="66" height="16" rx="8" fill="#c9b484" stroke="#5f4b0b"/>
+      <circle cx="262" cy="70" r="6" fill="#fef08a" stroke="#854d0e"/>
+      <text x="262" y="29" text-anchor="middle" font-size="11" fill="#1e242b">बीजाणु</text>
+      <line x1="262" y1="33" x2="262" y2="63" stroke="#334155" stroke-width="1"/>
+      <text x="230" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#1e242b">बैसिलाई (छड़ाकार)</text>
+      <path d="M 380 58 Q 400 32, 420 58 T 460 58 T 500 58" fill="none" stroke="#8c7a53" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 500 58 Q 518 48, 526 38 M 500 58 Q 520 60, 530 62 M 500 58 Q 518 72, 524 80" stroke="#334155" stroke-width="1.3" fill="none"/>
+      <text x="515" y="28" text-anchor="middle" font-size="11" fill="#1e242b">कशाभ</text>
+      <text x="445" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#1e242b">स्पाइरिला (सर्पिलाकार)</text>
+      <path d="M 635 45 Q 655 40, 650 68 Q 645 85, 630 82 Q 640 70, 635 45 Z" fill="#b8a57a" stroke="#5f4b0b"/>
+      <path d="M 668 50 Q 688 45, 683 73 Q 678 90, 663 87 Q 673 75, 668 50 Z" fill="#b8a57a" stroke="#5f4b0b"/>
+      <text x="658" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#1e242b">विब्रियो (कॉमा-आकार)</text>
+    </svg>
+    <div class="svg-caption">चित्र 2.1 विभिन्न आकार के बैक्टीरिया (इनलाइन ऑफ़लाइन SVG)</div>
+  </div>
+  <div class="running-footer"><span>जीव जगत का वर्गीकरण</span><span>पृष्ठ 12</span></div>
+</div>
+
+<!-- ==================== PAGE 13 & 14 ==================== -->
+<div class="book-page" id="page-13">
+  <div class="running-header"><span>जीव जगत का वर्गीकरण</span><span>पृष्ठ 13–14</span></div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">यद्यपि संरचना में बैक्टीरिया अत्यंत सरल प्रतीत होते हैं; परंतु इनका व्यवहार अत्यंत जटिल होता है।</span>
+    <span class="line has-pyq"><span class="kw-pyq">चयपचाय (उपापचय) की दृष्टि से</span> अन्य जीवधारियों की तुलना में बैक्टीरिया में बहुत अधिक विविधता पाई जाती है।</span>
+    <span class="line">उदाहरण स्वरूप वे अपना भोजन अकार्बनिक पदार्थों से संश्लेषित कर सकते हैं।</span>
+    <span class="line">ये <span class="kw-imp">प्रकाश संश्लेषी स्वपोषी अथवा रसायन संश्लेषी स्वपोषी</span> होते हैं, अर्थात् वे अपना भोजन स्वयं संश्लेषित नहीं करते हैं; अपितु भोजन के लिए अन्य जीवधारियों अथवा मृत कार्बनिक पदार्थों पर निर्भर रहते हैं।</span>
+  </div>
+  <div class="sub-heading speakable" data-speech="2.1.1 आद्य बैक्टीरिया।">2.1.1 आद्य बैक्टीरिया</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line has-pyq">ये विशिष्ट प्रकार के बैक्टीरिया होते हैं, ये बैक्टीरिया अत्यंत कठिन वास स्थानों, जैसे-अत्यंत लवणीय क्षेत्र (<span class="kw-pyq">हैलोफिल</span>), गर्म झरने (<span class="kw-pyq">थर्मोएसिडोफिल</span>) एवं कच्छ क्षेत्र (<span class="kw-pyq">मैथेनोजेन</span>) में पाए जाते हैं।</span>
+    <span class="line has-pyq">आद्य बैक्टीरिया तथा अन्य बैक्टीरिया की <span class="kw-pyq">कोशिका भित्ति की संरचना एक दूसरे से भिन्न</span> होती है।</span>
+    <span class="line">यही लक्षण उन्हें प्रतिकूल अवस्थाओं में जीवित रखने के लिए उत्तरदायी हैं।</span>
+    <span class="line has-pyq"><span class="kw-pyq">मैथेनोजेन</span> अनेक <span class="kw-pyq">रूमिनेंट पशुओं (जैसे गाय एवं भैंस) की आंत्र</span> में पाए जाते हैं तथा इनके गोबर से <span class="kw-pyq">मिथेन (जैव गैस)</span> का उत्पादन करते हैं।</span>
+  </div>
+  <div class="sub-heading speakable" data-speech="2.1.2 यूबैक्टीरिया।">2.1.2 यूबैक्टीरिया</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">हजारों यूबैक्टीरिया अथवा वास्तविक बैक्टीरिया की पहचान एक <span class="kw-imp">कठोर कोशिका भित्ति एवं एक कशाभ (चल बैक्टीरिया)</span> द्वारा की जाती है।</span>
+    <span class="line has-pyq"><span class="kw-pyq">सायनो बैक्टीरिया (जिन्हें नील-हरित शैवाल भी कहते हैं)</span> में हरित पादपों की तरह <span class="kw-pyq">क्लोरोफिल-a</span> पाया जाता है तथा ये प्रकाश संश्लेषी स्वपोषी होते हैं (चित्र 2.2)।</span>
+    <span class="line">सायनो बैक्टीरिया एककोशिक, क्लोनीय अथवा तंतुमय अलवण जलीय, समुद्री अथवा स्थलीय शैवाल हैं।</span>
+    <span class="line">इनकी क्लोनी प्रायः जेलीनुमा आवरण से ढकी रहती हैं जो प्रदूषित जल में बहुत फलते-फूलते हैं।</span>
+    <span class="line has-pyq">बैक्टीरिया जैसे <span class="kw-pyq">नॉस्टॉक एवं एनाबीना</span> पर्यावरण के नाइट्रोजन को <span class="kw-pyq">हेटेरोसिस्ट</span> नामक विशिष्ट कोशिकाओं द्वारा स्थिर कर सकते हैं।</span>
+    <span class="line has-pyq">रसायन संश्लेषी बैक्टीरिया <span class="kw-imp">नाइट्रेट, नाइट्राइट एवं अमोनिया</span> जैसे विभिन्न अकार्बनिक पदार्थों को ऑक्सीकृत कर उनसे मुक्त ऊर्जा का उपयोग <span class="kw-pyq">एटीपी (ATP)</span> उत्पादन के लिए करते हैं।</span>
+    <span class="line">ये <span class="kw-imp">नाइट्रोजन, फॉस्फोरस, आयरन एवं सल्फर</span> जैसे पोषकों के पुनर्चक्रण में महत्वपूर्ण भूमिका निभाते हैं।</span>
+  </div>
+  <div class="svg-figure">
+    <svg viewBox="0 0 600 110" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="नॉस्टॉक तंतु">
+      <rect x="40" y="25" width="520" height="58" rx="29" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="5,3"/>
+      <circle cx="90" cy="54" r="18" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+      <circle cx="132" cy="54" r="18" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+      <circle cx="174" cy="54" r="20" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2.2"/>
+      <circle cx="216" cy="54" r="18" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+      <circle cx="258" cy="54" r="18" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+      <circle cx="300" cy="54" r="18" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+      <circle cx="342" cy="54" r="18" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+      <circle cx="384" cy="54" r="20" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2.2"/>
+      <circle cx="426" cy="54" r="18" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+      <circle cx="468" cy="54" r="18" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+      <circle cx="510" cy="54" r="18" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+      <text x="174" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">हेटेरोसिस्ट (N₂ स्थिरीकरण)</text>
+      <text x="430" y="99" text-anchor="middle" font-size="12" fill="#0369a1">श्लेष्मी आच्छद</text>
+    </svg>
+    <div class="svg-caption">चित्र 2.2 एक तंतुमयी शैवाल — नॉस्टॉक (इनलाइन ऑफ़लाइन SVG)</div>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">परपोषी बैक्टीरिया प्रकृति में बहुलता से पाए जाते हैं और इनमें अधिकतर महत्वपूर्ण अपघटक होते हैं।</span>
+    <span class="line">इन परपोषी बैक्टीरिया में से अनेक का मनुष्य के जीवन संबंधी गतिविधियों पर महत्वपूर्ण प्रभाव पड़ता है।</span>
+    <span class="line">ये दूध से दही बनाने में, प्रतिजैविकों के उत्पादन में, लेग्युम पादप की जड़ों में नाइट्रोजन स्थिरीकरण में सहायता करते हैं।</span>
+    <span class="line">कुछ बैक्टीरिया रोगजनक होते हैं जो मनुष्यों, फसलों, फार्म एवं पालतू पशुओं को हानि पहुँचाते हैं।</span>
+    <span class="line has-pyq">विभिन्न बैक्टीरिया के कारण <span class="kw-pyq">हैजा, टायफॉयड, टिटनेस, साइट्रस कैंकर</span> जैसी बीमारियां होती हैं।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">बैक्टीरिया प्रमुख रूप से <span class="kw-imp">कोशिका विभाजन</span> द्वारा प्रजनन करते हैं।</span>
+    <span class="line">कभी-कभी, विपरीत परिस्थितियों में ये <span class="kw-imp">बीजाणु</span> बनाते हैं।</span>
+    <span class="line">ये लैंगिक प्रजनन भी करते हैं, जिनमें एक बैक्टीरिया से दूसरे बैक्टीरिया में डीएनए का पुरातन स्थानांतरण होता है।</span>
+  </div>
+  <div class="svg-figure">
+    <svg viewBox="0 0 560 120" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="विभक्त होता हुआ बैक्टीरिया">
+      <rect x="60" y="25" width="200" height="65" rx="32" fill="#e2e8f0" stroke="#1b4965" stroke-width="3"/>
+      <rect x="255" y="25" width="200" height="65" rx="32" fill="#e2e8f0" stroke="#1b4965" stroke-width="3"/>
+      <path d="M 100 57 Q 130 35, 160 57 T 220 57" fill="none" stroke="#b91c1c" stroke-width="2.5"/>
+      <path d="M 295 57 Q 325 35, 355 57 T 415 57" fill="none" stroke="#b91c1c" stroke-width="2.5"/>
+      <text x="115" y="18" font-size="11.5" font-weight="700" fill="#1b4965">कोशिका भित्ति</text>
+      <text x="260" y="110" text-anchor="middle" font-size="11.5" fill="#334155">कोशिका झिल्ली एवं डीएनए (DNA)</text>
+    </svg>
+    <div class="svg-caption">चित्र 2.3 एक विभक्त होता हुआ बैक्टीरिया (इनलाइन ऑफ़लाइन SVG)</div>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line has-pyq"><span class="kw-pyq">माइकोप्लाज्मा</span> ऐसे जीवधारी हैं, जिनमें <span class="kw-pyq">कोशिका भित्ति बिल्कुल नहीं पाई जाती है</span>।</span>
+    <span class="line has-pyq">ये <span class="kw-pyq">सबसे छोटी जीवित कोशिकाएं</span> हैं, जो <span class="kw-pyq">ऑक्सीजन के बिना भी जीवित रह सकती हैं</span>।</span>
+    <span class="line">अनेक माइकोप्लाज्मा प्राणियों और पादपों के लिए रोगजनक होती हैं।</span>
+  </div>
+  <div class="running-footer"><span>Batch 1 पूर्ण (पृष्ठ 10–14 | अध्याय 2.1 तक)</span><span>NCERT 2026–27</span></div>
+</div>
+
+<!-- ==================== MIND MAP PAGE 2 ==================== -->
+<div class="book-page" id="page-mm-2">
+  <div class="running-header"><span>अध्याय 2: जीव जगत का वर्गीकरण — माइंड मैप (पृष्ठ 2/2)</span><span>रेशनलाइज़्ड NCERT 2026–27 | NMC सिलेबस</span></div>
+  <div class="section-heading speakable" data-speech="माइंड मैप पृष्ठ दो: प्रोटिस्टा जगत और कवक फंजाई जगत। प्रोटिस्टा में क्राइसोफाइट, डायनोफ्लैजिलेट, यूग्लीनॉइड, अवपंक कवक और प्रोटोजोआ आते हैं। फंजाई में चार वर्ग हैं।">
+    माइंड मैप (2/2): प्रोटिस्टा जगत &amp; फंजाई जगत (PYQ भार: ~1–2 प्रश्न/वर्ष)
+  </div>
+  <div class="mm-legend">
+    <strong>रंग-कोड लीजेंड:</strong>
+    <span><span class="legend-dot" style="background:var(--mm-red);"></span>अति महत्वपूर्ण / PYQ (लाल)</span>
+    <span><span class="legend-dot" style="background:var(--mm-yellow);"></span>महत्वपूर्ण / IMP (पीला)</span>
+    <span><span class="legend-dot" style="background:var(--mm-green);"></span>सामान्य तथ्य / संदर्भ (हरा)</span>
+    <span>—किसी भी बॉक्स पर क्लिक करें (`hi-IN` ऑडियो)</span>
+  </div>
+  <div class="mm-wrap">
+    <svg viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="माइंड मैप पृष्ठ 2">
+      <line x1="450" y1="100" x2="180" y2="230" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="450" y1="100" x2="720" y2="230" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="180" y1="295" x2="180" y2="345" stroke="#64748b" stroke-width="2" stroke-dasharray="5,3"/>
+      <line x1="720" y1="295" x2="720" y2="345" stroke="#64748b" stroke-width="2" stroke-dasharray="5,3"/>
+      <g class="mm-node" data-speech="Batch 2 माइंड मैप: एककोशिक यूकैरियोट प्रोटिस्टा और परपोषी कवक जगत।">
+        <rect x="275" y="20" width="350" height="72" rx="8" fill="#1b4965" stroke="#0f293a" stroke-width="2.2"/>
+        <text x="450" y="50" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">प्रोटिस्टा एवं फंजाई जगत</text>
+        <text x="450" y="74" text-anchor="middle" fill="#fef08a" font-size="12">PYQ फोकस: सिलिका कवच, लाल तरंगें, द्विकेंद्रक, उदाहरण</text>
+      </g>
+      <g class="mm-node" data-speech="प्रोटिस्टा: क्राइसोफाइट डाइएटम सिलिका कवच, डायनोफ्लैजिलेट गोनियालैक्स लाल तरंगें, यूग्लीनॉइड पेलिकिल युग्लीना, अवपंक कवक प्लाज्मोडियम, प्रोटोजोआ अमीबीय एंटअमीबा, कशाभी ट्रिपैनोसोमा, पक्ष्माभी पैरामीशियम, स्पोरोजोआ प्लाज्मोडियम।">
+        <rect x="20" y="135" width="390" height="165" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+        <text x="215" y="160" text-anchor="middle" fill="#b91c1c" font-size="15" font-weight="700">2.2 प्रोटिस्टा (एककोशिक यूकैरियोट)</text>
+        <text x="34" y="185" fill="#1e242b" font-size="12">• क्राइसोफाइट: डाइएटम (सिलिका), डेस्मिड → समुद्र उत्पादक</text>
+        <text x="34" y="207" fill="#1e242b" font-size="12">• डायनोफ्लैजिलेट: सेल्युलोस पट्टिका, गोनियालैक्स (लाल तरंगें)</text>
+        <text x="34" y="229" fill="#1e242b" font-size="12">• यूग्लीनॉइड: प्रोटीन पेलिकिल, युग्लीना (उभय-पोषी)</text>
+        <text x="34" y="251" fill="#1e242b" font-size="12">• अवपंक कवक: मृतपोषी, प्लाज्मोडियम, बीजाणु फलनकाय</text>
+        <text x="34" y="273" fill="#1e242b" font-size="12">• प्रोटोजोआ: एंटअमीबा | ट्रिपैनोसोमा | पैरामीशियम | प्लाज्मोडियम</text>
+        <text x="34" y="292" fill="#b91c1c" font-size="11" font-weight="700">PYQ: ~1 प्रश्न/वर्ष</text>
+      </g>
+      <g class="mm-node" data-speech="फंजाई: काइटिन भित्ति, कवक जाल, प्लाज्मोगैमी, कैरियोगैमी, मिऑसिस। द्विकेंद्रक प्रावस्था n+n ऐस्कोमाइसिटीज और बेसिडियोमाइसिटीज में।">
+        <rect x="490" y="135" width="390" height="165" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="2.2"/>
+        <text x="685" y="160" text-anchor="middle" fill="#854d0e" font-size="15" font-weight="700">2.3 फंजाई (परपोषी, काइटिन भित्ति)</text>
+        <text x="504" y="185" fill="#1e242b" font-size="12">• अपवाद: यीस्ट (एककोशिक) | संकोशिकी (n बहुकेंद्रकित)</text>
+        <text x="504" y="207" fill="#1e242b" font-size="12">• लैंगिक चक्र: प्लाज्मोगैमी → कैरियोगैमी → मिऑसिस</text>
+        <text x="504" y="229" fill="#1e242b" font-size="12">• द्विकेंद्रक (n+n): ऐस्कोमाइसिटीज व बेसिडियोमाइसिटीज</text>
+        <text x="504" y="251" fill="#1e242b" font-size="12">• रोग: गेहूँ किट्ट (पक्सिनिया), सरसों सफेद धब्बा (ऐलबूगो)</text>
+        <text x="504" y="273" fill="#1e242b" font-size="12">• प्रतिजैविक: पेनिसिलियम | जेनेटिक्स: न्यूरोस्पोरा</text>
+        <text x="504" y="292" fill="#854d0e" font-size="11" font-weight="700">PYQ: ~1–2 प्रश्न/वर्ष</text>
+      </g>
+      <g class="mm-node" data-speech="फंजाई के चार वर्ग: फाइकोमाइसिटीज म्यूकर राइजोपस ऐलबूगो, ऐस्कोमाइसिटीज यीस्ट पेनिसिलियम ऐस्पर्जिलस क्लेवीसेप्स न्यूरोस्पोरा, बेसिडियोमाइसिटीज एगैरिकस अस्टीलैगो पक्सिनिया, डयूटिरोमाइसिटीज अल्टरनेरिया कोलीटोट्राइकम ट्राइकोडर्मा।">
+        <rect x="490" y="345" width="390" height="105" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+        <text x="685" y="368" text-anchor="middle" fill="#b91c1c" font-size="13.5" font-weight="700">फंजाई के 4 वर्ग (उदाहरण PYQ)</text>
+        <text x="504" y="390" fill="#1e242b" font-size="11.5">• फाइको-: अपटीय | म्यूकर, राइजोपस, ऐलबूगो</text>
+        <text x="504" y="408" fill="#1e242b" font-size="11.5">• ऐस्को-: कोनिडिया, ऐस्कस | यीस्ट, पेनिसिलियम, न्यूरोस्पोरा</text>
+        <text x="504" y="426" fill="#1e242b" font-size="11.5">• बेसिडियो-: बेसिडियम | एगैरिकस, अस्टीलैगो, पक्सिनिया</text>
+        <text x="504" y="444" fill="#1e242b" font-size="11.5">• डयूटिरो-: अपूर्ण कवक | अल्टरनेरिया, कोलीटोट्राइकम, ट्राइकोडर्मा</text>
+      </g>
+      <g class="mm-node" data-speech="प्रोटोजोआ तुलना: अमीबीय कूटपाद, कशाभी निद्रालु व्याधि, पक्ष्माभी गलेट व गुहा, स्पोरोजोआ मलेरिया परजीवी।">
+        <rect x="20" y="345" width="390" height="105" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
+        <text x="215" y="368" text-anchor="middle" fill="#15803d" font-size="13.5" font-weight="700">प्रोटोजोआ चार समूह (त्वरित याद)</text>
+        <text x="34" y="390" fill="#1e242b" font-size="11.5">• अमीबीय: कूटपाद, सिलिका कवच → एंटअमीबा</text>
+        <text x="34" y="408" fill="#1e242b" font-size="11.5">• कशाभी: कशाभ → ट्रिपैनोसोमा (निद्रालु व्याधि)</text>
+        <text x="34" y="426" fill="#1e242b" font-size="11.5">• पक्ष्माभी: गलेट/ग्रसिका → पैरामीशियम</text>
+        <text x="34" y="444" fill="#1e242b" font-size="11.5">• स्पोरोजोआ: संक्रामक बीजाणु → प्लाज्मोडियम</text>
+      </g>
+    </svg>
+  </div>
+  <div class="running-footer"><span>Batch 2 — माइंड मैप (पृष्ठ 2/2)</span><span>अध्याय 2.2 प्रोटिस्टा व 2.3 फंजाई पूर्ण</span></div>
+</div>
+
+<!-- ==================== 2.2 PROTISTA ==================== -->
+<div class="book-page" id="page-14-16">
+  <div class="running-header"><span>जीव जगत का वर्गीकरण</span><span>पृष्ठ 14–16 | 2.2 प्रोटिस्टा जगत</span></div>
+  <div class="section-heading speakable" data-speech="2.2 प्रोटिस्टा जगत।">2.2 प्रोटिस्टा जगत</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line has-pyq">सभी <span class="kw-pyq">एककोशिक यूकैरियोटिक</span> को प्रोटिस्टा के अंतर्गत रखा गया है, परंतु इस जगत की सीमाएं ठीक तरह से निर्धारित नहीं हो पाई हैं।</span>
+    <span class="line">एक जीव वैज्ञानिक के लिए जो 'प्रकाशसंश्लेषी प्रोटिस्टा' है, वही दूसरे के लिए 'एक पादप' हो सकता है।</span>
+    <span class="line has-pyq"><span class="kw-pyq">क्राइसोफाइट, डायनोफ्लैजिलेट, युग्लीनॉइड, अवपंक कवक एवं प्रोटोजोआ</span> सभी को इस पुस्तक में प्रोटिस्टा के अंतर्गत रखा गया है।</span>
+    <span class="line">प्राथमिक रूप से प्रोटिस्टा के सदस्य जलीय होते हैं।</span>
+    <span class="line">यूकैरियोटिक होने के कारण इनकी कोशिका में एक सुसंगठित केंद्रक एवं अन्य झिल्लीबद्ध कोशिकांग पाए जाते हैं।</span>
+    <span class="line">कुछ प्रोटिस्टा में कशाभ एवं पक्ष्माभ भी पाए जाते हैं।</span>
+    <span class="line">ये अलैंगिक, तथा कोशिका संलयन एवं युग्मनज (जाइगोट) बनने की विधि द्वारा लैंगिक प्रजनन करते हैं।</span>
+  </div>
+  <div class="sub-heading speakable" data-speech="2.2.1 क्राइसोफाइट।">2.2.1 क्राइसोफाइट</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line has-pyq">इस समूह के अंतर्गत <span class="kw-pyq">डाइएटम</span> तथा <span class="kw-imp">सुनहरे शैवाल (डेस्मिड)</span> आते हैं।</span>
+    <span class="line">ये स्वच्छ जल एवं लवणीय (समुद्री) पर्यावरण दोनों में पाए जाते हैं।</span>
+    <span class="line">ये अत्यंत सूक्ष्म होते हैं तथा जलधारा के साथ निश्चेष्ट रूप से बहते हैं।</span>
+    <span class="line has-pyq">डाइएटम में कोशिका भित्ति <span class="kw-pyq">साबुनदानी की तरह</span> इसी के अनुरूप दो अतिछादित कवच बनाती है।</span>
+    <span class="line has-pyq">इन भित्तियों में <span class="kw-pyq">सिलिका</span> होती है, जिस कारण ये नष्ट नहीं होते हैं।</span>
+    <span class="line">इस प्रकार मृत डाइएटम अपने परिवेश (वास स्थान) में कोशिका भित्ति के अवशेष बहुत बड़ी संख्या में छोड़ जाते हैं।</span>
+    <span class="line has-pyq">करोड़ों वर्षों में जमा हुए इस अवशेष को <span class="kw-pyq">'डाइएटमी मृदा'</span> कहते हैं।</span>
+    <span class="line">कणमय होने के कारण इस मृदा का उपयोग <span class="kw-imp">पॉलिश करने, तेलों तथा सिरप के निस्यंदन</span> में होता है।</span>
+    <span class="line has-pyq">ये <span class="kw-pyq">समुद्र के मुख्य उत्पादक</span> हैं।</span>
+  </div>
+  <div class="sub-heading speakable" data-speech="2.2.2 डायनोफ्लैजिलेट।">2.2.2 डायनोफ्लैजिलेट</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">ये जीवधारी मुख्यतः समुद्री एवं प्रकाशसंश्लेषी होते हैं।</span>
+    <span class="line">इनमें उपस्थित प्रमुख वर्णकों के आधार पीले, हरे, भूरे, नीले अथवा लाल दिखते हैं।</span>
+    <span class="line has-pyq">इनकी कोशिका भित्ति के बाह्य सतह पर <span class="kw-pyq">सेल्युलोस की कड़ी पट्टिकाएं</span> होती हैं।</span>
+    <span class="line">अधिकतर डायनोफ्लैजिलेट में <span class="kw-imp">दो कशाभ</span> होते हैं, जिसमें एक लंबवत् तथा दूसरा अनुप्रस्थ रूप से भित्ति पट्टिकाओं के बीच की खांच में उपस्थित होता है।</span>
+    <span class="line has-pyq">प्रायः <span class="kw-pyq">लाल डायनोफ्लैजिलेट</span> की संख्या में विस्फोट होता है, जिससे समुद्र का जल लाल (<span class="kw-pyq">लाल तरंगें</span>) दिखने लगता है।</span>
+    <span class="line">इतनी बड़ी संख्या के जीव से निकले जीव-विष के कारण मछली एवं अन्य समुद्री जीव मर जाते हैं।</span>
+    <span class="line has-pyq">उदाहरण: <span class="kw-pyq">गोनियालैक्स</span>।</span>
+  </div>
+  <div class="sub-heading speakable" data-speech="2.2.3 यूग्लीनॉइड।">2.2.3 यूग्लीनॉइड</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">इनमें से अधिकांशतः स्वच्छ जल में पाए जाने वाले जीवधारी हैं, जो स्थिर जल में पाए जाते हैं।</span>
+    <span class="line has-pyq">इनमें कोशिका भित्ति की जगह एक प्रोटीनयुक्त पदार्थ की पर्त <span class="kw-pyq">पेलिकिल</span> होती है, जो इनकी संरचना को लचीला बनाती है।</span>
+    <span class="line">इनमें दो कशाभ होते हैं जिसमें एक छोटा तथा दूसरा लंबा होता है।</span>
+    <span class="line has-pyq">यद्यपि सूर्य के प्रकाश की उपस्थिति में ये प्रकाशसंश्लेषी होते हैं, लेकिन सूर्य के प्रकाश के नहीं होने पर अन्य सूक्ष्म जीवधारियों का शिकार कर <span class="kw-imp">परपोषी</span> की तरह व्यवहार करते हैं।</span>
+    <span class="line">आश्चर्यजनक रूप से युग्लीनॉइड में पाए जाने वाले वर्णक उच्च पादपों में उपस्थित वर्णकों के समान होते हैं।</span>
+    <span class="line has-pyq">उदाहरण: <span class="kw-pyq">युग्लीना</span> (चित्र 2.4 ब)।</span>
+  </div>
+  <div class="sub-heading speakable" data-speech="2.2.4 अवपंक कवक।">2.2.4 अवपंक कवक</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line has-pyq"><span class="kw-imp">अवपंक कवक</span> <span class="kw-pyq">मृतपोषी</span> प्रोटिस्टा हैं।</span>
+    <span class="line">ये सड़ती हुई टहनियों तथा पत्तों के साथ गति करते हुए जैविक पदार्थों का भक्षण करते हैं।</span>
+    <span class="line has-pyq">अनुकूल परिस्थितियों में ये समूह (<span class="kw-pyq">प्लाज्मोडियम</span>) बनाते हैं, जो कई फीट तक की लंबाई का हो सकता है।</span>
+    <span class="line">प्रतिकूल परिस्थितियों में ये बिखरकर सिरों पर बीजाणुयुक्त फलनकाय बनाते हैं।</span>
+    <span class="line">इन बीजाणुओं का परिक्षेपण वायु के साथ होता है।</span>
+  </div>
+  <div class="svg-figure">
+    <svg viewBox="0 0 760 155" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="प्रोटोजोआन व प्रोटिस्टा चित्र 2.4">
+      <polygon points="95,22 140,75 125,125 65,125 50,75" fill="#fde68a" stroke="#78350f" stroke-width="2"/>
+      <line x1="95" y1="22" x2="95" y2="128" stroke="#1e242b" stroke-width="2"/>
+      <text x="95" y="146" text-anchor="middle" font-size="12" font-weight="700">(अ) डायनोफ्लैजिलेट</text>
+      <path d="M 275,28 Q 315,72 280,122 Q 245,92 260,55 Z" fill="#86efac" stroke="#166534" stroke-width="2"/>
+      <line x1="275" y1="28" x2="295" y2="12" stroke="#166534" stroke-width="2"/>
+      <text x="275" y="146" text-anchor="middle" font-size="12" font-weight="700">(ब) युग्लीना</text>
+      <path d="M 430,52 Q 460,25 495,48 Q 525,75 495,105 Q 460,128 430,98 Q 412,75 430,52 Z" fill="#bae6fd" stroke="#0369a1" stroke-width="2"/>
+      <circle cx="468" cy="74" r="6" fill="#1e293b"/>
+      <text x="470" y="146" text-anchor="middle" font-size="12" font-weight="700">(स) अवपंक कवक</text>
+      <path d="M 605,78 Q 615,36 665,38 Q 715,40 718,78 Q 715,118 665,116 Q 635,114 605,78 Z" fill="#fbcfe8" stroke="#9d174d" stroke-width="2"/>
+      <ellipse cx="668" cy="76" rx="16" ry="10" fill="#be185d" opacity="0.6"/>
+      <text x="662" y="146" text-anchor="middle" font-size="12" font-weight="700">(द) पैरामीशियम</text>
+    </svg>
+    <div class="svg-caption">चित्र 2.4 प्रोटिस्टा / प्रोटोजोआन: (अ) डायनोफ्लैजिलेट (ब) युग्लीना (स) अवपंक कवक (द) पैरामीशियम</div>
+  </div>
+  <div class="sub-heading speakable" data-speech="2.2.5 प्रोटोजोआ।">2.2.5 प्रोटोजोआ</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">सभी प्रोटोजोआ <span class="kw-imp">परपोषी</span> होते हैं, जो परभक्षी अथवा परजीवी के रूप में रहते हैं।</span>
+    <span class="line">ये प्राणियों के पुरातन संबंधी हैं।</span>
+    <span class="line">प्रोटोजोआ को चार प्रमुख समूहों में बाँटा जा सकता है।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line has-pyq"><span class="kw-imp">अमीबीय प्रोटोजोआ:</span> ये जीवधारी स्वच्छ जल, समुद्री जल तथा नम मृदा में पाए जाते हैं।</span>
+    <span class="line">ये अपने <span class="kw-imp">कूटपादों</span> की सहायता से अपने शिकार को पकड़ते हैं।</span>
+    <span class="line">इनके समुद्री प्रकारों की सतह पर सिलिका के कवच होते हैं।</span>
+    <span class="line has-pyq">इनमें से कुछ जैसे <span class="kw-pyq">एंटअमीबा</span> परजीवी होते हैं।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line"><span class="kw-imp">कशाभी प्रोटोजोआ:</span> इस समूह के सदस्य स्वच्छंद अथवा परजीवी होते हैं, इनके शरीर पर कशाभ पाया जाता है।</span>
+    <span class="line has-pyq">परजीवी कशाभी प्रोटोजोआ बीमारी के कारण हैं, जिनसे <span class="kw-pyq">निद्रालु व्याधि</span> नामक बीमारी होती है।</span>
+    <span class="line has-pyq">उदाहरण: <span class="kw-pyq">ट्रिपैनोसोमा</span>।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line"><span class="kw-imp">पक्ष्माभी प्रोटोजोआ:</span> ये जलीय तथा अत्यंत सक्रिय गति करने वाले जीवधारी हैं, क्योंकि इनके शरीर पर हजारों की संख्या में पक्ष्माभ पाए जाते हैं।</span>
+    <span class="line">इनमें एक गुहा (ग्रसिका) होती है जो कोशिका की सतह के बाहर की तरफ खुलती है।</span>
+    <span class="line">पक्ष्माभों की लयबद्ध गति के कारण जल से पूरित भोजन गलेट की तरफ भेज दिया जाता है।</span>
+    <span class="line has-pyq">उदाहरण- <span class="kw-pyq">पैरामीशियम</span> (चित्र 2.4 द)।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line"><span class="kw-imp">स्पोरोजोआ:</span> इस समूह में वे विविध जीवधारी आते हैं जिनके जीवन चक्र में संक्रमण करने योग्य बीजाणु जैसी अवस्था पाई जाती है।</span>
+    <span class="line has-pyq">इसमें सबसे कुख्यात <span class="kw-pyq">प्लाज्मोडियम (मलेरिया परजीवी)</span> प्रजाति है, जिसके कारण मानव की जनसंख्या पर आघात पहुँचाने वाला प्रभाव पड़ा है।</span>
+  </div>
+  <div class="running-footer"><span>जीव जगत का वर्गीकरण</span><span>पृष्ठ 14–16</span></div>
+</div>
+
+<!-- ==================== 2.3 FUNGI ==================== -->
+<div class="book-page" id="page-16-18">
+  <div class="running-header"><span>जीव जगत का वर्गीकरण</span><span>पृष्ठ 16–18 | 2.3 कवक (फंजाई) जगत</span></div>
+  <div class="section-heading speakable" data-speech="2.3 कवक फंजाई जगत।">2.3 कवक (फंजाई) जगत</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">परपोषी जीवों में फंजाई (कवक) का जीव जगत में विशेष अद्भुत स्थान है।</span>
+    <span class="line">इनकी आकारिकी तथा वास स्थानों में बहुत भिन्नता होती है।</span>
+    <span class="line">आपने नम रोटी व सड़े हुए फलों में कवक को देखा होगा।</span>
+    <span class="line">सामान्य छत्रक (मशरूम) तथा कुकुरमुत्ता (टोडस्टूल) भी फंजाई हैं।</span>
+    <span class="line">सरसों की पत्तियों पर स्थित सफेद धब्बे परजीवी फंजाई के कारण होते हैं।</span>
+    <span class="line has-pyq">कुछ एककोशिक फंजाई जैसे <span class="kw-pyq">यीस्ट</span> का उपयोग रोटी तथा बीयर बनाने के लिए किया जाता है।</span>
+    <span class="line">अन्य फंजाई पौधों तथा जंतुओं के रोग के कारण होते हैं।</span>
+    <span class="line has-pyq">उदाहरण के लिए <span class="kw-pyq">गेहूँ में किट्ट रोग पक्सिनिया</span> के कारण होता है।</span>
+    <span class="line has-pyq">कुछ फंजाई जैसे <span class="kw-pyq">पेनिसिलियम</span> से प्रतिजैविक (एंटिबायोटिक) का निर्माण होता है।</span>
+    <span class="line">फंजाई विश्वव्यापी हैं और ये हवा, जल, मिट्टी में तथा जंतु एवं पौधों पर पाए जाते हैं।</span>
+    <span class="line">ये गरम तथा नम स्थानों पर सरलता से उग जाते हैं।</span>
+    <span class="line">क्या आपने कभी सोचा है कि हम अपने भोजन को रेफ्रिजरेटर में क्यों रखते हैं?</span>
+    <span class="line">हाँ, इससे हम अपने भोजन को बैक्टीरिया अथवा फंजाई के कारण खराब होने से बचाते हैं।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line has-pyq">फंजाई तंतुमयी है, लेकिन <span class="kw-pyq">यीस्ट</span> जो एककोशिक है इसका अपवाद है।</span>
+    <span class="line">ये लंबी, पतली धागे की तरह की संरचनाएं होती हैं, जिन्हें <span class="kw-imp">कवक तंतु</span> कहते हैं।</span>
+    <span class="line">कवक तंतु के जाल को <span class="kw-imp">कवक जाल (माइसीलियम)</span> कहते हैं।</span>
+    <span class="line has-pyq">कुछ कवक तंतु सतत नलिकाकार होते हैं, जिनमें बहुकेंद्रकित कोशिका द्रव्य (साइटोप्लाज्म) भरा होता है, जिन्हें <span class="kw-pyq">संकोशिकी कवक तंतु</span> कहते हैं।</span>
+    <span class="line">अन्य कवक तंतुओं में पटीय होते हैं।</span>
+    <span class="line has-pyq">फंजाई की कोशिका भित्ति <span class="kw-pyq">काइटिन तथा पॉलिसैकेराइड</span> की बनी होती हैं।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">अधिकांश फंजाई परपोषित होती हैं।</span>
+    <span class="line">वे मृत सब्सट्रेट से घुलनशील कार्बनिक पदार्थों को अवशोषित कर लेती हैं, अतः इन्हें <span class="kw-imp">मृतजीवी</span> कहते हैं।</span>
+    <span class="line">जो फंजाई सजीव पौधों तथा जंतुओं पर निर्भर करती हैं, उन्हें <span class="kw-imp">परजीवी</span> कहते हैं।</span>
+    <span class="line has-pyq">ये शैवाल तथा लाइकेन के साथ तथा उच्चवर्गीय पौधों के साथ <span class="kw-pyq">कवक मूल (माइकोराइजा)</span> बना कर भी रह सकते हैं, ऐसी फंजाई सहजीवी कहलाती है।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">फंजाई में जनन कायिक-खंडन, विखंडन, तथा मुकुलन विधि द्वारा होता है।</span>
+    <span class="line has-pyq">अलैंगिक जनन बीजाणु, जिसे <span class="kw-pyq">कोनिडिया</span> कहते है अथवा <span class="kw-imp">धानी-बीजाणु</span> अथवा <span class="kw-imp">चलबीजाणु</span>, द्वारा होता है।</span>
+    <span class="line">लैंगिक जनन निषिक्तांड (ऊस्पोर), ऐंस्कस बीजाणु तथा बेसिडियम बीजाणु द्वारा होता है।</span>
+    <span class="line">विभिन्न बीजाणु सुस्पष्ट संरचनाओं में उत्पन्न होते हैं जिन्हें <span class="kw-imp">फलनकाय</span> कहते हैं।</span>
+    <span class="line">लैंगिक चक्र में निम्नलिखित तीन सोपान होते हैं:</span>
+    <span class="line has-pyq">(i) दो चल अथवा अचल युग्मकों के प्रोटोप्लाज्म का संलयन होना। इस क्रिया को <span class="kw-pyq">प्लैज्मोगैमी</span> कहते हैं।</span>
+    <span class="line has-pyq">(ii) दो केंद्रकों का संलयन होना जिसे <span class="kw-pyq">केंद्र संलयन (कैरियोगैमी)</span> कहते हैं।</span>
+    <span class="line">(iii) युग्मनज में <span class="kw-imp">मिऑसिस</span> के कारण अगुणित बीजाणु बनना।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">लैंगिक जनन में संयोज्य संगम के दौरान दो अगुणित कवक तंतु पास-पास आते हैं और संलयित हो जाते हैं।</span>
+    <span class="line">कुछ फंजाई में दो गुणित कोशिकाओं में संलयन के तुरंत बाद एक द्विगुणित (2n) कोशिका बन जाती है, यद्यपि अन्य फंजाई (<span class="kw-imp">ऐस्कोमाइसिटीज</span>) में एक मध्यवर्ती द्विकेंद्रकी अवस्था (n+n) अर्थात् एक कोशिका में दो केंद्रक बनते हैं; ऐसी परिस्थिति को <span class="kw-pyq">केंद्रक युग्म (डाइकैरियॉन)</span> कहते हैं तथा इस अवस्था को फंगस की <span class="kw-pyq">द्विकेंद्रक प्रावस्था</span> कहते हैं।</span>
+    <span class="line">बाद में पैतृक केंद्रक संलयन हो जाते हैं और कोशिका द्विगुणित बन जाती है।</span>
+    <span class="line">फंजाई फलनकाय बनाती है, जिसमें न्यूनीकरण विभाजन होता है जिसके कारण अगुणित बीजाणु बनते हैं।</span>
+    <span class="line">कवक जाल की आकारिकी, बीजाणु बनने तथा फलन काय बनने की विधि जगत को विभिन्न वर्गों में विभक्त करने का आधार बनते हैं।</span>
+  </div>
+  <div class="svg-figure">
+    <svg viewBox="0 0 720 120" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="फंजाई लैंगिक चक्र">
+      <rect x="20" y="25" width="145" height="65" rx="6" fill="#eef5f9" stroke="#1b4965" stroke-width="2"/>
+      <text x="92" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#0f293a">1. प्लैज्मोगैमी</text>
+      <text x="92" y="74" text-anchor="middle" font-size="11" fill="#334155">प्रोटोप्लाज्म संलयन</text>
+      <line x1="165" y1="57" x2="205" y2="57" stroke="#1b4965" stroke-width="2.2"/>
+      <polygon points="205,52 216,57 205,62" fill="#1b4965"/>
+      <rect x="216" y="25" width="165" height="65" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+      <text x="298" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#854d0e">द्विकेंद्रक (n+n)</text>
+      <text x="298" y="74" text-anchor="middle" font-size="11" fill="#334155">ऐस्को- व बेसिडियो-</text>
+      <line x1="381" y1="57" x2="421" y2="57" stroke="#1b4965" stroke-width="2.2"/>
+      <polygon points="421,52 432,57 421,62" fill="#1b4965"/>
+      <rect x="432" y="25" width="130" height="65" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+      <text x="497" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">2. कैरियोगैमी</text>
+      <text x="497" y="74" text-anchor="middle" font-size="11" fill="#334155">केंद्रक संलयन (2n)</text>
+      <line x1="562" y1="57" x2="594" y2="57" stroke="#1b4965" stroke-width="2.2"/>
+      <polygon points="594,52 605,57 594,62" fill="#1b4965"/>
+      <rect x="605" y="25" width="100" height="65" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+      <text x="655" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">3. मिऑसिस</text>
+      <text x="655" y="74" text-anchor="middle" font-size="11" fill="#334155">अगुणित बीजाणु (n)</text>
+    </svg>
+    <div class="svg-caption">फंजाई लैंगिक चक्र के तीन सोपान (इनलाइन ऑफ़लाइन SVG)</div>
+  </div>
+  <div class="sub-heading speakable" data-speech="2.3.1 फाइकोमाइसिटीज।">2.3.1 फाइकोमाइसिटीज</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">फाइकोमाइसिटीज जलीय आवासों, गली-सड़ी लकड़ी, नम तथा सीलन भरे स्थानों अथवा पौधों पर अविकल्पी परजीवी के रूप में पाए जाते हैं।</span>
+    <span class="line has-pyq">कवक जाल <span class="kw-pyq">अपटीय तथा बहुकेंद्रकित</span> होता है।</span>
+    <span class="line">अलैंगिक जनन चल बीजाणु अथवा अचल बीजाणु द्वारा होता है।</span>
+    <span class="line">ये बीजाणु धानी में अंतर्जातीय उत्पन्न होते हैं।</span>
+    <span class="line">दो युग्मकों के संलयन से युग्माणु बनते हैं।</span>
+    <span class="line">इन युग्मकों की आकारिकी एक जैसी (समयुग्मकता) अथवा भिन्न (असमयुग्मकी अथवा विषमयुग्मकी) हो सकती है।</span>
+    <span class="line has-pyq">इसके सामान्य उदाहरण <span class="kw-pyq">म्यूकर, राइजोपस</span> (रोटी के कवक पहले ही बता चुके हैं) तथा <span class="kw-pyq">ऐलबूगो</span> (सरसों पर परजीवी फंजाई) हैं।</span>
+  </div>
+  <div class="sub-heading speakable" data-speech="2.3.2 ऐस्कोमाइसिटीज।">2.3.2 ऐस्कोमाइसिटीज</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">इसे सामान्यतः <span class="kw-imp">थैली फंजाई</span> भी कहते हैं।</span>
+    <span class="line has-pyq">विरले पाए जाने वाले ऐस्कोमाइसिटीज एककोशिक जैसे <span class="kw-pyq">यीस्ट (सकैरोमाइसीज)</span> के अलावा ये बहुकोशिक जैसे <span class="kw-pyq">पेनिसिलियम</span> होते हैं।</span>
+    <span class="line">ये मृतजीवी, अपघटक, परजीवी अथवा शमलरागी (पशुविष्टा पर उगनेवाली) होते हैं।</span>
+    <span class="line">कवक जाल <span class="kw-imp">शाखित तथा पटीय</span> होता है।</span>
+    <span class="line has-pyq">अलैंगिक बीजाणु <span class="kw-pyq">कोनिडिया</span> होते हैं जो विशिष्ट कवकजाल जिसे <span class="kw-imp">कोनिडियमधर</span> कहते हैं, पर बहिर्जात रूप से उत्पन्न होते हैं।</span>
+    <span class="line">कोनिडिया अंकुरित होकर कवक जाल बनाते हैं।</span>
+    <span class="line has-pyq">लैंगिक बीजाणु को <span class="kw-pyq">ऐस्कस बीजाणु</span> कहते हैं।</span>
+    <span class="line">ये बीजाणु थैलीसम ऐस्कस में अंतर्जातीय रूप से उत्पन्न होते हैं।</span>
+    <span class="line">ये ऐसाई (एक वचन ऐस्कस) विभिन्न प्रकार की फलनकाय में लगी रहती हैं, जिन्हें <span class="kw-imp">ऐस्कोकार्प</span> कहते हैं।</span>
+    <span class="line has-pyq">इसके कुछ उदाहरण <span class="kw-pyq">ऐस्पर्जिलस</span> (चित्र 2.5 ब), <span class="kw-pyq">क्लेवीसेप्स</span> तथा <span class="kw-pyq">न्यूरोस्पोरा</span> हैं।</span>
+    <span class="line has-pyq"><span class="kw-pyq">न्यूरोस्पोरा</span> का उपयोग जैवरासायनिक तथा आनुवंशिक प्रयोगों में बहुत किया जाता है।</span>
+    <span class="line">इसी कारण यह पादप जगत के ड्रोसोफिला के समान प्रसिद्ध है।</span>
+    <span class="line has-pyq">इस वर्ग में आने वाले <span class="kw-imp">मॉरिल तथा ट्रफल</span> खाने योग्य होते हैं और इन्हें सुस्वादु भोजन समझा जाता है।</span>
+  </div>
+  <div class="sub-heading speakable" data-speech="2.3.3 बेसिडियोमाइसिटीज।">2.3.3 बेसिडियोमाइसिटीज</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">बेसिडियोमाइसिटीज के ज्ञात सामान्य प्रकार मशरूम, ब्रेक्टफंजाई अथवा पफबॉल हैं।</span>
+    <span class="line">ये मिट्टी में, लट्ठे तथा वृक्ष के ठूंठों पर तथा सजीव पादपों के अंदर परजीवी के रूप में उगते हैं जैसे किट्ट तथा कंड (स्मट)।</span>
+    <span class="line">कवकजाल शाखित तथा पटीय होता है।</span>
+    <span class="line">इसमें अलैंगिक बीजाणु प्रायः नहीं होते हैं, लेकिन कायिक जनन खंडन विधि द्वारा बहुत सामान्य है।</span>
+    <span class="line">इसमें लैंगिक अंग नहीं होते, लेकिन इसमें प्लाज्मोगैमी विभिन्न स्ट्रेनो वाली दो कायिक कोशिकाओं अथवा जीन प्रारुप के संलयन से होती हैं।</span>
+    <span class="line">इसमें बनने वाली संरचना द्विकेंद्रकी होती है, जिससे अंततः बेसिडियम बनते हैं।</span>
+    <span class="line has-pyq">बेसिडियम में केंद्रक संलयन (कैरियोगैमी) तथा मिऑसिस होता है जिसके कारण <span class="kw-pyq">चार बेसिडियम बीजाणु</span> बनते हैं।</span>
+    <span class="line">बेसिडियमबीजाणु बेसिडियम पर <span class="kw-imp">बहिर्जातीय</span> उत्पन्न होते हैं।</span>
+    <span class="line">बेसिडियम फलनकाय में लगे रहते हैं जिसे <span class="kw-imp">बेसिडियो कार्प</span> कहते हैं।</span>
+    <span class="line has-pyq">इसके कुछ सामान्य उदाहरण <span class="kw-pyq">ऐगैरिकस (मशरूम)</span> (चित्र 2.5 स), <span class="kw-pyq">आस्टीलैगो (कंड)</span> तथा <span class="kw-pyq">पक्सिनिया (किट्ट फंगस)</span> हैं।</span>
+  </div>
+  <div class="sub-heading speakable" data-speech="2.3.4 डयूटिरोमाइसिटीज।">2.3.4 डयूटिरोमाइसिटीज</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line has-pyq">इसे प्रायः <span class="kw-pyq">अपूर्ण कवक</span> भी कहते हैं; क्योंकि इसकी केवल अलैंगिक अथवा कायिक प्रवस्था ही ज्ञात हो पाई है।</span>
+    <span class="line">जब इस फंजाई की लैंगिक प्रवस्था की खोज हो जाती है, तब उसे उसके उचित वर्ग में रख दिया जाता है।</span>
+    <span class="line">यह भी संभव है कि अलैंगिक तथा कायिक प्रवस्थाओं को एक नाम दे दिया गया हो (और उन्हें डयूटिरोमासिटीज में रख दिया गया हो) और लैंगिक प्रवस्था को दूसरे वर्ग में।</span>
+    <span class="line">बाद में जब उनके अनुबंधों (कड़ी) का पता लगा और फंजाई की उचित पहचान हो गई, तब उन्हें डयूटिरोमासिटीज से निकाल लिया गया।</span>
+    <span class="line">एक बार जब डयूटिरोमासिटीज के सदस्यों की उचित (लैंगिक) प्रवस्था का पता लग जाए तब उन्हें एस्कोमाइसिटीज और बेसिडियोमाइसिटीज में सम्मिलित कर लेते हैं।</span>
+    <span class="line">डयूटिरोमाइसिटीज केवल अलैंगिक बीजाणुओं, जिन्हें कोनिडिया कहते हैं, से जनन करते हैं।</span>
+    <span class="line">इसके कवक जाल पटीय तथा शाखित होते हैं।</span>
+    <span class="line">इसके कुछ सदस्य मृतजीवी अथवा परजीवी होते हैं।</span>
+    <span class="line">लेकिन उनके अधिकांश सदस्य अपशिष्ट के अपघटक होते हैं और खनिज के चक्रण में सहायता करते हैं।</span>
+    <span class="line has-pyq">इसके कुछ उदाहरण <span class="kw-pyq">आल्टरनेरिया, कोलीटोट्राइकम</span> तथा <span class="kw-pyq">ट्राईकोडर्मा</span> हैं।</span>
+  </div>
+  <div class="running-footer"><span>Batch 2 पूर्ण (पृष्ठ 14–18 | 2.2 प्रोटिस्टा व 2.3 फंजाई)</span><span>NCERT 2026–27</span></div>
+</div>
+
+<!-- ==================== 2.4 PLANTAE & 2.5 ANIMALIA ==================== -->
+<div class="book-page" id="page-19">
+  <div class="running-header"><span>जीव जगत का वर्गीकरण</span><span>पृष्ठ 19 | 2.4 पादप जगत व 2.5 जंतु जगत</span></div>
+  <div class="section-heading speakable" data-speech="2.4 पादप जगत प्लांटी किंगडम।">2.4 पादप जगत (प्लांटी किंगडम)</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">पादप जगत में वे सभी जीव आते हैं जो <span class="kw-imp">यूकैरियोटिक</span> हैं और जिनमें <span class="kw-imp">क्लोरोफिल</span> होते हैं।</span>
+    <span class="line">ऐसे जीवों को पादप कहते हैं।</span>
+    <span class="line has-pyq">इनमें से कुछ पादप जैसे <span class="kw-pyq">कीटभक्षी पौधे</span> तथा परजीवी आंशिक रूप से विषमपोषी होते हैं।</span>
+    <span class="line has-pyq"><span class="kw-pyq">ब्लेडरवर्ट तथा वीनस फ्लाईट्रेप</span> कीटभक्षी पौधों के और <span class="kw-pyq">अमरबेल (कस्कूटा)</span> परजीवी का उदाहरण हैं।</span>
+    <span class="line has-pyq">पादप कोशिका में कोशिका भित्ति होती है जो <span class="kw-pyq">सेल्यूलोज</span> की बनी होती है और इसकी संरचना के बारे में विस्तृत विवरण अध्याय 3 में पढ़ेंगे।</span>
+    <span class="line">प्लांटी जगत में <span class="kw-imp">शैवाल, ब्रायोफाइट, टैरिडोफाइट, जिम्नोस्पर्म तथा एंजियोस्पर्म</span> आते हैं।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line has-pyq">पादप के जीवन चक्र में दो सुस्पष्ट अवस्थाएँ <span class="kw-pyq">द्विगुणित बीजाणु-उद्भिद्</span> तथा <span class="kw-pyq">अगुणित युग्मकोद्भिद्</span> होती हैं।</span>
+    <span class="line">इन दोनों में <span class="kw-imp">पीढ़ी एकांतरण</span> होता है।</span>
+    <span class="line">विभिन्न प्रकार के पादप वर्गों में अगुणित तथा द्विगुणित प्रवस्थाओं की लंबाई, (और ये प्रवस्थाएँ मुक्तजीवी हैं अथवा दूसरों पर निर्भर करती हैं) के अनुसार विभिन्न होती हैं।</span>
+    <span class="line">युग्मनज (2n) में मिऑसिस विभाजन के द्वारा अगुणित (n) बीजाणु बनते हैं।</span>
+    <span class="line">ये बीजाणु अंकुरित होकर युग्मकोद्भिद् बनाते हैं।</span>
+    <span class="line">युग्मक (नर तथा मादा) युग्मकोद्भिद् पर बनते हैं जो संलयन होकर पुनः द्विगुणित युग्मनज बनाते हैं।</span>
+    <span class="line">युग्मनज से बीजाणु-उद्भिद् विकसित होता है।</span>
+    <span class="line">इस प्रक्रम को संतति एकांतरण कहते हैं।</span>
+    <span class="line">आप इस जगत का विस्तृत विवरण अध्याय 3 में पढ़ेंगे।</span>
+  </div>
+  <div class="section-heading speakable" data-speech="2.5 जंतु जगत एनिमेलिया किंगडम।">2.5 जंतु जगत (एनिमेलिया किंगडम)</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">इस जगत के जीव <span class="kw-imp">विषमपोषी यूकैरियोटिक</span> हैं जो बहुकोशिक हैं और उनकी कोशिका में <span class="kw-pyq">कोशिका भित्ति नहीं होती</span>।</span>
+    <span class="line">ये भोजन के लिए परोक्ष तथा अपरोक्ष रूप से पौधों पर निर्भर रहते हैं।</span>
+    <span class="line">ये अपने भोजन को एक आंतरिक गुहिका में पचाते हैं और भोजन को <span class="kw-pyq">ग्लाइकोजन अथवा वसा</span> के रूप में संग्रहण करते हैं।</span>
+    <span class="line has-pyq">इनमें <span class="kw-pyq">प्राणि समपोषण</span>, अर्थात् भोजन का अंतर्ग्रहण करना होता है।</span>
+    <span class="line">उनमें वृद्धि का एक निर्दिष्ट पैटर्न होता है और वे एक पूर्ण वयस्क जीव बन जाते हैं; जिसकी सुस्पष्ट आकृति तथा माप होती है।</span>
+    <span class="line">उच्चकोटि के जीवों में विस्तृत संवेदी तथा तंत्रिका प्रेरक क्रियाविधि विकसित होती है।</span>
+    <span class="line">इनमें से अधिकांश चलन करने में सक्षम होते हैं।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">लैंगिक जनन नर तथा मादा के संगम से होता है और बाद में उसमें भ्रूण का विकास होता है।</span>
+    <span class="line">संघ के विभिन्न मुख्य अभिलक्षणों का विस्तृत वर्णन अध्याय 4 में किया गया है।</span>
+  </div>
+  <div class="running-footer"><span>जीव जगत का वर्गीकरण</span><span>पृष्ठ 19</span></div>
+</div>
+
+<!-- ==================== 2.6 VIRUSES, VIROIDS, PRIONS, LICHENS ==================== -->
+<div class="book-page" id="page-20-21">
+  <div class="running-header"><span>जीव जगत का वर्गीकरण</span><span>पृष्ठ 20–21 | 2.6 विषाणु, वाइराइड, प्रोसंक व लाइकेन</span></div>
+  <div class="section-heading speakable" data-speech="2.6 विषाणु वाइरस, वाइराइड, प्रोसंक प्रिओन तथा लाइकेन।">2.6 विषाणु (वाइरस), वाइराइड, प्रोसंक (प्रिओन) तथा लाइकेन</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line has-pyq">व्हिटेकर द्वारा सुझाए पाँच जगत वर्गीकरण में <span class="kw-pyq">लाइकेन व अकोशिक जीवों जैसे वाइरस, वाइराइड, तथा प्रोसंक (प्रिओन)</span> का उल्लेख नहीं किया गया है।</span>
+    <span class="line">इनका संक्षिप्त परिचय नीचे दिया गया है।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">हम सभी कभी न कभी जुकाम अथवा फ्लु से ग्रस्त होते हैं।</span>
+    <span class="line">क्या आप जानते हैं कि इसका वाइरस कैसे प्रभावित करता है?</span>
+    <span class="line">वाइरस का नाम वर्गीकरण में नहीं है, क्योंकि ये वास्तविक 'जीवन' नहीं है—यदि हम यह मानते हैं कि सजीवों की कोशिका संरचना होती है।</span>
+    <span class="line has-pyq">वाइरस <span class="kw-pyq">अकोशिक जीव</span> हैं जिनकी संरचना सजीव कोशिका के बाहर <span class="kw-pyq">रवेदार</span> होती है।</span>
+    <span class="line">एक बार जब ये कोशिका को संक्रमित कर देते हैं, तब ये मेजबान कोशिका की मशीनरी का उपयोग अपनी प्रतिकृति बनाने में करते हैं और मेजबान को मार देते हैं।</span>
+    <span class="line">क्या आप वाइरस को सजीव अथवा निर्जीव कहेंगे?</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">वाइरस का अर्थ है विष अथवा विषैला तरल।</span>
+    <span class="line has-pyq"><span class="kw-pyq">दमित्री इवानोवस्की (1892)</span> ने तंबाकू के मोजैक रोग के रोगाणुओं को पहचाना था, जिन्हें वाइरस नाम दिया गया।</span>
+    <span class="line">इनका माप बैक्टीरिया से भी छोटा था, क्योंकि ये बैक्टीरिया प्रूफ फिल्टर से भी निकल गए थे।</span>
+    <span class="line has-pyq"><span class="kw-pyq">एम. डब्ल्यू. बेजेरिनेक (1898)</span> ने पाया कि संक्रमित तंबाकू के पौधों का रस स्वस्थ तंबाकू के पौधे को भी संक्रमित करने में सक्षम है।</span>
+    <span class="line has-pyq">उन्होंने इस रस (तरल) को <span class="kw-pyq">'कंटेजियम वाइवम फ्लुयइडम' (संक्रामक जीवित तरल)</span> कहा।</span>
+    <span class="line has-pyq"><span class="kw-pyq">डब्ल्यू. एम. स्टानले (1935)</span> ने बताया कि वाइरस को रवेदार बनाया जा सकता है और इस रवे में मुख्यतः प्रोटीन होता है।</span>
+    <span class="line">वे अपनी विशिष्ट मेजबान कोशिका के बाहर निष्क्रिय होते हैं।</span>
+    <span class="line has-pyq">वाइरस <span class="kw-imp">अविकल्पी परजीवी</span> हैं।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line has-pyq">वाइरस में प्रोटीन के अतिरिक्त आनुवंशिक पदार्थ भी होता है, जो <span class="kw-pyq">आरएनए (RNA) अथवा डीएनए (DNA)</span> हो सकता है।</span>
+    <span class="line has-pyq">किसी भी वाइरस में <span class="kw-pyq">आरएनए तथा डीएनए दोनों नहीं होते</span>।</span>
+    <span class="line">वाइरस केंद्रक प्रोटीन (न्यूक्लियो प्रोटीन) और इसका आनुवंशिक पदार्थ संक्रामक होता है।</span>
+    <span class="line has-pyq">प्रायः सभी पादप वाइरस में <span class="kw-pyq">एक लड़ी वाला आरएनए (ssRNA)</span> होता है, और सभी जंतु वाइरस में एक अथवा दोहरी लड़ी वाला आरएनए अथवा डीएनए होता है।</span>
+    <span class="line has-pyq">बैक्टीरियल वाइरस अथवा जीवाणुभोजी (बैक्टीरियोफेज) प्रायः <span class="kw-pyq">दोहरी लड़ी वाले डीएनए (dsDNA)</span> वाइरस होते हैं।</span>
+    <span class="line has-pyq">प्रोटीन के आवरण को <span class="kw-imp">कैप्सिड</span> कहते हैं और यह छोटी-छोटी उप-इकाइयों जिन्हें <span class="kw-pyq">कैप्सोमीयर</span> कहते हैं, से मिलकर बनता है।</span>
+    <span class="line">कैप्सिड न्यूक्लिक एसिड को संरक्षित करता है; ये कैप्सोमीयर कुंडलिनी अथवा बहुफलक ज्यामिती रूप में लगे रहते हैं।</span>
+    <span class="line has-pyq">वाइरस से <span class="kw-pyq">मम्पस, चेचक, हर्पीज तथा इंफ्लूएंजा</span> नामक रोग हो जाते हैं।</span>
+    <span class="line has-pyq">मनुष्यों में <span class="kw-pyq">एड्स (AIDS)</span> भी वाइरस के कारण होता है।</span>
+    <span class="line">पौधों में मोजैक बनना, पत्तियों का मुड़ना तथा कुंचन, पीला होना तथा शिरा स्पष्टता, बौना तथा अवरुद्ध वृद्धि होना इसके लक्षण हैं।</span>
+  </div>
+  <div class="svg-figure">
+    <svg viewBox="0 0 740 190" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="टोबैको मोजैक वाइरस और जीवाणुभोजी">
+      <rect x="65" y="45" width="210" height="82" rx="12" fill="#dcfce7" stroke="#166534" stroke-width="2"/>
+      <path d="M 55,86 Q 110,55 165,86 T 275,86" fill="none" stroke="#dc2626" stroke-width="5"/>
+      <text x="170" y="150" text-anchor="middle" font-size="12.5" font-weight="700">(अ) टोबैको मोजैक वाइरस (TMV)</text>
+      <text x="60" y="172" font-size="11" fill="#b91c1c">RNA</text>
+      <text x="235" y="172" font-size="11" fill="#166534">कैप्सिड (प्रोटीन)</text>
+      <polygon points="520,22 565,48 565,92 520,118 475,92 475,48" fill="#86efac" stroke="#166534" stroke-width="2"/>
+      <rect x="506" y="118" width="28" height="42" fill="#fde047" stroke="#854d0e" stroke-width="1.5"/>
+      <line x1="506" y1="160" x2="455" y2="184" stroke="#6b21a8" stroke-width="2"/>
+      <line x1="534" y1="160" x2="585" y2="184" stroke="#6b21a8" stroke-width="2"/>
+      <line x1="520" y1="160" x2="505" y2="186" stroke="#6b21a8" stroke-width="2"/>
+      <line x1="520" y1="160" x2="535" y2="186" stroke="#6b21a8" stroke-width="2"/>
+      <text x="605" y="65" font-size="11.5" font-weight="700">शीर्ष</text>
+      <text x="605" y="125" font-size="11.5">कॉलर व आच्छद</text>
+      <text x="605" y="175" font-size="11.5">तंतु पुच्छ</text>
+      <text x="520" y="12" text-anchor="middle" font-size="12.5" font-weight="700">(ब) जीवाणुभोजी (Bacteriophage)</text>
+    </svg>
+    <div class="svg-caption">चित्र 2.6 (अ) टोबैको मोजैक वाइरस (TMV) (ब) जीवाणुभोजी (इनलाइन ऑफ़लाइन SVG)</div>
+  </div>
+  <div class="sub-heading speakable" data-speech="वाइराइड।">वाइराइड</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line has-pyq">सन <span class="kw-pyq">1971 में टी.ओ. डाइनर</span> ने एक नया संक्रामक कारक खोजा जो वाइरस से भी छोटा तथा जिसके कारण <span class="kw-pyq">'पोटेटो स्पिंडल ट्यूबर'</span> नामक रोग होता था।</span>
+    <span class="line has-pyq">वाइराइडों में <span class="kw-pyq">प्रोटीन आवरण का अभाव</span> होता है।</span>
+    <span class="line">इसलिए यह वाइराइड के नाम से जाने जाते हैं।</span>
+    <span class="line has-pyq">वाइराइड के आरएनए का <span class="kw-imp">आण्विक भार कम</span> था।</span>
+  </div>
+  <div class="sub-heading speakable" data-speech="प्रोसंक प्रिओन।">प्रोसंक (प्रिओन)</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line has-pyq">आधुनिक चिकित्सा में कुछ संक्रामक न्यूरोलॉजिकल बीमारियाँ <span class="kw-pyq">असामान्य रूप से फोल्ड प्रोटीन</span> वाले कारकों द्वारा प्रेषित पाई गयीं।</span>
+    <span class="line">इन कारकों का आकार वाइरस के आकार के समान था।</span>
+    <span class="line">इन कारकों को प्रोसंक (प्रिओन) कहा गया।</span>
+    <span class="line has-pyq">प्रोसंक द्वारा प्राणियों में होने वाली सबसे उल्लेखनीय बीमारियाँ <span class="kw-pyq">बोवाइन स्पंजिफोर्म एन्सेफैलोपैथी (मैडकाऊ रोग)</span> और मनुष्यों में <span class="kw-pyq">सी आर जैकब रोग (CJD)</span> होता है।</span>
+  </div>
+  <div class="sub-heading speakable" data-speech="लाइकेन।">लाइकेन</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line has-pyq">लाइकेन <span class="kw-imp">शैवाल तथा कवक के सहजीवी सहवास</span> अर्थात् पारस्परिक उपयोगी सहवास हैं।</span>
+    <span class="line has-pyq">शैवाल घटक को <span class="kw-pyq">शैवालांश (फाइकोबायोंट)</span> तथा कवक के घटक को <span class="kw-pyq">माइकोबायोंट (कवकांश)</span> कहते हैं, जो क्रमशः स्वपोषी तथा परपोषित होते हैं।</span>
+    <span class="line">शैवाल कवक (फंजाई) के लिए भोजन संश्लेषित करता है और कवक शैवाल के लिए आश्रय देता है तथा खनिज एवं जल का अवशोषण करता है।</span>
+    <span class="line">इनका सहवास इतना घनिष्ठ होता है कि यदि प्रकृति में लाइकेन को देख ले तो यह अनुमान लगाना असंभव है कि इसमें दो विभिन्न जीव हैं।</span>
+    <span class="line has-pyq">लाइकेन <span class="kw-pyq">प्रदूषण के बहुत अच्छे संकेतक</span> हैं; वे प्रदूषित क्षेत्रों में नहीं उगते।</span>
+  </div>
+  <div class="running-footer"><span>जीव जगत का वर्गीकरण</span><span>पृष्ठ 20–21</span></div>
+</div>
+
+<!-- ==================== SUMMARY ==================== -->
+<div class="book-page" id="page-summary">
+  <div class="running-header"><span>जीव जगत का वर्गीकरण</span><span>सारांश | पृष्ठ 21–22</span></div>
+  <div class="section-heading speakable" data-speech="सारांश।">सारांश</div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">सरल आकारिक लक्षणों पर आधारित पादपों और प्राणियों के वर्गीकरण को सर्वप्रथम अरस्तू ने प्रस्तावित किया था।</span>
+    <span class="line">बाद में लीनियस द्वारा सभी जीवधारियों को 'प्लांटी' तथा 'ऐनिमेलिया' जगत में वर्गीकृत किया गया।</span>
+    <span class="line">व्हिटैकर ने इसके बाद एक वृहत् पाँच जगत वर्गीकरण की पद्धति का प्रस्ताव किया।</span>
+    <span class="line">ये पाँच जगत मॉनेरा, प्रोटिस्टा, फंजाई, प्लांटी और ऐनिमेलिया हैं।</span>
+    <span class="line">पाँच जगत वर्गीकरण के प्रमुख मानदंड, कोशिका संरचना, दैहिक संगठन, पोषण एवं प्रजनन की विधि तथा जातिवृत्तीय संबंध हैं।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">पाँच जगत वर्गीकरण के अंतर्गत बैक्टीरिया को मॉनेरा जगत में रखा गया है जो विश्वव्यापी है।</span>
+    <span class="line">इनमें उपापचय संबंधी विविधता अत्यंत वृहत् है।</span>
+    <span class="line">बैक्टीरिया में पोषण की विधि स्वपोषी अथवा परपोषी होती है।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">प्रोटिस्टा जगत में क्राइसोफाइट, डायनोफ्लैजिलेट, युग्लीनॉइड, अवपंक कवक एवं प्रोटोजोआ जैसे एक कोशिक युकैरियोटिक जीवधारी सम्मिलित किए गए हैं।</span>
+    <span class="line">प्रोटिस्टा जीवधारियों की कोशिका में संगठित केंद्रक तथा झिल्लीबद्ध कोशिकांग पाए जाते हैं।</span>
+    <span class="line">इनमें प्रजनन अलैंगिक तथा लैंगिक दोनों प्रकार का होता है।</span>
+  </div>
+  <div class="book-para">
+    <button class="para-play" onclick="playParagraph(this)" title="पैराग्राफ़ पढ़ें">▶</button>
+    <span class="line">फंजाई (कवक) जगत की संरचना तथा आवास में बहुत विभिन्नता होती है।</span>
+    <span class="line">अधिकांश कवक में मृतजीवी प्रकार का पोषण होता है।</span>
+    <span class="line">उनमें लैंगिक तथा अलैंगिक जनन होता है।</span>
+    <span class="line">इस जगत के अंतर्गत चार वर्ग फाइकोमाइसिटीज, एस्कोमाइसिटीज, बेसिडिओमाइसिटीज तथा डयूटिरोमाइसिटीज आते हैं।</span>
+    <span class="line">प्लांटी (पादप-जगत) में सभी यूकैरियोटिक, क्लोरोफिलयुक्त जीव आते हैं।</span>
+    <span class="line">शैवाल, ब्रायोफाइट, टैरिडोफाइट, जिम्नोस्पर्म तथा एंजियोस्पर्म इस वर्ग में आते हैं।</span>
+    <span class="line">पौधों के जीवन चक्र में पीढ़ी युग्मकोद्भिद् और बीजाणु-उद्भिद् में एकांतरण होता है।</span>
+    <span class="line">परपोषित यूकैरिऑटिक बहुकोशिक जीवों, जिनकी कोशिका में कोशिका भित्ति नहीं होती, उन्हें एनिमेलिया किंगडम में शामिल किया गया है।</span>
+    <span class="line">इन जीवों में पोषण प्राणिसम होता है।</span>
+    <span class="line">इनमें प्रायः लैंगिक जनन होता है।</span>
+    <span class="line">कुछ अकोशिक जीव जैसे वाइरस तथा विरोइड एवं लाइकेन को वर्गीकरण की पाँच जगत प्रणाली में नहीं रखा गया है।</span>
+  </div>
+  <div class="running-footer"><span>Batch 3 पूर्ण (पृष्ठ 19–22 | सारांश तक)</span><span>NCERT 2026–27</span></div>
+</div>
+
+
+<script>
+  let voiceOn = true, speechRate = 1.0, autoScrollOn = true, manualPauseUntil = 0;
+  let queue = [], queueIndex = 0, activeParaBtn = null;
+  const synth = window.speechSynthesis;
+
+  window.addEventListener('wheel', () => { manualPauseUntil = Date.now() + 4000; }, { passive: true });
+  window.addEventListener('touchmove', () => { manualPauseUntil = Date.now() + 4000; }, { passive: true });
+
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    const btn = document.getElementById('btnVoice');
+    btn.textContent = voiceOn ? 'Voice On' : 'Muted';
+    btn.classList.toggle('active', voiceOn);
+    if (!voiceOn) stopSpeech();
+  }
+  function setSpeed(val) { speechRate = parseFloat(val) || 1.0; }
+  function toggleAutoScroll() {
+    autoScrollOn = !autoScrollOn;
+    const btn = document.getElementById('btnAutoScroll');
+    btn.textContent = autoScrollOn ? 'Auto-Scroll: ON' : 'Auto-Scroll: OFF';
+    btn.classList.toggle('active', autoScrollOn);
+  }
+  function toggleOnlyPyq() {
+    document.body.classList.toggle('only-pyq-dim');
+    document.getElementById('btnOnlyPyq').classList.toggle('active');
+  }
+  function clearHighlight() {
+    document.querySelectorAll('.speaking-active').forEach(el => el.classList.remove('speaking-active'));
+    if (activeParaBtn) { activeParaBtn.textContent = '▶'; activeParaBtn = null; }
+  }
+  function stopSpeech() { synth.cancel(); queue = []; queueIndex = 0; clearHighlight(); }
+  function scrollToEl(el) {
+    if (!autoScrollOn || Date.now() < manualPauseUntil || !el) return;
+    const rect = el.getBoundingClientRect();
+    if (Math.abs(rect.top - window.innerHeight * 0.28) > 40) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function speakElement(el, onDone) {
+    if (!voiceOn) { if (onDone) onDone(); return; }
+    const text = (el.getAttribute('data-speech') || el.innerText || '').trim();
+    if (!text) { if (onDone) onDone(); return; }
+    clearHighlight();
+    el.classList.add('speaking-active');
+    scrollToEl(el);
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'hi-IN';
+    utter.rate = speechRate;
+    utter.onend = () => { el.classList.remove('speaking-active'); if (onDone) onDone(); };
+    utter.onerror = () => { el.classList.remove('speaking-active'); if (onDone) onDone(); };
+    synth.speak(utter);
+  }
+  function playQueue() {
+    if (queueIndex >= queue.length) { clearHighlight(); return; }
+    speakElement(queue[queueIndex++], () => playQueue());
+  }
+  function playParagraph(btn) {
+    if (activeParaBtn === btn && synth.speaking) { stopSpeech(); return; }
+    stopSpeech();
+    const para = btn.closest('.book-para');
+    if (!para) return;
+    activeParaBtn = btn; btn.textContent = '⏸';
+    queue = Array.from(para.querySelectorAll('.line'));
+    queueIndex = 0; playQueue();
+  }
+  function readFullContent() {
+    stopSpeech();
+    queue = Array.from(document.querySelectorAll('.speakable, .line'));
+    queueIndex = 0; playQueue();
+  }
+  document.addEventListener('click', (e) => {
+    const node = e.target.closest('.mm-node, .speakable, .line');
+    if (!node || e.target.classList.contains('para-play')) return;
+    stopSpeech(); speakElement(node);
+  });
+</script>
+
+</body>
+</html>

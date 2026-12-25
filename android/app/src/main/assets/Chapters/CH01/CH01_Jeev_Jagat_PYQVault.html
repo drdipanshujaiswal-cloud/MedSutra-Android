@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>जीव जगत - Batch 1 | NEET UG 2027 CBT_FLOW</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --primary: #1e40af;
+    --primary-light: #dbeafe;
+    --pyq-bg: #fef3c7;
+    --pyq-border: #f59e0b;
+    --pyq-text: #78350f;
+    --y2027-bg: #b45309;
+    --ncert-bg: #dcfce7;
+    --ncert-text: #166534;
+    --ncert-border: #86efac;
+    --wrong-bg: #fee2e2;
+    --wrong-text: #991b1b;
+    --wrong-border: #fca5a5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans Devanagari', 'Mangal', 'Kohinoor Devanagari', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 12px;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+  .top-toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand-title { font-weight: 700; font-size: 1rem; }
+  .btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn.danger { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .btn.success { background: #15803d; color: #fff; border-color: #15803d; }
+  #controlWrapper.hidden { display: none; }
+  .control-room {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .control-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .control-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .control-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-right: 2px; }
+  .syllabus-note {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    color: #1e3a8a;
+    margin-top: 10px;
+  }
+  .tts-status {
+    font-size: 0.8rem;
+    color: #0369a1;
+    background: #e0f2fe;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-weight: 600;
+  }
+  .timer-box {
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    display: none;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    margin-bottom: 14px;
+  }
+  .card.pyq-card {
+    border-left: 5px solid var(--pyq-border);
+    background: linear-gradient(to bottom, #fffbeb 0%, #ffffff 70px);
+  }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .badges { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .badge-qno { background: #e2e8f0; color: #1e293b; }
+  .badge-pyq { background: var(--pyq-bg); color: var(--pyq-text); border: 1px solid var(--pyq-border); }
+  .badge-mcq { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+  .badge-2027 { background: var(--y2027-bg); color: #ffffff; }
+  .q-text {
+    font-size: 1.08rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: #0f172a;
+  }
+  mark {
+    background: #fef3c7;
+    color: #78350f;
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+  .options-list { display: flex; flex-direction: column; gap: 9px; }
+  .option-btn {
+    text-align: left;
+    padding: 11px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    background: #ffffff;
+    font-size: 0.98rem;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    transition: 0.15s;
+  }
+  .option-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+  .option-btn.selected { background: var(--primary-light); border-color: var(--primary); font-weight: 600; }
+  .option-btn.correct { background: var(--ncert-bg); border-color: #16a34a; color: var(--ncert-text); font-weight: 700; }
+  .option-btn.wrong { background: var(--wrong-bg); border-color: #dc2626; color: var(--wrong-text); font-weight: 700; }
+  .opt-tag { font-weight: 700; min-width: 24px; }
+  .feedback-area { margin-top: 16px; display: none; }
+  .feedback-area.visible { display: block; }
+  .answer-box {
+    background: #f1f5f9;
+    border-left: 4px solid #0f172a;
+    padding: 10px 14px;
+    border-radius: 7px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+  }
+  .changed-note {
+    margin-top: 6px;
+    color: #b45309;
+    font-weight: 600;
+    font-size: 0.88rem;
+  }
+  .ncert-box {
+    background: var(--ncert-bg);
+    color: var(--ncert-text);
+    border: 1px solid var(--ncert-border);
+    border-left: 5px solid #166534;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.94rem;
+  }
+  .ncert-title { font-weight: 700; margin-bottom: 4px; display: block; }
+  .ref-line {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed #86efac;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .scorecard {
+    background: #ffffff;
+    border: 2px solid #1e40af;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .scorecard.visible { display: block; }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .score-item {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+  }
+  .score-val { font-size: 1.3rem; font-weight: 800; color: #1e40af; }
+  .score-lbl { font-size: 0.8rem; color: #475569; font-weight: 700; }
+  .palette-panel {
+    display: none;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .palette-panel.visible { display: block; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .pal-btn {
+    padding: 6px 4px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .pal-btn.current { outline: 2px solid #1e40af; }
+  .pal-btn.answered { background: #dbeafe; border-color: #2563eb; }
+  .pal-btn.rev-correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .pal-btn.rev-wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+  body.focus-mode .top-toggle-row,
+  body.focus-mode #controlWrapper,
+  body.focus-mode .palette-panel {
+    display: none !important;
+  }
+  .focus-exit-bar {
+    display: none;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+  }
+  body.focus-mode .focus-exit-bar { display: flex; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="focus-exit-bar">
+    <button class="btn active" id="exitFocusBtn">Close Focus Question</button>
+  </div>
+
+  <div class="top-toggle-row">
+    <div class="brand-title">NEET UG 2027 • अध्याय 1: जीव जगत (Batch 1)</div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <div class="timer-box" id="timerDisplay">Time: 30:00</div>
+      <button class="btn" id="toggleControlBtn">Hide</button>
+    </div>
+  </div>
+
+  <div id="controlWrapper">
+    <div class="control-room">
+      <div class="control-grid">
+        <div class="control-group">
+          <span class="control-label">Control Room:</span>
+          <button class="btn active" id="revModeBtn">Revision</button>
+          <button class="btn" id="testModeBtn">Test</button>
+          <button class="btn danger" id="submitTestBtn" style="display:none;">Submit Test</button>
+        </div>
+
+        <div class="control-group">
+          <button class="btn" id="muteBtn" aria-pressed="true">Mute</button>
+          <span class="control-label">Speed:</span>
+          <select id="speedSelect" class="btn" aria-label="Speed">
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2.0x</option>
+            <option value="2.5">2.5x</option>
+            <option value="3">3.0x</option>
+          </select>
+          <span class="tts-status" id="ttsStatus">TTS: Muted</span>
+        </div>
+
+        <div class="control-group">
+          <button class="btn" id="paletteToggleBtn">Open Palette</button>
+          <button class="btn" id="focusBtn">Focus Question</button>
+          <button class="btn" id="restartBtn">Restart</button>
+        </div>
+      </div>
+
+      <div class="syllabus-note">
+        <strong>NMC एवं तर्कसंगत NCERT (पुनर्मुद्रित 2026-27) पाठ्यक्रम फ़िल्टर:</strong> अपलोड किए गए 52 प्रश्नों में से हटाए गए खंडों ("जीव क्या है?" — वृद्धि, जनन, उपापचय, चेतना: Q29, Q44, Q48 तथा वर्गिकी सहायता साधन: Q50) एवं अन्य अध्यायों/सामान्य जीव विज्ञान के 18 प्रश्नों (Q3–Q5, Q9–Q10, Q23, Q25, Q28, Q30–Q32, Q34, Q36, Q40–Q41, Q43, Q46, Q52) को बाहर रखा गया है। केवल अध्याय 1 (जीव जगत) के सभी <strong>30 प्रामाणिक पाठ्यक्रम-आधारित प्रश्न</strong> इस एकल बैच में संकलित हैं।
+      </div>
+    </div>
+  </div>
+
+  <div class="palette-panel" id="palettePanel">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong>प्रश्न नेविगेशन पैलेट (कुल: 30)</strong>
+      <button class="btn" id="closePaletteBtn">Close</button>
+    </div>
+    <div class="palette-grid" id="paletteGrid"></div>
+  </div>
+
+  <div class="scorecard" id="scorecard">
+    <strong style="font-size:1.05rem; color:#1e3a8a;">NEET UG 2027 CBT परिणाम (+4 / -1 अंकन)</strong>
+    <div class="score-grid">
+      <div class="score-item">
+        <div class="score-val" id="scoreNumber">0 / 120</div>
+        <div class="score-lbl">Number</div>
+      </div>
+      <div class="score-item">
+        <div class="score-val" style="color:#15803d;" id="scoreCorrect">0</div>
+        <div class="score-lbl">सही (+4)</div>
+      </div>
+      <div class="score-item">
+        <div class="score-val" style="color:#dc2626;" id="scoreWrong">0</div>
+        <div class="score-lbl">गलत (-1)</div>
+      </div>
+      <div class="score-item">
+        <div class="score-val" style="color:#475569;" id="scoreUnattempted">0</div>
+        <div class="score-lbl">अनुत्तरित (0)</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="questionHost"></div>
+
+  <div class="nav-bar">
+    <button class="btn" id="prevBtn">Previous Page</button>
+    <span id="pageIndicator" style="font-weight:700; font-size:0.92rem;">प्रश्न 1 / 30</span>
+    <button class="btn active" id="nextBtn">Next Page</button>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"id": 1, "qNo": "Q1", "type": "PYQ • 1988", "isPyq": true, "is2027": false, "question": "<mark>स्थिर जाति संकल्पना</mark> किसने प्रस्तावित की?", "options": ["डी केनडॉले", "लीनियस", "थीयोफ्रेस्टस", "डार्विन"], "correctIndex": 1, "answerText": "(b) लीनियस", "changedNote": "", "ncertLine": "जैव विविधता के अध्ययन तथा जीवों के नामकरण व वर्गीकरण की नींव कैरोलस लीनियस ने रखी; उन्होंने जातियों को अपरिवर्तनीय (स्थिर) माना था।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, पृष्ठ 4-6"}, {"id": 2, "qNo": "Q2", "type": "PYQ • 1988", "isPyq": true, "is2027": false, "question": "<mark>नई वर्गिकी</mark> (न्यू सिस्टेमेटिक्स) शब्द का उपयोग सबसे पहले किसने किया?", "options": ["बेन्थम तथा हुकर", "लीनियस", "जूलियन हेक्सले", "ए. पी. डी. केनडॉले"], "correctIndex": 2, "answerText": "(c) जूलियन हेक्सले", "changedNote": "", "ncertLine": "वर्गिकी (Systematics) शब्द लैटिन शब्द 'सिस्टेमा' से आया है जिसका अर्थ जीवों की नियमित व्यवस्था है; आधुनिक वर्गिकी में जीवों के विकासीय संबंधों को भी सम्मिलित किया जाता है।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, पृष्ठ 5-6"}, {"id": 3, "qNo": "Q6", "type": "PYQ • 1990", "isPyq": true, "is2027": true, "question": "लीनियस ने नामकरण की एक पद्धति का विकास किया जिसे कहते हैं—", "options": ["एक नाम पद्धति", "वरनाकुलर", "<mark>द्विनाम पद्धति</mark>", "बहुनाम पद्धति"], "correctIndex": 2, "answerText": "(c) द्विनाम पद्धति", "changedNote": "", "ncertLine": "प्रत्येक नाम के दो घटक होते हैं—वंश नाम तथा जाति संकेत पद। इस प्रणाली को, जिसमें दो नाम के दो घटक होते हैं, उसे द्विपद नाम पद्धति कहते हैं। इस नामकरण प्रणाली को कैरोलस लीनियस ने सुझाया था।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.1 (जीव जगत में विविधता), पृष्ठ 4"}, {"id": 4, "qNo": "Q7", "type": "PYQ • 1990", "isPyq": true, "is2027": true, "question": "टेक्सोनोमी या वर्गीकरण की <mark>आधारभूत इकाई</mark> या सबसे छोटी इकाई है—", "options": ["जाति", "जगत", "फैमिली", "वेराइटी"], "correctIndex": 0, "answerText": "(a) जाति", "changedNote": "", "ncertLine": "वर्गीकरण अध्ययन में जीवों के वर्ग, जिसमें मौलिक समानता होती है, उसे जाति (स्पीशीज) कहते हैं। यह पदानुक्रम की सबसे निचली व आधारभूत संवर्ग है।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.2.1 (जाति), पृष्ठ 6"}, {"id": 5, "qNo": "Q8", "type": "PYQ • 1990, 1996", "isPyq": true, "is2027": true, "question": "एक <mark>टेक्सॉन</mark> (Taxon) है—", "options": ["संबंधित परिवार के समूह", "संबंधित जाति के समूह", "एक प्रकार के जीवित जीव", "किसी भी रैंक के टेक्सॉन के समूह"], "correctIndex": 3, "answerText": "(d) किसी भी रैंक के टेक्सॉन के समूह", "changedNote": "", "ncertLine": "प्रत्येक संवर्ग वर्गीकरण की एक इकाई को प्रदर्शित करता है। वास्तव में, यह एक पद को दिखाता है और इसे प्रायः वर्गक (टैक्सॉन) कहते हैं।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.2 (वर्गिकी संवर्ग), पृष्ठ 6"}, {"id": 6, "qNo": "Q11", "type": "PYQ • 1991, 1992", "isPyq": true, "is2027": true, "question": "पौधों या जन्तुओं के समूह जो समान लक्षण वाले किसी <mark>रैंक</mark> के होते हैं, उसे कहते हैं—", "options": ["जाति", "वंश", "गण", "टेक्सॉन"], "correctIndex": 3, "answerText": "(d) टेक्सॉन", "changedNote": "", "ncertLine": "सभी जीवित जीवों के समूहों को विभिन्न स्तरों (रैंक) पर वर्गीकृत किया जाता है; प्रत्येक स्तर या वर्गक (टैक्सॉन) समान लक्षण वाले जीवों के एक वास्तविक समूह को निरूपित करता है।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.2 (वर्गिकी संवर्ग), पृष्ठ 6"}, {"id": 7, "qNo": "Q12", "type": "PYQ • 1991", "isPyq": true, "is2027": false, "question": "आधुनिक समय में वर्गीकरण का <mark>सबसे मुख्य आधार</mark> क्या है?", "options": ["आकारिकी में समानता", "एनाटोमी और कार्यिक लक्षण", "प्रजनन के लक्षण", "मेरूदण्ड की उपस्थिति या अनुपस्थिति"], "correctIndex": 1, "answerText": "(b) एनाटोमी और कार्यिक लक्षण", "changedNote": "", "ncertLine": "बाह्य तथा आंतरिक संरचना (एनाटोमी) के साथ-साथ कोशिका की संरचना, विकास प्रक्रम तथा पारिस्थितिक सूचनाएँ आवश्यक हैं और ये आधुनिक वर्गिकी अध्ययन के आधार हैं।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 5"}, {"id": 8, "qNo": "Q13", "type": "PYQ • 1992", "isPyq": true, "is2027": false, "question": "पारिभाषिक शब्द <mark>संघ (फाइलम)</mark> किसने दिया था?", "options": ["क्यूवियर", "हैकल", "थीयोफ्रेस्टस", "लीनियस"], "correctIndex": 0, "answerText": "(a) क्यूवियर", "changedNote": "", "ncertLine": "वर्ग जिसमें जंतु जैसे मछली, उभयचर, सरीसृप, पक्षी तथा स्तनधारी आते हैं, अगले उच्चतर संवर्ग जिसे संघ (फाइलम) कहते हैं, का निर्माण करते हैं।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.2.6 (संघ), पृष्ठ 8"}, {"id": 9, "qNo": "Q14", "type": "PYQ • 1992", "isPyq": true, "is2027": true, "question": "<mark>टेक्सोनोमिक श्रेणी</mark> का सही अवरोही क्रम है—", "options": ["वर्ग - संघ - ट्राइब - गण - कुल - वंश - जाति", "प्रभाग - वर्ग - कुल - ट्राइब - गण - वंश - जाति", "प्रभाग - वर्ग - गण - कुल - ट्राइब - वंश - जाति", "संघ - गण - वर्ग - ट्राइब - कुल - वंश - जाति"], "correctIndex": 2, "answerText": "(c) प्रभाग - वर्ग - गण - कुल - ट्राइब - वंश - जाति", "changedNote": "", "ncertLine": "वर्गिकी पदानुक्रम में उच्च से निम्न संवर्गों का क्रम: जगत → संघ अथवा प्रभाग → वर्ग → गण → कुल → वंश → जाति होता है।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, चित्र 1.1 (आरोही क्रम में पदानुक्रम), पृष्ठ 8"}, {"id": 10, "qNo": "Q15", "type": "PYQ • 1993", "isPyq": true, "is2027": true, "question": "नामकरण की <mark>द्विनाम पद्धति</mark> का अर्थ है—", "options": ["एक नाम दो वैज्ञानिकों द्वारा दिया गया हो", "एक वैज्ञानिक नाम जो वंश तथा जाति से बना हो", "दो नाम, एक लेटिनाइज्ड, दूसरा, आदमी का", "इनमें से कोई नहीं"], "correctIndex": 1, "answerText": "(b) एक वैज्ञानिक नाम जो वंश तथा जाति से बना हो", "changedNote": "", "ncertLine": "प्रत्येक नाम के दो घटक होते हैं—वंश नाम तथा जाति संकेत पद। उदाहरणार्थ, आम का वैज्ञानिक नाम मैंजीफेरा इंडिका है, जिसमें मैंजीफेरा वंश नाम है जबकि इंडिका एक विशिष्ट स्पीशीज अथवा जाति संकेत पद है।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 4"}, {"id": 11, "qNo": "Q16", "type": "PYQ • 1993", "isPyq": true, "is2027": false, "question": "<mark>लीनियस</mark> को किस लिए क्रेडिट मिला है?", "options": ["द्विपद-नाम पद्धति", "बायोजेनेसिस के सिद्धान्त", "माइक्रोस्कोप के आविष्कार", "रूधिर परिसंचरण की खोज"], "correctIndex": 0, "answerText": "(a) द्विपद-नाम पद्धति", "changedNote": "", "ncertLine": "द्विपद नामकरण प्रणाली को कैरोलस लीनियस ने सुझाया था। इसका उपयोग सारे विश्व के जीव विज्ञानी करते हैं।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 4"}, {"id": 12, "qNo": "Q17", "type": "PYQ • 1994", "isPyq": true, "is2027": false, "question": "<mark>द्विपद नाम पद्धति</mark> किसके द्वारा शुरू हुई थी?", "options": ["डी ब्रिस", "केरोलस लीनियस", "हेक्सले", "जॉन रे"], "correctIndex": 1, "answerText": "(b) केरोलस लीनियस", "changedNote": "", "ncertLine": "इस नामकरण प्रणाली (द्विपद नाम पद्धति) को कैरोलस लीनियस ने सुझाया था तथा अपनी पुस्तक 'सिस्टेमा नेचुरी' में इसका व्यापक प्रयोग किया।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 4-5"}, {"id": 13, "qNo": "Q18", "type": "PYQ • 1994", "isPyq": true, "is2027": false, "question": "<mark>जाति</mark> (Species)—", "options": ["जैव विकास की इकाई है।", "जैव विकासीय इतिहास के वृक्ष की इकाई है।", "जैव विकास का विशेष-वर्ग है।", "जैव विकास से संबंधित नहीं है।"], "correctIndex": 0, "answerText": "(a) जैव विकास की इकाई है।", "changedNote": "", "ncertLine": "जाति वर्गीकरण की मूलभूत तथा जैव विकास की इकाई है; एक जाति के सदस्य आपस में प्रजनन कर जननक्षम संतान उत्पन्न करते हैं।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.2.1 (जाति), पृष्ठ 6"}, {"id": 14, "qNo": "Q19", "type": "PYQ • 1994", "isPyq": true, "is2027": false, "question": "<mark>जातिवृत्तीय वर्गीकरण</mark> आधारित है—", "options": ["उपयोगी पद्धति", "स्वभाव", "संपूर्ण समानता", "सामान्य जैव विकासीय वंशज"], "correctIndex": 3, "answerText": "(d) सामान्य जैव विकासीय वंशज", "changedNote": "", "ncertLine": "वर्गिकी (Systematics) की शाखा में विभिन्न प्रकार के जीवों तथा उनकी विविधताओं के साथ-साथ उनके बीच विकासीय संबंधों (जातिवृत्तीय संबंध) का भी अध्ययन किया जाता है।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 5"}, {"id": 15, "qNo": "Q20", "type": "PYQ • 1994", "isPyq": true, "is2027": true, "question": "<mark>द्विनाम पद्धति</mark> में दो शब्द होते हैं—", "options": ["वंश तथा जाति", "गण तथा कुल", "कुल तथा वंश", "जाति तथा वेराइटी"], "correctIndex": 0, "answerText": "(a) वंश तथा जाति", "changedNote": "", "ncertLine": "प्रत्येक वैज्ञानिक नाम के दो घटक होते हैं—पहला शब्द वंश नाम तथा दूसरा शब्द जाति संकेत पद होता है।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 4"}, {"id": 16, "qNo": "Q21", "type": "PYQ • 1994", "isPyq": true, "is2027": false, "question": "“बिना <mark>जातिवृत्तीय</mark> के वर्गिकी, बिना माँस के हड्डी के समान है” यह किसने कहा?", "options": ["ओसवाल्ड टिप्पो", "जॉन हचिनसन", "तख्ताजन", "बेन्थम तथा हुकर"], "correctIndex": 2, "answerText": "(c) तख्ताजन", "changedNote": "", "ncertLine": "वर्गिकी में जीवों की पहचान, नामकरण तथा वर्गीकरण के साथ उनके विकासीय संबंधों का समावेश वर्गीकरण को पूर्णता प्रदान करता है।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 5"}, {"id": 17, "qNo": "Q22", "type": "PYQ • 1995", "isPyq": true, "is2027": false, "question": "एक सिम्पेट्रिक जनसंख्या जो बाह्य संरचना में समान लेकिन उनके बीच आपस में प्रजनन नहीं होता है, उसे कहते हैं—", "options": ["क्लिन्स", "डीम्स", "क्लोन", "<mark>सिबलिंग जाति</mark>"], "correctIndex": 3, "answerText": "(d) सिबलिंग जाति", "changedNote": "", "ncertLine": "प्रत्येक जाति में सुस्पष्ट आकारिकीय अंतर होते हैं, तथा एक जाति के सदस्य दूसरी जाति से जननिक रूप से पृथक होते हैं।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.2.1 (जाति), पृष्ठ 6"}, {"id": 18, "qNo": "Q24", "type": "PYQ • 1998", "isPyq": true, "is2027": false, "question": "वे जातियाँ जो <mark>विभिन्न भौगोलिक क्षेत्रों</mark> में पायी जाती हैं उसे कहते हैं—", "options": ["सिबलिंग", "सिमपैट्रिक", "एलोपैट्रिक", "नियोपैट्रिक"], "correctIndex": 2, "answerText": "(c) एलोपैट्रिक", "changedNote": "", "ncertLine": "विभिन्न भौगोलिक आवासों में पृथक रहने वाली समष्टियाँ कालांतर में जननिक पृथक्करण द्वारा भिन्न जातियों का रूप ले लेती हैं।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.2.1 (जाति), पृष्ठ 6"}, {"id": 19, "qNo": "Q26", "type": "PYQ • 1999", "isPyq": true, "is2027": false, "question": "जीवित जीवों के <mark>वर्गीकरण का मुख्य उद्देश्य</mark> है—", "options": ["जीवित जीवों के उत्पत्ति की व्याख्या करना", "जीवित जीवों के विकास को ट्रेस करना", "जीवित जीवों का नामकरण करना", "अज्ञात जीवों की पहचान करना"], "correctIndex": 3, "answerText": "(d) अज्ञात जीवों की पहचान करना", "changedNote": "", "ncertLine": "वर्गीकरण वह प्रक्रिया है जिसमें कुछ सरलता से दृश्य गुणों के आधार पर सुविधाजनक वर्ग में वर्गीकृत किया जा सके, जिससे ज्ञात व अज्ञात जीवों की पहचान सरल हो सके।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 5"}, {"id": 20, "qNo": "Q27", "type": "PYQ • 1999", "isPyq": true, "is2027": false, "question": "एक वर्गीकरण का निकाय जिसमें गुणों की बड़ी संख्या को लिया जाता है, वह है—", "options": ["कृत्रिम निकाय", "सिंथेटिक", "<mark>प्राकृतिक निकाय</mark>", "जातिवृत्तीय"], "correctIndex": 2, "answerText": "(c) प्राकृतिक निकाय", "changedNote": "", "ncertLine": "लक्षणों की विशेषताओं के आधार पर सभी जीवों को विभिन्न वर्गकों में वर्गीकृत किया जा सकता है; गुणों की अधिक संख्या के उपयोग से जीवों के प्राकृतिक संबंध स्पष्ट होते हैं।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 5"}, {"id": 21, "qNo": "Q33", "type": "PYQ • 2001", "isPyq": true, "is2027": true, "question": "वंश की तुलना में कौन-सा संवर्ग <mark>कम सामान्य लक्षण</mark> रखता है? (नोट: मूल प्रश्न 'कम सामान्य' पूछता है, जबकि पदानुक्रम में उच्च संवर्गों में समान लक्षण कम होते हैं)", "options": ["जाति", "प्रभाग", "वर्ग", "कुल"], "correctIndex": 1, "answerText": "(b) प्रभाग (Division)", "changedNote": "उत्तर बदला गया: मूल कुंजी में (a) जाति मुद्रित था, परंतु NCERT के अनुसार जैसे-जैसे हम जाति से जगत की ओर ऊपर जाते हैं, समान गुणों में कमी आती जाती है; अतः दिए गए विकल्पों में सबसे उच्च संवर्ग 'प्रभाग' में वंश की तुलना में सबसे कम सामान्य लक्षण होते हैं।", "ncertLine": "जैसे-जैसे हम उच्चतर संवर्ग की ओर जाते हैं, उसी तरह संबंध निर्धारित करना और भी कठिन हो जाता है क्योंकि समान गुणों की संख्या घटती जाती है।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.2 (वर्गिकी संवर्ग), पृष्ठ 8"}, {"id": 22, "qNo": "Q35", "type": "PYQ • 2002", "isPyq": true, "is2027": false, "question": "एक <mark>जाति के जीवों</mark> के लिए क्या सत्य है?", "options": ["एक ही निकेत में रहते हैं", "एक आवास में रहते हैं", "आपसी सहप्रवास (अंतःप्रजनन)", "विभिन्न आवासों में रहते हैं"], "correctIndex": 2, "answerText": "(c) आपसी सहप्रवास (अंतःप्रजनन)", "changedNote": "", "ncertLine": "एक ही जाति के जीवों में मौलिक समानता होती है तथा वे प्राकृतिक रूप से आपस में प्रजनन (अंतःप्रजनन) कर सकते हैं।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.2.1 (जाति), पृष्ठ 6"}, {"id": 23, "qNo": "Q37", "type": "PYQ • 2003, 2004", "isPyq": true, "is2027": false, "question": "<mark>फीनेटिक वर्गीकरण</mark> निम्न में से किस पर आधारित है?", "options": ["लैंगिक लक्षणों पर", "जीवित जीवों के पूर्वजों की लाइनेज पर", "जीवित जीवों के बाह्य लक्षणों पर", "DNA के लक्षणों पर आधारित डेन्ड्रोग्राम पर"], "correctIndex": 2, "answerText": "(c) जीवित जीवों के बाह्य लक्षणों पर", "changedNote": "उत्तर बदला गया: मूल हल में मुद्रण त्रुटि से (a) लिखा था, जबकि सही उत्तर (c) है क्योंकि फीनेटिक वर्गीकरण जीवों के प्रेक्षणीय बाह्य आकारिकीय लक्षणों की समानता पर आधारित होता है।", "ncertLine": "जीवों के दृश्य गुणों तथा आकारिकीय समानताओं व असमानताओं के आधार पर उन्हें सुविधाजनक वर्गों में समूहीकृत किया जाता है।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 5"}, {"id": 24, "qNo": "Q38", "type": "PYQ • 2003", "isPyq": true, "is2027": false, "question": "<mark>जैव वर्गिकी</mark> (Biosystematics) का मुख्य उद्देश्य है—", "options": ["कोशिकीय लक्षण के आधार पर जीवों की पहचान", "बाह्य संरचना के लक्षण के आधार पर जीवों का वर्गीकरण", "जीवों के विभिन्न टेक्सा की सीमा निर्धारित करना तथा उनके बीच संबंध स्थापित करना", "जीवों का वर्गीकरण जैव विकास के इतिहास के आधार पर और अध्ययन के सभी क्षेत्रों के पैरामीटर के आधार पर उसका फाइलोजेनी स्थापित करना"], "correctIndex": 3, "answerText": "(d) जीवों का वर्गीकरण जैव विकास के इतिहास के आधार पर और अध्ययन के सभी क्षेत्रों के पैरामीटर के आधार पर उसका फाइलोजेनी स्थापित करना", "changedNote": "", "ncertLine": "विशेषीकृत तथा पहचानना, नामकरण और वर्गीकरण ऐसे प्रक्रम हैं जो वर्गिकी के आधार हैं; आधुनिक वर्गिकी में विभिन्न प्रकार के जीवों तथा उनके विकासीय संबंधों का भी अध्ययन किया जाता है।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 5-6"}, {"id": 25, "qNo": "Q39", "type": "PYQ • 2003", "isPyq": true, "is2027": false, "question": "<mark>जाति</mark> को कहा जा सकता है—", "options": ["वर्गीकरण की वास्तविक इकाई जो टेक्सोनोमिस्टों ने दी", "वास्तविक मूल वर्गीकरण की इकाई", "वर्गीकरण की सबसे छोटी इकाई", "मानव के दिमाग की कोरी कल्पना जिसे ठीक से परिभाषित नहीं किया जा सकता है।"], "correctIndex": 2, "answerText": "(c) वर्गीकरण की सबसे छोटी इकाई", "changedNote": "", "ncertLine": "सभी जीवों के वर्गीकरण में जाति (स्पीशीज) पदानुक्रम की सबसे निचली व आधारभूत इकाई है।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.2.1 (जाति), पृष्ठ 6"}, {"id": 26, "qNo": "Q42", "type": "PYQ • 2005", "isPyq": true, "is2027": false, "question": "निम्न में से कौन एक <mark>प्रजाति के लिए सत्य नहीं</mark> है—", "options": ["एक प्रजाति के सदस्यों में अंतःप्रजनन हो सकता है।", "एक प्रजाति की आबादी में जीन-प्रवाह नहीं होता।", "प्रत्येक प्रजाति अन्य प्रजाति से प्रजननात्मक रूप से पृथक होती है।", "एक प्रजाति के सदस्यों के बीच विभिन्नताएं होती हैं।"], "correctIndex": 1, "answerText": "(b) एक प्रजाति की आबादी में जीन-प्रवाह नहीं होता।", "changedNote": "", "ncertLine": "एक जाति के सदस्यों में आपस में प्रजनन होता है जिससे उनकी आबादी में जीन-प्रवाह बना रहता है, जबकि वे अन्य जातियों से जननिक रूप से पृथक होते हैं।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.2.1 (जाति), पृष्ठ 6"}, {"id": 27, "qNo": "Q45", "type": "PYQ • 2007", "isPyq": true, "is2027": true, "question": "<mark>ICBN</mark> का पूरा नाम है—", "options": ["इंडियन काँग्रेस ऑफ बायोलॉजिकल नेम्स", "इंटरनेशनल कोड ऑफ बोटैनिकल नोमेनक्लेचर", "इंटरनेशनल कांग्रेस ऑफ बायोलॉजिकल नेम्स", "इंडियन कोड ऑफ बोटैनिकल नोमेनक्लेचर"], "correctIndex": 1, "answerText": "(b) इंटरनेशनल कोड ऑफ बोटैनिकल नोमेनक्लेचर", "changedNote": "", "ncertLine": "पौधों के लिए वैज्ञानिक नाम का आधार सर्वमान्य नियम तथा कसौटी है, जिनको इंटरनेशनल कोड ऑफ बोटैनिकल नोमेनक्लेचर (ICBN) में दिया गया है।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 4"}, {"id": 28, "qNo": "Q47", "type": "PYQ • 2011", "isPyq": true, "is2027": true, "question": "निम्नलिखित में से कौन-सा एक प्राणी अपनी विशिष्ट नाम से दी गयी <mark>वर्गीकरण श्रेणी</mark> से सही मिलाया गया है?", "options": ["बाघ - टाइग्रिस, जो एक स्पीशीज है।", "कटलफिश - मोलस्का, जो एक क्लास है।", "मानव - प्राइमैटा, जो एक फैमिली है।", "घरेलू मक्खी - मस्का, जो एक आर्डर है।"], "correctIndex": 0, "answerText": "(a) बाघ - टाइग्रिस, जो एक स्पीशीज है।", "changedNote": "", "ncertLine": "पैंथेरा में एक अन्य जाति संकेत पद भी है जिसे टाइग्रिस (बाघ) कहते हैं; मोलस्का एक संघ है, प्राइमैटा एक गण है तथा मस्का एक वंश है।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.2.2 एवं सारणी 1.1, पृष्ठ 6-8"}, {"id": 29, "qNo": "Q49", "type": "PYQ • 2012 Mains", "isPyq": true, "is2027": true, "question": "निम्नलिखित में से किस एक जीव का <mark>सही वैज्ञानिक नाम</mark>, जो नामकरण के अंतर्राष्ट्रीय नियमों के अनुसार सही छापा गया है तथा जिसका सही वर्णन भी किया गया है, कौन-सा है?", "options": ["Musca domestica - सामान्य घरेलू छिपकली, एक सरीसृप", "Plasmodium falciparum - एक प्रोटोजोअन रोगजनक जिससे सर्वाधिक गंभीर प्रकार का मलेरिया होता है।", "Felis tigris - भारतीय बाघ, गिर जंगलों में भली भांति सुरक्षित", "E. coli - पूरा नाम Entamoeba coli, एक प्रोटोजोअन रोगजनक"], "correctIndex": 1, "answerText": "(b) Plasmodium falciparum - एक प्रोटोजोअन रोगजनक जिससे सर्वाधिक गंभीर प्रकार का मलेरिया होता है।", "changedNote": "", "ncertLine": "जैविक नाम में पहला शब्द वंश नाम (बड़े अक्षर से प्रारंभ) तथा दूसरा जाति संकेत पद (छोटे अक्षर से प्रारंभ) होता है; मस्का डोमेस्टिका घरेलू मक्खी (कीट) है तथा बाघ का सही वैज्ञानिक नाम पैंथेरा टाइग्रिस है।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.1 एवं सारणी 1.1, पृष्ठ 4-8"}, {"id": 30, "qNo": "Q51", "type": "PYQ • 2016", "isPyq": true, "is2027": true, "question": "नाम-पद्धति कुछ विशेष सार्वजनिक मान्य नियमों द्वारा दी होती है। निम्नलिखित में से कौन-सा एक कथन <mark>नाम-पद्धति नियमों के विरुद्ध</mark> है?", "options": ["जैविक नाम को किसी भी भाषा में लिखा जा सकता है।", "जैविक नाम में पहला शब्द वंश नाम और दूसरा जाति संकेत पद को प्रदर्शित करता है।", "नामों को लैटिन भाषा में और तिरछे अक्षरों में लिखा जाता है।", "नाम को जब हाथ से लिखते हैं तो उसे रेखांकित किया जाता है।"], "correctIndex": 0, "answerText": "(a) जैविक नाम को किसी भी भाषा में लिखा जा सकता है।", "changedNote": "", "ncertLine": "सार्वजनिक नियम: 1. जैविक नाम प्रायः लैटिन भाषा में होते हैं और तिरछे अक्षरों में लिखे जाते हैं। इनका उद्भव चाहे कहीं से भी हुआ हो, इन्हें लैटिनीकरण अथवा इन्हें लैटिन भाषा का व्युत्पन्न समझा जाता है।", "reference": "कक्षा 11 जीव विज्ञान NCERT (पुनर्मुद्रित 2026-27), अध्याय 1: जीव जगत, खंड 1.1 (नामकरण के नियम), पृष्ठ 4-5"}];
+
+let currentIndex = 0;
+let mode = 'revision'; // 'revision' or 'test'
+let userAnswers = new Array(QUESTIONS.length).fill(null);
+let testSubmitted = false;
+let timerInterval = null;
+let timeRemainingSec = QUESTIONS.length * 60;
+
+// TTS State
+let isMuted = true;
+let ttsSpeed = 1.0;
+let selectedVoice = null;
+let ttsTimer = null;
+
+function stripHtml(html) {
+  const tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  return (tmp.textContent || tmp.innerText || '').trim();
+}
+
+function refreshVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const voices = window.speechSynthesis.getVoices() || [];
+  if (!voices.length) return;
+  selectedVoice =
+    voices.find(v => v.lang && v.lang.toLowerCase() === 'hi-in') ||
+    voices.find(v => v.lang && v.lang.toLowerCase().startsWith('hi')) ||
+    voices.find(v => v.name && v.name.toLowerCase().includes('hindi')) ||
+    voices.find(v => v.lang && v.lang.toLowerCase() === 'en-in') ||
+    voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en')) ||
+    voices[0];
+}
+
+if ('speechSynthesis' in window) {
+  refreshVoices();
+  window.speechSynthesis.onvoiceschanged = refreshVoices;
+}
+
+document.addEventListener('touchstart', refreshVoices, { once: true, passive: true });
+document.addEventListener('click', refreshVoices, { once: true });
+
+function updateTtsStatus(text) {
+  const el = document.getElementById('ttsStatus');
+  if (el) el.textContent = 'TTS: ' + text;
+}
+
+function stopSpeech() {
+  if (ttsTimer) {
+    clearTimeout(ttsTimer);
+    ttsTimer = null;
+  }
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  updateTtsStatus(isMuted ? 'Muted' : 'Ready');
+}
+
+function speakRevisionFeedback(q, isWrong) {
+  if (isMuted || mode !== 'revision') return;
+  if (!('speechSynthesis' in window)) {
+    updateTtsStatus('Unsupported');
+    return;
+  }
+  stopSpeech();
+  refreshVoices();
+
+  const qClean = stripHtml(q.question);
+  const ansClean = stripHtml(q.answerText);
+  const ncertClean = stripHtml(q.ncertLine);
+  const prefix = isWrong ? 'गलत। ' : '';
+  const speechText = `${prefix}प्रश्न: ${qClean}। सही उत्तर: ${ansClean}। एनसीईआरटी पंक्ति: ${ncertClean}`;
+
+  ttsTimer = setTimeout(() => {
+    try {
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+      const utter = new SpeechSynthesisUtterance(speechText);
+      utter.lang = 'hi-IN';
+      if (selectedVoice) utter.voice = selectedVoice;
+      utter.rate = ttsSpeed;
+      utter.onstart = () => updateTtsStatus('Speaking');
+      utter.onend = () => updateTtsStatus('Ready');
+      utter.onerror = () => updateTtsStatus('Ready');
+      window.speechSynthesis.speak(utter);
+    } catch (err) {
+      updateTtsStatus('Ready');
+    }
+  }, 90);
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timeRemainingSec = QUESTIONS.length * 60;
+  const tEl = document.getElementById('timerDisplay');
+  tEl.style.display = 'inline-block';
+  tEl.textContent = 'Time: ' + formatTime(timeRemainingSec);
+  timerInterval = setInterval(() => {
+    if (mode !== 'test' || testSubmitted) {
+      clearInterval(timerInterval);
+      return;
+    }
+    timeRemainingSec--;
+    tEl.textContent = 'Time: ' + formatTime(Math.max(0, timeRemainingSec));
+    if (timeRemainingSec <= 0) {
+      clearInterval(timerInterval);
+      submitTest(true);
+    }
+  }, 1000);
+}
+
+function submitTest(auto = false) {
+  if (mode !== 'test' || testSubmitted) return;
+  testSubmitted = true;
+  clearInterval(timerInterval);
+  stopSpeech();
+
+  let correct = 0;
+  let wrong = 0;
+  let unattempted = 0;
+
+  QUESTIONS.forEach((q, idx) => {
+    const ans = userAnswers[idx];
+    if (ans === null) {
+      unattempted++;
+    } else if (ans === q.correctIndex) {
+      correct++;
+    } else {
+      wrong++;
+    }
+  });
+
+  const totalScore = (correct * 4) - (wrong * 1);
+  const maxScore = QUESTIONS.length * 4;
+
+  document.getElementById('scoreNumber').textContent = `${totalScore} / ${maxScore}`;
+  document.getElementById('scoreCorrect').textContent = correct;
+  document.getElementById('scoreWrong').textContent = wrong;
+  document.getElementById('scoreUnattempted').textContent = unattempted;
+  document.getElementById('scorecard').classList.add('visible');
+  document.getElementById('submitTestBtn').style.display = 'none';
+
+  renderQuestion();
+  renderPalette();
+}
+
+function renderPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  QUESTIONS.forEach((q, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'pal-btn';
+    btn.textContent = idx + 1;
+    if (idx === currentIndex) btn.classList.add('current');
+
+    const ans = userAnswers[idx];
+    if (ans !== null) {
+      if (mode === 'revision' || testSubmitted) {
+        btn.classList.add(ans === q.correctIndex ? 'rev-correct' : 'rev-wrong');
+      } else {
+        btn.classList.add('answered');
+      }
+    }
+    btn.onclick = () => {
+      stopSpeech();
+      currentIndex = idx;
+      renderQuestion();
+      renderPalette();
+    };
+    grid.appendChild(btn);
+  });
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentIndex];
+  const host = document.getElementById('questionHost');
+  const selected = userAnswers[currentIndex];
+  const showAnswers = (mode === 'revision' && selected !== null) || (mode === 'test' && testSubmitted);
+
+  const optLabels = ['(a)', '(b)', '(c)', '(d)'];
+  let optionsHtml = '';
+
+  q.options.forEach((opt, i) => {
+    let cls = 'option-btn';
+    if (showAnswers) {
+      if (i === q.correctIndex) {
+        cls += ' correct';
+      } else if (selected === i && i !== q.correctIndex) {
+        cls += ' wrong';
+      }
+    } else if (selected === i) {
+      cls += ' selected';
+    }
+
+    optionsHtml += `
+      <button class="${cls}" data-idx="${i}">
+        <span class="opt-tag">${optLabels[i]}</span>
+        <span>${opt}</span>
+      </button>
+    `;
+  });
+
+  const typeBadge = q.isPyq
+    ? `<span class="badge badge-pyq">${q.type}</span>`
+    : `<span class="badge badge-mcq">MCQ</span>`;
+
+  const y2027Badge = q.is2027
+    ? `<span class="badge badge-2027">2027</span>`
+    : '';
+
+  const changedHtml = q.changedNote
+    ? `<div class="changed-note">${q.changedNote}</div>`
+    : '';
+
+  host.innerHTML = `
+    <div class="card ${q.isPyq ? 'pyq-card' : ''}">
+      <div class="q-header">
+        <div class="badges">
+          <span class="badge badge-qno">प्रश्न ${currentIndex + 1} / ${QUESTIONS.length} (${q.qNo})</span>
+          ${typeBadge}
+          ${y2027Badge}
+        </div>
+      </div>
+
+      <div class="q-text">${q.question}</div>
+
+      <div class="options-list" id="optionsContainer">
+        ${optionsHtml}
+      </div>
+
+      <div class="feedback-area ${showAnswers ? 'visible' : ''}">
+        <div class="answer-box">
+          <strong>Answer:</strong> ${q.answerText}
+          ${changedHtml}
+        </div>
+        <div class="ncert-box">
+          <span class="ncert-title">NCERT Line:</span>
+          <div>${q.ncertLine}</div>
+          <div class="ref-line"><strong>Reference:</strong> ${q.reference}</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll('#optionsContainer .option-btn').forEach(btn => {
+    btn.onclick = () => {
+      if (mode === 'test' && testSubmitted) return;
+      const chosen = parseInt(btn.getAttribute('data-idx'), 10);
+      userAnswers[currentIndex] = chosen;
+      renderQuestion();
+      renderPalette();
+      if (mode === 'revision') {
+        const isWrong = chosen !== q.correctIndex;
+        speakRevisionFeedback(q, isWrong);
+      }
+    };
+  });
+
+  document.getElementById('pageIndicator').textContent = `प्रश्न ${currentIndex + 1} / ${QUESTIONS.length}`;
+  document.getElementById('prevBtn').disabled = currentIndex === 0;
+  document.getElementById('nextBtn').disabled = currentIndex === QUESTIONS.length - 1;
+}
+
+function switchMode(newMode) {
+  stopSpeech();
+  mode = newMode;
+  userAnswers = new Array(QUESTIONS.length).fill(null);
+  testSubmitted = false;
+  currentIndex = 0;
+
+  document.getElementById('revModeBtn').classList.toggle('active', mode === 'revision');
+  document.getElementById('testModeBtn').classList.toggle('active', mode === 'test');
+  document.getElementById('scorecard').classList.remove('visible');
+
+  if (mode === 'test') {
+    document.getElementById('submitTestBtn').style.display = 'inline-block';
+    startTimer();
+  } else {
+    clearInterval(timerInterval);
+    document.getElementById('timerDisplay').style.display = 'none';
+    document.getElementById('submitTestBtn').style.display = 'none';
+  }
+
+  renderQuestion();
+  renderPalette();
+}
+
+document.getElementById('revModeBtn').onclick = () => switchMode('revision');
+document.getElementById('testModeBtn').onclick = () => switchMode('test');
+document.getElementById('submitTestBtn').onclick = () => submitTest(false);
+
+document.getElementById('restartBtn').onclick = () => {
+  switchMode(mode);
+};
+
+document.getElementById('prevBtn').onclick = () => {
+  if (currentIndex > 0) {
+    stopSpeech();
+    currentIndex--;
+    renderQuestion();
+    renderPalette();
+  }
+};
+
+document.getElementById('nextBtn').onclick = () => {
+  if (currentIndex < QUESTIONS.length - 1) {
+    stopSpeech();
+    currentIndex++;
+    renderQuestion();
+    renderPalette();
+  }
+};
+
+document.getElementById('toggleControlBtn').onclick = () => {
+  const wrapper = document.getElementById('controlWrapper');
+  const btn = document.getElementById('toggleControlBtn');
+  const isHidden = wrapper.classList.toggle('hidden');
+  btn.textContent = isHidden ? 'Show' : 'Hide';
+};
+
+document.getElementById('muteBtn').onclick = () => {
+  isMuted = !isMuted;
+  const btn = document.getElementById('muteBtn');
+  btn.textContent = isMuted ? 'Mute' : 'Unmute';
+  btn.setAttribute('aria-pressed', String(isMuted));
+  if (isMuted) {
+    stopSpeech();
+  } else {
+    refreshVoices();
+    updateTtsStatus('Ready');
+  }
+};
+
+document.getElementById('speedSelect').onchange = (e) => {
+  ttsSpeed = parseFloat(e.target.value) || 1.0;
+};
+
+document.getElementById('focusBtn').onclick = () => {
+  document.body.classList.add('focus-mode');
+};
+
+document.getElementById('exitFocusBtn').onclick = () => {
+  document.body.classList.remove('focus-mode');
+};
+
+document.getElementById('paletteToggleBtn').onclick = () => {
+  document.getElementById('palettePanel').classList.toggle('visible');
+};
+
+document.getElementById('closePaletteBtn').onclick = () => {
+  document.getElementById('palettePanel').classList.remove('visible');
+};
+
+// Initial boot
+renderQuestion();
+renderPalette();
+</script>
+</body>
+</html>

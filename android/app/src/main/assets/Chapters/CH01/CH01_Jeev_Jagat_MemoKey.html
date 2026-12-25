@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>NCERT_FLOW — अध्याय 1: जीव जगत (MNEMONIC Master)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --green-bg: #dcfce7;
+    --green-text: #166534;
+    --green-border: #86efac;
+    --hl-bg: #fef3c7;
+    --hl-text: #78350f;
+    --pyq: #d91c24;
+    --upcoming: #b45309;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Noto Sans Devanagari", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: calc(86px + env(safe-area-inset-bottom));
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .header-top {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .title-wrap h1 {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .title-wrap .sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  button, select {
+    min-height: 42px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.08s;
+  }
+  button:active {
+    transform: scale(0.98);
+  }
+  button.primary {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+  button[aria-pressed="true"] {
+    background: #dbeafe;
+    border-color: #3b82f6;
+    color: #1e3a8a;
+  }
+  .details-panel {
+    max-width: 1080px;
+    margin: 12px auto 0;
+    padding: 12px 14px;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 0.86rem;
+    color: var(--text);
+  }
+  .details-panel.hidden {
+    display: none;
+  }
+  .details-panel strong {
+    color: #0f172a;
+  }
+  main {
+    max-width: 1080px;
+    margin: 16px auto;
+    padding: 0 14px;
+  }
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .card.focused {
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+  }
+  .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .card-num {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: #f1f5f9;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    color: #ffffff;
+  }
+  .tag.pyq {
+    background: var(--pyq);
+  }
+  .tag.upcoming {
+    background: var(--upcoming);
+  }
+  .cue-box {
+    cursor: pointer;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--primary-soft);
+    border: 1px solid #bfdbfe;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 12px;
+  }
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .toggle-btn {
+    flex: 1;
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+  }
+  .toggle-btn.open {
+    background: #e2e8f0;
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .reveal {
+    margin-top: 14px;
+    border-top: 1px dashed var(--border);
+    padding-top: 12px;
+    display: none;
+  }
+  .reveal.visible {
+    display: block;
+  }
+  .sec-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .answer-text {
+    font-size: 0.96rem;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  mark.hl {
+    background: var(--hl-bg);
+    color: var(--hl-text);
+    padding: 1px 5px;
+    border-radius: 5px;
+    font-weight: 700;
+  }
+  .ncert-box {
+    background: var(--green-bg);
+    color: var(--green-text);
+    border: 1px solid var(--green-border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 0.91rem;
+  }
+  .ncert-box .sec-label {
+    color: var(--green-text);
+  }
+  .ref-line {
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(22, 101, 52, 0.22);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #14532d;
+  }
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    z-index: 30;
+    box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+  }
+  .bottom-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .page-indicator {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="title-wrap">
+      <h1>NCERT_FLOW • अध्याय 1: जीव जगत (MNEMONIC Master)</h1>
+      <div class="sub">Control Room • NEET UG 2027 • Reprint 2026–27</div>
+    </div>
+    <div class="controls">
+      <button id="muteBtn" type="button" aria-pressed="false">Mute</button>
+      <select id="speedSelect" aria-label="Speed">
+        <option value="0.75">Speed 0.75x</option>
+        <option value="1" selected>Speed 1.0x</option>
+        <option value="1.25">Speed 1.25x</option>
+        <option value="1.5">Speed 1.5x</option>
+        <option value="2">Speed 2.0x</option>
+        <option value="2.5">Speed 2.5x</option>
+        <option value="3">Speed 3.0x</option>
+      </select>
+      <button id="focusBtn" type="button">Focus Question</button>
+      <button id="detailsBtn" type="button" aria-expanded="true">Hide Details</button>
+      <button id="restartBtn" type="button">Restart</button>
+    </div>
+  </div>
+  <div id="detailsPanel" class="details-panel">
+    <strong>NTA न्यू रेशनलाइज्ड हिंदी NCERT (Reprint 2026–27) एवं NMC पाठ्यक्रम फ़िल्टर नोट:</strong>
+    इस मास्टर निमोनिक डेक में अध्याय 1 (जीव जगत) के सभी पाठ्यक्रम-सम्मत 24 निमोनिक कार्ड (MNEMONIC Batch 1 + Batch 2) संकलित हैं। हटाए गए बाह्य-पाठ्यक्रम अंश — <em>'जीव क्या है?'</em> (वृद्धि, जनन, उपापचय, कोशिकीय संगठन, चेतना) तथा <em>'वर्गिकी सहायता साधन (Taxonomical Aids)'</em> — को बाहर रखा गया है।
+  </div>
+</header>
+
+<main>
+  <div class="status-bar">
+    <span id="rangeInfo">कार्ड 1–4 / 24</span>
+    <span>Track: MNEMONIC • Master (All 24 Cards)</span>
+  </div>
+  <div id="cardGrid" class="grid"></div>
+</main>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <button id="prevBtn" type="button">Previous Page</button>
+    <div id="pageIndicator" class="page-indicator">Page 1 / 6</div>
+    <button id="nextBtn" type="button" class="primary">Next Page</button>
+  </div>
+</div>
+
+<script id="flashcard-data" type="application/json">
+[
+  {
+    "id": 1,
+    "cue": "अर्न्स्ट मेयर के तीन ताज और वर्ष (1983, 1998, 1999)",
+    "answer": "निमोनिक: 'बाल (1983) जीव-इंटर (1998) क्राफूर्ड (1999)' — अर्थ/सूची: 1983 में बालजॉन प्राइज, 1998 में जीव विज्ञान के लिए इंटरनेशनल प्राइज तथा 1999 में क्राफूर्ड प्राइज; इन्हीं तीन पुरस्कारों को 'जीव विज्ञान के तीन ताज' कहते हैं और अर्न्स्ट मेयर को '20वीं शती का डार्विन' कहा गया।",
+    "highlight": [
+      "बालजॉन प्राइज",
+      "क्राफूर्ड प्राइज"
+    ],
+    "ncert_line": "एर्नस्ट मेयर का जन्म 5 जुलाई, 1904 में केंपटन, जर्मनी में हुआ था। आप हार्वर्ड विश्वविद्यालय के विकासपरक जीव वैज्ञानिक थे, जिन्हें '20वीं शती का डार्विन' कहा गया। मेयर को तीन पुरस्कार दिए गए, जिन्हें व्यापक तौर पर जीव विज्ञान के तीन ताजों की संज्ञा दी जाती है: 1983 में बालजॉन प्राइज, 1998 में जीव विज्ञान के लिए इंटरनेशनल प्राइज और 1999 में क्राफूर्ड प्राइज।",
+    "reference": "अध्याय 1: जीव जगत — इकाई एक परिचय (वैज्ञानिक जीवनी, पृष्ठ 2)",
+    "tag": "PYQ • 2016 • पहले आया हो",
+    "tag_type": "pyq"
+  },
+  {
+    "id": 2,
+    "cue": "ज्ञात एवं वर्णित स्पीशीज संख्या (1.7–1.8 मिलियन)",
+    "answer": "निमोनिक: 'एक-सात से एक-आठ मिलियन जैव विविधता' — अर्थ/नियम: पृथ्वी पर अब तक ज्ञात तथा वर्णित स्पीशीज की संख्या लगभग 1.7 मिलियन से लेकर 1.8 मिलियन तक है; नए व पुराने क्षेत्रों की खोज से नई स्पीशीज मिलती रहती हैं।",
+    "highlight": [
+      "1.7 मिलियन",
+      "1.8 मिलियन"
+    ],
+    "ncert_line": "प्रत्येक प्रकार के पौधे, जंतु अथवा जीव जो आप देखते हैं किसी एक जाति (स्पीशीज) का प्रतीक हैं। अब तक की ज्ञात तथा वर्णित स्पीशीज की संख्या लगभग 1.7 मिलियन से लेकर 1.8 मिलियन तक हो सकती है। हम इसे जैविक विविधता अथवा पृथ्वी पर स्थित जीवों की संख्या तथा प्रकार कहते हैं।",
+    "reference": "अध्याय 1: जीव जगत — 1.1 जीव जगत में विविधता (पृष्ठ 4)",
+    "tag": "",
+    "tag_type": ""
+  },
+  {
+    "id": 3,
+    "cue": "पौधों के लिए ICBN और प्राणियों के लिए ICZN",
+    "answer": "निमोनिक: 'B से बॉटनी (ICBN) और Z से जूलॉजी (ICZN)' — अर्थ/नियम: पौधों के वैज्ञानिक नामकरण के नियम ICBN (इंटरनेशनल कोड ऑफ बॉटेनिकल नोमेनक्लेचर) में तथा प्राणियों के ICZN (इंटरनेशनल कोड ऑफ जूलॉजिकल नोमेनक्लेचर) में दिए गए हैं ताकि प्रत्येक जीव का एक ही मानक नाम रहे।",
+    "highlight": [
+      "ICBN",
+      "ICZN"
+    ],
+    "ncert_line": "पौधों के लिए वैज्ञानिक नाम का आधार सर्वमान्य नियम तथा कसौटी है, जिनको इंटरनेशनल कोड ऑफ बोटेनीकल नोमेनकलेचर (ICBN) में दिया गया है। प्राणी वर्गिकीविदों ने इंटरनेशनल कोड ऑफ जूलोजीकल नोमेनकलेचर (ICZN) बनाया है।",
+    "reference": "अध्याय 1: जीव जगत — 1.1 जीव जगत में विविधता (पृष्ठ 4)",
+    "tag": "",
+    "tag_type": ""
+  },
+  {
+    "id": 4,
+    "cue": "द्विपदनाम के दो घटक: वंशनाम व जाति संकेत पद",
+    "answer": "निमोनिक: 'पहला वंश, दूसरा जाति — लीनियस की रीति' — अर्थ/नियम: कैरोलस लीनियस द्वारा सुझाई द्विपदनाम पद्धति में प्रत्येक जैविक नाम के दो भाग होते हैं: पहला शब्द वंशनाम (Genus) तथा दूसरा जाति संकेत पद (Specific epithet), जैसे मैंजीफेरा इंडिका में मैंजीफेरा वंशनाम और इंडिका जाति संकेत पद है।",
+    "highlight": [
+      "वंशनाम",
+      "जाति संकेत पद"
+    ],
+    "ncert_line": "प्रत्येक नाम के दो घटक होते हैं: वंशनाम तथा जाति संकेत पद। इस प्रणाली को जिसमें दो नाम के दो घटक होते हैं, उसे द्विपदनाम पद्धति कहते हैं। इस नामकरण प्रणाली को कैरोलस लीनियस ने सुझाया था। इस नाम में मैंजीफेरा वंशनाम है जबकि इंडिका एक विशिष्ट स्पीशीज अथवा जाति संकेत पद है।",
+    "reference": "अध्याय 1: जीव जगत — 1.1 जीव जगत में विविधता (पृष्ठ 4)",
+    "tag": "",
+    "tag_type": ""
+  },
+  {
+    "id": 5,
+    "cue": "लैटिन तिरछा लेखन और हाथ से लिखने पर अलग रेखांकन",
+    "answer": "निमोनिक: 'लैटिन तिरछा छपे, हाथ लिखे तो अलग-अलग अंडरलाइन' — अर्थ/नियम: जैविक नाम लैटिन या लैटिनीकृत होते हैं; छपाई में तिरछे (Italics) लिखे जाते हैं और हाथ से लिखने पर दोनों शब्दों के नीचे अलग-अलग रेखा खींची जाती है।",
+    "highlight": [
+      "तिरछे अक्षरों",
+      "अलग-अलग रेखांकित"
+    ],
+    "ncert_line": "1. जैविक नाम प्रायः लैटिन भाषा में होते हैं और तिरछे अक्षरों में लिखे जाते हैं। इन्हें लैटिनीकरण अथवा इन्हें लैटिन भाषा का व्युत्पन्न समझा जाता है। 3. जैविक नाम को जब हाथ से लिखते हैं तब दोनों शब्दों को अलग-अलग रेखांकित अथवा छपाई में तिरछा लिखना चाहिए। यह रेखांकन उनके लैटिन उद्भव को दिखाता है।",
+    "reference": "अध्याय 1: जीव जगत — 1.1 जीव जगत में विविधता (नाम पद्धति के नियम 1 व 3, पृष्ठ 4–5)",
+    "tag": "PYQ • 2019 • पहले आया हो",
+    "tag_type": "pyq"
+  },
+  {
+    "id": 6,
+    "cue": "बड़ा अक्षर (वंश), छोटा अक्षर (जाति) व लेखक संक्षेप",
+    "answer": "निमोनिक: 'वंश बड़ा, जाति छोटा, अंत में लेखक का संक्षेप' — अर्थ/नियम: वंशनाम का पहला अक्षर बड़ा (Capital) तथा जाति संकेत पद का पहला अक्षर छोटा (Small) होता है; अंत में लेखक का संक्षिप्त नाम (जैसे Mangifera indica Linn.) आता है।",
+    "highlight": [
+      "बड़ा",
+      "लेखक का संक्षिप्त"
+    ],
+    "ncert_line": "4. पहला अक्षर जो वंश नाम को बताता है, वह बड़े अक्षर में होना चाहिए जबकि जाति संकेत पद में छोटा अक्षर होना चाहिए। जाति संकेत पद के बाद अर्थात् जैविक नाम के अंत में लेखक का नाम लिखते हैं और इसे संक्षेप में लिखा जाता है। उदाहरणतः मैंजीफेरा इंडिका (लिन)।",
+    "reference": "अध्याय 1: जीव जगत — 1.1 जीव जगत में विविधता (नियम 4 एवं लेखक नियम, पृष्ठ 5)",
+    "tag": "PYQ • 2019 • पहले आया हो",
+    "tag_type": "pyq"
+  },
+  {
+    "id": 7,
+    "cue": "टैक्सा (Taxa) के विभिन्न पदानुक्रम स्तरों के उदाहरण",
+    "answer": "निमोनिक: 'पौधे-गेहूँ और जंतु-स्तनधारी-कुत्ता — हर स्तर पर टैक्सा' — अर्थ/सूची: 'टैक्सा' विभिन्न स्तरों पर सही वर्गों को दर्शाता है; पौधे, गेहूँ, चावल, प्राणी, स्तनधारी तथा कुत्ता — ये सभी अलग-अलग स्तरों पर टैक्सा के उदाहरण हैं।",
+    "highlight": [
+      "टैक्सा",
+      "अलग-अलग स्तरों"
+    ],
+    "ncert_line": "इसलिए ये सभी 'कुत्ता', 'बिल्ली', 'स्तनधारी', 'गेहूँ', 'चावल', 'पौधे', 'जंतु' आदि सुविधाजनक वर्ग हैं जिनका उपयोग हम पढ़ने में करते हैं। इन वर्गों की वैज्ञानिक शब्दावली टैक्सा है। 'टैक्सा' विभिन्न स्तर पर सही वर्गों को बता सकता है।",
+    "reference": "अध्याय 1: जीव जगत — 1.1 जीव जगत में विविधता (पृष्ठ 5)",
+    "tag": "",
+    "tag_type": ""
+  },
+  {
+    "id": 8,
+    "cue": "वर्गिकी (Taxonomy) के चार आधारभूत प्रक्रम",
+    "answer": "निमोनिक: 'वि-पह-व-ना (विशेषीकरण, पहचान, वर्गीकरण, नाम-पद्धति)' — अर्थ/सूची: वर्गिकी के चार आधारभूत प्रक्रम हैं: 1. विशेषीकरण (Characterisation), 2. पहचान/अभिज्ञान (Identification), 3. वर्गीकरण (Classification), 4. नाम-पद्धति (Nomenclature)।",
+    "highlight": [
+      "चार आधारभूत प्रक्रम",
+      "नाम-पद्धति"
+    ],
+    "ncert_line": "इसलिए, विशेषीकरण, पहचान (अभिज्ञान), वर्गीकरण तथा नाम पद्धति आदि ऐसे प्रक्रम (प्रणाली) हैं जो वर्गिकी (वर्गीकरण विज्ञान) के आधार हैं।",
+    "reference": "अध्याय 1: जीव जगत — 1.1 जीव जगत में विविधता (पृष्ठ 5)",
+    "tag": "2027 • आगे आना हो",
+    "tag_type": "upcoming"
+  },
+  {
+    "id": 9,
+    "cue": "आधुनिक वर्गीकरण अध्ययन के आधारभूत गुण",
+    "answer": "निमोनिक: 'रचना + कोशिका + विकास + पारिस्थितिकी = आधुनिक वर्गीकरण' — अर्थ/सूची: आधुनिक वर्गीकरण अध्ययन में जीव के प्रकार व रचना, कोशिका की रचना, विकासीय प्रक्रम तथा पारिस्थितिक सूचनाएं आवश्यक आधार हैं।",
+    "highlight": [
+      "कोशिका की रचना",
+      "पारिस्थितिक सूचनाएं"
+    ],
+    "ncert_line": "गुण जैसे प्रकार, रचना, कोशिका की रचना, विकासीय प्रक्रम तथा जीव की पारिस्थितिक सूचनाएं आवश्यक हैं और ये आधुनिक वर्गीकरण अध्ययन के आधार हैं।",
+    "reference": "अध्याय 1: जीव जगत — 1.1 जीव जगत में विविधता (पृष्ठ 5)",
+    "tag": "",
+    "tag_type": ""
+  },
+  {
+    "id": 10,
+    "cue": "आदिमानव के वर्गीकरण का आधार: उपयोग",
+    "answer": "निमोनिक: 'भोजन, कपड़ा, आश्रय — सबका मूल उपयोग' — अर्थ/नियम: प्रारंभिक मानव के लिए वर्गीकरण का मुख्य आधार जीवों का 'उपयोग' था, क्योंकि उसे भोजन, कपड़े तथा आश्रय जैसी मूलभूत आवश्यकताओं के स्रोत खोजने होते थे।",
+    "highlight": [
+      "उपयोग"
+    ],
+    "ncert_line": "आदिमानव को अपनी मूलभूत आवश्यकताओं जैसे- भोजन, कपड़े तथा आश्रय के लिए नए-नए स्रोत खोजने पड़ते थे। इसलिए विभिन्न जीवों के वर्गीकरण का आधार 'उपयोग' पर आधारित था।",
+    "reference": "अध्याय 1: जीव जगत — 1.1 जीव जगत में विविधता (पृष्ठ 5)",
+    "tag": "",
+    "tag_type": ""
+  },
+  {
+    "id": 11,
+    "cue": "सिस्टेमा (Systema) का अर्थ और लीनियस का प्रकाशन",
+    "answer": "निमोनिक: 'सिस्टेमा = नियमित व्यवस्था, लीनियस की सिस्टेमा नेचर' — अर्थ/नियम: 'सिस्टेमेटिक्स' लैटिन शब्द 'सिस्टेमा' से बना है जिसका अर्थ 'जीवों की नियमित व्यवस्था' है; लीनियस ने अपने प्रकाशन का शीर्षक 'सिस्टेमा नेचर' चुना।",
+    "highlight": [
+      "नियमित व्यवस्था",
+      "सिस्टेमा नेचर"
+    ],
+    "ncert_line": "'सिस्टेमेटिक्स' शब्द लैटिन शब्द 'सिस्टेमा' से आया है जिसका अर्थ है जीवों की नियमित व्यवस्था। लीनियस ने अपने पब्लिकेशन का टाइटल 'सिस्टेमा नेचर' चुना।",
+    "reference": "अध्याय 1: जीव जगत — 1.1 जीव जगत में विविधता (पृष्ठ 6)",
+    "tag": "PYQ • 2013 • पहले आया हो",
+    "tag_type": "pyq"
+  },
+  {
+    "id": 12,
+    "cue": "सिस्टेमेटिक्स में विकासीय संबंधों का समावेश",
+    "answer": "निमोनिक: 'पहचान, नाम, वर्गीकरण संग विकासीय संबंध — यही सिस्टेमेटिक्स' — अर्थ/नियम: वर्गीकरण पद्धति में पहचान, नाम-पद्धति तथा वर्गीकरण के साथ-साथ जीवों के 'विकासीय संबंध' (Evolutionary relationships) का भी ध्यान रखा गया है।",
+    "highlight": [
+      "विकासीय संबंध"
+    ],
+    "ncert_line": "वर्गीकरण पद्धति में पहचान, नाम पद्धति तथा वर्गीकरण को शामिल करके इसके क्षेत्र को बढ़ा दिया गया है। वर्गीकरण पद्धति में जीवों के विकासीय संबंध का भी ध्यान रखा गया है।",
+    "reference": "अध्याय 1: जीव जगत — 1.1 जीव जगत में विविधता (पृष्ठ 6)",
+    "tag": "2027 • आगे आना हो",
+    "tag_type": "upcoming"
+  },
+  {
+    "id": 13,
+    "cue": "वर्गक (Taxon) व संवर्ग — जैविक इकाई का नियम",
+    "answer": "निमोनिक: 'हर पद वर्गक, पर केवल आकारिकीय नहीं — जैविक इकाई' — अर्थ/नियम: पदानुक्रम के प्रत्येक पद/संवर्ग को वर्गक (Taxon) कहते हैं; ये संवर्ग सुस्पष्ट जैविक इकाई होते हैं, न कि केवल आकारिकीय समूहन।",
+    "highlight": [
+      "वर्गक",
+      "जैविक इकाई"
+    ],
+    "ncert_line": "प्रत्येक संवर्ग वर्गीकरण की एक इकाई को प्रदर्शित करता है। वास्तव में, यह एक पद को दिखाता है और इसे प्रायः वर्गक (टैक्सॉन) कहते हैं। ये वर्गिकी वर्ग/संवर्ग सुस्पष्ट जैविक है ना कि केवल आकारिकीय समूहन।",
+    "reference": "अध्याय 1: जीव जगत — 1.2 वर्गिकी संवर्ग (पृष्ठ 6)",
+    "tag": "2027 • आगे आना हो",
+    "tag_type": "upcoming"
+  },
+  {
+    "id": 14,
+    "cue": "7 अनिवार्य संवर्गों का आरोही क्रम (नीचे से ऊपर)",
+    "answer": "निमोनिक: 'जा-वं-कु-ग-व-सं/भा-ज (जाति → वंश → कुल → गण → वर्ग → संघ/भाग → जगत)' — अर्थ/सूची: पौधों तथा प्राणियों दोनों में जाति (Species) सबसे निचले संवर्ग और जगत (Kingdom) सबसे उच्च संवर्ग में आता है; जंतुओं के लिए संघ (Phylum) व पौधों के लिए भाग (Division) प्रयुक्त होता है।",
+    "highlight": [
+      "जाति",
+      "जगत"
+    ],
+    "ncert_line": "सभी ज्ञात जीवों के वर्गिकीय अध्ययन से सामान्य संवर्ग जैसे जगत (किंगडम), संघ (फाइलम), अथवा भाग (पौधों के लिए), वर्ग (क्लास), गण (आर्डर), कुल (फैमिली), वंश (जीनस) तथा जाति (स्पीशीज) का विकास हुआ। पौधों तथा प्राणियों दोनों में स्पीशीज सबसे निचले संवर्ग में आती है।",
+    "reference": "अध्याय 1: जीव जगत — 1.2 वर्गिकी संवर्ग एवं चित्र 1.1 (पृष्ठ 6, 8)",
+    "tag": "PYQ • 2022 • पहले आया हो",
+    "tag_type": "pyq"
+  },
+  {
+    "id": 15,
+    "cue": "जाति (Species): मौलिक समानता व आकारिकीय भेद",
+    "answer": "निमोनिक: 'समान जाति, पर रूप में थोड़ा अंतर — समीपस्थ अलग' — अर्थ/नियम: मौलिक समानता वाले जीवों के वर्ग को स्पीशीज कहते हैं और समीपस्थ संबंधित स्पीशीज को आकारिकीय विभिन्नता से अलग पहचानते हैं; जैसे मैंजीफेरा इंडिका, सोलेनम ट्यूबरोसम, पेंथरा लिओ, पेंथरा टिगरिस, होमो सेपियंस।",
+    "highlight": [
+      "मौलिक समानता",
+      "आकारिकीय विभिन्नता"
+    ],
+    "ncert_line": "वर्गिकी अध्ययन में जीवों के वर्ग, जिसमें मौलिक समानता होती है, उसे स्पीशीज कहते हैं। हम किसी भी स्पीशीज को उसमें समीपस्थ संबंधित स्पीशीज से, उनके आकारिकीय विभिन्नता के आधार पर उन्हें एक दूसरे से अलग कर सकते हैं।",
+    "reference": "अध्याय 1: जीव जगत — 1.2.1 जाति (पृष्ठ 6–7)",
+    "tag": "",
+    "tag_type": ""
+  },
+  {
+    "id": 16,
+    "cue": "वंश (Genus): सोलेनम, पेंथरा व फेलिस के समूह",
+    "answer": "निमोनिक: 'सोलेनम में आलू-टमाटर-बैंगन; पेंथरा में शेर-चीता-बाघ; फेलिस में बिल्ली' — अर्थ/सूची: वंश समीपस्थ संबंधित स्पीशीज का समूह है; सोलेनम वंश में आलू, टमाटर व बैंगन, पेंथरा वंश में शेर, चीता व बाघ आते हैं, जबकि बिल्ली 'फेलिस' वंश में आती है।",
+    "highlight": [
+      "सोलेनम",
+      "पेंथरा"
+    ],
+    "ncert_line": "उदाहरणार्थ आलू, टमाटर तथा बैंगन; ये दोनों अलग-अलग स्पीशीज हैं, लेकिन ये सभी सोलेनम वंश में आती हैं। शेर (पेंथरा लिओ), चीता (पेंथर पारडस) तथा बाघ (पेंथर टिगरिस) जिनमें बहुत से गुण हैं, वे सभी पेंथरा वंश में आते हैं। यह वंश दूसरे वंश फेलिस, जिसमें बिल्ली आती है, से भिन्न है।",
+    "reference": "अध्याय 1: जीव जगत — 1.2.2 वंश (पृष्ठ 7)",
+    "tag": "",
+    "tag_type": ""
+  },
+  {
+    "id": 17,
+    "cue": "कुल (Family): कायिक-जनन गुण, सोलेनेसी, फेलिडी व कैनीडी",
+    "answer": "निमोनिक: 'पौधे में कायिक-जनन से कुल; सोलेनम-पिटूनिया-धतूरा = सोलेनेसी; पेंथरा-फेलिस = फेलिडी, कुत्ता = कैनीडी' — अर्थ/सूची: कुल में संबंधित वंश आते हैं; पौधों में कुल का आधार कायिक व जनन गुण है (सोलेनेसी), जबकि प्राणियों में फेलिडी (शेर, बाघ, चीता, बिल्ली) व कैनीडी (कुत्ता) अलग कुल हैं।",
+    "highlight": [
+      "सोलेनेसी",
+      "फेलिडी व कैनीडी"
+    ],
+    "ncert_line": "कुल के वर्गीकरण का आधार पौधों के कायिक तथा जनन गुण हैं। उदाहरणार्थ; पौधों में तीन विभिन्न वंश सोलेनम, पिटूनिआ तथा धतूरा को सोलेनेसी कुल में रखते हैं। जबकि प्राणी वंश पेंथरा जिसमें शेर, बाघ, चीता आते हैं को फेलिस (बिल्ली) के साथ फेलिडी कुल में रखे जाते हैं। उन्हें क्रमशः दो विभिन्न कुलों कैनीडी तथा फेलिडी में रखा गया है।",
+    "reference": "अध्याय 1: जीव जगत — 1.2.3 कुल (पृष्ठ 7)",
+    "tag": "PYQ • 2021 • पहले आया हो",
+    "tag_type": "pyq"
+  },
+  {
+    "id": 18,
+    "cue": "गण (Order): पुष्पी लक्षण व पॉलीमोनिएल्स / कारनीवोरा",
+    "answer": "निमोनिक: 'पुष्पी गुण से पॉलीमोनिएल्स (कोनवोलव्युलेसी + सोलेनेसी); फेलिडी + कैनीडी = कारनीवोरा' — अर्थ/सूची: गण समान लक्षणों वाले कुलों का समूह है; पादप कुल कोनवोलव्युलेसी व सोलेनेसी मुख्यतः पुष्पी लक्षणों से पॉलीमोनिएल्स गण में तथा फेलिडी व कैनीडी कारनीवोरा गण में रखे गए हैं।",
+    "highlight": [
+      "पुष्पी लक्षण",
+      "पॉलीमोनिएल्स"
+    ],
+    "ncert_line": "पादप कुल जैसे कोनवोलव्युलेसी, सोलेनेसी को पॉलीमोनिएल्स गण में रखा गया है। इसका मुख्य आधार पुष्पी लक्षण है। जबकि प्राणी कारनीवोरा गण में फेलिडी तथा कैनीडी कुलों को रखा गया है।",
+    "reference": "अध्याय 1: जीव जगत — 1.2.4 गण (पृष्ठ 7)",
+    "tag": "PYQ • 2019 • पहले आया हो",
+    "tag_type": "pyq"
+  },
+  {
+    "id": 19,
+    "cue": "वर्ग (Class): प्राइमेटा व कारनीवोरा मिलकर मैमेलिया",
+    "answer": "निमोनिक: 'प्राइमेटा (बंदर-गोरिल्ला-गिब्बॉन) + कारनीवोरा (बाघ-बिल्ली-कुत्ता) = मैमेलिया' — अर्थ/सूची: वर्ग संवर्ग में संबंधित गण आते हैं; प्राइमेटा तथा कारनीवोरा गणों को मैमेलिया वर्ग में रखा गया है।",
+    "highlight": [
+      "प्राइमेटा",
+      "मैमेलिया"
+    ],
+    "ncert_line": "इस संवर्ग में संबंधित गण आते हैं। उदाहरणार्थ प्राइमेटा गण जिसमें बंदर, गोरिला तथा गिब्बॉन आते हैं, और कारनीवोरा गण जिसमें बाघ, बिल्ली तथा कुत्ता आते हैं, को मैमेलिया वर्ग में रखा गया है।",
+    "reference": "अध्याय 1: जीव जगत — 1.2.5 वर्ग (पृष्ठ 7)",
+    "tag": "",
+    "tag_type": ""
+  },
+  {
+    "id": 20,
+    "cue": "संघ (Phylum) कॉर्डेटा के लक्षण व पौधों में भाग (Division)",
+    "answer": "निमोनिक: 'नोटोकॉर्ड + पृष्ठीय खोखला तंत्रिका तंत्र = कॉर्डेटा संघ; पौधों में उच्चतर संवर्ग = भाग' — अर्थ/नियम: मछली, उभयचर, सरीसृप, पक्षी व स्तनधारी वर्गों को पृष्ठरज्जु (नोटोकॉर्ड) तथा पृष्ठीय खोखले तंत्रिका तंत्र के आधार पर कॉर्डेटा संघ में रखते हैं; पौधों में समान वर्गों का उच्चतर संवर्ग 'भाग (Division)' कहलाता है।",
+    "highlight": [
+      "नोटोकॉर्ड",
+      "भाग"
+    ],
+    "ncert_line": "इन सभी को एक समान गुणों जैसे पृष्ठरज्जु (नोटोकॉर्ड) तथा पृष्ठीय खोखला तंत्रिका तंत्र के होने के आधार पर कॉर्डेटा संघ में रखा गया है। पौधों में इन वर्गों, जिसमें कुछ ही एक समान लक्षण होते हैं, को उच्चतर संवर्ग भाग (डिविजन) में रखा गया है।",
+    "reference": "अध्याय 1: जीव जगत — 1.2.6 संघ (पृष्ठ 7–8)",
+    "tag": "",
+    "tag_type": ""
+  },
+  {
+    "id": 21,
+    "cue": "जाति से जगत तक ऊपर जाने पर समान गुण व जटिलता का नियम",
+    "answer": "निमोनिक: 'ऊपर चढ़ो तो समान गुण घटें, संबंध जोड़ना कठिन बढ़े' — अर्थ/नियम: प्राणियों का जगत एनिमेलिया व पौधों का प्लांटी है; जाति से जगत की ओर ऊपर जाने पर समान गुण कम होते जाते हैं और अन्य टैक्सा से संबंध निर्धारित करना अधिक कठिन हो जाता है।",
+    "highlight": [
+      "समान गुण कम",
+      "अधिक कठिन"
+    ],
+    "ncert_line": "जैसे-जैसे हम स्पीशीज से जगत की ओर ऊपर जाते हैं; वैसे ही समान गुणों में कमी आती जाती है। सबसे नीचे जो टैक्सा होगा उसके सदस्यों में सबसे अधिक समान गुण होंगे। जैसे-जैसे उच्चतर संवर्ग की ओर जाते हैं, उसी स्तर पर अन्य टैक्सा के संबंध निर्धारित करने अधिक कठिन हो जाते हैं।",
+    "reference": "अध्याय 1: जीव जगत — 1.2.7 जगत (पृष्ठ 8)",
+    "tag": "PYQ • 2016 • पहले आया हो",
+    "tag_type": "pyq"
+  },
+  {
+    "id": 22,
+    "cue": "मानव (होमो सेपियंस) के संवर्ग का निमोनिक",
+    "answer": "निमोनिक: 'होमो-होमोनिडी-प्राइमेटा-मैमेलिया-कॉर्डेटा' — अर्थ/सूची: मानव का जैविक नाम होमो सेपियंस है; वंश: होमो, कुल: होमोनिडी, गण: प्राइमेटा, वर्ग: मैमेलिया, संघ: कॉर्डेटा।",
+    "highlight": [
+      "होमोनिडी",
+      "प्राइमेटा"
+    ],
+    "ncert_line": "तालिका 1.1 — सामान्य नाम: मानव | जैविक नाम: होमो सेपियन्स | वंश: होमो | कुल: होमोनिडी | गण: प्राइमेटा | वर्ग: मैमेलिया | संघ/भाग: कॉर्डेटा।",
+    "reference": "अध्याय 1: जीव जगत — तालिका 1.1 वर्गिकी संवर्ग सहित कुछ जीव (पृष्ठ 8)",
+    "tag": "",
+    "tag_type": ""
+  },
+  {
+    "id": 23,
+    "cue": "घरेलू मक्खी (मस्का डोमेस्टिका) के संवर्ग का निमोनिक",
+    "answer": "निमोनिक: 'मस्का-म्यूसीडी-डिप्टेरा-इंसेक्टा-आर्थ्रोपोडा' — अर्थ/सूची: घरेलू मक्खी का जैविक नाम मस्का डोमेस्टिका है; वंश: मस्का, कुल: म्यूसीडी, गण: डिप्टेरा, वर्ग: इंसेक्टा, संघ: आर्थ्रोपोडा।",
+    "highlight": [
+      "म्यूसीडी",
+      "डिप्टेरा"
+    ],
+    "ncert_line": "तालिका 1.1 — सामान्य नाम: घरेलू मक्खी | जैविक नाम: मस्का डोमेस्टिका | वंश: मस्का | कुल: म्यूसीडी | गण: डिप्टेरा | वर्ग: इंसेंक्टा | संघ/भाग: आर्थोपोडा।",
+    "reference": "अध्याय 1: जीव जगत — तालिका 1.1 वर्गिकी संवर्ग सहित कुछ जीव (पृष्ठ 8)",
+    "tag": "PYQ • 2021 • पहले आया हो",
+    "tag_type": "pyq"
+  },
+  {
+    "id": 24,
+    "cue": "आम व गेहूँ के संवर्गों का तुलनात्मक निमोनिक",
+    "answer": "निमोनिक: 'आम: मैंजी-एनाकार्डि-सेपिन्डे-डाइकोट-एंजियो; गेहूँ: ट्रीटी-पोएसी-पोएल्स-मोनोकोट-एंजियो' — अर्थ/सूची: आम (मैंजीफेरा इंडिका) का कुल एनाकार्डिएसी, गण सेपिन्डेल्स, वर्ग डाइकोटीलिडनी व भाग एंजियोस्पर्मी है; गेहूँ (ट्रीटिकम एस्टिवम) का कुल पोएसी, गण पोएल्स, वर्ग मोनोकोटीलिडनी व भाग एंजियोस्पर्मी है।",
+    "highlight": [
+      "एनाकार्डिएसी",
+      "पोएसी"
+    ],
+    "ncert_line": "तालिका 1.1 — आम: जैविक नाम मैंजीफेरा इंडिका, वंश मैंजीफेरा, कुल एनाकरडिएसी, गण सेपिन्डेल्स, वर्ग डाइकोटीलिडनी, भाग एंजियोस्पर्मी। गेहूँ: जैविक नाम ट्रीटीकम एइस्टीवम, वंश ट्रीटीकम, कुल पोएसी, गण पोएल्स, वर्ग मोनोकोटीलिडनी, भाग एंजियोस्पर्मी।",
+    "reference": "अध्याय 1: जीव जगत — तालिका 1.1 वर्गिकी संवर्ग सहित कुछ जीव (पृष्ठ 8)",
+    "tag": "PYQ • 2022 • पहले आया हो",
+    "tag_type": "pyq"
+  }
+]
+</script>
+
+<script>
+(function () {
+  const CARDS = JSON.parse(document.getElementById("flashcard-data").textContent);
+  const PER_PAGE = 4;
+  const TOTAL_PAGES = Math.ceil(CARDS.length / PER_PAGE);
+
+  let currentPage = 0;
+  let openIds = new Set();
+  let focusedIndex = -1;
+  let isMuted = false;
+  let speechRate = 1.0;
+  let speakTimer = null;
+
+  const gridEl = document.getElementById("cardGrid");
+  const rangeInfoEl = document.getElementById("rangeInfo");
+  const pageIndicatorEl = document.getElementById("pageIndicator");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const muteBtn = document.getElementById("muteBtn");
+  const speedSelect = document.getElementById("speedSelect");
+  const focusBtn = document.getElementById("focusBtn");
+  const detailsBtn = document.getElementById("detailsBtn");
+  const detailsPanel = document.getElementById("detailsPanel");
+  const restartBtn = document.getElementById("restartBtn");
+
+  function stopSpeech() {
+    if (speakTimer) {
+      clearTimeout(speakTimer);
+      speakTimer = null;
+    }
+    if ("speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch (e) {}
+    }
+  }
+
+  function pickVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const priorities = ["hi-IN", "hi", "en-IN", "en"];
+    for (const p of priorities) {
+      const exact = voices.find(v => (v.lang || "").toLowerCase() === p.toLowerCase());
+      if (exact) return exact;
+      const prefix = voices.find(v => (v.lang || "").toLowerCase().startsWith(p.toLowerCase()));
+      if (prefix) return prefix;
+    }
+    return voices[0] || null;
+  }
+
+  function speakCard(card) {
+    if (isMuted || !("speechSynthesis" in window)) return;
+    stopSpeech();
+    const text = [
+      card.cue,
+      "Answer: " + card.answer,
+      "NCERT Line: " + card.ncert_line,
+      "Reference: " + card.reference
+    ].join(". ");
+
+    speakTimer = setTimeout(() => {
+      try {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "hi-IN";
+        const voice = pickVoice();
+        if (voice) utter.voice = voice;
+        utter.rate = speechRate;
+        utter.onend = () => { speakTimer = null; };
+        utter.onerror = () => { speakTimer = null; };
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        speakTimer = null;
+      }
+    }, 90);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatHighlighted(text, terms) {
+    let safe = escapeHtml(text);
+    if (!Array.isArray(terms)) return safe;
+    terms.slice(0, 2).forEach(term => {
+      if (!term) return;
+      const escapedTerm = escapeHtml(term).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = new RegExp(escapedTerm, "g");
+      safe = safe.replace(re, '<mark class="hl">' + escapeHtml(term) + '</mark>');
+    });
+    return safe;
+  }
+
+  function toggleCard(card) {
+    if (openIds.has(card.id)) {
+      openIds.delete(card.id);
+      stopSpeech();
+    } else {
+      openIds.add(card.id);
+      speakCard(card);
+    }
+    render();
+  }
+
+  function render() {
+    const start = currentPage * PER_PAGE;
+    const end = Math.min(start + PER_PAGE, CARDS.length);
+    const slice = CARDS.slice(start, end);
+
+    rangeInfoEl.textContent = "कार्ड " + (start + 1) + "–" + end + " / " + CARDS.length;
+    pageIndicatorEl.textContent = "Page " + (currentPage + 1) + " / " + TOTAL_PAGES;
+    prevBtn.disabled = currentPage === 0;
+    nextBtn.disabled = currentPage >= TOTAL_PAGES - 1;
+
+    gridEl.innerHTML = "";
+    slice.forEach((card, idx) => {
+      const isOpen = openIds.has(card.id);
+      const isFocused = focusedIndex === idx;
+
+      const article = document.createElement("article");
+      article.className = "card" + (isFocused ? " focused" : "");
+      article.setAttribute("data-id", card.id);
+
+      const tagHtml = card.tag
+        ? '<span class="tag ' + escapeHtml(card.tag_type) + '">' + escapeHtml(card.tag) + '</span>'
+        : '';
+
+      article.innerHTML =
+        '<div>' +
+          '<div class="card-meta">' +
+            '<span class="card-num">#' + card.id + '</span>' +
+            tagHtml +
+          '</div>' +
+          '<div class="cue-box" role="button" tabindex="0" aria-expanded="' + isOpen + '">' +
+            escapeHtml(card.cue) +
+          '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="card-actions">' +
+            '<button type="button" class="toggle-btn ' + (isOpen ? 'open' : '') + '">' +
+              (isOpen ? 'Close' : 'Open') +
+            '</button>' +
+          '</div>' +
+          '<div class="reveal ' + (isOpen ? 'visible' : '') + '">' +
+            '<div class="sec-label">Answer</div>' +
+            '<div class="answer-text">' + formatHighlighted(card.answer, card.highlight) + '</div>' +
+            '<div class="ncert-box">' +
+              '<div class="sec-label">NCERT Line</div>' +
+              '<div>' + escapeHtml(card.ncert_line) + '</div>' +
+              '<div class="ref-line">Reference: ' + escapeHtml(card.reference) + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      const cueBox = article.querySelector(".cue-box");
+      const toggleBtn = article.querySelector(".toggle-btn");
+
+      cueBox.addEventListener("click", () => toggleCard(card));
+      cueBox.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleCard(card);
+        }
+      });
+      toggleBtn.addEventListener("click", () => toggleCard(card));
+
+      gridEl.appendChild(article);
+    });
+  }
+
+  prevBtn.addEventListener("click", () => {
+    if (currentPage > 0) {
+      stopSpeech();
+      currentPage--;
+      focusedIndex = -1;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  nextBtn.addEventListener("click", () => {
+    if (currentPage < TOTAL_PAGES - 1) {
+      stopSpeech();
+      currentPage++;
+      focusedIndex = -1;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  muteBtn.addEventListener("click", () => {
+    isMuted = !isMuted;
+    muteBtn.textContent = isMuted ? "Unmute" : "Mute";
+    muteBtn.setAttribute("aria-pressed", String(isMuted));
+    if (isMuted) stopSpeech();
+  });
+
+  speedSelect.addEventListener("change", (e) => {
+    speechRate = parseFloat(e.target.value) || 1.0;
+  });
+
+  focusBtn.addEventListener("click", () => {
+    const start = currentPage * PER_PAGE;
+    const count = Math.min(PER_PAGE, CARDS.length - start);
+    if (count <= 0) return;
+    focusedIndex = (focusedIndex + 1) % count;
+    render();
+    const target = gridEl.children[focusedIndex];
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  });
+
+  detailsBtn.addEventListener("click", () => {
+    const hidden = detailsPanel.classList.toggle("hidden");
+    detailsBtn.textContent = hidden ? "Show Details" : "Hide Details";
+    detailsBtn.setAttribute("aria-expanded", String(!hidden));
+  });
+
+  restartBtn.addEventListener("click", () => {
+    stopSpeech();
+    currentPage = 0;
+    openIds.clear();
+    focusedIndex = -1;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.onvoiceschanged = () => { pickVoice(); };
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

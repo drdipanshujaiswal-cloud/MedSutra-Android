@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anatomy: Osteology of Head and Neck — Stage 1 Master (Complete Line-by-Line)</title>
+<style>
+  :root {
+    --bg: #faf7f0;
+    --page: #ffffff;
+    --text: #1f2937;
+    --header: #f3efe6;
+    --border: #d6cfc2;
+    --imp: #fef08a;
+    --accent: #b45309;
+    --hi-active: #e0f2fe;
+    --resume-bg: #ffedd5;
+    --resume-border: #ea580c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    line-height: 1.75;
+    font-size: 16px;
+  }
+  /* Fixed Top Toolbar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--header);
+    border-bottom: 2px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 14px;
+    color: #111827;
+    margin-right: 8px;
+  }
+  button, select {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  button:hover, select:hover { background: #ebe5d8; }
+  button.active { background: #1f2937; color: #ffffff; border-color: #1f2937; }
+  button.primary { background: #1d4ed8; color: #ffffff; border-color: #1e40af; }
+  button.danger { background: #b91c1c; color: #ffffff; border-color: #991b1b; }
+  .status-pill {
+    font-size: 12px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 4px;
+    color: #374151;
+  }
+
+  /* Book Container */
+  .book-container {
+    max-width: 920px;
+    margin: 20px auto;
+    background: var(--page);
+    border: 1px solid var(--border);
+    padding: 28px 34px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  @media (max-width: 640px) {
+    .book-container { padding: 16px; margin: 8px; }
+  }
+  h1, h2, h3, h4 {
+    color: #111827;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+    margin-top: 26px;
+  }
+  h1 { font-size: 26px; text-align: center; border-bottom: 2px solid var(--border); }
+  h2 { font-size: 20px; background: var(--header); padding: 6px 10px; border-left: 4px solid #1f2937; }
+  h3 { font-size: 17px; }
+  .meta-bar {
+    text-align: center;
+    font-size: 13px;
+    color: #4b5563;
+    margin-bottom: 18px;
+  }
+
+  /* Line-by-line interactive spans */
+  .line {
+    display: block;
+    padding: 5px 8px;
+    margin: 3px 0;
+    border-left: 3px solid transparent;
+    border-radius: 2px;
+    scroll-margin-top: 90px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .line:hover {
+    background: #f5f2eb;
+    border-left-color: #9ca3af;
+  }
+  .line.reading {
+    background: var(--hi-active);
+    border-left-color: #0284c7;
+  }
+  .line.resume-point {
+    background: var(--resume-bg);
+    border-left-color: var(--resume-border);
+  }
+  .line-num {
+    font-size: 11px;
+    color: #6b7280;
+    font-family: monospace;
+    margin-right: 6px;
+    user-select: none;
+  }
+  .en-lock {
+    color: #0f172a;
+    font-weight: 600;
+  }
+  .imp {
+    background: var(--imp);
+    padding: 1px 4px;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 7px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--header);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fdfbf7; }
+
+  /* SVG Containers */
+  .svg-box {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    padding: 12px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  .svg-box svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .svg-caption {
+    margin-top: 8px;
+    font-size: 13px;
+    text-align: left;
+    background: var(--header);
+    padding: 6px 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Mind Map Styling */
+  .mindmap-box {
+    border: 1px solid var(--border);
+    background: #fffdfa;
+    padding: 14px;
+    margin: 16px 0 24px 0;
+  }
+  .mm-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    font-size: 12px;
+    margin-top: 8px;
+  }
+  .mm-dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .mm-node { cursor: pointer; }
+  .mm-node:hover opacity { opacity: 0.85; }
+
+  .note-box {
+    border-left: 4px solid #6b7280;
+    background: #f9fafb;
+    padding: 8px 12px;
+    margin: 12px 0;
+  }
+  .page-break {
+    text-align: right;
+    font-size: 11px;
+    color: #6b7280;
+    border-top: 1px dashed var(--border);
+    margin-top: 20px;
+    padding-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-group">
+    <span class="brand">📘 Anatomy Ch.1 — Stage 1 Master</span>
+    <button id="btnVoice" class="active">🔊 Voice On</button>
+    <select id="selLang" title="Reading Language">
+      <option value="both" selected>Lang: Both (HI→EN)</option>
+      <option value="hi">Lang: HI Only</option>
+      <option value="en">Lang: EN Only</option>
+    </select>
+    <select id="selSpeed" title="Speech Speed">
+      <option value="0.75">0.75x</option>
+      <option value="1.0" selected>1.0x</option>
+      <option value="1.25">1.25x</option>
+      <option value="1.5">1.5x</option>
+      <option value="1.75">1.75x</option>
+      <option value="2.0">2.0x</option>
+      <option value="2.5">2.5x</option>
+      <option value="3.0">3.0x</option>
+    </select>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnRead" class="primary">▶ Read Full Chapter</button>
+    <button id="btnRestart">↺ Restart</button>
+    <button id="btnAutoScroll" class="active">Auto-Scroll: ON</button>
+    <button id="btnStop" class="danger">■ Stop</button>
+    <span class="status-pill" id="statusPill">Ready • Resume: Line 1</span>
+  </div>
+</div>
+
+<div class="book-container">
+
+  <h1>अध्याय 1: सिर और गर्दन का अस्थिविज्ञान<br><span style="font-size:18px;font-weight:600;">Chapter 1: Osteology of Head and Neck</span></h1>
+  <div class="meta-bar">Stage 1 — Batch 1 (PDF Pages 1–8) • Line-by-Line Zero-Skip + Inline SVG • 100% Offline Sonic Book</div>
+
+  <!-- INTERACTIVE MIND MAP (PRE-CHAPTER) -->
+  <div class="mindmap-box">
+    <h3 style="margin-top:0;border-bottom:none;text-align:center;">माइंड मैप: खोपड़ी व सिर-गर्दन का समग्र परिचय (Mind Map — Click Nodes for Audio)</h3>
+    <svg viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Osteology Mind Map">
+      <!-- Dashed Connector Lines -->
+      <line x1="410" y1="170" x2="150" y2="65" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="410" y1="170" x2="670" y2="65" stroke="#ca8a04" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="410" y1="170" x2="130" y2="170" stroke="#16a34a" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="410" y1="170" x2="690" y2="170" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="410" y1="170" x2="170" y2="275" stroke="#ca8a04" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="410" y1="170" x2="650" y2="275" stroke="#16a34a" stroke-width="2" stroke-dasharray="6,4"/>
+
+      <!-- Central Node -->
+      <g class="mm-node" data-hi="खोपड़ी और सिर-गर्दन का अस्थिविज्ञान: कुल 28 अस्थियाँ, कार्य, संधियाँ और नॉर्मा।" data-en="Osteology of Head and Neck: 28 skull bones, functions, joints, and normae.">
+        <rect x="305" y="135" width="210" height="70" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+        <text x="410" y="164" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">Osteology of Head &amp; Neck</text>
+        <text x="410" y="186" text-anchor="middle" font-size="12" fill="#374151">सिर-गर्दन अस्थिविज्ञान (28 अस्थियाँ)</text>
+      </g>
+
+      <!-- Branch 1 (Red - High Yield) -->
+      <g class="mm-node" data-hi="कैल्केरिया और फेशियल स्केलेटन: कैल्वेरिया में 14 और चेहरे में 14 अस्थियाँ होती हैं।" data-en="Calvaria and Facial Skeleton: 14 bones in calvaria and 14 in facial skeleton.">
+        <rect x="30" y="32" width="220" height="62" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+        <text x="140" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">1. Skull Parts (28 Bones)</text>
+        <text x="140" y="77" text-anchor="middle" font-size="11" fill="#1f2937">Calvaria (14) + Face (14)</text>
+      </g>
+
+      <!-- Branch 2 (Yellow - Anatomy Core) -->
+      <g class="mm-node" data-hi="खोपड़ी की संधियाँ: सीवन यानी सूचर्स, प्राइमरी कार्टिलेजिनस और 3 जोड़ी सायनोवियल संधियाँ।" data-en="Skull Joints: Sutures, primary cartilaginous joints, and 3 pairs of synovial joints.">
+        <rect x="570" y="32" width="220" height="62" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+        <text x="680" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">2. Skull Joints &amp; Planes</text>
+        <text x="680" y="77" text-anchor="middle" font-size="11" fill="#1f2937">Sutures • Frankfurt's Plane</text>
+      </g>
+
+      <!-- Branch 3 (Green - Foundation) -->
+      <g class="mm-node" data-hi="सिर और गर्दन के क्षेत्र: फ्रंटल, पेराइटल, ऑक्सीपिटल, टेम्पोरल, ऑक्यूलर, ऑरिक्युलर, नेज़ल, ओरल और गर्दन के त्रिकोण।" data-en="Regions of Head and Neck: Frontal, parietal, occipital, temporal, ocular, auricular, nasal, oral, parotid, and neck triangles.">
+        <rect x="20" y="139" width="210" height="62" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+        <text x="125" y="164" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">3. Regions &amp; Functions</text>
+        <text x="125" y="184" text-anchor="middle" font-size="11" fill="#1f2937">11 क्षेत्र • सुरक्षा, मार्ग, वाणी</text>
+      </g>
+
+      <!-- Branch 4 (Red - High Yield) -->
+      <g class="mm-node" data-hi="एमिसरी शिराएँ: ये वाल्वरहित शिराएँ हैं जो खोपड़ी के बाहर की शिराओं को अंदर के वेनस साइनस से जोड़ती हैं।" data-en="Emissary Veins: Valveless veins connecting extracranial veins to intracranial venous sinuses.">
+        <rect x="590" y="139" width="210" height="62" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+        <text x="695" y="164" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">4. Emissary Veins</text>
+        <text x="695" y="184" text-anchor="middle" font-size="11" fill="#1f2937">Valveless • संक्रमण का मार्ग</text>
+      </g>
+
+      <!-- Branch 5 (Yellow - Core) -->
+      <g class="mm-node" data-hi="नॉर्मा वर्टिकैलिस और ऑक्सीपिटैलिस: ब्रेग्मा, लैम्डा, वर्टेक्स, ओबेलियन और एक्सटर्नल ऑक्सीपिटल प्रोट्यूबेरेंस।" data-en="Norma Verticalis and Occipitalis: Bregma, lambda, vertex, obelion, and external occipital protuberance.">
+        <rect x="55" y="244" width="230" height="62" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+        <text x="170" y="269" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">5. Verticalis &amp; Occipitalis</text>
+        <text x="170" y="289" text-anchor="middle" font-size="11" fill="#1f2937">Bregma • Lambda • Inion</text>
+      </g>
+
+      <!-- Branch 6 (Green - Core) -->
+      <g class="mm-node" data-hi="नॉर्मा फ्रंटैलिस: माथा, ऑर्बिटल ओपनिंग, नेज़ल अपर्चर, मैक्सिला, जाइगोमैटिक और मैंडिबल।" data-en="Norma Frontalis: Frontal region, orbital openings, nasal aperture, maxilla, zygomatic, and mandible.">
+        <rect x="535" y="244" width="230" height="62" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+        <text x="650" y="269" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">6. Norma Frontalis</text>
+        <text x="650" y="289" text-anchor="middle" font-size="11" fill="#1f2937">Foramina • Facial Muscles</text>
+      </g>
+    </svg>
+    <div class="mm-legend">
+      <span><span class="mm-dot" style="background:#dc2626;"></span>लाल = उच्च क्लिनिकल/परीक्षा महत्व</span>
+      <span><span class="mm-dot" style="background:#ca8a04;"></span>पीला = मुख्य संरचनात्मक अवधारणा</span>
+      <span><span class="mm-dot" style="background:#16a34a;"></span>हरा = आधारभूत विभाजन व क्षेत्र</span>
+      <span>(किसी भी बॉक्स पर क्लिक करके HI→EN ऑडियो सुनें)</span>
+    </div>
+  </div>
+
+  <!-- PAGE 1 -->
+  <h2>1. परिचय एवं कार्य (Introduction &amp; Functions)</h2>
+  <span class="line" data-id="L001"><span class="line-num">001</span>सिर शरीर का सबसे ऊपरी गोलाकार (<span class="en-lock">globular</span>) भाग है, जो गर्दन (<span class="en-lock">neck</span>) द्वारा धड़ (<span class="en-lock">trunk</span>) से जुड़ा होता है। <span class="en-lock">The head is the globular uppermost part of the body, which is connected with the trunk by the neck.</span></span>
+  <span class="line" data-id="L002"><span class="line-num">002</span>चेहरा (<span class="en-lock">face</span>) सिर का अग्र भाग (<span class="en-lock">anterior aspect</span>) है और यहाँ मौजूद मांसपेशियाँ चेहरे के हाव-भाव (<span class="en-lock">facial movements</span>) व्यक्त करती हैं। <span class="en-lock">The face is the anterior aspect of head and the muscles present here express facial movements.</span></span>
+  <span class="line" data-id="L003"><span class="line-num">003</span>स्कैल्प (<span class="en-lock">scalp</span>) खोपड़ी के पार्श्व, पश्च और ऊपरी भागों को ढँकता है। <span class="en-lock">The scalp overlies the lateral, posterior and superior aspects of skull.</span></span>
+
+  <h3>सिर और गर्दन के कार्य (Functions of Head and Neck)</h3>
+  <span class="line" data-id="L004"><span class="line-num">004</span>1. मस्तिष्क, अंतःस्रावी ग्रंथियों (<span class="imp">endocrine glands</span>) और विशेष संवेदी अंगों (<span class="imp">special senses</span>) की सुरक्षा। <span class="en-lock">Protection to brain, endocrine glands and special senses.</span></span>
+  <span class="line" data-id="L005"><span class="line-num">005</span>2. भोजन और वायु के लिए मार्ग प्रदान करना तथा उनके ऊपरी भागों को निचले भागों से जोड़ना। <span class="en-lock">Gives passage to food and air and connects their upper parts to their respective lower parts.</span></span>
+  <span class="line" data-id="L006"><span class="line-num">006</span>3. संवाद के लिए ध्वनि (<span class="imp">voice</span>) उत्पन्न करना। <span class="en-lock">Produces voice for communication.</span></span>
+
+  <h3>मानव सिर और गर्दन की विशेष विशेषताएँ (Peculiar Features of Human Head and Neck)</h3>
+  <span class="line" data-id="L007"><span class="line-num">007</span>1. सिर में खोपड़ी होती है जो मेनिन्जेस (<span class="en-lock">meninges</span>) से ढँके मस्तिष्क, पिट्यूटरी ग्रंथि (<span class="imp">hypophysis cerebri</span>), विशेष संवेदी अंगों, दाँतों और रक्त वाहिकाओं को धारण करती है; मस्तिष्क बुद्धिमत्ता का सर्वोच्च केंद्र है। <span class="en-lock">The head comprises skull and lodges the brain covered by meninges, hypophysis cerebri, special senses, teeth and blood vessels. Brain is the highest seat of intelligence.</span></span>
+  <span class="line" data-id="L008"><span class="line-num">008</span>2. तंत्रिका ऊतक के बढ़े हुए आयतन को समायोजित करने के लिए कपाल गुहा (<span class="en-lock">cranial cavity</span>) को बड़ा होना पड़ा। <span class="en-lock">To accommodate the increased volume of nervous tissue, the cranial cavity had to enlarge.</span></span>
+  <span class="line" data-id="L009"><span class="line-num">009</span>3. इसके अनुरूप, निचले जबड़े या मैंडिबल (<span class="en-lock">mandible</span>) को पीछे हटना पड़ा। <span class="en-lock">Correspondingly, the lower jaw or mandible had to retract.</span></span>
+  <span class="line" data-id="L010"><span class="line-num">010</span>4. आँखें भी नाक के दोनों ओर अधिक आगे (<span class="en-lock">anteriorly</span>) आ गईं। <span class="en-lock">The eyes also had come more anteriorly, on each side of the nose.</span></span>
+  <span class="line" data-id="L011"><span class="line-num">011</span>5. बाहरी नाक (<span class="en-lock">external nose</span>) भी प्रमुख हो गई। <span class="en-lock">The external nose also became prominent.</span></span>
+  <span class="line" data-id="L012"><span class="line-num">012</span>6. बाहरी कान अवशेषी (<span class="imp">vestigial</span>) हो जाता है और चौड़ी जीभ को जगह देने के लिए ठुड्डी आगे की ओर धकेली जाती है। <span class="en-lock">The external ear becomes vestigial and chin is pushed forwards to accommodate the broad tongue.</span></span>
+  <span class="line" data-id="L013"><span class="line-num">013</span>7. वाणी का अंग जीभ (<span class="en-lock">tongue</span>), शब्दों के स्पष्ट उच्चारण के लिए मुख गुहा में सुरक्षित रूप से स्थित है। <span class="en-lock">Tongue, the organ for speech, is securely placed in the oral cavity for articulation of words, i.e. speech.</span></span>
+  <span class="line" data-id="L014"><span class="line-num">014</span>8. विभिन्न शब्दों का स्पष्ट उच्चारण करने के लिए <span class="imp">vocalisation centre</span> बड़ा होता है; वाणी मानव की विशेष और मुख्य पहचान है। <span class="en-lock">The vocalisation centre is big to articulate various words and speak distinctly. Speech is a special and chief characteristic of the human.</span></span>
+
+  <h3>सिर और गर्दन के क्षेत्र (Regions of Head and Neck)</h3>
+  <span class="line" data-id="L015"><span class="line-num">015</span>1. <span class="en-lock">Frontal region</span>: खोपड़ी के सामने स्थित होता है। <span class="en-lock">Lies in front of skull.</span></span>
+  <span class="line" data-id="L016"><span class="line-num">016</span>2. <span class="en-lock">Parietal region</span>: खोपड़ी के शीर्ष पर स्थित, मुख्यतः पेराइटल अस्थियों से बना होता है। <span class="en-lock">Lies on top of skull, formed chiefly by the parietal bones. It is seen from the top.</span></span>
+  <span class="line" data-id="L017"><span class="line-num">017</span>3. <span class="en-lock">Occipital region</span>: खोपड़ी का पिछला भाग बनाता है। <span class="en-lock">Forms back of skull.</span></span>
+  <span class="line" data-id="L018"><span class="line-num">018</span>4. <span class="en-lock">Temporal region</span>: यह कानों के ऊपर का क्षेत्र है। <span class="en-lock">It is the area above the ears.</span></span>
+  <span class="line" data-id="L019"><span class="line-num">019</span>5. <span class="en-lock">Ocular region</span>: ऑर्बिटल ओपनिंग के चारों ओर का क्षेत्र जिसमें नेत्रगोलक, मांसपेशियाँ, तंत्रिकाएँ व रक्त वाहिकाएँ होती हैं। <span class="en-lock">It is the region around the large orbital openings, containing the precious eyeball, muscles to move the eyeball, nerves and blood vessels to supply these muscles.</span></span>
+  <span class="line" data-id="L020"><span class="line-num">020</span>6. <span class="en-lock">Auricular region</span>: बाहरी कान और <span class="en-lock">external auditory meatus</span> का क्षेत्र। <span class="en-lock">The region of the external ear with external auditory meatus comprises the auricular region.</span></span>
+  <span class="line" data-id="L021"><span class="line-num">021</span>7. <span class="en-lock">Nasal region</span>: बाहरी नाक, मांसपेशियाँ और नासिका गुहा का क्षेत्र जहाँ से गंध की अनुभूति होती है। <span class="en-lock">The region of the external nose, its muscles and the associated cavity comprise the nasal region. Sense of smell is perceived from this region.</span></span>
+  <span class="line" data-id="L022"><span class="line-num">022</span>8. <span class="en-lock">Oral region</span>: ऊपरी और निचले होंठ तथा मुख के कोण से मिलकर बनता है, जहाँ भावनाएँ व्यक्त करने वाली मांसपेशियाँ होती हैं। <span class="en-lock">Comprises upper and lower lips and the angle of the mouth, where the lips join each side. Numerous muscles are present here, to express feelings and emotions.</span></span>
+  <span class="line" data-id="L023"><span class="line-num">023</span>9. <span class="en-lock">Oral cavity</span>: इसमें वाणी और स्वाद का अंग (जीभ) रहता है। <span class="en-lock">It houses the organ of speech and taste. Tongue itself is not swallowed, though everything put on the tongue passes downwards.</span></span>
+  <span class="line" data-id="L024"><span class="line-num">024</span>10. <span class="en-lock">Parotid region</span>: चेहरे के किनारे स्थित, इसमें सबसे बड़ी सीरस लार ग्रंथि (<span class="imp">parotid salivary gland</span>) होती है। <span class="en-lock">Lies on the side of the face. It contains the biggest serous parotid salivary gland, which lies around the external auditory meatus.</span></span>
+  <span class="line" data-id="L025"><span class="line-num">025</span>11. <span class="en-lock">Neck</span>: गर्दन के प्रत्येक आधे भाग में अग्र और पश्च मध्य रेखा के बीच दो त्रिकोण होते हैं। <span class="en-lock">Each half of the neck comprises two triangles between anterior median line and posterior median line.</span></span>
+  <span class="line" data-id="L026"><span class="line-num">026</span>11a. <span class="en-lock">Posterior triangle</span>: <span class="imp">sternocleidomastoid</span>, <span class="imp">trapezius</span> और क्लैविकल के मध्य 1/3 के बीच स्थित; इसमें <span class="imp">spinal root of accessory nerve</span>, <span class="en-lock">brachial plexus</span> का प्रॉक्सिमल भाग और <span class="en-lock">subclavian vessels</span> होते हैं। <span class="en-lock">Lies between sternocleidomastoid, trapezius and middle one-third of the clavicle. Its apex is above and base is below.</span></span>
+  <span class="line" data-id="L027"><span class="line-num">027</span>11b. <span class="en-lock">Anterior triangle</span>: अग्र मध्य रेखा और <span class="en-lock">sternocleidomastoid</span> की अग्र सीमा के बीच; इसमें <span class="imp">common carotid artery</span>, <span class="en-lock">external carotid artery</span> की शाखाएँ, अंतिम चार कपाल तंत्रिकाएँ व लिम्फ नोड्स होते हैं। <span class="en-lock">Lies between the anterior median line and the anterior border of sternocleidomastoid muscle. Its apex is in lower part of neck, close to sternum and base above.</span></span>
+  <div class="page-break">PDF Page 1</div>
+
+  <!-- PAGE 2 -->
+  <h2>2. खोपड़ी, अस्थियाँ, संधियाँ व शारीरिक स्थिति (Skull, Bones, Joints &amp; Anatomical Position)</h2>
+  <span class="line" data-id="L028"><span class="line-num">028</span><strong>Competency AN26.1</strong>: खोपड़ी की शारीरिक स्थिति (<span class="en-lock">anatomical position</span>) का प्रदर्शन करना और व्यक्तिगत अस्थियों की पहचान करना। <span class="en-lock">Demonstrate anatomical position of skull, identify and locate individual skull bones in skull.</span></span>
+  <span class="line" data-id="L029"><span class="line-num">029</span>सिर और गर्दन की अस्थियों में शामिल हैं: (1) खोपड़ी (क्रेनियम व मैंडिबल), (2) सात <span class="en-lock">cervical vertebrae</span>, (3) <span class="en-lock">hyoid</span> अस्थि, और (4) कान की छह <span class="en-lock">ossicles</span>। <span class="en-lock">The bones of head and neck include: 1. Skull, i.e. cranium with mandible, 2. Seven cervical vertebrae, 3. Hyoid, 4. Six ossicles of the ear.</span></span>
+  <span class="line" data-id="L030"><span class="line-num">030</span>सिर के कंकाल को खोपड़ी (<span class="en-lock">skull</span>) कहते हैं; इसमें मैंडिबल भी शामिल है। प्रायः <span class="en-lock">skull</span> और <span class="en-lock">cranium</span> पर्यायवाची के रूप में प्रयुक्त होते हैं। <span class="en-lock">The skeleton of the head is called the skull. However, the two terms, skull and cranium, are often used synonymously (Plate 1.1).</span></span>
+
+  <!-- SVG 1: Plate 1.1 Cranial & Facial Skeleton -->
+  <div class="svg-box">
+    <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plate 1.1 Cranial and facial skeleton">
+      <!-- Cranium (Neurocranium) -->
+      <path d="M 180 155 C 120 150, 95 95, 130 50 C 175 5, 310 5, 360 45 C 395 75, 405 110, 395 140 L 290 140 L 265 160 Z" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+      <!-- Facial Skeleton (Viscerocranium) -->
+      <path d="M 395 100 L 440 120 L 435 165 L 405 180 L 405 215 L 330 220 L 310 185 L 285 185 L 280 140 L 395 140 Z" fill="#bbf7d0" stroke="#166534" stroke-width="2"/>
+      <!-- Orbit -->
+      <ellipse cx="405" cy="118" rx="18" ry="15" fill="#faf7f0" stroke="#166534" stroke-width="1.5"/>
+      <!-- Mandible outline & teeth -->
+      <line x1="365" y1="175" x2="430" y2="175" stroke="#166534" stroke-width="1.5"/>
+      <text x="398" y="172" font-size="9" text-anchor="middle" fill="#166534">Teeth</text>
+      <!-- Suture hint -->
+      <path d="M 275 18 Q 280 55 270 95" fill="none" stroke="#9a3412" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <!-- Labels -->
+      <line x1="450" y1="22" x2="495" y2="22" stroke="#1f2937" stroke-width="1.2"/>
+      <line x1="450" y1="100" x2="495" y2="100" stroke="#1f2937" stroke-width="1.2"/>
+      <line x1="470" y1="22" x2="470" y2="100" stroke="#9a3412" stroke-width="1.8"/>
+      <text x="505" y="65" font-size="13" font-weight="bold" fill="#9a3412">Cranial Skeleton (Calvaria)</text>
+      <text x="505" y="82" font-size="11" fill="#374151">14 अस्थियाँ (6 ear ossicles सहित)</text>
+
+      <line x1="450" y1="105" x2="495" y2="105" stroke="#1f2937" stroke-width="1.2"/>
+      <line x1="450" y1="220" x2="495" y2="220" stroke="#1f2937" stroke-width="1.2"/>
+      <line x1="470" y1="105" x2="470" y2="220" stroke="#166534" stroke-width="1.8"/>
+      <text x="505" y="162" font-size="13" font-weight="bold" fill="#166534">Facial Skeleton (Viscerocranium)</text>
+      <text x="505" y="179" font-size="11" fill="#374151">14 अस्थियाँ (मैंडिबल सहित)</text>
+
+      <text x="245" y="85" font-size="13" font-weight="bold" text-anchor="middle" fill="#7c2d12">Neurocranium</text>
+      <text x="245" y="102" font-size="11" text-anchor="middle" fill="#7c2d12">(Brain Box)</text>
+    </svg>
+    <div class="svg-caption">
+      <span class="line" data-id="L031"><span class="line-num">031</span><strong>Plate 1.1:</strong> कपाल कंकाल (<span class="en-lock">Cranial skeleton</span>) और चेहरे का कंकाल (<span class="en-lock">Facial skeleton</span>)। <span class="en-lock">Plate 1.1: Cranial and facial skeleton.</span></span>
+    </div>
+  </div>
+
+  <span class="line" data-id="L032"><span class="line-num">032</span>खोपड़ी के दो मुख्य भाग हैं: (1) <span class="en-lock">Calvaria / neurocranium</span> (मस्तिष्क पेटी) जिसमें <span class="en-lock">vault</span> (<span class="imp">intramembranous ossification</span>) और <span class="en-lock">base</span> (<span class="imp">intracartilaginous ossification</span>) होते हैं; (2) <span class="en-lock">Facial skeleton / viscerocranium</span>। <span class="en-lock">The skull can be divided into calvaria (brain box/neurocranium) and facial skeleton (viscerocranium).</span></span>
+  <span class="line" data-id="L033"><span class="line-num">033</span>खोपड़ी में कुल <span class="imp">28 bones</span> होती हैं (6 <span class="en-lock">ear ossicles</span> सहित)। <span class="en-lock">The skull consists of 28 bones, including 6 ear ossicles.</span></span>
+  <span class="line" data-id="L034"><span class="line-num">034</span><strong>Calvaria (14 अस्थियाँ):</strong> युग्मित (<span class="en-lock">Paired</span>) — <span class="en-lock">Parietal, Temporal, Malleus, Incus, Stapes</span>; अयुग्मित (<span class="en-lock">Unpaired</span>) — <span class="en-lock">Frontal, Occipital, Sphenoid, Ethmoid</span>। <span class="en-lock">Calvaria is composed of 14 bones including three paired ear ossicles.</span></span>
+  <span class="line" data-id="L035"><span class="line-num">035</span><strong>Facial Skeleton (14 अस्थियाँ):</strong> युग्मित (<span class="en-lock">Paired</span>) — <span class="en-lock">Maxilla, Zygomatic, Nasal, Lacrimal, Palatine, Inferior nasal concha</span>; अयुग्मित (<span class="en-lock">Unpaired</span>) — <span class="en-lock">Mandible, Vomer</span>। <span class="en-lock">Facial skeleton is composed of 14 bones.</span></span>
+
+  <h3>खोपड़ी की संधियाँ (Skull Joints)</h3>
+  <span class="line" data-id="L036"><span class="line-num">036</span>खोपड़ी में मुख्यतः सीवन (<span class="en-lock">sutures</span>), कुछ प्राइमरी कार्टिलेजिनस संधियाँ और तीन जोड़ी <span class="en-lock">synovial joints</span> होती हैं। <span class="en-lock">The joints in the skull are mostly sutures, a few primary cartilaginous joints and three pairs of synovial joints.</span></span>
+  <span class="line" data-id="L037"><span class="line-num">037</span>सूचर्स के 5 प्रकार: (1) <span class="en-lock">Plane suture</span> (जैसे <span class="imp">internasal suture</span>), (2) <span class="en-lock">Serrate suture</span> (जैसे <span class="imp">coronal suture</span>), (3) <span class="en-lock">Denticulate suture</span> (जैसे <span class="imp">lambdoid suture</span>), (4) <span class="en-lock">Squamous suture</span> (जैसे <span class="imp">parietotemporal suture</span>), (5) <span class="en-lock">Schindylesis</span> (जैसे <span class="imp">palatomaxillary suture</span>)। <span class="en-lock">Classification of sutures: Plane, Serrate, Denticulate, Squamous, and Schindylesis.</span></span>
+  <span class="line" data-id="L038"><span class="line-num">038</span>चलायमान संधियाँ: मध्य कान के ऑसिकल्स के बीच 2 जोड़ी सायनोवियल संधियाँ और 1 जोड़ी सबसे बड़ी <span class="imp">temporomandibular joint (TMJ)</span>। <span class="en-lock">Movable joints of skull: Two pairs of synovial joints between middle ear ossicles and one pair of temporomandibular joint.</span></span>
+
+  <h3>खोपड़ी की शारीरिक स्थिति (Anatomical Position of Skull — Fig. 1.1)</h3>
+  <span class="line" data-id="L039"><span class="line-num">039</span>खोपड़ी को दोनों हाथों में इस प्रकार पकड़ें कि: (1) ऑर्बिटल गुहाएँ आगे की ओर हों, (2) ऑर्बिट का निचला किनारा और <span class="en-lock">external acoustic meatus</span> का ऊपरी किनारा एक ही क्षैतिज तल (<span class="imp">Frankfurt's plane</span>) में हों। <span class="en-lock">The lower margin of the orbit and upper margin of the external acoustic meatus lie in the same horizontal plane called Frankfurt's plane.</span></span>
+  <span class="line" data-id="L040"><span class="line-num">040</span><strong>Note:</strong> <span class="imp">Reid's base line</span> एक क्षैतिज रेखा है जो <span class="en-lock">infraorbital margin</span> को <span class="en-lock">external acoustic meatus</span> के केंद्र (<span class="en-lock">auricular point</span>) से जोड़ती है; यह CT इमेजिंग व रेडियोग्राफी में उपयोग होती है। <span class="en-lock">Reid's base line joins the infraorbital margin to the centre of external acoustic meatus.</span></span>
+
+  <!-- SVG 2: Fig 1.1 Frankfurt's Plane & Reid's Base Line -->
+  <div class="svg-box">
+    <svg viewBox="0 0 640 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fig 1.1 Anatomical position of skull">
+      <!-- Skull profile -->
+      <path d="M 180 155 C 125 145, 110 85, 150 45 C 200 10, 320 12, 360 55 C 375 72, 385 95, 380 115 L 405 125 L 402 155 L 385 162 L 388 195 L 330 202 L 305 170 L 285 170 L 280 140 Z" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+      <!-- Orbit -->
+      <ellipse cx="378" cy="112" rx="14" ry="15" fill="#f3efe6" stroke="#1f2937" stroke-width="1.5"/>
+      <!-- EAM -->
+      <circle cx="255" cy="135" r="11" fill="#f3efe6" stroke="#1f2937" stroke-width="1.8"/>
+      <circle cx="255" cy="135" r="2" fill="#1f2937"/>
+      <!-- Frankfurt's plane (Red dashed: Upper margin EAM to lower margin orbit) -->
+      <line x1="120" y1="124" x2="465" y2="127" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+      <text x="472" y="128" font-size="12" font-weight="bold" fill="#dc2626">Frankfurt's plane</text>
+      <!-- Reid's base line (Green dashed: Center EAM to lower margin orbit) -->
+      <line x1="120" y1="145" x2="465" y2="119" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="472" y="112" font-size="12" font-weight="bold" fill="#16a34a">Reid's base line</text>
+      <!-- Pointers -->
+      <line x1="255" y1="124" x2="255" y2="45" stroke="#374151" stroke-width="1"/>
+      <text x="255" y="34" font-size="11" text-anchor="middle" fill="#1f2937">Upper margin of EAM</text>
+      <line x1="255" y1="146" x2="255" y2="210" stroke="#374151" stroke-width="1"/>
+      <text x="255" y="224" font-size="11" text-anchor="middle" fill="#1f2937">Centre of EAM (Auricular point)</text>
+      <line x1="378" y1="127" x2="435" y2="178" stroke="#374151" stroke-width="1"/>
+      <text x="440" y="182" font-size="11" fill="#1f2937">Lower margin of orbit</text>
+    </svg>
+    <div class="svg-caption">
+      <span class="line" data-id="L041"><span class="line-num">041</span><strong>Fig. 1.1:</strong> खोपड़ी की शारीरिक स्थिति — <span class="en-lock">Frankfurt's plane</span> (लाल डैश) और <span class="en-lock">Reid's base line</span> (हरा डैश)। <span class="en-lock">Fig. 1.1: Anatomical position of skull showing Frankfurt's plane and Reid's base line.</span></span>
+    </div>
+  </div>
+  <div class="page-break">PDF Page 2</div>
+
+  <!-- PAGE 3 -->
+  <h2>3. खोपड़ी के अध्ययन की विधियाँ, विशेषताएँ व एमिसरी शिराएँ (Methods of Study, Peculiarities &amp; Emissary Veins)</h2>
+  <span class="line" data-id="L042"><span class="line-num">042</span>खोपड़ी का बाहरी अध्ययन पाँच दृश्यों में किया जाता है: <span class="en-lock">Superior (norma verticalis), Posterior (norma occipitalis), Anterior (norma frontalis), Lateral (norma lateralis), Inferior (norma basalis)</span>। <span class="en-lock">The whole skull can be studied externally in five views: norma verticalis, occipitalis, frontalis, lateralis and basalis.</span></span>
+  <span class="line" data-id="L043"><span class="line-num">043</span>आंतरिक अध्ययन <span class="en-lock">skull cap</span> हटाकर किया जाता है: (a) कपाल वॉल्ट की आंतरिक सतह, (b) कपाल आधार की आंतरिक सतह (अग्र, मध्य व पश्च कपाल फोसा)। <span class="en-lock">Internally: cranial vault and internal surface of cranial base (anterior, middle and posterior cranial fossae).</span></span>
+
+  <span class="line" data-id="L044"><span class="line-num">044</span><strong>Competency AN27.2</strong>: एमिसरी शिराओं (<span class="en-lock">emissary veins</span>) का वर्णन करें और खोपड़ी के बाहर से अंदर वेनस साइनस तक संक्रमण फैलने में उनकी भूमिका बताएँ। <span class="en-lock">Describe emissary veins with its role in spread of infection from extracranial route to intracranial venous sinuses.</span></span>
+
+  <h3>खोपड़ी की अस्थियों की विशेषताएँ (Peculiarities of Skull Bones)</h3>
+  <span class="line" data-id="L045"><span class="line-num">045</span>1. खोपड़ी का आधार कार्टिलेज में और <span class="en-lock">skull cap</span> मेम्ब्रेन में अस्थिकृत (<span class="en-lock">ossifies</span>) होता है। <span class="en-lock">Base of skull ossifies in cartilage, while the skull cap ossifies in membrane.</span></span>
+  <span class="line" data-id="L046"><span class="line-num">046</span>2. जन्म पर केवल एक <span class="en-lock">table</span> होती है; लगभग 4 वर्ष तक दो टेबल बन जाती हैं जिनके बीच <span class="imp">diploe</span> (लाल अस्थि मज्जा से भरी जगह) होती है। <span class="en-lock">By 4 years, two tables are formed with diploes containing red bone marrow forming RBCs, granular WBCs and platelets.</span></span>
+  <span class="line" data-id="L047"><span class="line-num">047</span>3. जन्म के समय पेराइटल अस्थि के 4 कोणों पर मेम्ब्रेनस गैप या <span class="imp">fontanelles</span> होते हैं जो प्रसव में ओवरलैपिंग और बाद में मस्तिष्क वृद्धि में सहायक होते हैं। <span class="en-lock">At birth, 4 angles of parietal bone have fontanelles allowing overlapping during delivery and brain growth.</span></span>
+  <span class="line" data-id="L048"><span class="line-num">048</span>4. कुछ अस्थियों में वायु कोष होते हैं जिन्हें <span class="imp">pneumatic bones</span> (जैसे फ्रंटल व मैक्सिला) कहते हैं; ये खोपड़ी का भार घटाती हैं, वायु को नम रखती हैं, ध्वनि को गूँज देती हैं और संक्रमित होने पर <span class="imp">sinusitis</span> करती हैं। <span class="en-lock">Pneumatic bones reduce skull weight, maintain humidity, give resonance to voice, and may result in sinusitis.</span></span>
+  <span class="line" data-id="L049"><span class="line-num">049</span>5. खोपड़ी की अस्थियाँ मुख्यतः सूचर्स द्वारा जुड़ी होती हैं। <span class="en-lock">Skull bones are united mostly by sutures.</span></span>
+  <span class="line" data-id="L050"><span class="line-num">050</span>6. खोपड़ी में <span class="en-lock">emissary veins</span> के लिए छिद्र होते हैं; ये <span class="imp">valveless</span> (वाल्वरहित) होती हैं इसलिए संक्रमण इनसे होकर कपाल वेनस साइनस में पहुँच सकता है। <span class="en-lock">Infection may reach through the emissary veins into cranial venous sinuses as these veins are valveless.</span></span>
+  <span class="line" data-id="L051"><span class="line-num">051</span>7. <span class="imp">Petrous temporal</span> शरीर की सबसे घनी (<span class="en-lock">densest</span>) अस्थि है; इसमें आंतरिक व मध्य कान तथा तीन ऑसिकल्स (<span class="en-lock">malleus, incus, stapes</span>) होते हैं जो जन्म पर पूर्ण विकसित होते हैं। <span class="en-lock">Petrous temporal is the densest bone of the body lodging ossicles (bones within the bone).</span></span>
+  <span class="line" data-id="L052"><span class="line-num">052</span>8. खोपड़ी मस्तिष्क, मेनिन्जेस, CSF, पिट्यूटरी/पीनियल ग्रंथि, वेनस साइनस, दाँत और विशेष संवेदी अंगों को धारण करती है। <span class="en-lock">Skull lodges brain, meninges, CSF, hypophysis cerebri, pineal, venous sinuses, teeth, and special senses.</span></span>
+
+  <h3>TABLE 1.1: खोपड़ी की एमिसरी शिराएँ (The Emissary Veins of the Skull)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>नाम (Name)</th>
+        <th>खोपड़ी का छिद्र (Foramen)</th>
+        <th>बाहरी शिराएँ (Extracranial Veins)</th>
+        <th>वेनस साइनस (Venous Sinus)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td colspan="4"><span class="line" data-id="L053"><span class="line-num">053</span>1. <span class="en-lock">Parietal emissary vein</span> | <span class="en-lock">Parietal foramen</span> | <span class="en-lock">Veins of scalp</span> | <span class="imp">Superior sagittal sinus</span></span></td>
+      </tr>
+      <tr>
+        <td colspan="4"><span class="line" data-id="L054"><span class="line-num">054</span>2. <span class="en-lock">Mastoid emissary vein</span> | <span class="en-lock">Mastoid foramen</span> | <span class="en-lock">Veins of scalp</span> | <span class="imp">Sigmoid sinus</span></span></td>
+      </tr>
+      <tr>
+        <td colspan="4"><span class="line" data-id="L055"><span class="line-num">055</span>3. <span class="en-lock">Emissary vein</span> | <span class="en-lock">Hypoglossal canal</span> | <span class="en-lock">Internal jugular vein</span> | <span class="imp">Sigmoid sinus</span></span></td>
+      </tr>
+      <tr>
+        <td colspan="4"><span class="line" data-id="L056"><span class="line-num">056</span>4. <span class="en-lock">Condylar emissary vein</span> | <span class="en-lock">Posterior condylar foramen</span> | <span class="en-lock">Suboccipital venous plexus</span> | <span class="imp">Sigmoid sinus</span></span></td>
+      </tr>
+      <tr>
+        <td colspan="4"><span class="line" data-id="L057"><span class="line-num">057</span>5. 2–3 <span class="en-lock">emissary veins</span> | <span class="en-lock">Foramen lacerum</span> | <span class="en-lock">Pharyngeal venous plexus</span> | <span class="imp">Cavernous sinus</span></span></td>
+      </tr>
+      <tr>
+        <td colspan="4"><span class="line" data-id="L058"><span class="line-num">058</span>6. <span class="en-lock">Emissary vein</span> | <span class="en-lock">Foramen ovale</span> | <span class="en-lock">Pterygoid venous plexus</span> | <span class="imp">Cavernous sinus</span></span></td>
+      </tr>
+      <tr>
+        <td colspan="4"><span class="line" data-id="L059"><span class="line-num">059</span>7. <span class="en-lock">Emissary vein</span> | <span class="en-lock">Foramen caecum</span> | <span class="en-lock">Veins from upper part of nose</span> | <span class="imp">Superior sagittal sinus</span></span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- PAGE 4 -->
+  <h2>4. खोपड़ी का बाह्य दृश्य: नॉर्मा वर्टिकैलिस (Norma Verticalis)</h2>
+  <span class="line" data-id="L060"><span class="line-num">060</span><strong>Competency AN26.2</strong>: नॉर्मा फ्रंटैलिस, वर्टिकैलिस, ऑक्सीपिटैलिस, लेटरलिस और बेसेलिस की विशेषताओं का वर्णन करें। <span class="en-lock">Describe the features of norma frontalis, verticalis, occipitalis, lateralis and basalis.</span></span>
+  <span class="line" data-id="L061"><span class="line-num">061</span><strong>आकार (Shape):</strong> ऊपर से देखने पर खोपड़ी सामान्यतः अंडाकार (<span class="en-lock">oval</span>) होती है और आगे की तुलना में पीछे अधिक चौड़ी होती है। <span class="en-lock">When viewed from above, the skull is usually oval in shape, wider posteriorly than anteriorly.</span></span>
+  <span class="line" data-id="L062"><span class="line-num">062</span><strong>अस्थियाँ (Bones):</strong> आगे <span class="en-lock">Frontal</span>, पीछे <span class="en-lock">Occipital</span>, और दोनों तरफ <span class="en-lock">Parietal</span> अस्थि। <span class="en-lock">Bones: Frontal anteriorly, Occipital posteriorly, Parietal on each side.</span></span>
+  <span class="line" data-id="L063"><span class="line-num">063</span><strong>सूचर्स (Sutures):</strong> (1) <span class="en-lock">Coronal suture</span> (फ्रंटल व दोनों पेराइटल के बीच), (2) <span class="en-lock">Sagittal suture</span> (दोनों पेराइटल के बीच मध्य तल में), (3) <span class="en-lock">Lambdoid suture</span> (ऑक्सीपिटल व दोनों पेराइटल के बीच, लैम्डा आकार)। <span class="en-lock">Sutures: Coronal, Sagittal, and Lambdoid sutures.</span></span>
+  <span class="line" data-id="L064"><span class="line-num">064</span><strong>Note:</strong> <span class="imp">Metopic suture</span> लगभग <span class="imp">3%–8%</span> व्यक्तियों में होता है जो फ्रंटल अस्थि के दोनों भागों को अलग करता है; सामान्यतः 6 वर्ष की आयु में जुड़ जाता है। <span class="en-lock">Metopic suture is present in 3% to 8% of individuals and normally fuses at 6 years of age.</span></span>
+
+  <!-- SVG 3: Fig 1.2 Norma Verticalis -->
+  <div class="svg-box">
+    <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fig 1.2 Norma verticalis">
+      <!-- Skull oval (wider posteriorly) -->
+      <ellipse cx="300" cy="145" rx="95" ry="122" fill="#fffdfa" stroke="#1f2937" stroke-width="2.2"/>
+      <!-- Coronal suture (anterior/bottom in top view here or top=posterior) -->
+      <path d="M 210 185 Q 300 175 390 185" fill="none" stroke="#374151" stroke-width="1.8" stroke-dasharray="4,2"/>
+      <!-- Sagittal suture -->
+      <line x1="300" y1="62" x2="300" y2="180" stroke="#374151" stroke-width="1.8" stroke-dasharray="4,2"/>
+      <!-- Lambdoid suture (posterior = top) -->
+      <path d="M 225 85 L 300 62 L 375 85" fill="none" stroke="#374151" stroke-width="1.8" stroke-dasharray="4,2"/>
+      <!-- Bregma & Lambda circles -->
+      <circle cx="300" cy="180" r="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+      <circle cx="300" cy="62" r="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+      <!-- Parietal foramina & Obelion -->
+      <circle cx="286" cy="86" r="3" fill="#1f2937"/>
+      <circle cx="314" cy="86" r="3" fill="#1f2937"/>
+      <circle cx="300" cy="86" r="4" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+      <!-- Temporal lines -->
+      <path d="M 216 125 Q 208 165 225 215" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+      <path d="M 384 125 Q 392 165 375 215" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+      <!-- Labels -->
+      <text x="150" y="55" font-size="12" font-weight="bold" fill="#dc2626">Lambda</text>
+      <line x1="200" y1="52" x2="294" y2="62" stroke="#dc2626" stroke-width="1"/>
+      <text x="140" y="88" font-size="12" fill="#854d0e" font-weight="bold">Obelion</text>
+      <line x1="192" y1="85" x2="296" y2="86" stroke="#ca8a04" stroke-width="1"/>
+      <text x="430" y="50" font-size="12" fill="#1f2937">Occipital bone</text>
+      <line x1="425" y1="47" x2="345" y2="42" stroke="#374151" stroke-width="1"/>
+      <text x="430" y="75" font-size="12" fill="#1f2937">Lambdoid suture</text>
+      <line x1="425" y1="72" x2="355" y2="78" stroke="#374151" stroke-width="1"/>
+      <text x="430" y="102" font-size="12" fill="#1f2937">Parietal foramen</text>
+      <line x1="425" y1="98" x2="317" y2="86" stroke="#374151" stroke-width="1"/>
+      <text x="430" y="132" font-size="12" fill="#1f2937">Parietal bone</text>
+      <text x="430" y="158" font-size="12" fill="#1f2937">Sagittal suture</text>
+      <line x1="425" y1="154" x2="302" y2="140" stroke="#374151" stroke-width="1"/>
+      <text x="430" y="185" font-size="12" font-weight="bold" fill="#dc2626">Bregma</text>
+      <line x1="425" y1="181" x2="306" y2="180" stroke="#dc2626" stroke-width="1"/>
+      <text x="430" y="212" font-size="12" fill="#1f2937">Coronal suture</text>
+      <line x1="425" y1="208" x2="355" y2="184" stroke="#374151" stroke-width="1"/>
+      <text x="430" y="238" font-size="12" fill="#1f2937">Frontal bone</text>
+      <line x1="425" y1="235" x2="345" y2="230" stroke="#374151" stroke-width="1"/>
+    </svg>
+    <div class="svg-caption">
+      <span class="line" data-id="L065"><span class="line-num">065</span><strong>Fig. 1.2 &amp; Flowchart 1.1:</strong> <span class="en-lock">Norma verticalis</span> — <span class="en-lock">Bregma, Lambda, Obelion, Sagittal/Coronal/Lambdoid sutures</span>। <span class="en-lock">Fig. 1.2: Norma verticalis (top view of skull).</span></span>
+    </div>
+  </div>
+
+  <span class="line" data-id="L066"><span class="line-num">066</span>1. <span class="imp">Vertex</span>: सैजिटल सूचर पर सबसे ऊँचा बिंदु। <span class="en-lock">Vertex is the highest point on sagittal suture.</span></span>
+  <span class="line" data-id="L067"><span class="line-num">067</span>2. <span class="en-lock">Vault of skull</span>: खोपड़ी के गुंबद की मेहराबदार छत। <span class="en-lock">Vault of skull is the arched roof for the dome of skull.</span></span>
+  <span class="line" data-id="L068"><span class="line-num">068</span>3. <span class="imp">Bregma</span>: कोरोनल और सैजिटल सूचर का मिलन बिंदु; भ्रूण में यहाँ <span class="imp">anterior fontanelle</span> होता है जो <span class="imp">18–24 months</span> में बंद होता है। <span class="en-lock">Bregma is the meeting point of coronal and sagittal sutures; anterior fontanelle closes at 18 to 24 months.</span></span>
+  <span class="line" data-id="L069"><span class="line-num">069</span>4. <span class="imp">Lambda</span>: सैजिटल और लैम्डॉइड सूचर का मिलन बिंदु; भ्रूण में यहाँ <span class="imp">posterior fontanelle</span> होता है जो <span class="imp">2–3 months</span> में बंद होता है। <span class="en-lock">Lambda is the meeting point of sagittal and lambdoid sutures; posterior fontanelle closes at 2 to 3 months.</span></span>
+  <span class="line" data-id="L070"><span class="line-num">070</span>5. <span class="en-lock">Parietal tuber (eminence)</span>: पेराइटल अस्थि के अधिकतम उभार का क्षेत्र; खोपड़ी फ्रैक्चर का सामान्य स्थान। <span class="en-lock">Area of maximum convexity of parietal bone; common site of fracture.</span></span>
+  <span class="line" data-id="L071"><span class="line-num">071</span>6. <span class="en-lock">Parietal foramen</span>: लैम्डा से 2.5–4 cm आगे; इससे स्कैल्प शिरा से <span class="en-lock">superior sagittal sinus</span> को जोड़ने वाली <span class="en-lock">emissary vein</span> गुजरती है। <span class="en-lock">Parietal foramen transmits an emissary vein from veins of scalp to superior sagittal sinus.</span></span>
+  <span class="line" data-id="L072"><span class="line-num">072</span>7. <span class="imp">Obelion</span>: दोनों पेराइटल फोरामेन के बीच सैजिटल सूचर पर स्थित बिंदु। <span class="en-lock">Obelion is the point on the sagittal suture between the two parietal foramina.</span></span>
+  <span class="line" data-id="L073"><span class="line-num">073</span>8. <span class="en-lock">Temporal lines</span>: फ्रंटल के जाइगोमैटिक प्रोसेस से शुरू होकर पेराइटल पर सुपीरियर व इन्फीरियर लाइनों में बँटती हैं। <span class="en-lock">Temporal lines split into superior and inferior lines over parietal bone.</span></span>
+  <span class="line" data-id="L074"><span class="line-num">074</span>9. एक जोड़ी <span class="en-lock">anterolateral (sphenoidal)</span> व एक जोड़ी <span class="en-lock">posterolateral (mastoid) fontanelles</span> भी होती हैं जो 3–4 माह में बंद हो जाती हैं। <span class="en-lock">Anterolateral and posterolateral fontanelles close within 3–4 months after birth.</span></span>
+  <div class="page-break">PDF Page 4</div>
+
+  <!-- PAGE 5 -->
+  <h2>5. नॉर्मा ऑक्सीपिटैलिस (Norma Occipitalis)</h2>
+  <span class="line" data-id="L075"><span class="line-num">075</span><span class="en-lock">Norma occipitalis</span> ऊपर व दोनों ओर उत्तल और नीचे चपटा होता है। <span class="en-lock">Norma occipitalis is convex upwards and on each side and is flattened below (Fig. 1.3).</span></span>
+  <span class="line" data-id="L076"><span class="line-num">076</span><strong>अस्थियाँ:</strong> ऊपर <span class="en-lock">Parietal</span>, नीचे <span class="en-lock">Squamous occipital</span>, दोनों ओर <span class="en-lock">Mastoid part of temporal</span>। <span class="en-lock">Bones: Parietal, Squamous occipital, and Mastoid part of temporal bone.</span></span>
+  <span class="line" data-id="L077"><span class="line-num">077</span><strong>सूचर्स:</strong> <span class="en-lock">Lambdoid suture</span> (यहाँ <span class="imp">wormian/sutural bones</span> सामान्य हैं), <span class="en-lock">Occipitomastoid suture</span>, <span class="en-lock">Parietomastoid suture</span>। <span class="en-lock">Sutures: Lambdoid (wormian bones common), Occipitomastoid, and Parietomastoid.</span></span>
+
+  <!-- SVG 4: Fig 1.3 Norma Occipitalis -->
+  <div class="svg-box">
+    <svg viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fig 1.3 Norma occipitalis">
+      <path d="M 190 210 C 175 130, 195 35, 300 30 C 405 35, 425 130, 410 210 L 385 225 L 365 205 L 235 205 L 215 225 Z" fill="#fffdfa" stroke="#1f2937" stroke-width="2"/>
+      <!-- Sagittal & Lambdoid -->
+      <line x1="300" y1="30" x2="300" y2="85" stroke="#374151" stroke-width="1.6" stroke-dasharray="4,2"/>
+      <path d="M 205 145 L 300 85 L 395 145" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="4,2"/>
+      <!-- EOP (Inion) -->
+      <circle cx="300" cy="160" r="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+      <!-- Nuchal lines -->
+      <path d="M 250 142 Q 275 138 300 154 Q 325 138 350 142" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+      <path d="M 230 162 Q 265 152 300 160 Q 335 152 370 162" fill="none" stroke="#1f2937" stroke-width="1.6"/>
+      <path d="M 240 186 Q 270 180 300 184 Q 330 180 360 186" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+      <!-- Mastoid foramina -->
+      <circle cx="212" cy="195" r="3" fill="#1f2937"/>
+      <circle cx="388" cy="195" r="3" fill="#1f2937"/>
+      <!-- Labels -->
+      <text x="435" y="55" font-size="12" fill="#1f2937">Sagittal suture</text>
+      <text x="435" y="88" font-size="12" font-weight="bold" fill="#dc2626">Lambda</text>
+      <line x1="430" y1="85" x2="306" y2="85" stroke="#dc2626" stroke-width="1"/>
+      <text x="435" y="118" font-size="12" fill="#1f2937">Lambdoid suture</text>
+      <text x="435" y="148" font-size="12" fill="#1f2937">Highest nuchal line</text>
+      <text x="435" y="168" font-size="12" fill="#1f2937">Superior nuchal line</text>
+      <text x="435" y="188" font-size="12" fill="#1f2937">Inferior nuchal line</text>
+      <text x="55" y="162" font-size="11" font-weight="bold" fill="#dc2626">External occipital</text>
+      <text x="55" y="176" font-size="11" font-weight="bold" fill="#dc2626">protuberance (Inion)</text>
+      <line x1="178" y1="164" x2="294" y2="160" stroke="#dc2626" stroke-width="1"/>
+      <text x="65" y="200" font-size="11" fill="#1f2937">Mastoid foramen</text>
+      <line x1="160" y1="196" x2="209" y2="195" stroke="#374151" stroke-width="1"/>
+      <text x="65" y="222" font-size="11" fill="#1f2937">Mastoid process</text>
+    </svg>
+    <div class="svg-caption">
+      <span class="line" data-id="L078"><span class="line-num">078</span><strong>Fig. 1.3 &amp; Flowchart 1.2:</strong> <span class="en-lock">Norma occipitalis</span> — <span class="en-lock">External occipital protuberance, Nuchal lines, Mastoid foramen</span>। <span class="en-lock">Fig. 1.3: Norma occipitalis.</span></span>
+    </div>
+  </div>
+
+  <span class="line" data-id="L079"><span class="line-num">079</span><span class="en-lock">External occipital protuberance</span> सिर व गर्दन के मिलन को दर्शाती है; इसके सबसे उभरे बिंदु को <span class="imp">inion</span> कहते हैं। <span class="en-lock">Most prominent point on external occipital protuberance is called the inion.</span></span>
+  <span class="line" data-id="L080"><span class="line-num">080</span><span class="en-lock">Superior nuchal lines</span> प्रोट्यूबेरेंस से पार्श्व की ओर जाती हैं; <span class="en-lock">highest nuchal lines</span> इससे लगभग 1 cm ऊपर होती हैं। <span class="en-lock">Superior nuchal lines pass laterally; highest nuchal lines lie 1 cm above them.</span></span>
+  <span class="line" data-id="L081"><span class="line-num">081</span><span class="en-lock">Mastoid foramen</span> से <span class="en-lock">emissary vein</span> और <span class="imp">meningeal branch of occipital artery</span> गुजरती हैं। <span class="en-lock">Mastoid foramen transmits emissary vein and meningeal branch of occipital artery.</span></span>
+  <span class="line" data-id="L082"><span class="line-num">082</span><strong>Note:</strong> <span class="imp">Interparietal bone (Inca bone)</span> कभी-कभी स्क्वैमस ऑक्सीपिटल के शीर्ष पर मौजूद होती है। <span class="en-lock">Interparietal bone (Inca bone) represents unfused membranous part of occipital bone.</span></span>
+  <span class="line" data-id="L083"><span class="line-num">083</span><strong>Attachments:</strong> बाहरी ऑक्सीपिटल प्रोट्यूबेरेंस से ऊपरी भाग में <span class="en-lock">trapezius</span> व निचले भाग में <span class="en-lock">ligamentum nuchae</span> जुड़ता है; <span class="en-lock">superior nuchal line</span> के मध्य 1/3 से <span class="en-lock">trapezius</span> और पार्श्व भाग से <span class="en-lock">sternocleidomastoid</span> व <span class="en-lock">splenius capitis</span>। <span class="en-lock">Attachments: trapezius, ligamentum nuchae, sternocleidomastoid, splenius capitis.</span></span>
+  <div class="page-break">PDF Page 5–6</div>
+
+  <!-- PAGE 6-8: NORMA FRONTALIS -->
+  <h2>6. नॉर्मा फ्रंटैलिस (Norma Frontalis)</h2>
+  <span class="line" data-id="L084"><span class="line-num">084</span><span class="en-lock">Norma frontalis</span> लगभग अंडाकार है, ऊपर चौड़ा व नीचे संकरा। <span class="en-lock">Norma frontalis is roughly oval in outline, wider above than below (Plate 1.2, Fig. 1.4).</span></span>
+  <span class="line" data-id="L085"><span class="line-num">085</span><strong>अस्थियाँ:</strong> <span class="en-lock">Frontal bone, Maxillae (2), Nasal bones (2), Zygomatic bones (2), Mandible (1)</span>। <span class="en-lock">Bones: Frontal, maxillae, nasal, zygomatic, and mandible.</span></span>
+
+  <!-- SVG 5: Plate 1.2 / Fig 1.4 Norma Frontalis -->
+  <div class="svg-box">
+    <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plate 1.2 Norma frontalis">
+      <!-- Skull front outline -->
+      <path d="M 215 120 C 210 45, 250 22, 300 22 C 350 22, 390 45, 385 120 L 392 155 L 368 185 L 352 240 Q 300 265 248 240 L 232 185 L 208 155 Z" fill="#fef3c7" stroke="#1f2937" stroke-width="2"/>
+      <!-- Orbits -->
+      <rect x="235" y="102" width="46" height="36" rx="8" fill="#ffffff" stroke="#1f2937" stroke-width="1.8"/>
+      <rect x="319" y="102" width="46" height="36" rx="8" fill="#ffffff" stroke="#1f2937" stroke-width="1.8"/>
+      <!-- Nasal Aperture (pear-shaped) -->
+      <path d="M 300 124 L 316 172 Q 300 182 284 172 Z" fill="#374151" stroke="#1f2937" stroke-width="1.2"/>
+      <!-- Supraorbital, Infraorbital, Mental Foramina -->
+      <circle cx="255" cy="96" r="2.5" fill="#dc2626"/>
+      <circle cx="258" cy="148" r="2.8" fill="#dc2626"/>
+      <circle cx="268" cy="222" r="2.8" fill="#dc2626"/>
+      <!-- Teeth line -->
+      <line x1="262" y1="200" x2="338" y2="200" stroke="#1f2937" stroke-width="2"/>
+      <!-- Labels -->
+      <text x="65" y="65" font-size="11" fill="#1f2937">Frontal eminence</text>
+      <text x="65" y="98" font-size="11" font-weight="bold" fill="#dc2626">Supraorbital notch</text>
+      <line x1="168" y1="95" x2="252" y2="96" stroke="#dc2626" stroke-width="1"/>
+      <text x="65" y="128" font-size="11" fill="#1f2937">Nasion (root of nose)</text>
+      <text x="65" y="152" font-size="11" font-weight="bold" fill="#dc2626">Infraorbital foramen</text>
+      <line x1="175" y1="149" x2="255" y2="148" stroke="#dc2626" stroke-width="1"/>
+      <text x="65" y="225" font-size="11" font-weight="bold" fill="#dc2626">Mental foramen</text>
+      <line x1="152" y1="222" x2="265" y2="222" stroke="#dc2626" stroke-width="1"/>
+
+      <text x="425" y="75" font-size="11" fill="#1f2937">Glabella &amp; Superciliary arch</text>
+      <text x="425" y="118" font-size="11" fill="#1f2937">Orbital opening</text>
+      <line x1="420" y1="115" x2="365" y2="115" stroke="#374151" stroke-width="1"/>
+      <text x="425" y="148" font-size="11" fill="#1f2937">Zygomatic bone</text>
+      <line x1="420" y1="145" x2="386" y2="145" stroke="#374151" stroke-width="1"/>
+      <text x="425" y="175" font-size="11" fill="#1f2937">Anterior nasal aperture</text>
+      <line x1="420" y1="172" x2="316" y2="165" stroke="#374151" stroke-width="1"/>
+      <text x="425" y="200" font-size="11" fill="#1f2937">Maxilla (upper jaw)</text>
+      <text x="425" y="232" font-size="11" fill="#1f2937">Mandible &amp; Symphysis menti</text>
+    </svg>
+    <div class="svg-caption">
+      <span class="line" data-id="L086"><span class="line-num">086</span><strong>Plate 1.2 &amp; Fig. 1.4:</strong> <span class="en-lock">Norma frontalis</span> — ऑर्बिटल ओपनिंग, नेज़ल अपर्चर, और मुख्य फोरामिना। <span class="en-lock">Plate 1.2 &amp; Fig. 1.4: Norma frontalis.</span></span>
+    </div>
+  </div>
+
+  <span class="line" data-id="L087"><span class="line-num">087</span><strong>Frontal Region:</strong> <span class="en-lock">Superciliary arch</span> (पुरुषों में अधिक स्पष्ट), <span class="imp">Glabella</span> (दोनों आर्च को जोड़ने वाला उभार), <span class="imp">Nasion</span> (फ्रंटोनेज़ल व इंटरनेज़ल सूचर का मिलन), और <span class="en-lock">Frontal eminence</span> (महिलाओं व बच्चों में अधिक प्रमुख)। <span class="en-lock">Frontal region features: superciliary arch, glabella, nasion, frontal eminence.</span></span>
+  <span class="line" data-id="L088"><span class="line-num">088</span><strong>Orbital Openings (4 सीमाएँ):</strong> सुपीरियर (फ्रंटल, <span class="en-lock">supraorbital notch/foramen</span>), इन्फीरियर (जाइगोमैटिक व मैक्सिला), मीडियल (फ्रंटल व मैक्सिला का लैक्रीमल क्रेस्ट), लेटरल (जाइगोमैटिक व फ्रंटल, <span class="en-lock">frontozygomatic suture</span>)। <span class="en-lock">Each orbital opening is quadrangular bounded by supraorbital, infraorbital, medial and lateral margins.</span></span>
+  <span class="line" data-id="L089"><span class="line-num">089</span><strong>Anterior Nasal Aperture:</strong> नाशपाती के आकार (<span class="en-lock">pear-shaped</span>) का; इसके मध्य निचले भाग में <span class="en-lock">anterior nasal spine</span> और इंटरनेज़ल सूचर के सबसे निचले बिंदु को <span class="imp">rhinion</span> कहते हैं। <span class="en-lock">Piriform nasal aperture presents anterior nasal spine and rhinion.</span></span>
+  <span class="line" data-id="L090"><span class="line-num">090</span><strong>Maxilla, Zygomatic &amp; Mandible:</strong> मैक्सिला में <span class="en-lock">infraorbital foramen</span> (1 cm नीचे), <span class="en-lock">incisive fossa</span>, व <span class="en-lock">canine fossa</span>; जाइगोमैटिक पर <span class="en-lock">zygomaticofacial foramen</span>; मैंडिबल पर <span class="en-lock">symphysis menti</span>, <span class="en-lock">mental foramen</span> (दोनों प्रीमोलर के बीच), <span class="imp">gnathion</span> और <span class="imp">gonion</span>। <span class="en-lock">Features of maxilla, zygomatic bone, and mandible in norma frontalis.</span></span>
+  <span class="line" data-id="L091"><span class="line-num">091</span><strong>Attachments (Fig. 1.5):</strong> <span class="en-lock">Corrugator supercilii, Procerus, Orbicularis oculi, Levator labii superioris alaeque nasi, Levator labii superioris, Levator anguli oris, Nasalis, Depressor septi, Zygomaticus major/minor, Buccinator</span>। <span class="en-lock">Muscle attachments to norma frontalis.</span></span>
+  <span class="line" data-id="L092"><span class="line-num">092</span><strong>Foramina Structures:</strong> <span class="en-lock">Supraorbital notch</span> (<span class="en-lock">supraorbital nerve &amp; vessels</span>), <span class="en-lock">Infraorbital foramen</span> (<span class="en-lock">infraorbital nerve &amp; vessels</span>), <span class="en-lock">Zygomaticofacial foramen</span> (<span class="en-lock">zygomaticofacial nerve</span>), <span class="en-lock">Mental foramen</span> (<span class="en-lock">mental nerve &amp; vessels</span>)। <span class="en-lock">Structures passing through foramina of norma frontalis.</span></span>
+  <span class="line" data-id="L093"><span class="line-num">093</span><div class="note-box"><strong>CLINICAL ANATOMY:</strong> चेहरे की अस्थियों में <span class="imp">nasal bone</span> सबसे अधिक बार फ्रैक्चर होती है; इसके बाद मैंडिबल और पेराइटल एमिनेंस आते हैं। <span class="en-lock">The nasal bone is one of the most commonly fractured bones of the face. Mandible and parietal eminence are next.</span></div></span>
+  <div class="page-break">PDF Page 6–8 (End of Batch 1)</div>
+
+
+  <hr style="border:0;border-top:2px dashed #d6cfc2;margin:32px 0;">
+
+  <h1>अध्याय 1: सिर और गर्दन का अस्थिविज्ञान — भाग 2<br><span style="font-size:18px;font-weight:600;">Norma Lateralis, Pterion &amp; Norma Basalis (Stage 1 — Batch 2)</span></h1>
+  <div class="meta-bar">PDF Pages 8–19 • Line-by-Line Zero-Skip + Inline SVG • 100% Offline Sonic Book</div>
+
+  <!-- NORMA LATERALIS -->
+  <h2>7. नॉर्मा लेटरलिस (Norma Lateralis)</h2>
+  <span class="line" data-id="L001"><span class="line-num">001</span><strong>अस्थियाँ (Bones):</strong> <span class="en-lock">Frontal, Parietal, Occipital, Temporal, Sphenoid, Zygomatic, Mandible, Maxilla, Nasal</span>। <span class="en-lock">Bones forming norma lateralis include frontal, parietal, occipital, temporal, sphenoid, zygomatic, mandible, maxilla, and nasal.</span></span>
+  <span class="line" data-id="L002"><span class="line-num">002</span><strong>Temporal Lines:</strong> इन्फीरियर टेम्पोरल लाइन पीछे <span class="en-lock">supramastoid crest</span> से जुड़ती है और आगे <span class="en-lock">zygomatic arch</span> के पश्च मूल से निरंतर होती है। <span class="en-lock">Inferior temporal line becomes continuous with supramastoid crest and posterior root of zygomatic arch.</span></span>
+  <span class="line" data-id="L003"><span class="line-num">003</span><strong>Zygomatic Arch:</strong> आगे 1/3 भाग <span class="en-lock">temporal process of zygomatic</span> और पीछे 2/3 भाग <span class="en-lock">zygomatic process of temporal</span> से बनता है; बीच में <span class="en-lock">zygomaticotemporal suture</span> होता है। <span class="en-lock">Zygomatic arch is formed by temporal process of zygomatic (anterior 1/3) and zygomatic process of temporal (posterior 2/3).</span></span>
+  <span class="line" data-id="L004"><span class="line-num">004</span>आर्क के दो मूल (<span class="en-lock">anterior articular tubercle</span> व <span class="en-lock">posterior root</span>) तथा दो उभार (<span class="en-lock">tubercle of root of zygoma</span> और <span class="en-lock">postglenoid tubercle</span>) होते हैं। <span class="en-lock">Anterior and posterior roots with tubercle of root of zygoma and postglenoid tubercle.</span></span>
+
+  <!-- SVG 1: Plate 1.3 Norma Lateralis & Pterion -->
+  <div class="svg-box">
+    <svg viewBox="0 0 640 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plate 1.3 Norma lateralis and Pterion">
+      <path d="M 165 180 C 105 160, 100 85, 165 40 C 245 5, 360 20, 405 85 L 425 135 L 410 165 L 415 215 L 365 235 L 345 190 L 315 190 L 305 155 Z" fill="#fef3c7" stroke="#1f2937" stroke-width="2"/>
+      <!-- Zygomatic arch -->
+      <path d="M 275 152 L 392 146" stroke="#9a3412" stroke-width="7" stroke-linecap="round"/>
+      <!-- Sutures -->
+      <path d="M 280 22 Q 290 85 275 138" fill="none" stroke="#374151" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <path d="M 145 70 L 175 140 L 155 185" fill="none" stroke="#374151" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <!-- Pterion -->
+      <circle cx="285" cy="105" r="11" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>
+      <!-- Asterion -->
+      <circle cx="175" cy="140" r="7" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>
+      <!-- MMA branches -->
+      <path d="M 255 165 Q 268 135 285 105 Q 275 65 250 32" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2"/>
+      <path d="M 255 165 Q 210 135 170 90" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <!-- Labels -->
+      <text x="315" y="102" font-size="12" font-weight="bold" fill="#dc2626">Pterion (H-shaped)</text>
+      <text x="315" y="117" font-size="10" fill="#991b1b">Deep: Anterior div. MMA</text>
+      <text x="45" y="143" font-size="12" font-weight="bold" fill="#854d0e">Asterion</text>
+      <line x1="100" y1="140" x2="168" y2="140" stroke="#ca8a04" stroke-width="1.2"/>
+      <text x="435" y="148" font-size="12" fill="#9a3412" font-weight="bold">Zygomatic arch</text>
+      <text x="235" y="218" font-size="11" fill="#1f2937">Mastoid process</text>
+      <text x="368" y="248" font-size="11" fill="#1f2937">Angle of mandible</text>
+      <text x="275" y="255" font-size="11" fill="#1f2937">Styloid process</text>
+    </svg>
+    <div class="svg-caption">
+      <span class="line" data-id="L005"><span class="line-num">005</span><strong>Plate 1.3 &amp; Fig. 1.6–1.8:</strong> <span class="en-lock">Norma lateralis</span> — <span class="imp">Pterion</span>, <span class="en-lock">Asterion</span>, <span class="en-lock">Zygomatic arch</span> और <span class="en-lock">Middle meningeal artery</span>। <span class="en-lock">Plate 1.3: Norma lateralis showing pterion, asterion, and middle meningeal artery.</span></span>
+    </div>
+  </div>
+
+  <span class="line" data-id="L006"><span class="line-num">006</span><strong>External Acoustic Meatus &amp; Suprameatal Triangle:</strong> <span class="imp">Suprameatal triangle (MacEwen's triangle)</span> के 1.25 cm गहराई में <span class="en-lock">mastoid antrum</span> होता है; यह <span class="en-lock">cortical mastoidectomy</span> का लैंडमार्क है। <span class="en-lock">Suprameatal triangle lies 1.25 cm deep to mastoid antrum and is a landmark in cortical mastoidectomy.</span></span>
+  <span class="line" data-id="L007"><span class="line-num">007</span><strong>Asterion:</strong> <span class="en-lock">Parietomastoid, occipitomastoid</span> और <span class="en-lock">lambdoid sutures</span> का संगम; शिशुओं में यहाँ <span class="en-lock">posterolateral fontanelle</span> होता है जो 12 माह में बंद होता है। <span class="en-lock">Asterion is the meeting point of parietomastoid, occipitomastoid, and lambdoid sutures.</span></span>
+  <span class="line" data-id="L008"><span class="line-num">008</span><strong>Mastoid &amp; Styloid Processes:</strong> <span class="en-lock">Mastoid process</span> से <span class="en-lock">sternocleidomastoid, splenius capitis, longissimus capitis</span>; <span class="en-lock">Styloid process</span> से 3 मांसपेशियाँ (<span class="en-lock">styloglossus, stylohyoid, stylopharyngeus</span>) व 2 लिगामेंट जुड़ते हैं। <span class="en-lock">Attachments on mastoid and styloid processes.</span></span>
+  <span class="line" data-id="L009"><span class="line-num">009</span><strong>Temporal Fossa &amp; Pterion:</strong> फ़्लोर में H-आकार का <span class="imp">pterion</span> (जाइगोमैटिक आर्क के मध्य से 4 cm ऊपर) जहाँ <span class="en-lock">frontal, parietal, greater wing of sphenoid, temporal</span> मिलते हैं। <span class="en-lock">Pterion lies 4 cm above midpoint of zygomatic arch where four bones meet.</span></span>
+  <span class="line" data-id="L010"><span class="line-num">010</span><div class="note-box"><strong>CLINICAL ANATOMY:</strong> टेम्पोरल क्षेत्र में चोट से <span class="imp">anterior division of middle meningeal artery</span> फट सकती है, जिससे <span class="imp">extradural haemorrhage (EDH)</span> होता है; शीघ्र <span class="en-lock">trephining/craniotomy</span> आवश्यक है। <span class="en-lock">Rupture of anterior division of middle meningeal artery at pterion causes extradural haemorrhage.</span></div></span>
+  <div class="page-break">PDF Pages 8–11</div>
+
+  <!-- NORMA BASALIS -->
+  <h2>8. नॉर्मा बेसेलिस (Norma Basalis)</h2>
+  <span class="line" data-id="L011"><span class="line-num">011</span>खोपड़ी का अधर दृश्य (<span class="en-lock">inferior view</span>) दो काल्पनिक रेखाओं से 3 भागों में बँटता है: (1) <span class="en-lock">Anterior</span> (हार्ड पैलेट के पीछे), (2) <span class="en-lock">Middle</span>, (3) <span class="en-lock">Posterior</span> (<span class="en-lock">foramen magnum</span> के आगे)। <span class="en-lock">Norma basalis is divided into anterior, middle, and posterior parts by two transverse lines.</span></span>
+  <span class="line" data-id="L012"><span class="line-num">012</span><strong>Anterior Part:</strong> <span class="en-lock">Alveolar arch</span> और <span class="en-lock">Hard palate</span> (आगे 2/3 मैक्सिला का पैलेटाइन प्रोसेस, पीछे 1/3 पैलेटाइन अस्थि का हॉरिज़ॉन्टल प्लेट); <span class="en-lock">cruciform suture</span>, <span class="en-lock">incisive foramen</span>, <span class="en-lock">greater &amp; lesser palatine foramina</span>। <span class="en-lock">Anterior part features hard palate, cruciform suture, incisive, greater and lesser palatine foramina.</span></span>
+  <span class="line" data-id="L013"><span class="line-num">013</span><strong>Middle Part (Median):</strong> <span class="en-lock">Vomer</span> का पश्च किनारा, <span class="en-lock">pharyngeal tubercle</span>, <span class="en-lock">palatovaginal canal</span> और <span class="en-lock">vomerovaginal canal</span>। <span class="en-lock">Median area of middle part shows vomer, pharyngeal tubercle, palatovaginal and vomerovaginal canals.</span></span>
+  <span class="line" data-id="L014"><span class="line-num">014</span><strong>Middle Part (Lateral):</strong> <span class="en-lock">Medial &amp; lateral pterygoid plates</span>, <span class="en-lock">scaphoid fossa</span>, <span class="en-lock">pterygoid hamulus</span>, <span class="imp">foramen ovale</span>, <span class="imp">foramen spinosum</span>, <span class="imp">foramen lacerum</span>, <span class="imp">carotid canal</span>, <span class="en-lock">spine of sphenoid</span>। <span class="en-lock">Lateral area shows pterygoid plates, foramen ovale, spinosum, lacerum, carotid canal, and spine of sphenoid.</span></span>
+  <span class="line" data-id="L015"><span class="line-num">015</span><strong>Posterior Part:</strong> <span class="imp">Foramen magnum</span>, <span class="en-lock">external occipital crest &amp; protuberance</span>, <span class="en-lock">nuchal lines</span>, <span class="en-lock">occipital condyles</span>, <span class="en-lock">hypoglossal canal</span>, <span class="imp">jugular foramen</span>, <span class="en-lock">stylomastoid foramen</span>। <span class="en-lock">Posterior part shows foramen magnum, occipital condyles, hypoglossal canal, jugular and stylomastoid foramina.</span></span>
+
+  <!-- SVG 2: Fig 1.10 Norma Basalis Map -->
+  <div class="svg-box">
+    <svg viewBox="0 0 620 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fig 1.10 Norma basalis">
+      <!-- Base outline -->
+      <path d="M 245 35 Q 310 15 375 35 L 395 110 L 420 175 C 425 245, 380 295, 310 295 C 240 295, 195 245, 200 175 L 225 110 Z" fill="#fffdfa" stroke="#1f2937" stroke-width="2"/>
+      <!-- Transverse divisions -->
+      <line x1="215" y1="115" x2="405" y2="115" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <line x1="205" y1="205" x2="415" y2="205" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <!-- Palate -->
+      <path d="M 262 45 Q 310 38 358 45 L 352 108 L 268 108 Z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+      <!-- Foramen magnum -->
+      <ellipse cx="310" cy="228" rx="22" ry="27" fill="#374151" stroke="#1f2937" stroke-width="2"/>
+      <!-- Ovale, Spinosum, Lacerum, Jugular -->
+      <ellipse cx="272" cy="146" rx="7" ry="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+      <ellipse cx="348" cy="146" rx="7" ry="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+      <circle cx="256" cy="156" r="3" fill="#dc2626"/>
+      <circle cx="364" cy="156" r="3" fill="#dc2626"/>
+      <ellipse cx="268" cy="196" rx="11" ry="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+      <ellipse cx="352" cy="196" rx="11" ry="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+      <!-- Labels -->
+      <text x="35" y="75" font-size="12" font-weight="bold" fill="#92400e">Anterior: Hard palate</text>
+      <text x="35" y="148" font-size="12" font-weight="bold" fill="#dc2626">Foramen ovale &amp; spinosum</text>
+      <text x="35" y="199" font-size="12" font-weight="bold" fill="#1d4ed8">Jugular foramen</text>
+      <text x="35" y="232" font-size="12" font-weight="bold" fill="#1f2937">Foramen magnum</text>
+      <text x="435" y="120" font-size="11" fill="#374151">Pterygoid plates</text>
+      <text x="435" y="175" font-size="11" fill="#374151">Carotid canal</text>
+      <text x="435" y="268" font-size="11" fill="#374151">Occipital condyles</text>
+    </svg>
+    <div class="svg-caption">
+      <span class="line" data-id="L016"><span class="line-num">016</span><strong>Plate 1.4 &amp; Fig. 1.10:</strong> <span class="en-lock">Norma basalis</span> के तीन भाग व प्रमुख छिद्र। <span class="en-lock">Fig. 1.10: Norma basalis showing anterior, middle, and posterior divisions and major foramina.</span></span>
+    </div>
+  </div>
+
+  <h3>TABLE 1.2: खोपड़ी के छिद्रों से गुजरने वाली संरचनाएँ (Structures Passing Through Foramina of Skull)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>छिद्र / कैनाल (Foramen / Canal)</th>
+        <th>गुजरने वाली प्रमुख संरचनाएँ (Transmitted Structures)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td colspan="2"><span class="line" data-id="L017"><span class="line-num">017</span><span class="en-lock">Incisive foramen</span>: <span class="en-lock">Greater palatine vessels</span> (टर्मिनल) व <span class="en-lock">nasopalatine nerve</span>। <span class="en-lock">Terminal greater palatine vessels and nasopalatine nerve.</span></span></td></tr>
+      <tr><td colspan="2"><span class="line" data-id="L018"><span class="line-num">018</span><span class="en-lock">Greater palatine foramen</span>: <span class="en-lock">Greater palatine vessels</span> व <span class="en-lock">anterior palatine nerve</span>। <span class="en-lock">Greater palatine vessels and anterior palatine nerve.</span></span></td></tr>
+      <tr><td colspan="2"><span class="line" data-id="L019"><span class="line-num">019</span><span class="en-lock">Lesser palatine foramina</span>: <span class="en-lock">Middle and posterior palatine nerves</span>। <span class="en-lock">Middle and posterior palatine nerves.</span></span></td></tr>
+      <tr><td colspan="2"><span class="line" data-id="L020"><span class="line-num">020</span><span class="imp">Foramen ovale</span> (Mnemonic: <span class="imp">MALE</span>): <span class="en-lock">Mandibular nerve, Accessory meningeal artery, Lesser petrosal nerve, Emissary vein</span>। <span class="en-lock">Mandibular nerve, accessory meningeal artery, lesser petrosal nerve, emissary vein.</span></span></td></tr>
+      <tr><td colspan="2"><span class="line" data-id="L021"><span class="line-num">021</span><span class="imp">Foramen spinosum</span>: <span class="en-lock">Middle meningeal artery, Nervus spinosus, Posterior trunk of middle meningeal vein</span>। <span class="en-lock">Middle meningeal artery, meningeal branch of mandibular nerve, posterior trunk of middle meningeal vein.</span></span></td></tr>
+      <tr><td colspan="2"><span class="line" data-id="L022"><span class="line-num">022</span><span class="en-lock">Carotid canal</span>: <span class="imp">Internal carotid artery (ICA)</span> व सिम्पैथेटिक प्लेक्सस। <span class="en-lock">Internal carotid artery with venous and sympathetic plexuses.</span></span></td></tr>
+      <tr><td colspan="2"><span class="line" data-id="L023"><span class="line-num">023</span><span class="en-lock">Foramen lacerum</span>: निचला भाग कार्टिलेज से भरा; ऊपरी भाग से <span class="en-lock">ICA</span>; आगे <span class="imp">nerve of pterygoid canal (Vidian's nerve)</span> बनता है। <span class="en-lock">Lower part filled with cartilage; ICA traverses upper part; Vidian's nerve formed anteriorly.</span></span></td></tr>
+      <tr><td colspan="2"><span class="line" data-id="L024"><span class="line-num">024</span><span class="imp">Foramen magnum</span>: आगे <span class="en-lock">apical ligament, cruciate band, membrana tectoria</span>; पीछे <span class="en-lock">medulla oblongata, meninges, XI spinal roots, vertebral &amp; spinal arteries</span>। <span class="en-lock">Medulla, meninges, spinal accessory nerves, vertebral and anterior/posterior spinal arteries.</span></span></td></tr>
+      <tr><td colspan="2"><span class="line" data-id="L025"><span class="line-num">025</span><span class="en-lock">Hypoglossal canal</span>: <span class="imp">Hypoglossal nerve (XII)</span>, मेनिंजियल शाखा व एमिसरी शिरा। <span class="en-lock">Hypoglossal nerve, meningeal branch, and emissary vein.</span></span></td></tr>
+      <tr><td colspan="2"><span class="line" data-id="L026"><span class="line-num">026</span><span class="imp">Jugular foramen</span>: आगे <span class="en-lock">inferior petrosal sinus</span>; मध्य <span class="en-lock">IX, X, XI</span>; पीछे <span class="en-lock">internal jugular vein</span> व <span class="en-lock">meningeal branch of occipital artery</span>। <span class="en-lock">Anterior: inferior petrosal sinus; Middle: IX, X, XI; Posterior: internal jugular vein.</span></span></td></tr>
+      <tr><td colspan="2"><span class="line" data-id="L027"><span class="line-num">027</span><span class="en-lock">Stylomastoid foramen</span>: <span class="imp">Facial nerve (VII)</span> व <span class="en-lock">stylomastoid branch of posterior auricular artery</span>। <span class="en-lock">Facial nerve and stylomastoid branch of posterior auricular artery.</span></span></td></tr>
+      <tr><td colspan="2"><span class="line" data-id="L028"><span class="line-num">028</span><span class="en-lock">Petrotympanic fissure</span>: <span class="en-lock">Chorda tympani nerve, anterior ligament of malleus, anterior tympanic artery</span>। <span class="en-lock">Chorda tympani nerve, anterior ligament of malleus, anterior tympanic artery.</span></span></td></tr>
+    </tbody>
+  </table>
+
+  <!-- SVG 3: Fig 1.15 Jugular Foramen Compartments -->
+  <div class="svg-box">
+    <svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fig 1.15 Jugular foramen compartments">
+      <ellipse cx="220" cy="70" rx="58" ry="30" transform="rotate(-22 220 70)" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/>
+      <ellipse cx="325" cy="118" rx="46" ry="38" fill="#dbeafe" stroke="#1f2937" stroke-width="2"/>
+      <line x1="270" y1="88" x2="288" y2="98" stroke="#dc2626" stroke-width="3"/>
+      <text x="278" y="122" font-size="10" fill="#dc2626" font-weight="bold">Intrajugular process</text>
+      <circle cx="182" cy="56" r="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/>
+      <circle cx="206" cy="66" r="7" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+      <circle cx="226" cy="75" r="7" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+      <circle cx="246" cy="84" r="7" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+      <circle cx="325" cy="118" r="24" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.8"/>
+      <text x="55" y="42" font-size="11" font-weight="bold" fill="#1d4ed8">Anterior: Inf. petrosal sinus</text>
+      <text x="55" y="102" font-size="11" font-weight="bold" fill="#854d0e">Intermediate: IX, X, XI nerves</text>
+      <text x="395" y="122" font-size="11" font-weight="bold" fill="#1e3a8a">Posterior: IJV + meningeal br.</text>
+    </svg>
+    <div class="svg-caption">
+      <span class="line" data-id="L029"><span class="line-num">029</span><strong>Fig. 1.15 &amp; Flowchart 1.12:</strong> <span class="en-lock">Jugular foramen</span> के तीन भाग (<span class="en-lock">Anterior, Intermediate, Posterior</span>)। <span class="en-lock">Fig. 1.15: Compartments of jugular foramen.</span></span>
+    </div>
+  </div>
+  <div class="page-break">PDF Pages 12–19 (End of Batch 2)</div>
+
+  <hr style="border:0;border-top:2px dashed #d6cfc2;margin:32px 0;">
+
+  <h1>अध्याय 1: सिर और गर्दन का अस्थिविज्ञान — भाग 3 (अंतिम बैच)<br><span style="font-size:18px;font-weight:600;">Interior of Skull, Foetal Skull, Mandible, Bones, Hyoid &amp; Cervical Vertebrae</span></h1>
+  <div class="meta-bar">PDF Pages 20–53 • Line-by-Line Zero-Skip + Inline SVG • 100% Offline Sonic Book</div>
+
+  <!-- INTERIOR OF SKULL -->
+  <h2>9. खोपड़ी का आंतरिक भाग व कपाल फोसा (Interior of Skull &amp; Cranial Fossae)</h2>
+  <span class="line" data-id="L001"><span class="line-num">001</span><strong>Competency AN26.3 / AN30.1:</strong> कपाल गुहा, इसके उपविभाग, कपाल फोसा और छिद्रों से गुजरने वाली संरचनाओं का वर्णन करें। <span class="en-lock">Describe cranial cavity, its subdivisions, cranial fossae, foramina, and transmitted structures.</span></span>
+  <span class="line" data-id="L002"><span class="line-num">002</span>कपाल वॉल्ट में <span class="en-lock">outer table</span> (मोटा), <span class="en-lock">inner table</span> (पतला व भंगुर), और बीच में <span class="imp">diploe</span> होता है; <span class="en-lock">sagittal sulcus</span>, <span class="en-lock">granular foveolae</span> व <span class="en-lock">frontal crest</span> दिखते हैं। <span class="en-lock">Cranial vault consists of outer table, inner table, and diploe with sagittal sulcus and granular foveolae.</span></span>
+  <span class="line" data-id="L003"><span class="line-num">003</span><strong>Anterior Cranial Fossa:</strong> <span class="en-lock">Cribriform plate of ethmoid, jugum sphenoidale, orbital plate of frontal, lesser wing of sphenoid</span>; फ्रैक्चर में <span class="imp">CSF rhinorrhoea</span> व <span class="imp">black eye</span>। <span class="en-lock">Anterior cranial fossa fracture causes CSF leakage through nose and black eye.</span></span>
+  <span class="line" data-id="L004"><span class="line-num">004</span><strong>Middle Cranial Fossa:</strong> तितली के आकार का; <span class="en-lock">sella turcica, hypophyseal fossa, superior orbital fissure, foramen rotundum, ovale, spinosum, lacerum, trigeminal impression, arcuate eminence, tegmen tympani</span>; फ्रैक्चर में कान से CSF व <span class="imp">VII/VIII nerve</span> क्षति। <span class="en-lock">Middle cranial fossa fracture causes CSF otorrhoea and VII/VIII nerve injury.</span></span>
+  <span class="line" data-id="L005"><span class="line-num">005</span><strong>Posterior Cranial Fossa:</strong> सबसे बड़ा व गहरा; <span class="en-lock">clivus, foramen magnum, internal occipital protuberance/crest, transverse &amp; sigmoid sulci, internal acoustic meatus, jugular foramen, hypoglossal canal</span>। <span class="en-lock">Posterior cranial fossa lodges hindbrain and shows clivus, sigmoid sulcus, and internal acoustic meatus.</span></span>
+
+  <!-- SVG 1: Fig 1.18 & 1.19 Cranial Fossae & SOF -->
+  <div class="svg-box">
+    <svg viewBox="0 0 640 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cranial fossae and superior orbital fissure">
+      <!-- Cranial base ellipse -->
+      <ellipse cx="220" cy="135" rx="135" ry="118" fill="#fffdfa" stroke="#1f2937" stroke-width="2"/>
+      <!-- ACF -->
+      <path d="M 110 85 Q 220 35 330 85 L 285 112 L 155 112 Z" fill="#dcfce7" stroke="#166534" stroke-width="1.4"/>
+      <!-- MCF -->
+      <path d="M 92 135 Q 155 112 220 125 Q 285 112 348 135 L 315 170 L 125 170 Z" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.4"/>
+      <!-- PCF -->
+      <path d="M 115 180 Q 220 165 325 180 C 295 235, 145 235, 115 180 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+      <ellipse cx="220" cy="198" rx="19" ry="22" fill="#ffffff" stroke="#1f2937" stroke-width="1.8"/>
+      <text x="220" y="88" font-size="11" font-weight="bold" text-anchor="middle" fill="#166534">Anterior CF</text>
+      <text x="220" y="148" font-size="11" font-weight="bold" text-anchor="middle" fill="#854d0e">Middle CF (Sella)</text>
+      <text x="220" y="232" font-size="10" font-weight="bold" text-anchor="middle" fill="#991b1b">Posterior CF</text>
+
+      <!-- SOF & Optic Canal diagram (Fig 1.19) -->
+      <circle cx="485" cy="82" r="26" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+      <text x="485" y="78" font-size="10" font-weight="bold" text-anchor="middle">Optic Canal</text>
+      <text x="485" y="92" font-size="9" text-anchor="middle">II + Ophthalmic A.</text>
+      <path d="M 435 155 Q 485 125 555 155 Q 520 198 475 215 Q 445 190 435 155 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <circle cx="515" cy="166" r="18" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="485" y="238" font-size="10" font-weight="bold" text-anchor="middle" fill="#0369a1">Superior Orbital Fissure (Ring of Zinn)</text>
+    </svg>
+    <div class="svg-caption">
+      <span class="line" data-id="L006"><span class="line-num">006</span><strong>Fig. 1.18 &amp; 1.19:</strong> तीन कपाल फोसा (<span class="en-lock">ACF, MCF, PCF</span>) और <span class="en-lock">Optic canal / Superior orbital fissure</span>। <span class="en-lock">Fig. 1.18 &amp; 1.19: Cranial fossae and superior orbital fissure.</span></span>
+    </div>
+  </div>
+
+  <!-- TABLE 1.3 & 1.4 -->
+  <span class="line" data-id="L007"><span class="line-num">007</span><strong>TABLE 1.3 (Diploic Veins):</strong> <span class="en-lock">Frontal</span> (supraorbital v.), <span class="en-lock">Anterior temporal</span> (sphenoparietal sinus), <span class="en-lock">Posterior temporal</span> (transverse sinus), <span class="imp">Occipital</span> (largest, confluence of sinuses)। <span class="en-lock">Four diploic veins drain into venous sinuses.</span></span>
+  <span class="line" data-id="L008"><span class="line-num">008</span><strong>TABLE 1.4 (Additional Foramina):</strong> <span class="en-lock">Optic canal</span> (II, ophthalmic a.); <span class="en-lock">SOF</span> lateral (lacrimal, frontal, trochlear, sup. ophthalmic v.), middle (III upper/lower, nasociliary, VI), medial (inf. ophthalmic v., sympathetic); <span class="en-lock">Rotundum</span> (V2); <span class="en-lock">IAM</span> (VII, VIII, labyrinthine vessels)। <span class="en-lock">Contents of optic canal, superior orbital fissure, foramen rotundum, and internal acoustic meatus.</span></span>
+
+  <!-- FOETAL SKULL, GROWTH, SEX & CRANIOMETRY -->
+  <h2>10. भ्रूणीय खोपड़ी, वृद्धि, लैंगिक भेद व क्रेनियोमेट्री (Foetal Skull, Growth, Sex &amp; Craniometry)</h2>
+  <span class="line" data-id="L009"><span class="line-num">009</span>भ्रूण में <span class="en-lock">facial skeleton</span> कैल्वेरिया का <span class="imp">1/7th</span> होता है (वयस्क में <span class="imp">1/2</span>); <span class="en-lock">mastoid process</span> अनुपस्थित होता है और <span class="en-lock">stylomastoid foramen</span> बाहर खुला रहता है। <span class="en-lock">In foetal skull, facial skeleton is 1/7th of calvaria and mastoid process is absent.</span></span>
+  <span class="line" data-id="L010"><span class="line-num">010</span><strong>Fontanelles (6):</strong> <span class="imp">Anterior fontanelle</span> (bregma, 18–24 माह में बंद), <span class="en-lock">Posterior</span> (lambda, 2–3 माह), 2 <span class="en-lock">Anterolateral</span> (pterion), 2 <span class="en-lock">Posterolateral</span> (asterion, 12 माह); <span class="imp">caput succedaneum</span> प्रसव की सॉफ्ट-टिश्यू सूजन है। <span class="en-lock">Six fontanelles allow moulding and brain growth; anterior fontanelle reflects ICP.</span></span>
+  <span class="line" data-id="L011"><span class="line-num">011</span><strong>TABLE 1.5 (Sex Differences):</strong> पुरुषों में खोपड़ी भारी, बड़ी, मांसपेशीय उभार व <span class="en-lock">glabella/superciliary arches</span> अधिक स्पष्ट; महिलाओं में दीवारें पतली, क्षमता ~10% कम, माथा अधिक ऊर्ध्वाधर। <span class="en-lock">Postpubertal sex differences in skull weight, capacity, ridges, and forehead.</span></span>
+  <span class="line" data-id="L012"><span class="line-num">012</span><strong>Craniometry:</strong> <span class="imp">Cephalic index</span> = (Maximum cranial breadth / Maximum cranial length) × 100; <span class="en-lock">dolichocephalic</span> (≤75), <span class="en-lock">mesaticephalic</span> (76–80), <span class="en-lock">brachycephalic</span> (&gt;80); <span class="en-lock">oxycephaly</span> व <span class="en-lock">scaphocephaly</span>। <span class="en-lock">Cephalic index classifies skull shape; premature suture closure causes craniosynostosis.</span></span>
+
+  <!-- MANDIBLE -->
+  <h2>11. मैंडिबल (Mandible — Competency AN26.4)</h2>
+  <span class="line" data-id="L013"><span class="line-num">013</span>मैंडिबल पहले <span class="en-lock">pharyngeal arch</span> से विकसित होती है; इसमें एक <span class="en-lock">body</span> और दो <span class="en-lock">rami</span> होते हैं। <span class="en-lock">Mandible is the largest and strongest bone of face, consisting of body and two rami.</span></span>
+  <span class="line" data-id="L014"><span class="line-num">014</span><strong>Body Features:</strong> बाहर — <span class="en-lock">symphysis menti, mental protuberance, mental foramen, oblique line, incisive fossa</span>; अंदर — <span class="imp">mylohyoid line</span>, <span class="en-lock">submandibular &amp; sublingual fossae</span>, <span class="imp">genial tubercles</span> (genioglossus, geniohyoid), <span class="en-lock">digastric fossa</span>। <span class="en-lock">External and internal features of the body of mandible.</span></span>
+  <span class="line" data-id="L015"><span class="line-num">015</span><strong>Ramus Features:</strong> बाहर <span class="en-lock">masseter</span>; अंदर <span class="imp">mandibular foramen</span>, <span class="imp">lingula</span> (sphenomandibular ligament), <span class="en-lock">mylohyoid groove</span>; प्रोसेस — <span class="en-lock">coronoid</span> (temporalis) व <span class="en-lock">condyloid</span> (head forms TMJ, neck pterygoid fovea for lateral pterygoid)। <span class="en-lock">Ramus features, attachments, and nerves/vessels (M3LIA, MIFS).</span></span>
+  <span class="line" data-id="L016"><span class="line-num">016</span><strong>TABLE 1.6 (Age Changes):</strong> कोण — बच्चा <span class="imp">140°</span>, वयस्क <span class="imp">110°</span>, वृद्ध <span class="imp">140°</span>; <span class="en-lock">mental foramen</span> — बच्चा निचले किनारे के पास, वयस्क मध्य में, वृद्ध ऊपरी किनारे के पास; सामान्य फ्रैक्चर <span class="en-lock">canine socket</span> पर। <span class="en-lock">Age changes in mandibular angle, mental foramen position, and dentition.</span></span>
+
+  <!-- SVG 2: Mandible Lateral/Medial & Age Changes -->
+  <div class="svg-box">
+    <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mandible lateral view and age changes">
+      <path d="M 55 32 L 72 125 L 185 135 L 225 110 L 235 45 L 210 68 L 195 38 L 175 88 L 78 92 Z" fill="#fef3c7" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="178" cy="118" r="3" fill="#dc2626"/>
+      <text x="130" y="158" font-size="11" font-weight="bold" text-anchor="middle">Lateral View (Mental foramen)</text>
+      <!-- Age angles -->
+      <path d="M 295 45 L 305 130 L 385 135" fill="none" stroke="#166534" stroke-width="2.5"/>
+      <text x="340" y="158" font-size="11" text-anchor="middle" fill="#166534">Child: 140°</text>
+      <path d="M 435 40 L 435 130 L 505 130" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+      <text x="470" y="158" font-size="11" text-anchor="middle" fill="#1d4ed8">Adult: 110°</text>
+      <path d="M 545 55 L 570 130 L 620 128" fill="none" stroke="#b45309" stroke-width="2.5"/>
+      <text x="582" y="158" font-size="11" text-anchor="middle" fill="#b45309">Old: 140°</text>
+    </svg>
+    <div class="svg-caption">
+      <span class="line" data-id="L017"><span class="line-num">017</span><strong>Fig. 1.23 &amp; 1.26:</strong> मैंडिबल के भाग और आयु के साथ कोण (<span class="en-lock">140° → 110° → 140°</span>) में परिवर्तन। <span class="en-lock">Fig. 1.23 &amp; 1.26: Mandible anatomy and age changes.</span></span>
+    </div>
+  </div>
+
+  <!-- INDIVIDUAL SKULL BONES, HYOID & CERVICAL VERTEBRAE -->
+  <h2>12. अन्य कपाल अस्थियाँ, हायॉइड व ग्रीवा कशेरुकाएँ (Other Bones, Hyoid &amp; Cervical Vertebrae)</h2>
+  <span class="line" data-id="L018"><span class="line-num">018</span><strong>Maxilla, Parietal, Occipital, Frontal:</strong> मैक्सिला में <span class="en-lock">maxillary hiatus</span> व <span class="en-lock">infraorbital canal</span>; पेराइटल के कोणों पर <span class="en-lock">fontanelles</span>; ऑक्सीपिटल में <span class="en-lock">foramen magnum</span>; फ्रंटल में <span class="en-lock">frontal air sinuses</span> व <span class="en-lock">lacrimal fossa</span>। <span class="en-lock">Key features of maxilla, parietal, occipital, and frontal bones.</span></span>
+  <span class="line" data-id="L019"><span class="line-num">019</span><strong>Temporal, Sphenoid, Ethmoid, Facial Bones:</strong> टेम्पोरल के 5 भाग (<span class="en-lock">squamous, mastoid, petrous, tympanic, styloid</span>); स्फ़ेनॉइड (<span class="en-lock">body, greater/lesser wings, pterygoid plates</span>); एथमॉइड (<span class="en-lock">cribriform, perpendicular, labyrinths</span>); <span class="en-lock">vomer, inferior concha, zygomatic, nasal, lacrimal, palatine</span>। <span class="en-lock">Features of temporal, sphenoid, ethmoid, vomer, concha, zygomatic, nasal, lacrimal, and palatine bones.</span></span>
+  <span class="line" data-id="L020"><span class="line-num">020</span><strong>Hyoid Bone:</strong> U-आकार की अस्थि (<span class="en-lock">C3</span> स्तर पर), <span class="en-lock">body, greater &amp; lesser cornua</span>; 2nd व 3rd <span class="en-lock">pharyngeal arches</span> से विकसित; गला घोंटने (<span class="imp">throttling/strangulation</span>) में फ्रैक्चर। <span class="en-lock">Hyoid bone at C3 level; fractured in throttling and strangulation.</span></span>
+  <span class="line" data-id="L021"><span class="line-num">021</span><strong>Typical Cervical Vertebrae (C3–C6):</strong> <span class="imp">foramen transversarium</span> (vertebral artery/vein), <span class="en-lock">bifid spine</span>, <span class="en-lock">C6 carotid tubercle</span>; <span class="imp">Luschka's joints</span> के ऑस्टियोफ़ाइट्स से तंत्रिका मूल व वर्टीब्रल धमनी दब सकती है। <span class="en-lock">Typical cervical vertebrae have foramen transversarium and bifid spine; C6 has carotid tubercle.</span></span>
+  <span class="line" data-id="L022"><span class="line-num">022</span><strong>Atypical Cervical Vertebrae (C1, C2, C7):</strong> <span class="imp">Atlas (C1)</span> — अंगूठी के आकार की, कोई body/spine नहीं; <span class="imp">Axis (C2)</span> — <span class="en-lock">dens/odontoid process</span> (<span class="imp">hangman's fracture</span> = pedicles of axis); <span class="imp">C7 (vertebra prominens)</span> — लंबा अविभाजित स्पाइन, <span class="imp">cervical rib</span>। <span class="en-lock">Atlas (no body/spine), Axis (dens, hangman's fracture), C7 (vertebra prominens, cervical rib).</span></span>
+
+  <!-- SVG 3: Atlas, Axis & C7 -->
+  <div class="svg-box">
+    <svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Atlas, Axis and C7 vertebrae">
+      <!-- Atlas -->
+      <ellipse cx="115" cy="95" rx="58" ry="42" fill="#dcfce7" stroke="#166534" stroke-width="2.2"/>
+      <ellipse cx="115" cy="95" rx="34" ry="24" fill="#ffffff" stroke="#166534" stroke-width="1.6"/>
+      <text x="115" y="158" font-size="11" font-weight="bold" text-anchor="middle" fill="#166534">Atlas (C1) — Ring</text>
+      <!-- Axis -->
+      <circle cx="320" cy="60" r="16" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+      <ellipse cx="320" cy="108" rx="52" ry="34" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+      <text x="320" y="158" font-size="11" font-weight="bold" text-anchor="middle" fill="#854d0e">Axis (C2) — Dens</text>
+      <!-- C7 -->
+      <ellipse cx="525" cy="105" rx="44" ry="28" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+      <polygon points="525,77 517,24 533,24" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+      <text x="525" y="158" font-size="11" font-weight="bold" text-anchor="middle" fill="#991b1b">C7 — Vertebra Prominens</text>
+    </svg>
+    <div class="svg-caption">
+      <span class="line" data-id="L023"><span class="line-num">023</span><strong>Plate 1.31–1.33:</strong> <span class="en-lock">Atlas (C1)</span>, <span class="en-lock">Axis (C2)</span> और <span class="en-lock">C7 (Vertebra prominens)</span> की तुलना। <span class="en-lock">Plates 1.31–1.33: Atlas, Axis, and C7 vertebrae.</span></span>
+    </div>
+  </div>
+
+  <span class="line" data-id="L024"><span class="line-num">024</span><div class="note-box"><strong>Facts to Remember:</strong> कैल्वेरिया में 8 व चेहरे में 14 अस्थियाँ (कुल 22; कान के 6 ऑसिकल्स सहित 28); दाँत-मसूड़े की संधि <span class="imp">gomphosis</span>; फ्रैक्चर के प्रकार: <span class="en-lock">depressed, linear, basilar</span>। <span class="en-lock">Teeth-socket joint is gomphosis; skull fractures may be depressed, linear, or basilar.</span></div></span>
+  <div class="page-break">PDF Pages 20–53 (End of Stage 1 Batches)</div>
+
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'sonic_osteo_hn_s1_master_idx';
+  const lines = Array.from(document.querySelectorAll('.line'));
+  const btnVoice = document.getElementById('btnVoice');
+  const selLang = document.getElementById('selLang');
+  const selSpeed = document.getElementById('selSpeed');
+  const btnRead = document.getElementById('btnRead');
+  const btnRestart = document.getElementById('btnRestart');
+  const btnAutoScroll = document.getElementById('btnAutoScroll');
+  const btnStop = document.getElementById('btnStop');
+  const statusPill = document.getElementById('statusPill');
+
+  let voiceOn = true;
+  let autoScroll = true;
+  let isPlaying = false;
+  let currentIndex = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10);
+  if (isNaN(currentIndex) || currentIndex < 0 || currentIndex >= lines.length) currentIndex = 0;
+
+  let manualScrollPauseUntil = 0;
+  ['wheel', 'touchstart', 'pointerdown'].forEach(ev => {
+    window.addEventListener(ev, () => {
+      manualScrollPauseUntil = Date.now() + 4500;
+    }, { passive: true });
+  });
+
+  function updateStatus() {
+    statusPill.textContent = (isPlaying ? 'Reading' : 'Paused') + ' • Line ' + (currentIndex + 1) + '/' + lines.length;
+  }
+
+  function markResumePoint(idx) {
+    lines.forEach(l => l.classList.remove('resume-point'));
+    if (lines[idx]) lines[idx].classList.add('resume-point');
+    localStorage.setItem(STORAGE_KEY, String(idx));
+    updateStatus();
+  }
+  markResumePoint(currentIndex);
+
+  function extractHiEn(el) {
+    const clone = el.cloneNode(true);
+    const numSpan = clone.querySelector('.line-num');
+    if (numSpan) numSpan.remove();
+    const enSpans = Array.from(clone.querySelectorAll('.en-lock'));
+    let enText = '';
+    if (enSpans.length > 0) {
+      enText = enSpans[enSpans.length - 1].textContent.trim();
+    }
+    const fullText = clone.textContent.trim();
+    const hiText = fullText.replace(enText, '').trim();
+    return { hi: hiText || fullText, en: enText || fullText };
+  }
+
+  function speakText(text, lang, onEnd) {
+    if (!voiceOn || !('speechSynthesis' in window) || !text) {
+      setTimeout(onEnd, 150);
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    u.rate = parseFloat(selSpeed.value) || 1.0;
+    u.onend = onEnd;
+    u.onerror = onEnd;
+    window.speechSynthesis.speak(u);
+  }
+
+  function playLine(idx) {
+    if (!isPlaying || idx >= lines.length) {
+      isPlaying = false;
+      lines.forEach(l => l.classList.remove('reading'));
+      markResumePoint(Math.min(idx, lines.length - 1));
+      return;
+    }
+    currentIndex = idx;
+    localStorage.setItem(STORAGE_KEY, String(idx));
+    lines.forEach(l => l.classList.remove('reading', 'resume-point'));
+    const el = lines[idx];
+    el.classList.add('reading');
+    if (autoScroll && Date.now() > manualScrollPauseUntil) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    updateStatus();
+
+    const { hi, en } = extractHiEn(el);
+    const mode = selLang.value;
+    if (mode === 'both') {
+      speakText(hi, 'hi-IN', () => {
+        if (!isPlaying) return;
+        speakText(en, 'en-IN', () => {
+          if (isPlaying) playLine(idx + 1);
+        });
+      });
+    } else if (mode === 'hi') {
+      speakText(hi, 'hi-IN', () => {
+        if (isPlaying) playLine(idx + 1);
+      });
+    } else {
+      speakText(en, 'en-IN', () => {
+        if (isPlaying) playLine(idx + 1);
+      });
+    }
+  }
+
+  btnVoice.addEventListener('click', () => {
+    voiceOn = !voiceOn;
+    btnVoice.textContent = voiceOn ? '🔊 Voice On' : '🔇 Muted';
+    btnVoice.classList.toggle('active', voiceOn);
+    if (!voiceOn) window.speechSynthesis.cancel();
+  });
+
+  btnAutoScroll.addEventListener('click', () => {
+    autoScroll = !autoScroll;
+    btnAutoScroll.textContent = autoScroll ? 'Auto-Scroll: ON' : 'Auto-Scroll: OFF';
+    btnAutoScroll.classList.toggle('active', autoScroll);
+  });
+
+  btnRead.addEventListener('click', () => {
+    window.speechSynthesis.cancel();
+    isPlaying = true;
+    playLine(currentIndex);
+  });
+
+  btnRestart.addEventListener('click', () => {
+    window.speechSynthesis.cancel();
+    currentIndex = 0;
+    localStorage.setItem(STORAGE_KEY, '0');
+    isPlaying = true;
+    playLine(0);
+  });
+
+  btnStop.addEventListener('click', () => {
+    isPlaying = false;
+    window.speechSynthesis.cancel();
+    lines.forEach(l => l.classList.remove('reading'));
+    markResumePoint(currentIndex); // Resume-on-Stop: NEVER reset index
+  });
+
+  lines.forEach((el, idx) => {
+    el.addEventListener('click', () => {
+      window.speechSynthesis.cancel();
+      isPlaying = true;
+      playLine(idx);
+    });
+  });
+
+  // Mind Map node click audio
+  document.querySelectorAll('.mm-node').forEach(node => {
+    node.addEventListener('click', () => {
+      window.speechSynthesis.cancel();
+      isPlaying = false;
+      const hi = node.getAttribute('data-hi') || '';
+      const en = node.getAttribute('data-en') || '';
+      const mode = selLang.value;
+      if (mode === 'both') {
+        speakText(hi, 'hi-IN', () => speakText(en, 'en-IN', () => {}));
+      } else if (mode === 'hi') {
+        speakText(hi, 'hi-IN', () => {});
+      } else {
+        speakText(en, 'en-IN', () => {});
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

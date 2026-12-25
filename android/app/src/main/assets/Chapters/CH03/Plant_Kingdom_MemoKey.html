@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>अध्याय 3: वनस्पति जगत — MNEMONIC_Master</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --border: #dce3ec;
+    --text: #111827;
+    --muted: #4b5563;
+    --primary: #0f766e;
+    --primary-soft: #f0fdfa;
+    --green-bg: #dcfce7;
+    --green-text: #166534;
+    --green-border: #86efac;
+    --mark-bg: #fef3c7;
+    --mark-text: #78350f;
+    --pyq-color: #d91c24;
+    --upcoming-color: #b45309;
+    --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Mangal", sans-serif;
+    line-height: 1.55;
+  }
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+  mark {
+    background: var(--mark-bg);
+    color: var(--mark-text);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .topbar-row {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .brand-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .brand-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn {
+    min-height: 42px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: #5eead4;
+  }
+  .speed-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0 8px;
+    min-height: 42px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .speed-box select {
+    border: none;
+    background: transparent;
+    font-weight: 800;
+    color: var(--primary);
+    font-size: 0.82rem;
+    min-height: 36px;
+    outline: none;
+  }
+  .details-drawer {
+    max-width: 1120px;
+    margin: 10px auto 0;
+    padding: 12px 14px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 0.86rem;
+    color: #1f2937;
+  }
+  .details-drawer.hidden { display: none; }
+  .details-drawer p { margin: 4px 0; }
+  .container {
+    max-width: 1120px;
+    margin: 14px auto;
+    padding: 0 14px;
+  }
+  .page-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .card.focused {
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .card-num {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .badge {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #fff;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .badge-pyq { background: var(--pyq-color); }
+  .badge-upcoming { background: var(--upcoming-color); }
+  .cue-box {
+    cursor: pointer;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 10px;
+    user-select: none;
+  }
+  .cue-box:hover { border-color: #94a3b8; }
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .toggle-btn {
+    flex: 1;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .toggle-btn.open {
+    background: var(--primary);
+    color: #fff;
+  }
+  .focus-btn {
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .reveal {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .reveal.show { display: block; }
+  .sec-label {
+    font-size: 0.73rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .answer-text {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .ncert-box {
+    background: var(--green-bg);
+    color: var(--green-text);
+    border: 1px solid var(--green-border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .ncert-label {
+    font-size: 0.73rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--green-text);
+    margin-bottom: 4px;
+    opacity: 0.9;
+  }
+  .ref-line {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(22, 101, 52, 0.22);
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--green-text);
+  }
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+  }
+  .bottom-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .nav-btn {
+    min-height: 44px;
+    min-width: 124px;
+    padding: 0 16px;
+    border-radius: 11px;
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .nav-btn:disabled {
+    background: #e5e7eb;
+    border-color: #d1d5db;
+    color: #9ca3af;
+    cursor: not-allowed;
+  }
+  .page-pill {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--text);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-row">
+    <div>
+      <div class="brand-title">अध्याय 3: वनस्पति जगत • MNEMONIC_Master</div>
+      <div class="brand-sub">Control Room • संपूर्ण अध्याय स्मरणीय सूत्र समेकित (26 कार्ड • Batch 1–2)</div>
+    </div>
+    <div class="controls">
+      <button id="muteBtn" class="btn" type="button" aria-pressed="true">Mute</button>
+      <div class="speed-box">
+        <label for="speedSel">Speed</label>
+        <select id="speedSel">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="2">2.0x</option>
+          <option value="2.5">2.5x</option>
+          <option value="3">3.0x</option>
+        </select>
+      </div>
+      <button id="focusBtn" class="btn" type="button">Focus Question</button>
+      <button id="detailsBtn" class="btn btn-active" type="button">Hide Details</button>
+      <button id="restartBtn" class="btn" type="button">Restart</button>
+    </div>
+  </div>
+  <div id="detailsDrawer" class="details-drawer">
+    <p><strong>NTA Rationalised NCERT (Reprint 2026-27) एवं NMC सिलेबस फ़िल्टर नोट:</strong> नया संशोधित हिंदी एनसीईआरटी अध्याय 3 (पृष्ठ 23–36) पूर्णतः जाँचा गया। हटाया गया अनुभाग <strong>"पादप जीवन-चक्र तथा संतति एकांतरण" (पुराना अनुभाग 3.6)</strong> इस मास्टर फ़ाइल में भी पूरी तरह बाहर रखा गया है।</p>
+    <p><strong>MNEMONIC_Master कवरेज (26 कार्ड, 7 पृष्ठ):</strong> MNEMONIC_Batch1 (#1–14: वर्गीकरण, शैवाल व ब्रायोफाइट) तथा MNEMONIC_Batch2 (#15–26: टेरिडोफाइट, जिम्नोस्पर्म, एंजियोस्पर्म व तुलनात्मक सूत्र) एक साथ समेकित।</p>
+  </div>
+</header>
+
+<main class="container">
+  <div class="page-meta">
+    <span id="pageStatus">Page 1 of 7</span>
+    <span id="cardRange">Cards 1–4 of 26</span>
+  </div>
+  <section id="cardGrid" class="grid" aria-live="polite"></section>
+</main>
+
+<footer class="bottom-bar">
+  <div class="bottom-inner">
+    <button id="prevBtn" class="nav-btn" type="button">Previous Page</button>
+    <div id="bottomPageLabel" class="page-pill">Page 1 / 7</div>
+    <button id="nextBtn" class="nav-btn" type="button">Next Page</button>
+  </div>
+</footer>
+
+<script>
+const CARDS = [{"id": 1, "cue": "याद रखने का सूत्र: वर्गीकरण प्रणालियाँ एवं प्रतिपादक (लीनियस व बेंथम-हूकर)", "mnemonic": "<strong>\"लीन ने कृत्रिम बाहर देखा, बेंथम-हूकर ने प्राकृतिक भीतर, जातिवृत्तीय ने विकास नापा!\"</strong><br>• <mark>कृत्रिम</mark> = लीनियस (बाह्य/कायिक गुण व पुमंग)<br>• <mark>प्राकृतिक</mark> = जॉर्ज बेंथम व जोसेफ डॉल्टन हूकर (बाह्य + परा-रचना, शारीर, भ्रूण विज्ञान, पादप रसायन)<br>• जातिवृत्तीय = विकासीय संबंध (समान पूर्वज)", "ncert_line": "वे मुख्यतः कायिक गुणों अथवा पुमंग की रचना के आधार पर हैं तथा (लीनियस के अनुसार) ऐसे वर्गीकरण कृत्रिम थे... इसके विपरीत, प्राकृतिक वर्गीकरण जीवों में प्राकृतिक संबंध तथा बाह्य गुणों के साथ-साथ भीतरी गुणों, जैसे-परा-रचना, शारीर, भ्रूण विज्ञान तथा पादप रसायन के आधार पर विकसित हुआ है। पुष्पी पादपों के इस वर्गीकरण को जॉर्ज बेंथम तथा जोसेफ़ डॉल्टन हूकर ने सुझाया था। वर्तमान में हम जातिवृत्तीय वर्गीकरण तंत्र, जो विभिन्न जीवों में विकासीय संबंध पर आधारित है, को स्वीकार करते हैं।", "reference": "अध्याय 3: वनस्पति जगत — परिचय (पृष्ठ 23-24)", "tag": "PYQ • 2021 • पहले आया हो", "tag_type": "pyq"}, {"id": 2, "cue": "याद रखने का सूत्र: आधुनिक वर्गिकी के तीन प्रकार (संख्यात्मक, कोशिका, रसायन)", "mnemonic": "<strong>\"नंबर-कोड से संख्या बनी, क्रोमोसोम से कोशिका, रसायन से पहचान!\"</strong><br>• <mark>संख्यात्मक वर्गिकी</mark> = सभी अवलोकनीय गुणों को नंबर व कोड देकर कंप्यूटर से समान महत्व<br>• <mark>कोशिका वर्गिकी</mark> = क्रोमोसोम की संख्या, रचना व व्यवहार<br>• रसायन वर्गिकी = पादपों के रासायनिक कारक", "ncert_line": "संख्यात्मक वर्गिकी जिसे अब सरलता से कंप्यूटरीकृत किया जा सकता है, सभी अवलोकनीय गुणों पर आधारित है। सजीवों के सभी गुणों को एक नंबर तथा एक कोड दिया गया है... आज कल वर्गिकीविद् भ्रांतियों को दूर करने के लिए कोशिका वर्गिकी के कोशिका विज्ञानीय सूचनाओं जैसे क्रोमोसोम की संख्या, रचना, व्यवहार तथा रसायन वर्गिकी जो पादपों के रसायनिक कारकों का उपयोग करते हैं।", "reference": "अध्याय 3: वनस्पति जगत — परिचय (पृष्ठ 24)", "tag": "PYQ • 2022 • पहले आया हो", "tag_type": "pyq"}, {"id": 3, "cue": "याद रखने का सूत्र: शैवाल में लैंगिक जनन के प्रकार एवं उदाहरण", "mnemonic": "<strong>\"कशाभिक यूलो, बिना कशाभिक स्पाइरो — दोनों सम; यूडो असमान; वॉल-फ्यू विषम!\"</strong><br>• <mark>समयुग्मकी</mark> (कशाभिकयुक्त व समान) = यूलोथ्रिक्स; (कशाभिकविहीन व समान) = स्पाइरोगायरा<br>• असमयुग्मकी (भिन्न माप) = यूडोराइना<br>• <mark>विषमयुग्मकी</mark> (बड़ा अचल मादा + छोटा चल नर) = वॉल्वॉक्स, फ्यूकस", "ncert_line": "ये युग्मक कशाभिक युक्त (फ्लैजिला युक्त) तथा माप में समान हो सकते हैं (जैसे यूलोथ्रिक्स) अथवा फ्लैजिला विहीन लेकिन समान माप वाले हो सकते हैं (जैसे स्पाइरोगायरा)। ऐसे जनन को समयुग्मकी कहते हैं। जब विभिन्न माप वाले दो युग्मक संगलित होते हैं तब उसे असमयुग्मकी कहते हैं (जैसे यूडोराइना) की कुछ स्पीशीज। विषमयुग्मकी लैंगिक जनन में एक बड़े अचल (स्थैतिक) मादा युग्मक से एक छोटा चलायमान नर युग्मक संगलित होता है। जैसे वॉल्वॉक्स, फ्यूकस।", "reference": "अध्याय 3: वनस्पति जगत — 3.1 शैवाल (पृष्ठ 24)", "tag": "PYQ • 2024 • पहले आया हो", "tag_type": "pyq"}, {"id": 4, "cue": "याद रखने का सूत्र: शैवाल के आर्थिक उपयोग (भोजन, एल्जिन, कैरागीन, एगार, अंतरिक्ष)", "mnemonic": "<strong>\"पो-लै-स 70 भोजन, भूरा एल्जिन-लाल कैरागीन, जि-ग्रे से एगार, क्लो-स्पि अंतरिक्ष!\"</strong><br>• <mark>पोरफायरा, लैमिनेरिया, सरगासम</mark> (70 समुद्री प्रजातियों में से) = भोजन<br>• भूरे शैवाल = एल्जिन; लाल शैवाल = कैरागीन<br>• <mark>जिलेडियम व ग्रेसिलेरिया</mark> = एगार (आइसक्रीम, जैली व संवर्धन)<br>• क्लोरैला व स्पिरुलाइना = प्रोटीनयुक्त अंतरिक्ष यात्री भोजन", "ncert_line": "पोरफायरा, लैमिनेरिया तथा सरगासम की बहुत सी स्पीशीज (प्रजातियाँ), जो समुद्र की 70 स्पीशीज (प्रजातियाँ) में से है, भोजन के रूप में उपयोग की जाती है। कुछ समुद्री भूरे तथा लाल शैवाल बहुत ही अधिक कैरागीन (लाल शैवाल से) का उत्पादन करते हैं... जिलेडियम तथा ग्रेसिलेरिया से एगार प्राप्त होता है जिसका उपयोग सूक्ष्म जीवियों के संवर्धन में तथा आइसक्रीम और जैली बनाने में किया जाता है। क्लोरैला तथा स्पिरुलाइना एक कोशिक शैवाल हैं। इनमें प्रोटीन प्रचुर मात्रा में होता है। यहाँ तक कि इसका उपयोग अंतरिक्ष यात्री भी भोजन के रूप में करते हैं।", "reference": "अध्याय 3: वनस्पति जगत — 3.1 शैवाल (पृष्ठ 26)", "tag": "PYQ • 2022 • पहले आया हो", "tag_type": "pyq"}, {"id": 5, "cue": "याद रखने का सूत्र: शैवाल के तीनों वर्गों के वर्णक, संचित भोजन और कोशिका भित्ति", "mnemonic": "<strong>\"हरे ab स्टार्च पेक्टोज, भूरे ac-फ्यूको मैनी-लैमि एल्जिन, लाल ad-फाइको फ्लोरिडियन!\"</strong><br>• <mark>क्लोरोफाइसी</mark>: क्लोरोफिल a, b | स्टार्च | भीतरी सेल्यूलोज + बाहरी पेक्टोज<br>• <mark>फीयोफाइसी</mark>: क्लोरोफिल a, c + फ्यूकोजैंथिन | मैनीटोल व लैमिनेरिन | सेल्यूलोज + एल्जिन<br>• रोडोफाइसी: क्लोरोफिल a, d + आर-फाइकोएरिथ्रिन | फ्लोरिडियन स्टार्च | सेल्यूलोज", "ncert_line": "क्लोरोफाइसी: प्रमुख वर्णक क्लोरोफिल a, b; संचित भोजन स्टार्च; कोशिका भित्ति सेल्यूलोज (बाहर पेक्टोज)। फीयोफाइसी: प्रमुख वर्णक क्लोरोफिल a, c, फ्यूकोजैंथिन; संचित भोजन मैनीटोल, लैमिनेरिन; कोशिका भित्ति सेल्यूलोज तथा एल्जिन। रोडोफाइसी: प्रमुख वर्णक क्लोरोफिल a, d, फाइकोएरिथ्रिन; संचित भोजन फ्लोरिडियन स्टार्च; कोशिका भित्ति सेल्यूलोज।", "reference": "अध्याय 3: वनस्पति जगत — तालिका 3.1 एवं 3.1.1–3.1.3 (पृष्ठ 26-27)", "tag": "PYQ • 2024 • पहले आया हो", "tag_type": "pyq"}, {"id": 6, "cue": "याद रखने का सूत्र: तीनों शैवाल वर्गों में फ्लेजिला की संख्या और स्थिति", "mnemonic": "<strong>\"हरे में 2-8 समान शीर्ष, भूरे में 2 असमान पार्श्व, लाल में बिल्कुल शून्य!\"</strong><br>• क्लोरोफाइसी (हरे) = <mark>2–8, समान, शीर्ष (Apical)</mark><br>• फीयोफाइसी (भूरे) = <mark>2, असमान, पार्श्वीय (Lateral)</mark> (नाशपाती आकार जूस्पोर/युग्मक)<br>• रोडोफाइसी (लाल) = पूर्णतः अनुपस्थित", "ncert_line": "तालिका 3.1 फ्लेजिला की संख्या तथा उनकी निवेशन की स्थिति: क्लोरोफाइसी में 2-8, समान, शीर्ष; फीयोफाइसी में 2, असमान, पार्श्वीय; रोडोफाइसी में अनुपस्थित।", "reference": "अध्याय 3: वनस्पति जगत — तालिका 3.1 (पृष्ठ 26)", "tag": "PYQ • 2023 • पहले आया हो", "tag_type": "pyq"}, {"id": 7, "cue": "याद रखने का सूत्र: क्लोरोफाइसी (हरे शैवाल) के सभी पाँच एनसीईआरटी उदाहरण", "mnemonic": "<strong>\"क्लैमा वॉल पर यूलो ने स्पाइरो कार चलाई!\"</strong><br>• क्लैमा = <mark>क्लैमाइडोमोनास</mark><br>• वॉल = <mark>वॉल्वॉक्स</mark><br>• यूलो = यूलोथ्रिक्स<br>• स्पाइरो = स्पाइरोगायरा<br>• कार = कारा", "ncert_line": "क्लोरोफाइसी के सामान्य सदस्य क्लैमाइडोमोनास, वॉलवॉक्स, यूलोथ्रिक्स, स्पाइरोगायरा तथा कारा (चित्र 3.1 अ) हैं।", "reference": "अध्याय 3: वनस्पति जगत — 3.1.1 क्लोरोफाइसी (पृष्ठ 27)", "tag": "2027 • आगे आना हो", "tag_type": "upcoming"}, {"id": 8, "cue": "याद रखने का सूत्र: फीयोफाइसी (भूरे शैवाल) के सभी पाँच एनसीईआरटी उदाहरण", "mnemonic": "<strong>\"एक डिक्टेटर ने लैमिनेशन करके सरगम फूँका!\"</strong><br>• एक = <mark>एक्टोकार्पस</mark><br>• डिक्टेटर = <mark>डिक्टियोटा</mark><br>• लैमिनेशन = लैमिनेरिया<br>• सरगम = सरगासम<br>• फूँका = फ्यूकस", "ncert_line": "फीयोफाइसी के सामान्य सदस्य- एक्टोकार्पस, डिक्टियोटा, लैमिनेरिया, सरगासम तथा फ्यूकस हैं (चित्र 3.1 ब)।", "reference": "अध्याय 3: वनस्पति जगत — 3.1.2 फीयोफाइसी (पृष्ठ 27)", "tag": "PYQ • 2023 • पहले आया हो", "tag_type": "pyq"}, {"id": 9, "cue": "याद रखने का सूत्र: रोडोफाइसी (लाल शैवाल) के चारों एनसीईआरटी उदाहरण", "mnemonic": "<strong>\"पॉली की ग्रेसफुल परी जिलेबी लाई!\"</strong><br>• पॉली = <mark>पॉलीसाइफोनिया</mark><br>• ग्रेसफुल = <mark>ग्रेसिलेरिया</mark><br>• परी = पोरफायरा<br>• जिलेबी = जिलेडियम", "ncert_line": "रोडोफाइसी के सामान्य सदस्य पॉलीसाइफोनिया, ग्रेसिलेरिया, पोरफायरा तथा जिलेडियम हैं (चित्र 3.1 स)।", "reference": "अध्याय 3: वनस्पति जगत — 3.1.3 रोडोफाइसी (पृष्ठ 28)", "tag": "PYQ • 2024 • पहले आया हो", "tag_type": "pyq"}, {"id": 10, "cue": "याद रखने का सूत्र: क्लोरोप्लास्ट के छह आकार एवं पाइरीनॉइड की संरचना", "mnemonic": "<strong>\"डिस्क-प्लेट की जाली में कप-सर्पिल रिबन, अंदर प्रोटीन-स्टार्च का पाइरीनॉइड!\"</strong><br>• क्लोरोप्लास्ट आकार = <mark>डिस्क, प्लेट, जालिकाकार, कप, सर्पिल या रिबन</mark><br>• <mark>पाइरीनॉइड</mark> = क्लोरोप्लास्ट में स्थित संग्रहण काय (प्रोटीन व स्टार्च)", "ncert_line": "क्लोरोप्लास्ट डिस्क, प्लेट की तरह, जालिकाकार, कप के आकार, सर्पिल अथवा रिबन के आकार के हो सकते हैं। इसके अधिकांश सदस्यों के क्लोरोप्लास्ट में एक अथवा एक से अधिक पाइरीनॉइड होते हैं। पाइरीनॉइड स्टार्च होते हैं।", "reference": "अध्याय 3: वनस्पति जगत — 3.1.1 क्लोरोफाइसी (पृष्ठ 26)", "tag": "PYQ • 2021 • पहले आया हो", "tag_type": "pyq"}, {"id": 11, "cue": "याद रखने का सूत्र: ब्रायोफाइट के मुख्य गुण एवं स्फैगनम का उपयोग", "mnemonic": "<strong>\"जल में निषेचन से जलस्थलचर, मुख्य काय अगुणित, स्पोरोफाइट पराश्रित, स्फैगनम पीट-पैकिंग!\"</strong><br>• <mark>पादप जगत के जलस्थलचर</mark> = भूमि पर रहते हैं पर लैंगिक जनन जल पर निर्भर<br>• मुख्य काय = अगुणित युग्मकोद्भिद्; स्पोरोफाइट युग्मकोद्भिद् से पोषण लेता है<br>• <mark>स्फैगनम</mark> = पीट ईंधन व सजीव पदार्थों की पैकिंग (अधिक जल धारण क्षमता)", "ncert_line": "ब्रायोफाइट को पादप जगत के जलस्थलचर भी कहते हैं; क्योंकि ये भूमि पर भी जीवित रह सकते हैं, किंतु लैंगिक जनन के लिए जल पर निर्भर करते हैं... ब्रायोफाइट की मुख्यकाय अगुणित होती है... स्पोरोफाइट मुक्तजीवी नहीं है, बल्कि यह प्रकाश संश्लेषी युग्मकोद्भिद् से जुड़ा रहता है और इससे अपना पोषण प्राप्त करता है। स्फैगनम की कुछ स्पीशीज पीट प्रदान करती हैं जिसका उपयोग ईंधन के रूप में करते हैं। इसका उपयोग पैकिंग में और सजीव पदार्थों को स्थानांतरित करने में भी करते हैं।", "reference": "अध्याय 3: वनस्पति जगत — 3.2 ब्रायोफाइट (पृष्ठ 28-29)", "tag": "PYQ • 2022 • पहले आया हो", "tag_type": "pyq"}, {"id": 12, "cue": "याद रखने का सूत्र: लिवरवर्ट (मारकैंशिया) में जेमा कप एवं स्पोरोफाइट के भाग", "mnemonic": "<strong>\"मारकैंशिया का थैलस पृष्ठाधर, जेमा कप में हरी बहुकोशिक कली, स्पोरोफाइट में पाद-सीटा-कैप्स्यूल!\"</strong><br>• <mark>जेमा (Gemmae)</mark> = जेमा कप में स्थित हरी, बहुकोशिक, अलैंगिक कलियाँ<br>• मारकैंशिया = एकलिंगाश्रयी (नर व मादा थैलस अलग)<br>• स्पोरोफाइट = <mark>पाद, सीटा तथा कैप्स्यूल</mark> (कैप्स्यूल में मिऑसिस से स्पोर)", "ncert_line": "लिवरवर्ट की पादपकाय थैलासाभ (मारकैंशिया) होती है। थैलस पृष्ठाधर होते हैं... जेमा हरी बहुकोशिक अलैंगिक कलियाँ हैं। ये छोटे-छोटे पात्रों, जिन्हें जेमा कप कहते हैं, में स्थित होती हैं... स्पोरोफाइट में एक पाद, सीटा तथा कैप्स्यूल (मारकैंशिया) होता है। मिऑसिस के बाद कैप्स्यूल में स्पोर बनते हैं।", "reference": "अध्याय 3: वनस्पति जगत — 3.2.1 लिवरवर्ट (पृष्ठ 29-30)", "tag": "PYQ • 2021 • पहले आया हो", "tag_type": "pyq"}, {"id": 13, "cue": "याद रखने का सूत्र: मॉस की दो अवस्थाएँ एवं तीनों एनसीईआरटी उदाहरण", "mnemonic": "<strong>\"पहले तंतु रेंगा, फिर पार्श्व कली से पत्ती निकली; फ्यूनेरिया-पॉली-स्फैगनम मॉस बने!\"</strong><br>• पहली अवस्था = <mark>प्रथम तंतु (Protonema)</mark> (स्पोर से बना विसर्पी, हरा, शाखित, तंतुमयी)<br>• दूसरी अवस्था = <mark>पत्तीदार अवस्था</mark> (प्रथम तंतु की पार्श्वीय कली से, सर्पिल पत्तियाँ)<br>• उदाहरण = फ्यूनेरिया, पॉलिट्राइकम, स्फैगनम", "ncert_line": "पहली अवस्था प्रथम तंतु है जो स्पोर से बनता है। यह विसर्पी, हरा, शाखित तथा प्रायः तंतुमयी होता है। इसकी दूसरी अवस्था पत्ती की तरह की होती है जो प्रथम तंतु से पार्श्वीय कली के रूप में उत्पन्न होती है... इसके सामान्य सदस्य- फ्यूनेरिया, पॉलिट्राइकम तथा स्फैगनम होते हैं।", "reference": "अध्याय 3: वनस्पति जगत — 3.2.2 मॉस (पृष्ठ 30)", "tag": "PYQ • 2023 • पहले आया हो", "tag_type": "pyq"}, {"id": 14, "cue": "याद रखने का सूत्र: संलग्नक, वृंत व प्रपर्ण (भूरे शैवाल की संरचना)", "mnemonic": "<strong>\"नीचे पकड़ा संलग्नक, बीच उठा वृंत, ऊपर फैला पत्ती-सा प्रपर्ण!\"</strong><br>• <mark>संलग्नक (Holdfast)</mark> = अधःस्तर (सबस्ट्रेटम) से चिपकने वाला भाग<br>• वृंत (Stipe) = डंठल जैसा भाग<br>• <mark>प्रपर्ण (Frond)</mark> = पत्ती की तरह का प्रकाश-संश्लेषी अंग (लैमिनेरिया, फ्यूकस, डिक्टियोटा)", "ncert_line": "पौधा प्रायः संलग्नक द्वारा अधःस्तर (सबस्ट्रेटम) से जुड़ा रहता है और इसमें एक वृंत तथा पत्ती की तरह का प्रकाश-संश्लेषी अंग होता है।", "reference": "अध्याय 3: वनस्पति जगत — 3.1.2 फीयोफाइसी एवं चित्र 3.1 (पृष्ठ 25, 27)", "tag": "2027 • आगे आना हो", "tag_type": "upcoming"}, {"id": 15, "cue": "याद रखने का सूत्र: टेरिडोफाइट के चार वर्ग (Classes) और उनके सभी उदाहरण", "mnemonic": "<strong>\"साईं-साइलोटम, लाईको-सिलै-लाईको, स्फीनो-इक्वी, टीरो-ड्रायो-टेरिस-एडिएंटम!\"</strong><br>• <mark>साइलोप्सीडा</mark> = साइलोटम<br>• <mark>लाइकोप्सीडा</mark> = सिलैजिनैला, लाइकोपोडियम<br>• स्फीनोप्सीडा = इक्वीसीटम<br>• टीरोप्सीडा = ड्रायोप्टेरिस, टेरिस, एडिएंटम", "ncert_line": "टेरिडोफाइट के चार वर्ग (क्लास) होते हैं: साइलोपसीडा (साइलोटम), लाइकोपसीडा (सिलैजिनेला तथा लाइकोपोडियम), स्फीनोपसीडा (इक्वीसीटम) तथा टीरोपसीडा (ड्रायोप्टैरीस, टैरिस तथा एडिएंटम)।", "reference": "अध्याय 3: वनस्पति जगत — 3.3 टेरिडोफाइट (पृष्ठ 32)", "tag": "PYQ • 2022 • पहले आया हो", "tag_type": "pyq"}, {"id": 16, "cue": "याद रखने का सूत्र: टेरिडोफाइट में लघुपर्ण, बृहत्पर्ण, शंकु और विषमबीजाणुक उदाहरण", "mnemonic": "<strong>\"सिलै ने छोटी पत्ती व शंकु इक्वी संग बनाया; पर विषम बीजाणु सिलै-साल्वीनिया लाए!\"</strong><br>• लघुपर्ण = <mark>सिलैजिनैला</mark>; बृहत्पर्ण = फर्न<br>• शंकु (Strobilus) = सिलैजिनैला, इक्वीसीटम<br>• <mark>विषमबीजाणुक</mark> (बृहद् व लघु स्पोर) = सिलैजिनैला, साल्वीनिया", "ncert_line": "टेरिडोफाइट में पत्तियाँ छोटी, लघुपर्ण उदाहरणतः सिलैजिनैला अथवा बड़ी, बृहत्पर्ण हो सकती हैं; जैसे फर्न। कुछ टेरिडोफाइट में बीजाणुपर्ण सघन होकर एक सुस्पष्ट रचना बनाते हैं जिन्हें शंकु कहते हैं। उदाहरणतः सिलैजिनैला, इक्वीसीटम। सिलैजिनैला, साल्वीनिया में दो प्रकार के बृहद् (बड़े) तथा लघु (छोटे) स्पोर बनते हैं; जिन्हें विषमबीजाणु कहते हैं।", "reference": "अध्याय 3: वनस्पति जगत — 3.3 टेरिडोफाइट (पृष्ठ 30, 32)", "tag": "PYQ • 2024 • पहले आया हो", "tag_type": "pyq"}, {"id": 17, "cue": "याद रखने का सूत्र: प्रोथैलस के पाँच गुण एवं टेरिडोफाइट के सीमित वितरण का कारण", "mnemonic": "<strong>\"अस्पष्ट-छोटा-बहुकोशिक-मुक्त-प्रकाशसंश्लेषी प्रोथैलस; ठंडा-गीला-छाया व निषेचन को जल चाहिए!\"</strong><br>• <mark>प्रोथैलस</mark> = अस्पष्ट, छोटा, बहुकोशिक, मुक्तजीवी व अधिकांशतः प्रकाशसंश्लेषी थैलाभ युग्मकोद्भिद्<br>• सीमित फैलाव = प्रोथैलस की नम-छायादार आवश्यकता तथा <mark>निषेचन के लिए जल</mark> की अनिवार्यता", "ncert_line": "बीजाणु अंकुरित होने पर एक अस्पष्ट, छोटा बहुकोशिक, मुक्तजीवी, अधिकांशतः प्रकाशसंश्लेषी थैलाभ युग्मकोद्भिद् बनाते हैं; जिसे प्रोथैलस कहते हैं। इन युग्मकोद्भिदों को उगने के लिए ठंडा, गीला, छायादार स्थान चाहिए। इसकी विशिष्ट, सीमित आवश्यकताएँ और निषेचन के लिए पानी की आवश्यकता होने के कारण जीवित टेरिडोफाइट का फैलाव भी सीमित है और कम भौगोलिक क्षेत्रों तक सीमित हैं।", "reference": "अध्याय 3: वनस्पति जगत — 3.3 टेरिडोफाइट (पृष्ठ 30, 32)", "tag": "PYQ • 2024 • पहले आया हो", "tag_type": "pyq"}, {"id": 18, "cue": "याद रखने का सूत्र: टेरिडोफाइट का विकासीय रिकॉर्ड व बीजी प्रकृति की पूर्व-घटना", "mnemonic": "<strong>\"350 मिलियन वर्ष पूर्व संवहन आया; मादा पर भ्रूण रुकने से बीज का रास्ता खुला!\"</strong><br>• प्रथम संवहन ऊतक (जाइलम व फ्लोएम) युक्त स्थलीय पादप = टेरिडोफाइट (350 मिलियन वर्ष पूर्व प्रभावी)<br>• <mark>बीजी प्रकृति की ओर कदम</mark> = विषमबीजाणुक पादपों में मादा युग्मकोद्भिद् का पैतृक स्पोरोफाइट से जुड़ा रहना व शैशव भ्रूण बनना", "ncert_line": "विकास की दृष्टि से ये स्थल पर उगने वाले सर्वप्रथम पौधे हैं, जिनमें संवहन ऊतक जाइलम तथा फ्लोएम होते हैं। जीवाश्मी रिकॉर्ड के अनुसार टेरिडोफाइट 350 मिलियन वर्ष पूर्व प्रभावी वनस्पति थे... मादा युग्मकोद्भिद् अपनी आवश्यकताओं की पूर्ति के लिए पैतृक स्पोरोफाइट से जुड़ा रहता है। मादा युग्मकोद्भिद् में युग्मनज का विकास होता है; जिससे एक नया शैशव भ्रूण बनता है। यह घटना बहुत महत्त्वपूर्ण समझी जाती है जो बीजी प्रकृति की ओर ले जाती है।", "reference": "अध्याय 3: वनस्पति जगत — 3.3 टेरिडोफाइट (पृष्ठ 30, 32)", "tag": "PYQ • 2023 • पहले आया हो", "tag_type": "pyq"}, {"id": 19, "cue": "याद रखने का सूत्र: जिम्नोस्पर्म की मूल (कवक मूल बनाम प्रवाल मूल) और तने के प्रकार", "mnemonic": "<strong>\"पाइनस कवक से शाखित हुआ; साइकैस सायनो-प्रवाल से अशाखीय रहा!\"</strong><br>• <mark>कवक मूल (Mycorrhiza)</mark> = पाइनस (कवक सहयोग) | शाखित तना = पाइनस, सिड्रस<br>• <mark>प्रवाल मूल (Coralloid roots)</mark> = साइकैस (नाइट्रोजन-स्थिर सायनोबैक्टीरिया) | अशाखीय तना = साइकैस", "ncert_line": "इसके कुछ जीनस की मूल कवक से सहयोग कर लेती हैं, जिसे कवक मूल कहते हैं, उदाहरण- पाइनस। जबकि कुछ अन्यों की छोटी विशिष्ट मूल नाइट्रोजन स्थिर करने वाले सायनो बैक्टीरिया के साथ सहयोग कर लेती हैं जिसे प्रवाल मूल कहते हैं उदाहरणतः साइकैस। इसके तने अशाखीय (साइकैस) अथवा शाखित (पाइनस, सिड्रस) होते हैं।", "reference": "अध्याय 3: वनस्पति जगत — 3.4 जिम्नोस्पर्म (पृष्ठ 32)", "tag": "PYQ • 2023 • पहले आया हो", "tag_type": "pyq"}, {"id": 20, "cue": "याद रखने का सूत्र: जिम्नोस्पर्म में शंकु की स्थिति (पाइनस बनाम साइकैस)", "mnemonic": "<strong>\"पाइनस में दोनों शंकु एक ही पेड़ पर; साइकैस में नर-मादा अलग-अलग घर पर!\"</strong><br>• एक ही वृक्ष पर नर व मादा शंकु (उभयलिंगाश्रयी) = <mark>पाइनस</mark><br>• भिन्न वृक्षों पर नर व मादा शंकु (एकलिंगाश्रयी) = <mark>साइकैस</mark>", "ncert_line": "दो प्रकार के नर अथवा मादा शंकु एक ही वृक्ष (पाइनस) अथवा विभिन्न वृक्षों पर (साइकैस) स्थित हो सकते हैं।", "reference": "अध्याय 3: वनस्पति जगत — 3.4 जिम्नोस्पर्म (पृष्ठ 33)", "tag": "PYQ • 2022 • पहले आया हो", "tag_type": "pyq"}, {"id": 21, "cue": "याद रखने का सूत्र: शंक्वाकार जिम्नोस्पर्म की पत्तियों में जल हानि रोकने के तीन अनुकूलन", "mnemonic": "<strong>\"सुई जैसा कम क्षेत्रफल, मोटी क्यूटिकल की ढाल, अंदर धँसे गर्तिकरंध्र!\"</strong><br>• 1. सुई जैसी पत्तियों का <mark>कम सतही क्षेत्रफल</mark><br>• 2. <mark>मोटी क्यूटिकल</mark><br>• 3. गर्तिकरंध्र (Sunken stomata)", "ncert_line": "शंक्वाकार पौधों में पत्तियाँ सुई की तरह होती हैं। इनकी पत्तियों का सतही क्षेत्रफल कम, मोटी क्यूटिकल तथा गर्तिकरंध्र होते हैं। इन गुणों के कारण पानी की हानि कम होती है।", "reference": "अध्याय 3: वनस्पति जगत — 3.4 जिम्नोस्पर्म (पृष्ठ 32)", "tag": "PYQ • 2021 • पहले आया हो", "tag_type": "pyq"}, {"id": 22, "cue": "याद रखने का सूत्र: जिम्नोस्पर्म में युग्मकोद्भिद् की निर्भरता एवं परागनली का मार्ग", "mnemonic": "<strong>\"स्पोरोफाइट के भीतर बंद रहे दोनों युग्मकोद्भिद्; हवा से परागकण उड़े, परागनली से शुक्राणु गए!\"</strong><br>• नर व मादा युग्मकोद्भिद् <mark>स्वतंत्र नहीं</mark> — स्पोरोफाइट की बीजाणुधानी में ही रहते हैं<br>• परागण केवल <mark>हवा (वायु)</mark> द्वारा; परागकण से बनी परागनली शुक्राणु को स्त्रीधानी तक पहुँचाती है", "ncert_line": "जिम्नोस्पर्म में दोनों ही नर तथा मादा युग्मकोद्भिद् ब्रायोफाइट तथा टेरिडोफाइट की तरह स्वतंत्र नहीं होते। वे स्पोरोफाइट पर बीजाणुधानी में ही रहते हैं। बीजाणुधानी से परागकण बाहर निकलते हैं। ये गुरु बीजाणुपर्ण पर स्थित बीजांड के छिद्र तक हवा द्वारा ले जाए जाते हैं। परागकण से एक परागनली बनती है जिसमें नर युग्मक होता है। यह परागनली स्त्रीधानी की ओर जाती है और वहाँ पर शुक्राणु छोड़ देती है।", "reference": "अध्याय 3: वनस्पति जगत — 3.4 जिम्नोस्पर्म (पृष्ठ 33)", "tag": "PYQ • 2023 • पहले आया हो", "tag_type": "pyq"}, {"id": 23, "cue": "याद रखने का सूत्र: पादप जगत में सबसे लंबे व सबसे छोटे सदस्य (एनसीईआरटी)", "mnemonic": "<strong>\"जिम्नो में सिकुआ सबसे ऊँचा; एंजियो में सूक्ष्म वुल्फिया से 100m+ यूकेलिप्टस तक!\"</strong><br>• जिम्नोस्पर्म का सबसे लंबा वृक्ष = <mark>सिकुआ (Sequoia)</mark><br>• एंजियोस्पर्म का सबसे छोटा पादप = <mark>वुल्फिया (Wolffia)</mark><br>• एंजियोस्पर्म का सबसे ऊँचा वृक्ष = यूकेलिप्टस (100 मीटर से अधिक)", "ncert_line": "जिम्नोस्पर्म का सिकुआ वृक्ष सबसे लंबा है। एंजियोस्पर्म का माप सूक्ष्मदर्शी जीवों वुल्फिया से लेकर सबसे ऊंचे वृक्ष यूकेलिप्ट्स (100 मीटर से अधिक ऊंचाई) तक होता है।", "reference": "अध्याय 3: वनस्पति जगत — 3.4 एवं 3.5 (पृष्ठ 32-34)", "tag": "PYQ • 2021 • पहले आया हो", "tag_type": "pyq"}, {"id": 24, "cue": "याद रखने का सूत्र: मुख्य पादपकाय की सूत्रगुणता (अगुणित बनाम द्विगुणित)", "mnemonic": "<strong>\"शैवाल-ब्रायो में युग्मकोद्भिद् (n) राज करे; टेरिडो-जिम्नो-एंजियो में स्पोरोफाइट (2n) प्रभावी!\"</strong><br>• मुख्य पादपकाय <mark>अगुणित युग्मकोद्भिद्</mark> = शैवाल तथा ब्रायोफाइट<br>• मुख्य पादपकाय <mark>द्विगुणित स्पोरोफाइट</mark> = टेरिडोफाइट, जिम्नोस्पर्म तथा एंजियोस्पर्म", "ncert_line": "ब्रायोफाइट की मुख्यकाय अगुणित होती है (युग्मकोद्भिद्)। टेरिडोफाइट में मुख्य पादपकाय स्पोरोफाइट है, जिसमें वास्तविक मूल, तना तथा पत्तियाँ होती हैं।", "reference": "अध्याय 3: वनस्पति जगत — 3.2, 3.3 एवं सारांश (पृष्ठ 29-30, 34-35)", "tag": "2027 • आगे आना हो", "tag_type": "upcoming"}, {"id": 25, "cue": "याद रखने का सूत्र: स्त्रीधानी (Archegonium) किन पादप समूहों में पाई जाती है?", "mnemonic": "<strong>\"ब्रायो-टेरिडो-जिम्नो में स्त्रीधानी सजी; शैवाल और एंजियो में यह कभी न दिखी!\"</strong><br>• स्त्रीधानी उपस्थित = <mark>ब्रायोफाइट, टेरिडोफाइट तथा जिम्नोस्पर्म</mark><br>• स्त्रीधानी अनुपस्थित = शैवाल तथा एंजियोस्पर्म", "ncert_line": "अभ्यास प्रश्न 3: पौधे के तीन वर्गों के नाम लिखो, जिनमें स्त्रीधानी होती है (ब्रायोफाइट, टेरिडोफाइट तथा जिम्नोस्पर्म)।", "reference": "अध्याय 3: वनस्पति जगत — अभ्यास प्रश्न 3 (पृष्ठ 29, 32-33, 35)", "tag": "PYQ • 2024 • पहले आया हो", "tag_type": "pyq"}, {"id": 26, "cue": "याद रखने का सूत्र: पादप कोशिकाओं की सूत्रगुणता (अभ्यास प्रश्न 4 त्वरित सूत्र)", "mnemonic": "<strong>\"युग्मकोद्भिद् व जेमा n, युग्मनज व मेरिस्टेम 2n, और द्विबीजपत्री भ्रूणपोष 3n!\"</strong><br>• <mark>अगुणित (n)</mark> = मॉस प्रथम तंतु, मॉस पत्ती, फर्न प्रोथैलस, मारकैंशिया जेमा कोशिका<br>• द्विगुणित (2n) = एकबीजपत्री मेरिस्टेम कोशिका, फर्न युग्मनज<br>• <mark>त्रिगुणित (3n)</mark> = द्विबीजपत्री के प्राथमिक भ्रूणपोष का केंद्रक", "ncert_line": "अभ्यास प्रश्न 4: निम्नलिखित की सूत्रगुणता बताओ: मॉस के प्रथम तंतुक कोशिका (n); द्विबीजपत्री के प्राथमिक भ्रूणपोष का केंद्रक (3n); मॉस की पत्तियों की कोशिका (n); फर्न के प्रोथैलस की कोशिकाएं (n); मारकैंशिया की जेमा कोशिका (n); एकबीजपत्री की मैरिस्टेम कोशिका (2n); तथा फर्न के युग्मनज (2n)।", "reference": "अध्याय 3: वनस्पति जगत — अभ्यास प्रश्न 4 (पृष्ठ 35)", "tag": "2027 • आगे आना हो", "tag_type": "upcoming"}];
+const PAGE_SIZE = 4;
+let currentPage = 0;
+let openSet = new Set();
+let focusedIndex = 0;
+let isMuted = true;
+let speechRate = 1.0;
+let speakTimer = null;
+
+const cardGrid = document.getElementById("cardGrid");
+const pageStatus = document.getElementById("pageStatus");
+const cardRange = document.getElementById("cardRange");
+const bottomPageLabel = document.getElementById("bottomPageLabel");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const muteBtn = document.getElementById("muteBtn");
+const speedSel = document.getElementById("speedSel");
+const focusBtn = document.getElementById("focusBtn");
+const detailsBtn = document.getElementById("detailsBtn");
+const detailsDrawer = document.getElementById("detailsDrawer");
+const restartBtn = document.getElementById("restartBtn");
+
+function totalPages() {
+  return Math.ceil(CARDS.length / PAGE_SIZE);
+}
+
+function stopSpeech() {
+  if (speakTimer) {
+    clearTimeout(speakTimer);
+    speakTimer = null;
+  }
+  if ("speechSynthesis" in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch (e) {}
+  }
+}
+
+function pickVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  const priorities = ["hi-IN", "hi", "en-IN", "en"];
+  for (const lang of priorities) {
+    const exact = voices.find(v => (v.lang || "").toLowerCase() === lang.toLowerCase());
+    if (exact) return exact;
+    const prefix = voices.find(v => (v.lang || "").toLowerCase().startsWith(lang.toLowerCase()));
+    if (prefix) return prefix;
+  }
+  return voices[0] || null;
+}
+
+function stripHtml(html) {
+  const tmp = document.createElement("div");
+  tmp.innerHTML = html;
+  return (tmp.textContent || tmp.innerText || "").trim();
+}
+
+function speakCard(card) {
+  if (isMuted || !("speechSynthesis" in window)) return;
+  stopSpeech();
+  const fullText = [
+    stripHtml(card.cue),
+    stripHtml(card.mnemonic),
+    "NCERT Line: " + stripHtml(card.ncert_line),
+    "Reference: " + stripHtml(card.reference)
+  ].join("। ");
+
+  speakTimer = setTimeout(() => {
+    try {
+      const utter = new SpeechSynthesisUtterance(fullText);
+      utter.lang = "hi-IN";
+      const v = pickVoice();
+      if (v) utter.voice = v;
+      utter.rate = speechRate;
+      utter.onend = () => { speakTimer = null; };
+      utter.onerror = () => { speakTimer = null; };
+      window.speechSynthesis.speak(utter);
+    } catch (e) {
+      speakTimer = null;
+    }
+  }, 90);
+}
+
+function renderPage() {
+  const pages = totalPages();
+  const start = currentPage * PAGE_SIZE;
+  const end = Math.min(start + PAGE_SIZE, CARDS.length);
+  const slice = CARDS.slice(start, end);
+
+  if (focusedIndex < start || focusedIndex >= end) {
+    focusedIndex = start;
+  }
+
+  pageStatus.textContent = `Page ${currentPage + 1} of ${pages}`;
+  cardRange.textContent = `Cards ${start + 1}–${end} of ${CARDS.length}`;
+  bottomPageLabel.textContent = `Page ${currentPage + 1} / ${pages}`;
+  prevBtn.disabled = currentPage === 0;
+  nextBtn.disabled = currentPage >= pages - 1;
+
+  cardGrid.innerHTML = "";
+  slice.forEach((card, localIdx) => {
+    const globalIdx = start + localIdx;
+    const isOpen = openSet.has(card.id);
+    const isFocused = globalIdx === focusedIndex;
+
+    const article = document.createElement("article");
+    article.className = "card" + (isFocused ? " focused" : "");
+    article.dataset.idx = String(globalIdx);
+
+    const badgeClass = card.tag_type === "pyq" ? "badge badge-pyq" : "badge badge-upcoming";
+
+    article.innerHTML = `
+      <div>
+        <div class="card-head">
+          <span class="card-num">Mnemonic #${card.id}</span>
+          <span class="${badgeClass}">${card.tag}</span>
+        </div>
+        <div class="cue-box" role="button" tabindex="0" aria-expanded="${isOpen}">${card.cue}</div>
+        <div class="card-actions">
+          <button type="button" class="toggle-btn ${isOpen ? "open" : ""}">${isOpen ? "Close" : "Open"}</button>
+          <button type="button" class="focus-btn">Focus Question</button>
+        </div>
+      </div>
+      <div class="reveal ${isOpen ? "show" : ""}">
+        <div class="sec-label">Answer</div>
+        <div class="answer-text">${card.mnemonic}</div>
+        <div class="ncert-box">
+          <div class="ncert-label">NCERT Line</div>
+          <div>${card.ncert_line}</div>
+          <div class="ref-line">Reference: ${card.reference}</div>
+        </div>
+      </div>
+    `;
+
+    const toggleCard = () => {
+      focusedIndex = globalIdx;
+      if (openSet.has(card.id)) {
+        openSet.delete(card.id);
+        stopSpeech();
+      } else {
+        openSet.add(card.id);
+        speakCard(card);
+      }
+      renderPage();
+    };
+
+    article.querySelector(".cue-box").addEventListener("click", toggleCard);
+    article.querySelector(".cue-box").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleCard();
+      }
+    });
+    article.querySelector(".toggle-btn").addEventListener("click", toggleCard);
+    article.querySelector(".focus-btn").addEventListener("click", () => {
+      focusedIndex = globalIdx;
+      renderPage();
+      article.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    cardGrid.appendChild(article);
+  });
+}
+
+muteBtn.addEventListener("click", () => {
+  isMuted = !isMuted;
+  muteBtn.textContent = isMuted ? "Mute" : "Unmute";
+  muteBtn.setAttribute("aria-pressed", String(isMuted));
+  muteBtn.classList.toggle("btn-active", !isMuted);
+  if (isMuted) {
+    stopSpeech();
+  } else {
+    const activeCard = CARDS[focusedIndex];
+    if (activeCard && openSet.has(activeCard.id)) {
+      speakCard(activeCard);
+    }
+  }
+});
+
+speedSel.addEventListener("change", (e) => {
+  speechRate = parseFloat(e.target.value) || 1.0;
+});
+
+focusBtn.addEventListener("click", () => {
+  const el = cardGrid.querySelector(`.card[data-idx="${focusedIndex}"]`);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.add("focused");
+  }
+});
+
+detailsBtn.addEventListener("click", () => {
+  const isHidden = detailsDrawer.classList.toggle("hidden");
+  detailsBtn.textContent = isHidden ? "Show Details" : "Hide Details";
+  detailsBtn.classList.toggle("btn-active", !isHidden);
+});
+
+restartBtn.addEventListener("click", () => {
+  stopSpeech();
+  currentPage = 0;
+  openSet.clear();
+  focusedIndex = 0;
+  renderPage();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+prevBtn.addEventListener("click", () => {
+  if (currentPage > 0) {
+    stopSpeech();
+    currentPage--;
+    renderPage();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+});
+
+nextBtn.addEventListener("click", () => {
+  if (currentPage < totalPages() - 1) {
+    stopSpeech();
+    currentPage++;
+    renderPage();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+});
+
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
+renderPage();
+</script>
+</body>
+</html>

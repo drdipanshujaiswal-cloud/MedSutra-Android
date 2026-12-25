@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 1: जीव जगत — BIO_HACK_FLOW (Master)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #0f766e;
+    --primary-light: #f0fdfa;
+    --blank-bg: #eff6ff;
+    --blank-border: #3b82f6;
+    --blank-text: #1d4ed8;
+    --filled-bg: #fef3c7;
+    --filled-text: #78350f;
+    --ncert-bg: #dcfce7;
+    --ncert-border: #86efac;
+    --ncert-text: #166534;
+    --pyq-red: #d91c24;
+    --upcoming-amber: #b45309;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Mangal", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 16px;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  .control-room {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .cr-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .cr-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .cr-subtitle {
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .cr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  button:hover { background: #f1f5f9; }
+  button.active-btn {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  select {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 0.84rem;
+    background: #fff;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .details-bar {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+    color: #334155;
+  }
+  .details-bar.hidden { display: none; }
+  .batch-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .q-num {
+    background: #e2e8f0;
+    color: #1e293b;
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .topic-tag {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid #99f6e4;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .pyq-tag {
+    background: #fee2e2;
+    color: var(--pyq-red);
+    border: 1px solid #fca5a5;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .upcoming-tag {
+    background: #fef3c7;
+    color: var(--upcoming-amber);
+    border: 1px solid #fcd34d;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    transition: border-color 0.2s;
+  }
+  .card.is-open { border-color: #14b8a6; }
+  .card.dimmed { opacity: 0.28; }
+  .card.focused {
+    border: 2px solid var(--primary);
+    box-shadow: 0 4px 14px rgba(15, 118, 110, 0.14);
+  }
+  .q-text {
+    font-size: 1.03rem;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .blank-slot {
+    display: inline-block;
+    min-width: 78px;
+    padding: 1px 8px;
+    margin: 0 3px;
+    border-bottom: 2px dashed var(--blank-border);
+    background: var(--blank-bg);
+    color: var(--blank-text);
+    font-weight: 700;
+    border-radius: 5px;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+  .blank-slot.revealed {
+    background: var(--filled-bg);
+    color: var(--filled-text);
+    border-bottom: 2px solid #d97706;
+  }
+  .hl-word {
+    background: var(--filled-bg);
+    color: var(--filled-text);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .card-footer-btn {
+    margin-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .reveal-panel {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    display: none;
+  }
+  .card.is-open .reveal-panel { display: block; }
+  .ans-box {
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+  }
+  .label-en {
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-right: 6px;
+  }
+  .ncert-box {
+    background: var(--ncert-bg);
+    border: 1px solid var(--ncert-border);
+    color: var(--ncert-text);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+  }
+  .ref-line {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid #bbf7d0;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  .nav-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .page-info {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="control-room">
+    <div class="cr-top">
+      <div>
+        <div class="cr-title">Control Room • अध्याय 1: जीव जगत — Master Sheet (Batches 1–3)</div>
+        <div class="cr-subtitle">NTA New Rationalised Hindi NCERT (Reprint 2026-27) & NMC Syllabus • 56 Verified Items</div>
+      </div>
+      <button id="toggleDetailsBtn" onclick="toggleDetails()">Hide Details</button>
+    </div>
+    <div class="cr-actions">
+      <button id="muteBtn" aria-pressed="true" onclick="toggleMute()">Unmute</button>
+      <label style="font-size:0.84rem;font-weight:600;color:#475569;">Speed:
+        <select id="speedSelect" onchange="changeSpeed()">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="2">2.0x</option>
+          <option value="2.5">2.5x</option>
+          <option value="3">3.0x</option>
+        </select>
+      </label>
+      <button onclick="restartAll()">Restart</button>
+      <button id="focusBtn" onclick="toggleFocusMode()">Focus Question</button>
+      <button onclick="prevPage()">Previous Page</button>
+      <button onclick="nextPage()">Next Page</button>
+    </div>
+  </div>
+
+  <div id="detailsBar" class="details-bar">
+    <div><strong>NTA 2026-27 Syllabus Filter:</strong> इस Master शीट में अध्याय <strong>1: जीव जगत</strong> के सभी 56 मान्य प्रश्न (Batch 1: 1–20, Batch 2: 21–40, Batch 3: 41–56) शामिल हैं। हटाए गए विषय (<em>"जीव क्या है?"</em> तथा <em>"वर्गिकी सहायता साधन"</em>) बाहर रखे गए हैं, जबकि अध्याय-बद्ध वैज्ञानिक <strong>अर्न्स्ट मेयर</strong> (उपाधि व तीनों पुरस्कार) सम्मिलित हैं।</div>
+    <div class="batch-pills">
+      <button id="filter-all" class="active-btn" onclick="setBatchFilter('all')">All (1–56)</button>
+      <button id="filter-1" onclick="setBatchFilter('1')">Batch 1 (1–20)</button>
+      <button id="filter-2" onclick="setBatchFilter('2')">Batch 2 (21–40)</button>
+      <button id="filter-3" onclick="setBatchFilter('3')">Batch 3 (41–56)</button>
+    </div>
+  </div>
+
+  <div id="cardsContainer"></div>
+
+  <div class="nav-footer">
+    <button onclick="prevPage()">Previous Page</button>
+    <span class="page-info" id="pageIndicator">Page 1 of 6</span>
+    <button onclick="nextPage()">Next Page</button>
+  </div>
+</div>
+
+<script>
+const ITEMS = [
+  { id: 1, batch: "1", topic: "वैज्ञानिक परिचय", tagType: "pyq", tagText: "PYQ • NEET • पहले आया हो", segments: ["", " को ", " का डार्विन कहा जाता है।"], blanks: ["अर्न्स्ट मेयर", "20वीं सदी"], highlights: ["अर्न्स्ट मेयर"], answer: "अर्न्स्ट मेयर (Ernst Mayr) को 20वीं सदी का डार्विन कहा जाता है।", ncertLine: "हॉर्वर्ड विश्वविद्यालय के विकासवादी जीवविज्ञानी अर्न्स्ट मेयर (Ernst Mayr), जिन्हें '20वीं सदी का डार्विन' कहा जाता है, अपने समय के शीर्ष वैज्ञानिकों में से एक थे।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), इकाई 1 परिचय, पृष्ठ 2" },
+  { id: 2, batch: "1", topic: "वैज्ञानिक परिचय", tagType: "none", tagText: "", segments: ["अर्न्स्ट मेयर का जन्म ", " के ", " स्थान पर 5 जुलाई 1904 को हुआ था।"], blanks: ["जर्मनी", "केम्पटेन"], highlights: ["जर्मनी"], answer: "जर्मनी के केम्पटेन (Kempten) में।", ncertLine: "अर्न्स्ट मेयर का जन्म 5 जुलाई 1904 को जर्मनी के केम्पटेन (Kempten) में हुआ था।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), इकाई 1 परिचय, पृष्ठ 2" },
+  { id: 3, batch: "1", topic: "वैज्ञानिक परिचय", tagType: "pyq", tagText: "PYQ • NEET • पहले आया हो", segments: ["अर्न्स्ट मेयर ने ", " की वर्तमान में स्वीकृत परिभाषा प्रतिपादित की, जिसे ", " कहा जाता है।"], blanks: ["जाति (Species)", "जैविक जाति संकल्पना"], highlights: ["जैविक जाति संकल्पना"], answer: "जाति की परिभाषा दी जिसे जैविक जाति संकल्पना (Biological Species Concept) कहा जाता है।", ncertLine: "मेयर ने जाति की वर्तमान में स्वीकृत परिभाषा प्रतिपादित की, जिसे जैविक जाति संकल्पना (Biological Species Concept) के रूप में जाना जाता है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), इकाई 1 परिचय, पृष्ठ 2" },
+  { id: 4, batch: "1", topic: "वैज्ञानिक परिचय", tagType: "upcoming", tagText: "2027 • आगे आना हो", segments: ["अर्न्स्ट मेयर को तीन पुरस्कारों से सम्मानित किया गया जिन्हें व्यापक रूप से जीव विज्ञान के ", " की संज्ञा दी जाती है।"], blanks: ["तीन ताजों (Triple Crown)"], highlights: ["तीन ताजों"], answer: "जीव विज्ञान के तीन ताजों (Triple Crown of Biology) की संज्ञा दी जाती है।", ncertLine: "मेयर को तीन पुरस्कारों से सम्मानित किया गया जिन्हें व्यापक रूप से जीव विज्ञान के 'तीन ताजों' (Triple Crown of Biology) की संज्ञा दी जाती है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), इकाई 1 परिचय, पृष्ठ 2" },
+  { id: 5, batch: "1", topic: "वैज्ञानिक परिचय", tagType: "upcoming", tagText: "2027 • आगे आना हो", segments: ["मेयर को प्राप्त तीन पुरस्कार ", " (1983), ", " (1994), तथा ", " (1999) हैं।"], blanks: ["बाल्ज़ान पुरस्कार", "जीव विज्ञान के लिए अंतर्राष्ट्रीय पुरस्कार", "क्राफोर्ड पुरस्कार"], highlights: ["बाल्ज़ान पुरस्कार", "क्राफोर्ड पुरस्कार"], answer: "1. बाल्ज़ान पुरस्कार (1983), 2. जीव विज्ञान के लिए अंतर्राष्ट्रीय पुरस्कार (1994), 3. क्राफोर्ड पुरस्कार (1999)।", ncertLine: "ये तीन पुरस्कार हैं: 1983 में बाल्ज़ान पुरस्कार (Balzan Prize), 1994 में जीव विज्ञान के लिए अंतर्राष्ट्रीय पुरस्कार (International Prize for Biology) और 1999 में क्राफोर्ड पुरस्कार (Crafoord Prize)।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), इकाई 1 परिचय, पृष्ठ 2" },
+  { id: 6, batch: "1", topic: "जीव जगत में विविधता", tagType: "none", tagText: "", segments: ["पादप, जंतु अथवा जीव का प्रत्येक भिन्न प्रकार जिसे हम देखते हैं, एक ", " का प्रतिनिधित्व करता है।"], blanks: ["जाति (Species)"], highlights: ["जाति"], answer: "एक जाति (Species) का प्रतिनिधित्व करता है।", ncertLine: "यदि आप अपने आस-पास देखें तो आप जीवों की बहुत सी किस्में देखेंगे; प्रत्येक भिन्न प्रकार का पादप, जंतु अथवा जीव जो आप देखते हैं, किसी एक जाति का प्रतीक है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 3" },
+  { id: 7, batch: "1", topic: "जीव जगत में विविधता", tagType: "pyq", tagText: "PYQ • NEET • पहले आया हो", segments: ["अब तक ज्ञात तथा वर्णित जातियों की संख्या लगभग ", " से ", " मिलियन के बीच है।"], blanks: ["1.7", "1.8"], highlights: ["1.7", "1.8"], answer: "1.7 से 1.8 मिलियन (अर्थात 17 से 18 लाख) के बीच है।", ncertLine: "अब तक ज्ञात तथा वर्णित जातियों की संख्या लगभग 1.7 मिलियन से लेकर 1.8 मिलियन तक हो सकती है। यह जैविक विविधता अथवा पृथ्वी पर स्थित जीवों की संख्या तथा प्रकार को संदर्भित करता है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 3" },
+  { id: 8, batch: "1", topic: "जीव जगत में विविधता", tagType: "none", tagText: "", segments: ["पृथ्वी पर उपस्थित जीवों की संख्या तथा प्रकार को ", " कहते हैं।"], blanks: ["जैव विविधता (Biodiversity)"], highlights: ["जैव विविधता"], answer: "जैव विविधता (Biodiversity) कहते हैं।", ncertLine: "पृथ्वी पर स्थित जीवों की संख्या तथा प्रकार को जैव विविधता (Biodiversity) कहते हैं। जैसे-जैसे हम नए तथा यहाँ तक कि पुराने क्षेत्रों की खोज करते हैं, नए-नए जीवों का पता लगता रहता है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 3" },
+  { id: 9, batch: "1", topic: "नामपद्धति एवं पहचान", tagType: "none", tagText: "", segments: ["जीवों के स्थानीय नाम एक ही ", " के भीतर भी स्थान-स्थान पर बदलते रहते हैं। (सही / गलत) — उत्तर: ", "।"], blanks: ["देश", "सही"], highlights: ["सही"], answer: "सही (स्थानीय नाम एक ही देश के विभिन्न क्षेत्रों में अलग-अलग होते हैं)।", ncertLine: "पौधों तथा प्राणियों के स्थानीय नाम होते हैं। ये स्थानीय नाम एक ही देश के विभिन्न स्थानों के अनुसार बदलते रहते हैं, जिससे भ्रम की स्थिति उत्पन्न हो सकती है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 3" },
+  { id: 10, batch: "1", topic: "नामपद्धति एवं पहचान", tagType: "none", tagText: "", segments: ["प्रत्येक जीव का एक मानक नाम देने की प्रक्रिया जिससे वह पूरे विश्व में उसी नाम से जाना जाए, ", " कहलाती है।"], blanks: ["नामपद्धति (Nomenclature)"], highlights: ["नामपद्धति"], answer: "नामपद्धति (Nomenclature) कहलाती है।", ncertLine: "प्रत्येक जीव का एक मानक नाम होता है जिससे वह उसी नाम से सारे विश्व में जाना जाता है। इस प्रक्रिया को नामपद्धति (Nomenclature) कहते हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 3" },
+  { id: 11, batch: "1", topic: "नामपद्धति एवं पहचान", tagType: "none", tagText: "", segments: ["नामपद्धति तभी संभव है जब जीव का वर्णन सही हो और हम यह जानते हों कि यह नाम किस जीव से संबंधित है; इसे ", " कहते हैं।"], blanks: ["पहचानना (Identification)"], highlights: ["पहचानना"], answer: "पहचानना (Identification) कहते हैं।", ncertLine: "नामपद्धति तभी संभव है जब जीव का वर्णन सही हो और हम यह जानते हों कि यह नाम किस जीव का है। इसे पहचानना (Identification) कहते हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 3" },
+  { id: 12, batch: "1", topic: "नामपद्धति संहिता", tagType: "pyq", tagText: "PYQ • NEET • पहले आया हो", segments: ["पौधों के वैज्ञानिक नामकरण के लिए सर्वमान्य नियम तथा कसौटी ", " द्वारा प्रदान किए जाते हैं, जिसका पूरा नाम ", " है।"], blanks: ["ICBN", "International Code for Botanical Nomenclature"], highlights: ["ICBN"], answer: "ICBN — International Code for Botanical Nomenclature (अंतर्राष्ट्रीय वनस्पति नामपद्धति संहिता)।", ncertLine: "पौधों के लिए वैज्ञानिक नाम का आधार सर्वमान्य नियम तथा कसौटी है, जिनको इंटरनेशनल कोड फॉर बोटैनिकल नोमेनक्लेचर (ICBN) में दिया गया है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 3" },
+  { id: 13, batch: "1", topic: "नामपद्धति संहिता", tagType: "none", tagText: "", segments: ["प्राणी वर्गिकीविदों ने जंतुओं के नामकरण के लिए ", " विकसित किया है, जिसका पूरा नाम ", " है।"], blanks: ["ICZN", "International Code of Zoological Nomenclature"], highlights: ["ICZN"], answer: "ICZN — International Code of Zoological Nomenclature (अंतर्राष्ट्रीय प्राणी नामपद्धति संहिता)।", ncertLine: "प्राणी वर्गिकीविदों ने इंटरनेशनल कोड ऑफ जूलॉजिकल नोमेनक्लेचर (ICZN) विकसित किया है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 3" },
+  { id: 14, batch: "1", topic: "द्विपद नामपद्धति", tagType: "pyq", tagText: "PYQ • NEET • पहले आया हो", segments: ["कैरोलस लिनियस ने ", " प्रणाली दी, जिसके कारण उन्हें ", " कहा जाता है।"], blanks: ["द्विपद नामपद्धति", "वर्गिकी का जनक"], highlights: ["द्विपद नामपद्धति"], answer: "द्विपद नामपद्धति (Binomial Nomenclature) प्रणाली दी; उन्हें वर्गिकी का जनक कहा जाता है।", ncertLine: "जीवविज्ञानी ज्ञात जीवों के वैज्ञानिक नाम देने के लिए सार्वजनिक मान्य नियमों का पालन करते हैं। प्रत्येक नाम के दो घटक होते हैं: वंश नाम तथा जाति संकेतपद। इस प्रणाली को कैरोलस लिनियस ने सुझाया था।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 4" },
+  { id: 15, batch: "1", topic: "द्विपद नामपद्धति", tagType: "pyq", tagText: "PYQ • NEET • पहले आया हो", segments: ["जैविक नाम में पहला शब्द ", " को दर्शाता है जबकि दूसरा शब्द ", " को दर्शाता है।"], blanks: ["वंश नाम (Genus)", "जाति संकेतपद (Specific epithet)"], highlights: ["वंश नाम", "जाति संकेतपद"], answer: "पहला शब्द वंश नाम (Genus) तथा दूसरा शब्द जाति संकेतपद (Specific epithet) को दर्शाता है।", ncertLine: "प्रत्येक नाम के दो घटक होते हैं: वंश नाम (Generic name) तथा जाति संकेतपद (Specific epithet)। दो घटकों वाली इस प्रणाली को द्विपद नामपद्धति कहते हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 4" },
+  { id: 16, batch: "1", topic: "नामपद्धति के सार्वभौमिक नियम", tagType: "pyq", tagText: "PYQ • NEET 2016, 2019 • पहले आया हो", segments: ["जैविक नाम प्रायः ", " भाषा में होते हैं और ", " में लिखे जाते हैं ताकि उनका लैटिन उद्भव दिखे।"], blanks: ["लैटिन", "तिरछे अक्षरों (Italics)"], highlights: ["लैटिन", "तिरछे अक्षरों"], answer: "लैटिन भाषा में होते हैं और तिरछे अक्षरों (Italics) में छापे जाते हैं।", ncertLine: "जैविक नाम प्रायः लैटिन भाषा में होते हैं और तिरछे अक्षरों (Italics) में लिखे जाते हैं। इनका उद्भव चाहे कहीं से भी हुआ हो, इन्हें लैटिनीकरण अथवा इन्हें लैटिन भाषा का व्युत्पन्न समझा जाता है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 4" },
+  { id: 17, batch: "1", topic: "नामपद्धति के सार्वभौमिक नियम", tagType: "pyq", tagText: "PYQ • NEET 2016, 2019 • पहले आया हो", segments: ["जब जैविक नाम हाथ से लिखे जाते हैं, तो दोनों शब्दों को ", " किया जाता है।"], blanks: ["अलग-अलग रेखांकित (Separately underlined)"], highlights: ["अलग-अलग रेखांकित"], answer: "दोनों शब्दों को अलग-अलग रेखांकित (Separately underlined) किया जाता है।", ncertLine: "जैविक नाम में पहला शब्द वंश नाम होता है जबकि दूसरा शब्द जाति संकेतपद होता है। जैविक नाम को जब हाथ से लिखते हैं तब दोनों शब्दों को अलग-अलग रेखांकित (underlined) अथवा छपाई में तिरछा लिखना चाहिए।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 4" },
+  { id: 18, batch: "1", topic: "नामपद्धति के सार्वभौमिक नियम", tagType: "pyq", tagText: "PYQ • NEET 2019 • पहले आया हो", segments: ["जैविक नाम में वंश को दर्शाने वाला पहला शब्द ", " से शुरू होता है, जबकि जाति संकेतपद ", " से शुरू होता है (जैसे: ", ")।"], blanks: ["बड़े अक्षर (Capital letter)", "छोटे अक्षर (Small letter)", "Mangifera indica"], highlights: ["बड़े अक्षर", "छोटे अक्षर"], answer: "पहला शब्द बड़े अक्षर (Capital) से और जाति संकेतपद छोटे अक्षर (Small) से शुरू होता है, जैसे Mangifera indica।", ncertLine: "पहला अक्षर जो वंश नाम को बताता है वह बड़े अक्षर (Capital letter) में होना चाहिए जबकि जाति संकेतपद में छोटा अक्षर (Small letter) होना चाहिए। Mangifera indica का उदाहरण इसकी व्याख्या करता है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 4" },
+  { id: 19, batch: "1", topic: "नामपद्धति के सार्वभौमिक नियम", tagType: "upcoming", tagText: "2027 • आगे आना हो", segments: ["जाति संकेतपद के ", " में लेखक का नाम संक्षिप्त रूप में ", " लिपि में लिखा जाता है (जैसे: Mangifera indica Linn.)।"], blanks: ["अंत (बाद)", "रोमन (बिना तिरछे)"], highlights: ["रोमन"], answer: "जाति संकेतपद के अंत (बाद) में संक्षिप्त रोमन लिपि में लिखा जाता है (इसे इटैलिक नहीं किया जाता)।", ncertLine: "जाति संकेतपद के बाद अर्थात जैविक नाम के अंत में लेखक का नाम लिखते हैं और इसे संक्षेप में लिखा जाता है, जैसे Mangifera indica Linn. इसका अर्थ है कि सबसे पहले इस जाति का वर्णन लिनियस ने किया था।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 4" },
+  { id: 20, batch: "1", topic: "वर्गीकरण एवं वर्गक", tagType: "none", tagText: "", segments: ["वह प्रक्रिया जिसमें कुछ सरलता से दृश्य गुणों के आधार पर जीवों को सुविधाजनक वर्गों में वर्गीकृत किया जाता है, ", " कहलाती है, और इन वर्गों का वैज्ञानिक शब्द ", " है।"], blanks: ["वर्गीकरण (Classification)", "वर्गक (Taxa)"], highlights: ["वर्गीकरण", "वर्गक"], answer: "वर्गीकरण (Classification) तथा वैज्ञानिक शब्द वर्गक (Taxa) है।", ncertLine: "वर्गीकरण वह प्रक्रिया है जिसमें कुछ सरलता से दृश्य गुणों के आधार पर सुविधाजनक वर्ग में वर्गीकृत किया जा सके। इन वर्गों की वैज्ञानिक शब्दावली वर्गक (Taxa) है। 'पौधे', 'गेहूँ', 'जंतु', 'स्तनधारी', 'कुत्ता' सभी विभिन्न स्तर के वर्गक हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 4–5" },
+  { id: 21, batch: "2", topic: "वर्गिकी के आधार", tagType: "upcoming", tagText: "2027 • आगे आना हो", segments: ["आधुनिक वर्गिकी अध्ययन के पाँच मुख्य आधार बाह्य व आंतरिक संरचना, ", " की संरचना, ", " तथा जीव की पारिस्थितिक सूचनाएँ हैं।"], blanks: ["कोशिका", "विकास प्रक्रम"], highlights: ["कोशिका", "विकास प्रक्रम"], answer: "बाह्य तथा आंतरिक संरचना के साथ कोशिका की संरचना, विकास प्रक्रम (Development process) तथा जीव की पारिस्थितिक सूचनाएँ आधुनिक वर्गिकी के आधार हैं।", ncertLine: "बाह्य तथा आंतरिक संरचना के साथ-साथ कोशिका की संरचना, विकास प्रक्रम तथा जीव की पारिस्थितिक सूचनाएँ आवश्यक हैं और ये आधुनिक वर्गिकी अध्ययन के आधार हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 5" },
+  { id: 22, batch: "2", topic: "वर्गिकी के आधारभूत प्रक्रम", tagType: "pyq", tagText: "PYQ • NEET • पहले आया हो", segments: ["वर्गिकी (Taxonomy) के चार आधारभूत प्रक्रम ", ", ", ", वर्गीकरण तथा नामपद्धति हैं।"], blanks: ["विशेषीकरण (Characterisation)", "पहचान (Identification)"], highlights: ["विशेषीकरण", "पहचान"], answer: "1. विशेषीकरण (Characterisation), 2. पहचान (Identification), 3. वर्गीकरण (Classification) तथा 4. नामपद्धति (Nomenclature)।", ncertLine: "अतः विशेषीकरण (Characterisation), पहचान (Identification), वर्गीकरण (Classification) तथा नामपद्धति (Nomenclature) आदि ऐसे प्रक्रम (प्रणाली) हैं जो वर्गिकी (टैक्सोनॉमी) के आधार हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 5" },
+  { id: 23, batch: "2", topic: "पारंपरिक वर्गीकरण", tagType: "none", tagText: "", segments: ["वर्गिकी कोई नई विज्ञान शाखा नहीं है; आरंभिक वर्गीकरण विभिन्न जीवों के ", " पर आधारित थे।"], blanks: ["उपयोगों (Uses)"], highlights: ["उपयोगों"], answer: "जीवों के उपयोगों (रोटी, कपड़ा और मकान जैसी मूल आवश्यकताओं) पर आधारित थे।", ncertLine: "वर्गिकी कोई नई नहीं है। मानव सदैव विभिन्न प्रकार के जीवों के विषय में अधिकाधिक जानने का प्रयत्न करता रहा है, विशेष रूप से उनके विषय में जो उनके लिए अधिक उपयोगी थे। आरंभिक वर्गीकरण विभिन्न जीवों के उपयोगों पर आधारित थे।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 5" },
+  { id: 24, batch: "2", topic: "सिस्टमैटिक्स", tagType: "none", tagText: "", segments: ["विभिन्न जीवों के प्रकार और उनकी विविधता तथा उनके बीच के ", " के अध्ययन को ", " कहते हैं।"], blanks: ["संबंधों", "वर्गीकरण पद्धति (Systematics)"], highlights: ["वर्गीकरण पद्धति"], answer: "उनके बीच के संबंधों के अध्ययन को वर्गीकरण पद्धति (Systematics) कहते हैं।", ncertLine: "मानव की विभिन्न जीवों के विषय में जानने की रुचि के साथ-साथ विभिन्न प्रकार के जीवों और उनकी विविधता के अतिरिक्त उनमें संबंधों में भी रुचि रही है। अध्ययन की इस शाखा को वर्गीकरण पद्धति (Systematics) कहते हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 5" },
+  { id: 25, batch: "2", topic: "सिस्टमैटिक्स की व्युत्पत्ति", tagType: "pyq", tagText: "PYQ • NEET • पहले आया हो", segments: ["'सिस्टमैटिक्स' शब्द लैटिन शब्द '", "' से आया है, जिसका अर्थ जीवों की ", " व्यवस्था है।"], blanks: ["सिस्टेमा (Systema)", "नियमित"], highlights: ["सिस्टेमा", "नियमित"], answer: "लैटिन शब्द 'सिस्टेमा' (Systema) से आया है, जिसका अर्थ जीवों की नियमित व्यवस्था है।", ncertLine: "सिस्टमैटिक्स शब्द लैटिन शब्द 'सिस्टेमा' से आया है जिसका अर्थ है जीवों की नियमित व्यवस्था। लिनियस ने अपने प्रकाशन का शीर्षक 'सिस्टेमा नेचुरी' (Systema Naturae) चुना।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 5" },
+  { id: 26, batch: "2", topic: "सिस्टमैटिक्स का क्षेत्र", tagType: "pyq", tagText: "PYQ • NEET • पहले आया हो", segments: ["वर्गीकरण पद्धति (Systematics) में वर्गिकी के साथ-साथ जीवों के ", " संबंधों का भी ध्यान रखा जाता है।"], blanks: ["विकासीय (Evolutionary)"], highlights: ["विकासीय"], answer: "जीवों के विकासीय संबंधों (Evolutionary relationships / Phylogeny) का भी ध्यान रखा जाता है।", ncertLine: "वर्गीकरण पद्धति में पहचान, नामपद्धति तथा वर्गीकरण को शामिल करके इसके क्षेत्र को बढ़ा दिया गया है। वर्गीकरण पद्धति में जीवों के विकासीय संबंधों का भी ध्यान रखा गया है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 5" },
+  { id: 27, batch: "2", topic: "वर्गिकी संवर्ग", tagType: "none", tagText: "", segments: ["वर्गीकरण एकल सोपान प्रक्रम नहीं है, बल्कि इसमें सोपानों का ", " शामिल होता है जिसमें प्रत्येक सोपान एक ", " या संवर्ग को प्रदर्शित करता है।"], blanks: ["पदानुक्रम (Hierarchy)", "पद (Rank)"], highlights: ["पदानुक्रम", "पद"], answer: "सोपानों का पदानुक्रम (Hierarchy) शामिल होता है जिसमें प्रत्येक सोपान एक पद (Rank) या संवर्ग को प्रदर्शित करता है।", ncertLine: "वर्गीकरण एकल सोपान प्रक्रम नहीं है; बल्कि इसमें सोपानों का पदानुक्रम होता है जिसमें प्रत्येक सोपान एक पद अथवा संवर्ग को प्रदर्शित करता है। चूँकि संवर्ग समस्त वर्गिकी व्यवस्था है इसलिए इसे वर्गिकी संवर्ग कहते हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2, पृष्ठ 5–6" },
+  { id: 28, batch: "2", topic: "वर्गिकी संवर्ग", tagType: "upcoming", tagText: "2027 • आगे आना हो", segments: ["वर्गिकी समूह अथवा संवर्ग सुस्पष्ट ", " हैं, न कि केवल ", " समुच्चय। (सही / गलत) — उत्तर: ", "।"], blanks: ["जैविक सत्ता (Biological entities)", "आकारिकीय", "सही"], highlights: ["जैविक सत्ता", "सही"], answer: "सही — वर्गिकी संवर्ग सुस्पष्ट जैविक सत्ता (Distinct biological entities) हैं न कि केवल आकारिकीय समुच्चय।", ncertLine: "वर्गिकी समूह अथवा संवर्ग सुस्पष्ट जैविक सत्ता हैं न कि केवल आकारिकीय समुच्चय। सभी ज्ञात जीवों के वर्गिकी अध्ययन से सामान्य संवर्गों जैसे जगत (Kingdom), संघ (Phylum) अथवा भाग, वर्ग, गण, कुल, वंश तथा जाति का विकास हुआ।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2, पृष्ठ 6" },
+  { id: 29, batch: "2", topic: "वर्गिकी संवर्ग क्रम", tagType: "pyq", tagText: "PYQ • NEET 2022 • पहले आया हो", segments: ["उच्चतम से निम्नतम वर्गिकी संवर्गों का सही क्रम: जगत → ", " → वर्ग → ", " → कुल → वंश → जाति।"], blanks: ["संघ / भाग (Phylum / Division)", "गण (Order)"], highlights: ["संघ / भाग", "गण"], answer: "जगत (Kingdom) → संघ/भाग (Phylum/Division) → वर्ग (Class) → गण (Order) → कुल (Family) → वंश (Genus) → जाति (Species)।", ncertLine: "सभी ज्ञात जीवों के वर्गिकी अध्ययन से सामान्य संवर्गों जैसे जगत (Kingdom), संघ (Phylum) अथवा भाग (पौधों के लिए), वर्ग (Class), गण (Order), कुल (Family), वंश (Genus) तथा जाति (Species) का विकास हुआ।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2, पृष्ठ 6" },
+  { id: 30, batch: "2", topic: "जाति (Species)", tagType: "none", tagText: "", segments: ["सभी जीवों में (पादप तथा प्राणी दोनों में) ", " सबसे निचला संवर्ग है, जिसमें मौलिक समानता वाले व्यष्टियों का वर्ग आता है।"], blanks: ["जाति (Species)"], highlights: ["जाति"], answer: "जाति (Species) सबसे निचला संवर्ग है।", ncertLine: "पौधों तथा प्राणियों दोनों वर्गों में जाति सबसे निचले संवर्ग में आती है। वर्गिकी अध्ययन में जीवों के वर्ग, जिसमें मौलिक समानता होती है, उसे जाति कहते हैं। हम किसी भी जाति को उसमें समीपस्थ संबंधित जाति से उनके आकारिकीय विभिन्नता के आधार पर एक दूसरे से अलग कर सकते हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2.1, पृष्ठ 6" },
+  { id: 31, batch: "2", topic: "जाति के उदाहरण", tagType: "none", tagText: "", segments: ["आम (Mangifera indica), आलू (Solanum tuberosum) तथा शेर (Panthera leo) में शब्द ", ", ", " और ", " जाति संकेतपद को दर्शाते हैं।"], blanks: ["indica", "tuberosum", "leo"], highlights: ["indica", "tuberosum"], answer: "indica, tuberosum तथा leo जाति संकेतपद को दर्शाते हैं, जबकि Mangifera, Solanum और Panthera वंश हैं।", ncertLine: "हम इसके लिए मैंगिफेरा इंडिका (आम), सोलेनम ट्यूबरोसम (आलू) तथा पैंथेरा लियो (शेर) के उदाहरण लेते हैं। इन सभी तीनों नामों में इंडिका, ट्यूबरोसम तथा लियो जाति संकेतपद हैं, जबकि पहले शब्द मैंगिफेरा, सोलेनम तथा पैंथेरा वंश के नाम हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2.1, पृष्ठ 6" },
+  { id: 32, batch: "2", topic: "वंश (Genus) — Solanum", tagType: "none", tagText: "", segments: ["वंश सोलेनम (Solanum) में तीन प्रमुख जातियाँ ", " (आलू), ", " (मकोय) तथा ", " (बैंगन) शामिल हैं।"], blanks: ["ट्यूबरोसम (tuberosum)", "नाइग्रम (nigrum)", "मेलोंगेना (melongena)"], highlights: ["नाइग्रम", "मेलोंगेना"], answer: "Solanum tuberosum (आलू), Solanum nigrum (मकोय) तथा Solanum melongena (बैंगन)।", ncertLine: "प्रत्येक वंश में एक अथवा एक से अधिक जाति संकेतपद हो सकते हैं जो विभिन्न जीवों, जिनमें आकारिकीय गुण समान हों, को दिखाते हैं। उदाहरणार्थ, सोलेनम वंश में एक अन्य जाति संकेतपद जैसे नाइग्रम (मकोय), मेलोंगेना (बैंगन) भी आते हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2.1–1.2.2, पृष्ठ 6–7" },
+  { id: 33, batch: "2", topic: "वंश (Genus) — Panthera", tagType: "none", tagText: "", segments: ["वंश पैंथेरा (Panthera) में शेर (leo), ", " (pardus) तथा ", " (tigris) आते हैं, जिनमें कई गुण एक समान हैं।"], blanks: ["चीता / तेंदुआ", "बाघ"], highlights: ["चीता / तेंदुआ", "बाघ"], answer: "पैंथेरा वंश में शेर (Panthera leo), चीता (Panthera pardus) तथा बाघ (Panthera tigris) शामिल हैं।", ncertLine: "शेर (पैंथेरा लियो), चीता (पैंथेरा पारडस) तथा बाघ (पैंथेरा टिगरिस) जिनमें बहुत से गुण हैं, वे सभी पैंथेरा वंश में आते हैं। यह वंश दूसरे वंश फेलिस, जिसमें बिल्ली आती है, से भिन्न है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2.2, पृष्ठ 7" },
+  { id: 34, batch: "2", topic: "वंश (Genus) — Felis", tagType: "none", tagText: "", segments: ["बिल्लियाँ वंश ", " में आती हैं, जबकि मानव का वैज्ञानिक नाम ", " है जिसमें होमो एक वंश है।"], blanks: ["फेलिस (Felis)", "होमो सेपियंस (Homo sapiens)"], highlights: ["फेलिस"], answer: "बिल्लियाँ वंश फेलिस (Felis) में आती हैं और मानव का वैज्ञानिक नाम होमो सेपियंस है।", ncertLine: "मानव की जाति सेपियंस है जो होमो वंश में आता है। इसलिए मानव का वैज्ञानिक नाम होमो सेपियंस लिखा जाता है। यह वंश दूसरे वंश फेलिस, जिसमें बिल्ली आती है, से भिन्न है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2.1–1.2.2, पृष्ठ 6–7" },
+  { id: 35, batch: "2", topic: "कुल (Family)", tagType: "none", tagText: "", segments: ["कुल (Family) में संबंधित ", " आते हैं, और पौधों में कुल के वर्गीकरण का आधार ", " तथा ", " गुण हैं।"], blanks: ["वंश (Genera)", "कायिक (Vegetative)", "जनन (Reproductive)"], highlights: ["कायिक", "जनन"], answer: "कुल में संबंधित वंश (Genera) आते हैं; पौधों में कुल का आधार कायिक तथा जनन गुण हैं।", ncertLine: "अगला संवर्ग कुल है जिसमें संबंधित वंश आते हैं। वंश स्पीशीज की तुलना में कम समानता प्रदर्शित करते हैं। कुल के वर्गीकरण का आधार पौधों के कायिक तथा जनन गुण हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2.3, पृष्ठ 7" },
+  { id: 36, batch: "2", topic: "कुल — Solanaceae", tagType: "pyq", tagText: "PYQ • NEET • पहले आया हो", segments: ["पौधों में तीन विभिन्न वंश ", ", ", " तथा ", " को कुल सोलेनेसी (Solanaceae) में रखा गया है।"], blanks: ["सोलेनम (Solanum)", "पिटूनिया (Petunia)", "धतूरा (Datura)"], highlights: ["पिटूनिया", "धतूरा"], answer: "सोलेनम (Solanum), पिटूनिया (Petunia) तथा धतूरा (Datura) को कुल सोलेनेसी में रखा गया है।", ncertLine: "उदाहरणार्थ पौधों में तीन विभिन्न वंश सोलेनम, पिटूनिया तथा धतूरा को सोलेनेसी कुल में रखते हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2.3, पृष्ठ 7" },
+  { id: 37, batch: "2", topic: "कुल — Felidae व Canidae", tagType: "none", tagText: "", segments: ["प्राणियों में वंश ", " तथा ", " को कुल फेलिडी (Felidae) में रखा गया है, जबकि कुत्ता कुल ", " में आता है।"], blanks: ["पैंथेरा (Panthera)", "फेलिस (Felis)", "कैनिडी (Canidae)"], highlights: ["फेलिडी", "कैनिडी"], answer: "पैंथेरा (शेर, बाघ, चीता) और फेलिस (बिल्ली) को कुल फेलिडी में, तथा कुत्ते को कुल कैनिडी में रखा गया है।", ncertLine: "जबकि प्राणियों में वंश पैंथेरा, जिसमें शेर, बाघ, चीता आते हैं, को फेलिस (बिल्ली) के साथ फेलिडी कुल में रखा गया है। इसी प्रकार यदि आप बिल्ली तथा कुत्ते के लक्षणों को देखें तो आपको दोनों में कुछ समानताएँ तथा कुछ विभिन्नताएँ दिखाई पड़ेंगी। उन्हें क्रमशः दो विभिन्न कुलों फेलिडी तथा कैनिडी में रखा गया है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2.3, पृष्ठ 7" },
+  { id: 38, batch: "2", topic: "कुल का प्रत्यय (Suffix)", tagType: "upcoming", tagText: "2027 • आगे आना हो", segments: ["सामान्यतः पौधों में कुल के नाम के अंत में प्रत्यय ", " तथा जंतुओं में कुल के अंत में ", " जुड़ा होता है।"], blanks: ["-aceae (जैसे Solanaceae)", "-idae (जैसे Felidae)"], highlights: ["-aceae", "-idae"], answer: "पौधों में कुल का प्रत्यय -aceae (जैसे Solanaceae, Poaceae) तथा जंतुओं में -idae (जैसे Felidae, Hominidae) होता है।", ncertLine: "उदाहरणार्थ पौधों में सोलेनेसी (Solanaceae), कॉन्वॉल्वुलेसी (Convolvulaceae), पोएसी (Poaceae) तथा प्राणियों में फेलिडी (Felidae), कैनिडी (Canidae), होमिनिडी (Hominidae) प्रमुख कुल हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2.3 व तालिका 1.1, पृष्ठ 7–8" },
+  { id: 39, batch: "2", topic: "गण (Order) — Polymoniales", tagType: "pyq", tagText: "PYQ • NEET • पहले आया हो", segments: ["पादप कुल ", " तथा ", " को मुख्यतः ", " लक्षणों के आधार पर गण पॉलीमोनिएल्स (Polymoniales) में रखा गया है।"], blanks: ["कॉन्वॉल्वुलेसी (Convolvulaceae)", "सोलेनेसी (Solanaceae)", "पुष्पी (Floral)"], highlights: ["कॉन्वॉल्वुलेसी", "पुष्पी"], answer: "कॉन्वॉल्वुलेसी तथा सोलेनेसी को मुख्यतः पुष्पी (Floral) लक्षणों के आधार पर गण पॉलीमोनिएल्स में रखा गया है।", ncertLine: "गण तथा अन्य उच्चतर वर्गिकी संवर्गों की पहचान लक्षणों के समूहन के आधार पर करते हैं। गण में उच्चतर वर्ग होने के कारण कुलों के समूह होते हैं जिनके कुछ लक्षण एक समान होते हैं। पादप कुल जैसे कॉन्वॉल्वुलेसी, सोलेनेसी को पॉलीमोनिएल्स गण में रखा गया है। इसका मुख्य आधार पुष्पी लक्षण हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2.4, पृष्ठ 7" },
+  { id: 40, batch: "2", topic: "गण (Order) — Carnivora", tagType: "none", tagText: "", segments: ["प्राणी गण ", " में कुल ", " (बिल्ली परिवार) तथा ", " (कुत्ता परिवार) दोनों को शामिल किया गया है।"], blanks: ["कार्निवोरा (Carnivora)", "फेलिडी (Felidae)", "कैनिडी (Canidae)"], highlights: ["कार्निवोरा"], answer: "गण कार्निवोरा (Carnivora) में फेलिडी तथा कैनिडी दोनों कुल रखे गए हैं।", ncertLine: "जबकि प्राणियों के कार्निवोरा गण में फेलिडी तथा कैनिडी कुलों को रखा गया है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2.4, पृष्ठ 7" },
+  { id: 41, batch: "3", topic: "वर्ग (Class)", tagType: "none", tagText: "", segments: ["वर्ग (Class) में संबंधित ", " आते हैं; उदाहरणार्थ गण ", " तथा ", " को वर्ग मैमेलिया (Mammalia) में रखा गया है।"], blanks: ["गण (Orders)", "प्राइमेटा (Primata)", "कार्निवोरा (Carnivora)"], highlights: ["मैमेलिया", "प्राइमेटा"], answer: "वर्ग में संबंधित गण आते हैं; गण प्राइमेटा तथा कार्निवोरा वर्ग मैमेलिया में रखे गए हैं।", ncertLine: "इस संवर्ग में संबंधित गण आते हैं। उदाहरणार्थ प्राइमेटा गण जिसमें बंदर, गोरिल्ला तथा गिब्बन आते हैं, को कार्नीवोरा गण जिसमें बाघ, बिल्ली तथा कुत्ता आते हैं, के साथ मैमेलिया वर्ग में रखा गया है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2.5, पृष्ठ 7–8" },
+  { id: 42, batch: "3", topic: "वर्ग — Mammalia के गण", tagType: "upcoming", tagText: "2027 • आगे आना हो", segments: ["गण प्राइमेटा में ", ", ", " तथा गिब्बन आते हैं, जबकि गण कार्निवोरा में बाघ, बिल्ली तथा ", " आते हैं।"], blanks: ["बंदर", "गोरिल्ला", "कुत्ता"], highlights: ["बंदर", "गोरिल्ला"], answer: "प्राइमेटा में बंदर, गोरिल्ला तथा गिब्बन; कार्निवोरा में बाघ, बिल्ली तथा कुत्ता।", ncertLine: "उदाहरणार्थ प्राइमेटा गण जिसमें बंदर, गोरिल्ला तथा गिब्बन आते हैं, को कार्नीवोरा गण जिसमें बाघ, बिल्ली तथा कुत्ता आते हैं, के साथ मैमेलिया वर्ग में रखा गया है। मैमेलिया वर्ग में अन्य गण भी आते हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2.5, पृष्ठ 7–8" },
+  { id: 43, batch: "3", topic: "संघ / भाग (Phylum / Division)", tagType: "pyq", tagText: "PYQ • NEET • पहले आया हो", segments: ["जिन जंतुओं में ", " तथा पृष्ठ खोखली तंत्रिका तंत्र पाई जाती है, उन्हें संघ ", " में रखा जाता है।"], blanks: ["नोटोकॉर्ड (Notochord)", "कॉर्डेटा (Chordata)"], highlights: ["नोटोकॉर्ड", "कॉर्डेटा"], answer: "नोटोकॉर्ड तथा पृष्ठ खोखली तंत्रिका तंत्र वाले जंतुओं को संघ कॉर्डेटा (Chordata) में रखा जाता है।", ncertLine: "जिन वर्गों में विभिन्न वर्गों के जंतु आते हैं, जैसे मछली, उभयचर, सरीसृप, पक्षी तथा स्तनधारी वर्ग, अगले उच्चतर संवर्ग संघ (Phylum) का निर्माण करते हैं। इन सभी में कुछ सामान्य लक्षण जैसे नोटोकॉर्ड तथा पृष्ठ खोखली तंत्रिका तंत्र के होने के आधार पर इन्हें कॉर्डेटा संघ में रखा गया है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2.6, पृष्ठ 8" },
+  { id: 44, batch: "3", topic: "भाग (Division) — पौधे", tagType: "none", tagText: "", segments: ["पौधों में समान लक्षणों वाले कुछ वर्गों को मिलाकर उच्चतर संवर्ग ", " में रखा जाता है।"], blanks: ["भाग (Division)"], highlights: ["भाग"], answer: "पौधों के लिए उच्चतर संवर्ग को भाग (Division) कहते हैं।", ncertLine: "पौधों में इन वर्गों को जिन में कुछ ही लक्षण एक समान होते हैं, उन्हें उच्चतर संवर्ग जिसे भाग (Division) कहते हैं, में रखा गया है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2.6, पृष्ठ 8" },
+  { id: 45, batch: "3", topic: "जगत (Kingdom)", tagType: "upcoming", tagText: "2027 • आगे आना हो", segments: ["विभिन्न संघों के सभी जंतुओं को ", " जगत (Animalia) में तथा सभी पौधों को ", " जगत (Plantae) में रखा गया है।"], blanks: ["प्राणी (Animalia)", "पादप (Plantae)"], highlights: ["प्राणी", "पादप"], answer: "सभी जंतुओं को प्राणी जगत (Kingdom Animalia) तथा सभी पौधों को पादप जगत (Kingdom Plantae) में रखा गया है।", ncertLine: "विभिन्न संघों के सभी जंतुओं को वर्गीकरण की पदानुक्रम व्यवस्था में सर्वोच्च संवर्ग अर्थात प्राणी जगत में रखा गया है, क्योंकि यह विभिन्न संघों के सभी जीवों को प्रदर्शित करता है। इसके विपरीत पादप जगत है जिसमें सभी पौधों के विभिन्न भाग आते हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2.7, पृष्ठ 8" },
+  { id: 46, batch: "3", topic: "पदानुक्रम में लक्षणों की प्रवृत्ति", tagType: "pyq", tagText: "PYQ • NEET • पहले आया हो", segments: ["जब हम जाति से जगत की ओर बढ़ते हैं, तो सामान्य लक्षणों की संख्या ", " जाती है और उच्चतर संवर्ग पर अन्य वर्गकों से संबंध निर्धारण ", " हो जाता है।"], blanks: ["घटती", "कठिन"], highlights: ["घटती", "कठिन"], answer: "जाति से जगत की ओर बढ़ने पर सामान्य लक्षणों की संख्या घटती जाती है तथा संबंध निर्धारित करना अधिक कठिन हो जाता है।", ncertLine: "वर्गक जितना ही नीचे होगा, उसके सदस्यों के समान लक्षण उतने ही अधिक होंगे। संवर्ग जितना ही उच्चतर होगा, उसी स्तर के दूसरे वर्गक से संबंध स्थापित करना उतना ही कठिन होगा। इसलिए वर्गीकरण की समस्या और भी जटिल थी।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2.7, पृष्ठ 8" },
+  { id: 47, batch: "3", topic: "तालिका 1.1 — मानव", tagType: "pyq", tagText: "PYQ • NEET • पहले आया हो", segments: ["मानव (Homo sapiens) का कुल ", ", गण ", ", वर्ग मैमेलिया तथा संघ ", " है।"], blanks: ["होमिनिडी (Hominidae)", "प्राइमेटा (Primata)", "कॉर्डेटा (Chordata)"], highlights: ["होमिनिडी", "प्राइमेटा"], answer: "मानव: जैविक नाम — Homo sapiens | वंश — Homo | कुल — Hominidae | गण — Primata | वर्ग — Mammalia | संघ — Chordata।", ncertLine: "तालिका 1.1 के अनुसार मानव का सामान्य नाम मानव, जैविक नाम Homo sapiens, वंश Homo, कुल Hominidae, गण Primata, वर्ग Mammalia तथा संघ Chordata है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, तालिका 1.1, पृष्ठ 8" },
+  { id: 48, batch: "3", topic: "तालिका 1.1 — घरेलू मक्खी", tagType: "pyq", tagText: "PYQ • NEET 2016, 2021 • पहले आया हो", segments: ["घरेलू मक्खी (Musca domestica) का कुल ", ", गण ", ", वर्ग ", " तथा संघ आर्थ्रोपोडा है।"], blanks: ["म्यूसिडी (Muscidae)", "डिप्टेरा (Diptera)", "इन्सेक्टा (Insecta)"], highlights: ["म्यूसिडी", "डिप्टेरा"], answer: "घरेलू मक्खी: जैविक नाम — Musca domestica | वंश — Musca | कुल — Muscidae | गण — Diptera | वर्ग — Insecta | संघ — Arthropoda।", ncertLine: "तालिका 1.1 के अनुसार घरेलू मक्खी का जैविक नाम Musca domestica, वंश Musca, कुल Muscidae, गण Diptera, वर्ग Insecta तथा संघ Arthropoda है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, तालिका 1.1, पृष्ठ 8" },
+  { id: 49, batch: "3", topic: "तालिका 1.1 — आम", tagType: "pyq", tagText: "PYQ • NEET 2019 • पहले आया हो", segments: ["आम (Mangifera indica) का कुल ", ", गण ", ", वर्ग द्विबीजपत्री (Dicotyledonae) तथा भाग ", " है।"], blanks: ["एनाकार्डिएसी (Anacardiaceae)", "सैपिंडेल्स (Sapindales)", "एंजियोस्पर्मी (Angiospermae)"], highlights: ["एनाकार्डिएसी", "सैपिंडेल्स"], answer: "आम: जैविक नाम — Mangifera indica | वंश — Mangifera | कुल — Anacardiaceae | गण — Sapindales | वर्ग — Dicotyledonae | भाग — Angiospermae।", ncertLine: "तालिका 1.1 के अनुसार आम का जैविक नाम Mangifera indica, वंश Mangifera, कुल Anacardiaceae, गण Sapindales, वर्ग Dicotyledonae तथा भाग Angiospermae है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, तालिका 1.1, पृष्ठ 8" },
+  { id: 50, batch: "3", topic: "तालिका 1.1 — गेहूँ", tagType: "upcoming", tagText: "2027 • आगे आना हो", segments: ["गेहूँ (Triticum aestivum) का कुल ", ", गण ", ", वर्ग ", " तथा भाग एंजियोस्पर्मी है।"], blanks: ["पोएसी (Poaceae)", "पोएल्स (Poales)", "एकबीजपत्री (Monocotyledonae)"], highlights: ["पोएसी", "पोएल्स"], answer: "गेहूँ: जैविक नाम — Triticum aestivum | वंश — Triticum | कुल — Poaceae | गण — Poales | वर्ग — Monocotyledonae | भाग — Angiospermae।", ncertLine: "तालिका 1.1 के अनुसार गेहूँ का जैविक नाम Triticum aestivum, वंश Triticum, कुल Poaceae, गण Poales, वर्ग Monocotyledonae तथा भाग Angiospermae है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, तालिका 1.1, पृष्ठ 8" },
+  { id: 51, batch: "3", topic: "तुलना — आम व गेहूँ", tagType: "upcoming", tagText: "2027 • आगे आना हो", segments: ["आम और गेहूँ दोनों समान ", " (एंजियोस्पर्मी) में आते हैं, परंतु आम का वर्ग ", " तथा गेहूँ का वर्ग ", " है।"], blanks: ["भाग (Division)", "द्विबीजपत्री", "एकबीजपत्री"], highlights: ["द्विबीजपत्री", "एकबीजपत्री"], answer: "दोनों का भाग एंजियोस्पर्मी (Angiospermae) समान है; वर्ग क्रमशः द्विबीजपत्री तथा एकबीजपत्री भिन्न हैं।", ncertLine: "तालिका 1.1 में आम तथा गेहूँ दोनों का भाग Angiospermae है, जबकि उनके वर्ग क्रमशः Dicotyledonae व Monocotyledonae और गण Sapindales व Poales हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, तालिका 1.1, पृष्ठ 8" },
+  { id: 52, batch: "3", topic: "तुलना — मानव व घरेलू मक्खी", tagType: "pyq", tagText: "PYQ • NEET • पहले आया हो", segments: ["मानव तथा घरेलू मक्खी दोनों प्राणी जगत में आते हैं, परंतु मानव का संघ ", " तथा घरेलू मक्खी का संघ ", " है।"], blanks: ["कॉर्डेटा (Chordata)", "आर्थ्रोपोडा (Arthropoda)"], highlights: ["कॉर्डेटा", "आर्थ्रोपोडा"], answer: "मानव का संघ कॉर्डेटा (Chordata) और घरेलू मक्खी का संघ आर्थ्रोपोडा (Arthropoda) है।", ncertLine: "तालिका 1.1 के अनुसार मानव का संघ Chordata (वर्ग Mammalia) है जबकि घरेलू मक्खी का संघ Arthropoda (वर्ग Insecta) है।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, तालिका 1.1, पृष्ठ 8" },
+  { id: 53, batch: "3", topic: "वर्गिकी संवर्ग — कुल व गण संबंध", tagType: "none", tagText: "", segments: ["पदानुक्रम में गण अपने अंतर्गत आने वाले कुलों की तुलना में ", " संवर्ग है, इसलिए गण में समान लक्षणों की संख्या कुल की अपेक्षा ", " होती है।"], blanks: ["उच्चतर", "कम"], highlights: ["उच्चतर", "कम"], answer: "गण उच्चतर संवर्ग है, इसलिए इसमें कुलों की तुलना में कम सामान्य लक्षण पाए जाते हैं।", ncertLine: "गण में उच्चतर वर्ग होने के कारण कुलों के समूह होते हैं जिनके कुछ लक्षण एक समान होते हैं। संवर्ग जितना ही उच्चतर होता है, सामान्य लक्षण उतने ही कम होते जाते हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2.4 व 1.2.7, पृष्ठ 7–8" },
+  { id: 54, batch: "3", topic: "वंश — Solanum व Panthera अंतर", tagType: "none", tagText: "", segments: ["आलू, मकोय व बैंगन एक ही वंश ", " में आते हैं, जबकि शेर, चीता व बाघ एक ही वंश ", " में आते हैं।"], blanks: ["सोलेनम (Solanum)", "पैंथेरा (Panthera)"], highlights: ["सोलेनम", "पैंथेरा"], answer: "आलू, मकोय और बैंगन वंश सोलेनम में; शेर, चीता और बाघ वंश पैंथेरा में आते हैं।", ncertLine: "सोलेनम वंश में ट्यूबरोसम, नाइग्रम तथा मेलोंगेना आते हैं, जबकि पैंथेरा वंश में लियो, पारडस तथा टिगरिस आते हैं।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.2.1–1.2.2, पृष्ठ 6–7" },
+  { id: 55, batch: "3", topic: "नामपद्धति — लेखक का नाम", tagType: "pyq", tagText: "PYQ • NEET • पहले आया हो", segments: ["Mangifera indica Linn. में 'Linn.' यह दर्शाता है कि इस जाति का सबसे पहले वर्णन ", " ने किया था, और इसे ", " अक्षरों में नहीं लिखा जाता।"], blanks: ["लिनियस (Linnaeus)", "तिरछे (Italics)"], highlights: ["लिनियस", "तिरछे"], answer: "'Linn.' दर्शाता है कि इस जाति का वर्णन सबसे पहले लिनियस ने किया था; इसे तिरछे (Italics) अक्षरों में नहीं लिखते।", ncertLine: "जाति संकेतपद के बाद अर्थात जैविक नाम के अंत में लेखक का नाम लिखते हैं और इसे संक्षेप में लिखा जाता है, जैसे Mangifera indica Linn. इसका अर्थ है कि सबसे पहले इस जाति का वर्णन लिनियस ने किया था।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1, पृष्ठ 4" },
+  { id: 56, batch: "3", topic: "जीव जगत — समग्र सार", tagType: "upcoming", tagText: "2027 • आगे आना हो", segments: ["वर्गीकरण विज्ञान में प्रत्येक पद अथवा संवर्ग ", " की एक इकाई को दर्शाता है, और जैविक नामों का मुख्य उद्देश्य प्रत्येक जीव का ", " नाम सुनिश्चित करना है।"], blanks: ["वर्गीकरण", "मानक / एकल"], highlights: ["वर्गीकरण", "मानक / एकल"], answer: "प्रत्येक संवर्ग वर्गीकरण की एक इकाई है और नामपद्धति प्रत्येक जीव का विश्वव्यापी मानक नाम सुनिश्चित करती है।", ncertLine: "वास्तव में प्रत्येक पद अथवा वर्गक वर्गीकरण की एक इकाई को निरूपित करता है, और नामपद्धति यह सुनिश्चित करती है कि किसी विशेष जीव को पूरे विश्व में एक ही मानक नाम से जाना जाए।", reference: "कक्षा 11 जीव विज्ञान NCERT (2026-27), अध्याय 1: जीव जगत, खंड 1.1–1.2.7, पृष्ठ 3–8" }
+];
+
+let activeBatch = "all";
+let currentPage = 0;
+const PAGE_SIZE = 10;
+let openStates = {};
+let isMuted = true;
+let speechRate = 1.0;
+let focusMode = false;
+let focusedCardId = null;
+let speakTimer = null;
+
+function getFilteredItems() {
+  if (activeBatch === "all") return ITEMS;
+  return ITEMS.filter(x => x.batch === activeBatch);
+}
+
+function stopSpeech() {
+  if (speakTimer) {
+    clearTimeout(speakTimer);
+    speakTimer = null;
+  }
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+function getBestVoice() {
+  const voices = window.speechSynthesis.getVoices() || [];
+  return (
+    voices.find(v => v.lang && v.lang.toLowerCase() === 'hi-in') ||
+    voices.find(v => v.lang && v.lang.toLowerCase().startsWith('hi')) ||
+    voices.find(v => v.lang && v.lang.toLowerCase() === 'en-in') ||
+    voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en')) ||
+    voices[0] ||
+    null
+  );
+}
+
+function speakItem(item) {
+  if (isMuted || !('speechSynthesis' in window)) return;
+  stopSpeech();
+  let completedSentence = "";
+  for (let i = 0; i < item.segments.length; i++) {
+    completedSentence += item.segments[i];
+    if (i < item.blanks.length) {
+      completedSentence += " " + item.blanks[i] + " ";
+    }
+  }
+  const fullText = `${completedSentence}. Answer: ${item.answer}. NCERT Line: ${item.ncertLine}. Reference: ${item.reference}`;
+  speakTimer = setTimeout(() => {
+    const utter = new SpeechSynthesisUtterance(fullText);
+    utter.lang = 'hi-IN';
+    utter.rate = speechRate;
+    const voice = getBestVoice();
+    if (voice) utter.voice = voice;
+    utter.onend = () => { speakTimer = null; };
+    utter.onerror = () => { speakTimer = null; };
+    window.speechSynthesis.speak(utter);
+  }, 90);
+}
+
+function toggleMute() {
+  isMuted = !isMuted;
+  const btn = document.getElementById('muteBtn');
+  btn.textContent = isMuted ? 'Unmute' : 'Mute';
+  btn.setAttribute('aria-pressed', String(isMuted));
+  btn.classList.toggle('active-btn', !isMuted);
+  if (isMuted) stopSpeech();
+}
+
+function changeSpeed() {
+  speechRate = parseFloat(document.getElementById('speedSelect').value) || 1.0;
+}
+
+function toggleDetails() {
+  const bar = document.getElementById('detailsBar');
+  const btn = document.getElementById('toggleDetailsBtn');
+  const isHidden = bar.classList.toggle('hidden');
+  btn.textContent = isHidden ? 'Show Details' : 'Hide Details';
+}
+
+function toggleFocusMode() {
+  focusMode = !focusMode;
+  const btn = document.getElementById('focusBtn');
+  btn.classList.toggle('active-btn', focusMode);
+  if (!focusMode) focusedCardId = null;
+  renderCards();
+}
+
+function setBatchFilter(batchKey) {
+  activeBatch = batchKey;
+  currentPage = 0;
+  focusedCardId = null;
+  stopSpeech();
+  ['all', '1', '2', '3'].forEach(k => {
+    const el = document.getElementById('filter-' + k);
+    if (el) el.classList.toggle('active-btn', k === batchKey);
+  });
+  renderCards();
+}
+
+function applyHighlight(text, highlights) {
+  if (!highlights || !highlights.length) return text;
+  let out = text;
+  highlights.slice(0, 2).forEach(word => {
+    if (word && out.includes(word)) {
+      out = out.replace(word, `<span class="hl-word">${word}</span>`);
+    }
+  });
+  return out;
+}
+
+function toggleCard(id) {
+  const wasOpen = !!openStates[id];
+  if (wasOpen) {
+    delete openStates[id];
+    stopSpeech();
+  } else {
+    openStates[id] = true;
+    if (focusMode) focusedCardId = id;
+    const item = ITEMS.find(x => x.id === id);
+    if (item) speakItem(item);
+  }
+  renderCards();
+}
+
+function restartAll() {
+  openStates = {};
+  focusedCardId = null;
+  activeBatch = "all";
+  currentPage = 0;
+  stopSpeech();
+  ['all', '1', '2', '3'].forEach(k => {
+    const el = document.getElementById('filter-' + k);
+    if (el) el.classList.toggle('active-btn', k === 'all');
+  });
+  renderCards();
+}
+
+function prevPage() {
+  if (currentPage > 0) {
+    currentPage--;
+    stopSpeech();
+    renderCards();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function nextPage() {
+  const list = getFilteredItems();
+  const maxPage = Math.ceil(list.length / PAGE_SIZE) - 1;
+  if (currentPage < maxPage) {
+    currentPage++;
+    stopSpeech();
+    renderCards();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function renderCards() {
+  const list = getFilteredItems();
+  const container = document.getElementById('cardsContainer');
+  const start = currentPage * PAGE_SIZE;
+  const slice = list.slice(start, start + PAGE_SIZE);
+  const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  document.getElementById('pageIndicator').textContent =
+    `Page ${currentPage + 1} of ${totalPages} • Showing ${slice.length} of ${list.length} items`;
+
+  container.innerHTML = slice.map(item => {
+    const isOpen = !!openStates[item.id];
+    const isDimmed = focusMode && focusedCardId !== null && focusedCardId !== item.id;
+    const isFocused = focusMode && focusedCardId === item.id;
+
+    let sentenceHtml = "";
+    for (let i = 0; i < item.segments.length; i++) {
+      sentenceHtml += item.segments[i];
+      if (i < item.blanks.length) {
+        const slotText = isOpen ? item.blanks[i] : "_____";
+        const slotClass = isOpen ? "blank-slot revealed" : "blank-slot";
+        sentenceHtml += `<span class="${slotClass}" data-slot-idx="${i}">${slotText}</span>`;
+      }
+    }
+
+    const tagHtml = item.tagType === 'pyq'
+      ? `<span class="pyq-tag">${item.tagText}</span>`
+      : item.tagType === 'upcoming'
+      ? `<span class="upcoming-tag">${item.tagText}</span>`
+      : '';
+
+    return `
+      <div class="card ${isOpen ? 'is-open' : ''} ${isDimmed ? 'dimmed' : ''} ${isFocused ? 'focused' : ''}">
+        <div class="badge-row">
+          <span class="q-num">Q.${item.id}</span>
+          <span class="topic-tag">Batch ${item.batch} • ${item.topic}</span>
+          ${tagHtml}
+        </div>
+        <div class="q-text" onclick="toggleCard(${item.id})">${sentenceHtml}</div>
+        <div class="reveal-panel">
+          <div class="ans-box"><span class="label-en">Answer:</span>${applyHighlight(item.answer, item.highlights)}</div>
+          <div class="ncert-box">
+            <div><span class="label-en">NCERT Line:</span>${item.ncertLine}</div>
+            <div class="ref-line"><span class="label-en">Reference:</span>${item.reference}</div>
+          </div>
+        </div>
+        <div class="card-footer-btn">
+          <button onclick="toggleCard(${item.id})">${isOpen ? 'Close' : 'Open'}</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => {};
+}
+renderCards();
+</script>
+</body>
+</html>

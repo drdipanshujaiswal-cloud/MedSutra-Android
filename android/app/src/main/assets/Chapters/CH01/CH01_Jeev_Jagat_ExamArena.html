@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>जीव जगत — NEET UG 2027 CBT — Master (सभी 124 प्रश्न)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --primary: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --pyq-bg: #fef3c7;
+    --pyq-border: #d97706;
+    --pyq-text: #92400e;
+    --y2027-bg: #b45309;
+    --ncert-bg: #dcfce7;
+    --ncert-text: #166534;
+    --ncert-border: #86efac;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Noto Sans Devanagari", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 12px 14px 40px;
+  }
+  .top-toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  .brand-pill {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e3a8a;
+    background: #dbeafe;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--ink);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn:hover { background: #f8fafc; border-color: #94a3b8; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover { background: #1e40af; }
+  .btn-danger { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .btn-danger:hover { background: #b91c1c; }
+  .btn-active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .control-room {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+  }
+  .control-room.hidden { display: none; }
+  .cr-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .cr-title {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #0f172a;
+  }
+  .cr-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .timer-box {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+  }
+  .tts-status {
+    font-size: 12px;
+    color: var(--muted);
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+  .filter-note {
+    margin-top: 10px;
+    padding: 9px 11px;
+    background: #f8fafc;
+    border-left: 3px solid #0284c7;
+    border-radius: 6px;
+    font-size: 12.5px;
+    color: #334155;
+  }
+  .scientist-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #78350f;
+  }
+  .scientist-box.hidden { display: none; }
+  .score-panel {
+    background: #ffffff;
+    border: 2px solid #16a34a;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    display: none;
+  }
+  .score-panel.visible { display: block; }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .score-cell {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+  }
+  .score-cell .lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .score-cell .val { font-size: 18px; font-weight: 800; margin-top: 2px; }
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.06);
+  }
+  .q-card.pyq-card {
+    border: 2px solid var(--pyq-border);
+    background: linear-gradient(to bottom, #fffdf7, #ffffff);
+  }
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    color: #1e293b;
+  }
+  .q-sec {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .badge {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.02em;
+  }
+  .badge-pyq {
+    background: var(--pyq-bg);
+    color: var(--pyq-text);
+    border: 1px solid var(--pyq-border);
+  }
+  .badge-mcq {
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .badge-2027 {
+    background: var(--y2027-bg);
+    color: #ffffff;
+  }
+  .q-text {
+    font-size: 16.5px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 14px;
+    white-space: pre-line;
+  }
+  mark.kw {
+    background: #fef3c7;
+    color: #78350f;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .svg-wrap {
+    margin: 10px 0 14px;
+  }
+  .opts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .opt-btn:hover { border-color: #64748b; background: #f8fafc; }
+  .opt-idx {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 800;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .opt-btn.selected .opt-idx {
+    background: var(--primary);
+    color: #ffffff;
+  }
+  .opt-btn.correct {
+    border-color: #16a34a;
+    background: #dcfce7;
+    color: #14532d;
+    font-weight: 700;
+  }
+  .opt-btn.correct .opt-idx {
+    background: #16a34a;
+    color: #ffffff;
+  }
+  .opt-btn.wrong {
+    border-color: #dc2626;
+    background: #fee2e2;
+    color: #7f1d1d;
+  }
+  .opt-btn.wrong .opt-idx {
+    background: #dc2626;
+    color: #ffffff;
+  }
+  .reveal-box {
+    margin-top: 14px;
+    display: none;
+  }
+  .reveal-box.visible {
+    display: block;
+  }
+  .ans-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px 13px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 9px;
+  }
+  .ans-changed {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #92400e;
+    background: #fef3c7;
+    padding: 6px 9px;
+    border-radius: 6px;
+  }
+  .ncert-box {
+    background: var(--ncert-bg);
+    color: var(--ncert-text);
+    border: 1px solid var(--ncert-border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 14px;
+  }
+  .ncert-lbl {
+    font-weight: 800;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+  }
+  .ref-line {
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px dashed #4ade80;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .jump-select {
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    background: #fff;
+  }
+  body.focus-mode .control-room,
+  body.focus-mode .filter-note,
+  body.focus-mode .scientist-box {
+    display: none !important;
+  }
+  @media (max-width: 600px) {
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+    .q-text { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-toggle-row">
+    <span class="brand-pill">NEET UG 2027 • CBT_FLOW • Master (सभी 124 प्रश्न)</span>
+    <div style="display:flex;gap:6px;">
+      <button id="focusBtn" class="btn" type="button">Focus Question</button>
+      <button id="toggleCrBtn" class="btn" type="button">Hide</button>
+    </div>
+  </div>
+
+  <div id="controlRoom" class="control-room">
+    <div class="cr-header">
+      <div class="cr-title">Control Room — अध्याय 1: जीव जगत</div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <button id="revModeBtn" class="btn btn-active" type="button">Revision</button>
+        <button id="testModeBtn" class="btn" type="button">Test</button>
+        <span id="timerBox" class="timer-box" style="display:none;">Time: 00:00</span>
+        <button id="submitTestBtn" class="btn btn-danger" type="button" style="display:none;">Submit Test</button>
+      </div>
+    </div>
+
+    <div class="cr-row">
+      <button id="muteBtn" class="btn" type="button" aria-pressed="true">Unmute</button>
+      <label for="speedSel" style="font-size:12.5px;font-weight:700;">Speed:</label>
+      <select id="speedSel" class="jump-select">
+        <option value="0.75">0.75x</option>
+        <option value="1" selected>1.0x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2.0x</option>
+        <option value="2.5">2.5x</option>
+        <option value="3">3.0x</option>
+      </select>
+      <span id="ttsStatus" class="tts-status">TTS: Muted</span>
+      <button id="restartBtn" class="btn" type="button">Restart</button>
+      <button id="scientistToggleBtn" class="btn" type="button">Open: अर्न्स्ट मेयर</button>
+    </div>
+
+    <div id="scientistBox" class="scientist-box hidden">
+      <strong>अर्न्स्ट मेयर (Ernst Mayr, 1904–2004):</strong> इन्हें <em>“20वीं शताब्दी का डार्विन”</em> कहा जाता है। इन्होंने जीवविज्ञान के केंद्र में जाति विविधता की उत्पत्ति का प्रश्न स्थापित किया तथा जैविक जाति की वर्तमान मान्य परिभाषा दी। इन्हें जीवविज्ञान का <strong>त्रिक पुरस्कार (Triple Crown of Biology)</strong> प्राप्त हुआ: (1) <strong>बाल्ज़ान पुरस्कार</strong> (1983), (2) <strong>जीवविज्ञान के लिए अंतर्राष्ट्रीय पुरस्कार</strong> (1994), और (3) <strong>क्रैफूर्ड पुरस्कार</strong> (1999)।
+    </div>
+
+    <div id="filterNote" class="filter-note"></div>
+  </div>
+
+  <div id="scorePanel" class="score-panel">
+    <div style="font-weight:800;font-size:15px;color:#14532d;">Test Result (+4 / -1 NEET CBT)</div>
+    <div class="score-grid">
+      <div class="score-cell"><div class="lbl">Number</div><div id="scTotal" class="val" style="color:#1d4ed8;">0</div></div>
+      <div class="score-cell"><div class="lbl">सही (+4)</div><div id="scRight" class="val" style="color:#16a34a;">0</div></div>
+      <div class="score-cell"><div class="lbl">गलत (-1)</div><div id="scWrong" class="val" style="color:#dc2626;">0</div></div>
+      <div class="score-cell"><div class="lbl">अनुत्तरित (0)</div><div id="scSkip" class="val" style="color:#475569;">0</div></div>
+    </div>
+  </div>
+
+  <div id="qCard" class="q-card">
+    <div class="q-meta">
+      <div>
+        <span id="qNum" class="q-num">प्रश्न 1 / 1</span>
+        <span id="qSec" class="q-sec"></span>
+      </div>
+      <div id="qBadges" class="badges"></div>
+    </div>
+
+    <div id="qText" class="q-text"></div>
+    <div id="svgWrap" class="svg-wrap" style="display:none;"></div>
+    <div id="optsList" class="opts-list"></div>
+
+    <div id="revealBox" class="reveal-box">
+      <div id="ansBox" class="ans-box"></div>
+      <div class="ncert-box">
+        <div class="ncert-lbl">NCERT Line</div>
+        <div id="ncertText"></div>
+        <div class="ref-line"><span>Reference: </span><span id="refText"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <button id="prevBtn" class="btn" type="button">Previous Page</button>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <select id="jumpSel" class="jump-select" aria-label="Question Selector"></select>
+    </div>
+    <button id="nextBtn" class="btn btn-primary" type="button">Next Page</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  const QUESTIONS = [{"num": 1, "id": "TOP-11", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "वर्णित <mark class=\"kw\">जैव-विविधता</mark> की सीमा क्या है?", "q_plain": "वर्णित जैव-विविधता की सीमा क्या है?", "svg": "", "opts": ["1.7-1.8 मिलियन", "1.1-1.8 ट्रिलियन", "1.7-1.8 बिलियन", "17-18 बिलियन"], "ans": 0, "ans_note": "", "ncert": "अब तक ज्ञात तथा वर्णित स्पीशीज की संख्या लगभग 1.7 मिलियन से लेकर 1.8 मिलियन तक हो सकती है। इसे हम जैविक विविधता अथवा पृथ्वी पर स्थित जीवों की संख्या तथा प्रकार कहते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 3 (1.1 जीव जगत में विविधता)"}, {"num": 2, "id": "TOP-12", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "<mark class=\"kw\">ICBN</mark> का पूर्ण रूप (Codes for) है:", "q_plain": "ICBN का पूर्ण रूप (Codes for) है:", "svg": "", "opts": ["इंटरनेशनल कोड फॉर बॉटनिकल नोमेनक्लेचर", "इंटरनेशनल कोड फॉर बाइनोमियल नोमेनक्लेचर", "इंटरनेशनल कोड फॉर बॉटनीमल नेमिंग", "इंटरनेशनल कोड फॉर बाइनोमियल नेमिंग"], "ans": 0, "ans_note": "", "ncert": "पौधों के लिए वैज्ञानिक नामों का आधार सर्वमान्य नियम तथा कसौटी है, जिनको इंटरनेशनल कोड फॉर बॉटनिकल नोमेनक्लेचर (ICBN) में दिया गया है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4 (1.1 जीव जगत में विविधता)"}, {"num": 3, "id": "TOP-13", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "<mark class=\"kw\">ICZN</mark> का पूर्ण रूप (codes for) है:", "q_plain": "ICZN का पूर्ण रूप (codes for) है:", "svg": "", "opts": ["इंटरनेशनल कोड ऑफ जूलॉजिकल नोमेनक्लेचर", "इंटरनेशनल कोड ऑफ जूलॉजिकल नेमिंग", "इंटरनेशनल कोडिंग ऑफ जूलॉजिकल नोमेनक्लेचर", "इनब्रीडिंग कोड ऑफ जूलॉजिकल नोमेनक्लेचर"], "ans": 0, "ans_note": "", "ncert": "प्राणी वर्गिकीविदों ने इंटरनेशनल कोड ऑफ जूलॉजिकल नोमेनक्लेचर (ICZN) बनाया है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4 (1.1 जीव जगत में विविधता)"}, {"num": 4, "id": "TOP-14", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "PYQ • 2019", "is_pyq": true, "y2027": true, "q_html": "लिनियस द्वारा अपने प्रकाशन के लिए उपयोग किया गया शीर्षक था:", "q_plain": "लिनियस द्वारा अपने प्रकाशन के लिए उपयोग किया गया शीर्षक था:", "svg": "", "opts": ["सिस्टेमा नैचुरी", "जेनेरा नैचुरी", "फिलोसोफी जूलॉजिक", "डाई नैचुर लीचेन पफ्लानजेन"], "ans": 0, "ans_note": "", "ncert": "लिनियस ने अपने प्रकाशन का शीर्षक 'सिस्टेमा नैचुरी' (Systema Naturae) रखा।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 5 (1.1 जीव जगत में विविधता)"}, {"num": 5, "id": "TOP-15", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "जीवों को नाम देने के विज्ञान को कहा जाता है—", "q_plain": "जीवों को नाम देने के विज्ञान को कहा जाता है—", "svg": "", "opts": ["नामकरण", "पहचान", "वर्गीकरण", "लक्षण-निर्धारण"], "ans": 0, "ans_note": "", "ncert": "प्रत्येक जीव का एक मानक नाम होता है जिससे वह उसी नाम से सारे विश्व में जाना जाता है। इस प्रक्रिया को नामपद्धति (नामकरण) कहते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4 (1.1 जीव जगत में विविधता)"}, {"num": 6, "id": "TOP-16", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "PYQ • 2019", "is_pyq": true, "y2027": true, "q_html": "सही रूप से लिखा गया वनस्पति/प्राणी वैज्ञानिक नाम चुनिए—", "q_plain": "सही रूप से लिखा गया वनस्पति/प्राणी वैज्ञानिक नाम चुनिए—", "svg": "", "opts": ["पैंथेरा टाइग्रिस", "मैंजीफेरा इंडिका", "सैटाइवम पाइसम", "होमो सेपियन्स"], "ans": 0, "ans_note": "", "ncert": "जैविक नाम का पहला शब्द वंश नाम (पहला अक्षर बड़ा) तथा दूसरा शब्द जाति संकेत पद (पहला अक्षर छोटा) होता है; जैसे— Panthera tigris (पैंथेरा टाइग्रिस)।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4–5 (द्विनाम पद्धति के नियम)"}, {"num": 7, "id": "TOP-17", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "PYQ • 2016", "is_pyq": true, "y2027": true, "q_html": "जैविक नाम, जब हाथ से लिखे जाएँ, तो आवश्यक रूप से होने चाहिए—", "q_plain": "जैविक नाम, जब हाथ से लिखे जाएँ, तो आवश्यक रूप से होने चाहिए—", "svg": "", "opts": ["रेखांकित", "गाढ़े अक्षरों में", "बड़े अक्षरों में", "तिरछे अक्षरों में"], "ans": 0, "ans_note": "", "ncert": "जैविक नाम के दोनों शब्दों को जब हाथ से लिखते हैं, तो उन्हें अलग-अलग रेखांकित करते हैं अथवा छपाई में तिरछा लिखते हैं। यह रेखांकन उनके लैटिन उद्भव को दर्शाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4 (द्विनाम पद्धति के सार्वभौम नियम)"}, {"num": 8, "id": "TOP-18", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "<mark class=\"kw\">द्विनाम पद्धति</mark> में पहला और दूसरा घटक दर्शाते हैं—", "q_plain": "द्विनाम पद्धति में पहला और दूसरा घटक दर्शाते हैं—", "svg": "", "opts": ["वंश और प्रजाति", "वंश और वर्ग", "प्रजाति और वंश", "जगत और वर्ग"], "ans": 0, "ans_note": "", "ncert": "प्रत्येक नाम के दो घटक होते हैं— वंश नाम तथा जाति संकेत पद। इस प्रणाली को, जिसमें दो नाम के दो घटक होते हैं, द्विपद नामपद्धति कहते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4 (1.1 जीव जगत में विविधता)"}, {"num": 9, "id": "TOP-19", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "इंडिका है—", "q_plain": "इंडिका है—", "svg": "", "opts": ["आम का प्रजाति विशेषण", "गेहूँ का प्रजाति विशेषण", "चावल का प्रजाति विशेषण", "सेब का प्रजाति विशेषण"], "ans": 0, "ans_note": "", "ncert": "आम का वैज्ञानिक नाम Mangifera indica (मैंजीफेरा इंडिका) है; इसमें 'मैंजीफेरा' वंश नाम है जबकि 'इंडिका' एक विशिष्ट स्पीशीज अथवा जाति संकेत पद है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4 (1.1 जीव जगत में विविधता)"}, {"num": 10, "id": "TOP-20", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "वैज्ञानिक नाम यह सुनिश्चित नहीं करता—", "q_plain": "वैज्ञानिक नाम यह सुनिश्चित नहीं करता—", "svg": "", "opts": ["प्रत्येक जीव का केवल एक ही नाम हो", "किसी भी जीव का वर्णन विश्व के किसी भी भाग में उसी नाम तक ले जाए", "दो जीवों के नाम समान न हों", "किसी विशिष्ट वैज्ञानिक नाम वाले जीव के विलुप्ति-जोखिम की स्थिति"], "ans": 3, "ans_note": "", "ncert": "वैज्ञानिक नाम यह सुनिश्चित करते हैं कि प्रत्येक जीव का एक ही नाम रहे, किसी भी जीव के वर्णन से विश्व में किसी भी भाग में लोग एक ही नाम बता सकें, तथा एक ही नाम किसी दूसरे ज्ञात जीव का न हो।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4 (1.1 जीव जगत में विविधता)"}, {"num": 11, "id": "TOP-21", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "सिस्टेमैटिक शब्द की उत्पत्ति हुई है—", "q_plain": "सिस्टेमैटिक शब्द की उत्पत्ति हुई है—", "svg": "", "opts": ["ग्रीक शब्द सिस्टेमा से", "इटैलिक शब्द सिस्टेमा से", "लैटिन शब्द सिस्टेमा से", "अंग्रेजी शब्द सिस्टेमा से"], "ans": 2, "ans_note": "", "ncert": "सिस्टेमैटिक्स (Systematics) शब्द लैटिन शब्द 'सिस्टेमा' (Systema) से आया है जिसका अर्थ है जीवों की नियमित व्यवस्था।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 5 (1.1 जीव जगत में विविधता)"}, {"num": 12, "id": "TOP-22", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "प्राणियों के वैज्ञानिक नाम जिन सिद्धांतों और मापदंडों पर आधारित होते हैं, वे स्वीकृत हैं—", "q_plain": "प्राणियों के वैज्ञानिक नाम जिन सिद्धांतों और मापदंडों पर आधारित होते हैं, वे स्वीकृत हैं—", "svg": "", "opts": ["IUCN द्वारा", "ICZN द्वारा", "ICBN द्वारा", "ICVN द्वारा"], "ans": 1, "ans_note": "", "ncert": "प्राणी वर्गिकीविदों ने इंटरनेशनल कोड ऑफ जूलॉजिकल नोमेनक्लेचर (ICZN) बनाया है, जिस पर प्राणियों के वैज्ञानिक नामों के सिद्धांत व कसौटी आधारित हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4 (1.1 जीव जगत में विविधता)"}, {"num": 13, "id": "TOP-23", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "विभिन्न प्रकार के जीवों, उनकी विविधताओं तथा उनके बीच संबंधों के अध्ययन को कहा जाता है—", "q_plain": "विभिन्न प्रकार के जीवों, उनकी विविधताओं तथा उनके बीच संबंधों के अध्ययन को कहा जाता है—", "svg": "", "opts": ["श्रेणी", "सिस्टमेटिक्स", "वर्गीकरण", "प्रकाशन"], "ans": 1, "ans_note": "", "ncert": "जीवों के विभिन्न प्रकार, उनकी विविधता तथा उनके बीच संबंधों के अध्ययन को वर्गीकरण पद्धति (सिस्टेमैटिक्स) कहते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 5 (1.1 जीव जगत में विविधता)"}, {"num": 14, "id": "TOP-24", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "लेखक का नाम नहीं लिखा जाता—", "q_plain": "लेखक का नाम नहीं लिखा जाता—", "svg": "", "opts": ["प्रजाति विशेषण के बाद", "संक्षिप्त रूप में", "जैविक नाम के अंत में", "तिरछे अक्षरों में"], "ans": 3, "ans_note": "", "ncert": "जाति संकेत पद के बाद अर्थात जैविक नाम के अंत में लेखक का नाम लिखते हैं और इसे संक्षेप में (रोमन अक्षरों में, बिना तिरछा किए) लिखा जाता है; जैसे— Mangifera indica Linn.।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 5 (द्विनाम पद्धति के नियम)"}, {"num": 15, "id": "TOP-25", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "लिनियस द्वारा प्रस्तावित <mark class=\"kw\">द्विनाम पद्धति</mark> में प्रत्येक जीव का होता है—", "q_plain": "लिनियस द्वारा प्रस्तावित द्विनाम पद्धति में प्रत्येक जीव का होता है—", "svg": "", "opts": ["दो नाम, एक लैटिन और दूसरा सामान्य", "दो नाम, एक वैज्ञानिक और दूसरा स्थानीय", "एक वैज्ञानिक नाम, जो दो वैज्ञानिकों द्वारा दिया गया हो", "दो शब्दों वाला एक वैज्ञानिक/जैविक नाम: वंश और प्रजाति विशेषण"], "ans": 3, "ans_note": "", "ncert": "कैरोलस लिनियस द्वारा सुझाई गई द्विपद नामपद्धति में प्रत्येक जीव के एक वैज्ञानिक नाम के दो घटक होते हैं— पहला वंश नाम तथा दूसरा जाति संकेत पद।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4 (1.1 जीव जगत में विविधता)"}, {"num": 16, "id": "TOP-26", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "लिनियस पद्धति के अनुसार, किस टैक्सन स्तर से ऊपर के टैक्सा तिरछे अक्षरों में नहीं लिखे जाते?", "q_plain": "लिनियस पद्धति के अनुसार, किस टैक्सन स्तर से ऊपर के टैक्सा तिरछे अक्षरों में नहीं लिखे जाते?", "svg": "", "opts": ["वंश", "संघ", "प्रजाति", "गण"], "ans": 0, "ans_note": "", "ncert": "द्विपद नामपद्धति के नियम केवल वंश (Genus) तथा जाति संकेत पद (Species epithet) पर लागू होते हैं; वंश से ऊपर के टैक्सा (जैसे कुल, गण, वर्ग आदि) तिरछे अक्षरों में नहीं लिखे जाते।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4–5 (द्विनाम पद्धति के नियम)"}, {"num": 17, "id": "TOP-27", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "प्रत्येक प्रजाति को नाम दिया जाता है—", "q_plain": "प्रत्येक प्रजाति को नाम दिया जाता है—", "svg": "", "opts": ["हिब्रू भाषा में", "रोमन भाषा में", "लैटिन भाषा में", "फारसी भाषा में"], "ans": 2, "ans_note": "", "ncert": "जैविक नाम प्रायः लैटिन भाषा में होते हैं और तिरछे अक्षरों में लिखे जाते हैं। इनका उद्भव चाहे कहीं से भी हुआ हो, इन्हें लैटिनीकरण अथवा इन्हें लैटिन भाषा का व्युत्पन्न समझा जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4 (द्विनाम पद्धति के सार्वभौम नियम)"}, {"num": 18, "id": "TOP-28", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "आधुनिक वर्गिकी अध्ययनों का आधार है/हैं—", "q_plain": "आधुनिक वर्गिकी अध्ययनों का आधार है/हैं—", "svg": "", "opts": ["बाह्य एवं आंतरिक संरचना का अध्ययन", "जीवों की पारिस्थितिक जानकारी", "विकास प्रक्रियाओं का अध्ययन", "उपर्युक्त सभी"], "ans": 3, "ans_note": "", "ncert": "आधुनिक वर्गिकी अध्ययनों में बाह्य तथा आंतरिक संरचना के साथ कोशिका की संरचना, विकास प्रक्रम तथा जीव की पारिस्थितिक सूचना आवश्यक हैं और ये इसके आधार हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 5 (1.1 जीव जगत में विविधता)"}, {"num": 19, "id": "TOP-29", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "PYQ • 2019", "is_pyq": true, "y2027": true, "q_html": "बरगद का वैज्ञानिक नाम फिकस बेंघालेंसिस L. (Ficus benghalensis L.) लिखा जाता है। इसके बारे में निम्नलिखित में से कौन-सा कथन सही है?", "q_plain": "बरगद का वैज्ञानिक नाम फिकस बेंघालेंसिस L. (Ficus benghalensis L.) लिखा जाता है। इसके बारे में निम्नलिखित में से कौन-सा कथन सही है?", "svg": "", "opts": ["अक्षर L लैटिन भाषा को दर्शाता है।", "नाम उल्टा होना चाहिए, जिसमें बेंघालेंसिस पहले और फिकस बाद में हो।", "अक्षर L टैक्सोनॉमिस्ट लिनियस को दर्शाता है।", "बेंघालेंसिस जेनेरिक नाम है।"], "ans": 2, "ans_note": "", "ncert": "जैविक नाम के अंत में लेखक का नाम संक्षेप में लिखा जाता है; जैसे Mangifera indica Linn. या Ficus benghalensis L. में 'Linn.' / 'L.' दर्शाता है कि इस स्पीशीज का सबसे पहले वर्णन लिनियस ने किया था।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 5 (द्विनाम पद्धति के नियम)"}, {"num": 20, "id": "TOP-30", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "सिस्टमैटिक्स में शामिल हैं:", "q_plain": "सिस्टमैटिक्स में शामिल हैं:", "svg": "", "opts": ["जीवों के बीच विकासवादी संबंध।", "जीवों के बीच प्रजनन संबंध।", "जीवों के बीच आर्थिक संबंध।", "इनमें से कोई नहीं"], "ans": 0, "ans_note": "", "ncert": "सिस्टेमैटिक्स (वर्गीकरण पद्धति) के क्षेत्र में पहचान, नामपद्धति तथा वर्गीकरण को शामिल करके इसे बढ़ा दिया गया है। इसमें जीवों के विकासीय संबंधों का भी ध्यान रखा गया है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 5 (1.1 जीव जगत में विविधता)"}, {"num": 21, "id": "TOP-31", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "जैविक नाम आम तौर पर ______ में होते हैं और ______ में लिखे जाते हैं।", "q_plain": "जैविक नाम आम तौर पर ______ में होते हैं और ______ में लिखे जाते हैं।", "svg": "", "opts": ["लैटिन, संक्षिप्त रूप", "रोमन, इटैलिक", "लैटिन, इटैलिक", "रोमन, संक्षिप्त रूप"], "ans": 2, "ans_note": "", "ncert": "जैविक नाम प्रायः लैटिन भाषा में होते हैं और तिरछे अक्षरों (इटैलिक) में लिखे जाते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4 (द्विनाम पद्धति के सार्वभौम नियम)"}, {"num": 22, "id": "TOP-32", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "द्विपद नामकरण के संबंध में कुछ नियम नीचे लिखे गए हैं। गलत नियम पहचानें।", "q_plain": "द्विपद नामकरण के संबंध में कुछ नियम नीचे लिखे गए हैं। गलत नियम पहचानें।", "svg": "", "opts": ["पूरा द्विपद नाम इटैलिक में लिखा जाता है।", "जेनेरिक और विशिष्ट नाम बड़े अक्षरों से शुरू होते हैं।", "हाथ से लिखे जाने पर जेनेरिक और विशिष्ट नामों को अलग-अलग रेखांकित किया जाता है।", "सभी सही हैं"], "ans": 1, "ans_note": "", "ncert": "जैविक नाम में पहला शब्द जो वंश नाम होता है, उसका पहला अक्षर बड़ा होना चाहिए जबकि जाति संकेत पद (विशिष्ट नाम) में पहला अक्षर छोटा होना चाहिए।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 5 (द्विनाम पद्धति के सार्वभौम नियम)"}, {"num": 23, "id": "TOP-33", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "<mark class=\"kw\">टैक्सोनॉमी</mark> का घटक कौन-सा नहीं है?", "q_plain": "टैक्सोनॉमी का घटक कौन-सा नहीं है?", "svg": "", "opts": ["पहचान", "प्रतिक्रियाशीलता", "नामकरण", "वर्गीकरण"], "ans": 1, "ans_note": "", "ncert": "विशेषीकरण (लक्षण-निर्धारण), पहचान, वर्गीकरण तथा नामपद्धति आदि ऐसे प्रक्रम हैं जो वर्गिकी (टैक्सोनॉमी) के आधार हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 5 (1.1 जीव जगत में विविधता)"}, {"num": 24, "id": "TOP-34", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "<mark class=\"kw\">टैक्सोनॉमी</mark> में पहला कदम है:", "q_plain": "टैक्सोनॉमी में पहला कदम है:", "svg": "", "opts": ["पहचान", "नामकरण", "वर्गीकरण", "उपरोक्त में से कोई नहीं (विशेषीकरण / लक्षण-निर्धारण)"], "ans": 3, "ans_note": "", "ncert": "अध्ययन किए जाने वाले जीव के सभी बाह्य व आंतरिक लक्षणों का वर्णन (विशेषीकरण / Characterisation) वर्गिकी का प्रथम चरण है, जिसके बाद पहचान, वर्गीकरण और नामकरण होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 5 (1.1 जीव जगत में विविधता)"}, {"num": 25, "id": "TOP-35", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "जब हम जगत से प्रजाति की ओर नीचे जाते हैं, तो समान लक्षणों की संख्या—", "q_plain": "जब हम जगत से प्रजाति की ओर नीचे जाते हैं, तो समान लक्षणों की संख्या—", "svg": "", "opts": ["बढ़ती जाती है", "अपरिवर्तित रहती है", "घटती जाती है", "कभी-कभी घटती जाती है"], "ans": 0, "ans_note": "", "ncert": "जैसे-जैसे हम स्पीशीज से जगत की ओर ऊपर जाते हैं, वैसे ही समान गुणों में कमी आती जाती है; इसके विपरीत जगत से स्पीशीज की ओर नीचे जाने पर समान लक्षणों की संख्या बढ़ती जाती है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8 (1.2 वर्गिकी संवर्ग)"}, {"num": 26, "id": "TOP-36", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "टैक्सन दर्शाता है—", "q_plain": "टैक्सन दर्शाता है—", "svg": "", "opts": ["वर्गीकरण में स्तर", "वर्गीकरण की इकाई", "(1) और (2) दोनों", "इनमें से कोई नहीं"], "ans": 2, "ans_note": "", "ncert": "प्रत्येक संवर्ग वर्गीकरण की एक इकाई को प्रदर्शित करता है। वास्तव में, यह एक पद को दिखाता है और इसे प्रायः वर्गक (टैक्सॉन) कहते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 5–6 (1.2 वर्गिकी संवर्ग)"}, {"num": 27, "id": "TOP-37", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "पशु जगत की सबसे निम्न श्रेणी है—", "q_plain": "पशु जगत की सबसे निम्न श्रेणी है—", "svg": "", "opts": ["वंश", "कुल", "प्रजाति", "टैक्सन"], "ans": 2, "ans_note": "", "ncert": "सभी ज्ञात जीवों के वर्गिकीय अध्ययन से सामान्य संवर्ग जैसे जगत, संघ अथवा भाग, वर्ग, गण, कुल, वंश तथा जाति (स्पीशीज) का विकास हुआ। पौधों तथा प्राणियों दोनों में स्पीशीज सबसे निचले संवर्ग में आती है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2 वर्गिकी संवर्ग)"}, {"num": 28, "id": "TOP-38", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "निम्नलिखित में से किस वर्गिकी श्रेणी में जीव एक-दूसरे से सबसे कम समान होते हैं?", "q_plain": "निम्नलिखित में से किस वर्गिकी श्रेणी में जीव एक-दूसरे से सबसे कम समान होते हैं?", "svg": "", "opts": ["वंश", "कुल", "वर्ग", "प्रजाति"], "ans": 2, "ans_note": "", "ncert": "वर्गिकीय पदानुक्रम में जितना उच्च संवर्ग होता है (दिए गए विकल्पों में 'वर्ग'), उसके सदस्यों में उतने ही कम सामान्य गुण होते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8 (1.2 वर्गिकी संवर्ग)"}, {"num": 29, "id": "TOP-39", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "गेहूँ के लिए निम्नलिखित में से कौन-सा संयोजन सही है?", "q_plain": "गेहूँ के लिए निम्नलिखित में से कौन-सा संयोजन सही है?", "svg": "", "opts": ["वंश: ट्रिटिकम, कुल: एनाकार्डियासी, गण: पोएल्स, वर्ग: मोनोकोटीलिडनी", "वंश: ट्रिटिकम, कुल: पोएसी, गण: पोएल्स, वर्ग: डाइकोटीलिडनी", "वंश: ट्रिटिकम, कुल: पोएसी, गण: सैपिंडल्स, वर्ग: मोनोकोटीलिडनी", "वंश: ट्रिटिकम, कुल: पोएसी, गण: पोएल्स, वर्ग: मोनोकोटीलिडनी"], "ans": 3, "ans_note": "", "ncert": "गेहूँ (Triticum aestivum) — वंश: ट्रिटिकम, कुल: पोएसी, गण: पोएल्स, वर्ग: मोनोकोटीलिडनी, भाग: एंजियोस्पर्मी।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8, तालिका 1.1"}, {"num": 30, "id": "TOP-40", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "वर्गीकरण की <mark class=\"kw\">पदानुक्रम</mark>ित व्यवस्था में अनिवार्य श्रेणियों/रैंकों की संख्या कितनी होती है?", "q_plain": "वर्गीकरण की पदानुक्रमित व्यवस्था में अनिवार्य श्रेणियों/रैंकों की संख्या कितनी होती है?", "svg": "", "opts": ["7", "5", "6", "10"], "ans": 0, "ans_note": "", "ncert": "वर्गीकरण पदानुक्रम में सात अनिवार्य संवर्ग (Obligate categories) होते हैं: जगत, संघ/भाग, वर्ग, गण, कुल, वंश तथा जाति (स्पीशीज)।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 7, चित्र 1.1 (आरोही क्रम में पदानुक्रम)"}, {"num": 31, "id": "TOP-41", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "वर्गिकी <mark class=\"kw\">पदानुक्रम</mark> में सबसे उच्च टैक्सन है—", "q_plain": "वर्गिकी पदानुक्रम में सबसे उच्च टैक्सन है—", "svg": "", "opts": ["प्रजाति", "वंश", "गण", "जगत"], "ans": 3, "ans_note": "", "ncert": "वर्गिकीय पदानुक्रम में स्पीशीज सबसे निचला तथा जगत (Kingdom) सबसे उच्च संवर्ग है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 7–8, चित्र 1.1"}, {"num": 32, "id": "TOP-42", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "लिनियस की वर्गिकी <mark class=\"kw\">पदानुक्रम</mark> में निम्नलिखित में से कौन टैक्सन नहीं है?", "q_plain": "लिनियस की वर्गिकी पदानुक्रम में निम्नलिखित में से कौन टैक्सन नहीं है?", "svg": "", "opts": ["वर्ग", "जगत", "जनसंख्या", "कुल"], "ans": 2, "ans_note": "", "ncert": "वर्गिकीय पदानुक्रम के संवर्ग जगत, संघ/भाग, वर्ग, गण, कुल, वंश और जाति हैं; 'जनसंख्या' (Population) कोई वर्गिकीय संवर्ग नहीं है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6–8 (1.2 वर्गिकी संवर्ग)"}, {"num": 33, "id": "TOP-43", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "गलत कथन की पहचान कीजिए—", "q_plain": "गलत कथन की पहचान कीजिए—", "svg": "", "opts": ["मैमेलिया जैसा वर्ग, संघ कॉर्डेटा में शामिल होता है।", "इंसेक्टा जैसा गण, मैंडिबुलाटा वर्ग में शामिल होता है।", "पेंथेरा जैसा वंश, फेलिडी कुल में शामिल होता है।", "प्राइमेटा जैसा गण, मैमेलिया वर्ग में शामिल होता है।"], "ans": 1, "ans_note": "", "ncert": "घरेलू मक्खी (Musca domestica) में डिप्टेरा (Diptera) गण है तथा इन्सेक्टा (Insecta) वर्ग (Class) है, न कि गण।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8, तालिका 1.1"}, {"num": 34, "id": "TOP-44", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "वर्गिकी श्रेणियाँ तथा उनके उदाहरण नीचे दिए गए हैं; सही मेल का चयन कीजिए—<br>1) वर्ग — सैपिंडेल्स, इन्सेक्टा<br>2) गण — प्राइमेटा, डिप्टेरा<br>3) वंश — मस्का, पोएल्स<br>4) कुल — ट्रिटिकम, मुस्किडे", "q_plain": "वर्गिकी श्रेणियाँ तथा उनके उदाहरण नीचे दिए गए हैं; सही मेल का चयन कीजिए—\n1) वर्ग — सैपिंडेल्स, इन्सेक्टा\n2) गण — प्राइमेटा, डिप्टेरा\n3) वंश — मस्का, पोएल्स\n4) कुल — ट्रिटिकम, मुस्किडे", "svg": "", "opts": ["वर्ग — सैपिंडेल्स, इन्सेक्टा", "गण — प्राइमेटा, डिप्टेरा", "वंश — मस्का, पोएल्स", "कुल — ट्रिटिकम, मुस्किडे"], "ans": 1, "ans_note": "", "ncert": "तालिका 1.1 के अनुसार मनुष्य का गण प्राइमेटा (Primata) तथा घरेलू मक्खी का गण डिप्टेरा (Diptera) है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8, तालिका 1.1"}, {"num": 35, "id": "TOP-45", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "वर्गिकी <mark class=\"kw\">पदानुक्रम</mark> से अभिप्राय है—", "q_plain": "वर्गिकी पदानुक्रम से अभिप्राय है—", "svg": "", "opts": ["जीवाश्म अभिलेखों के आधार पर प्रजातियों का वर्गीकरण", "किसी प्रजाति या समूह की वर्गिकी पर कार्य करने वाले वनस्पतिविदों/प्राणिविदों की सूची", "जंतुओं एवं पादपों के नामकरण का निर्णय करने वाले वरिष्ठ वर्गिकीविदों का समूह", "पशुओं और पौधों के वर्गीकरण हेतु सभी श्रेणियों की चरणबद्ध व्यवस्था"], "ans": 3, "ans_note": "", "ncert": "वर्गीकरण एकल सोपान प्रक्रम नहीं है, बल्कि इसमें पदानुक्रम सोपान होते हैं जिसमें प्रत्येक सोपान पद अथवा संवर्ग को प्रदर्शित करता है। सभी संवर्ग मिलकर वर्गिकीय पदानुक्रम बनाते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 5 (1.2 वर्गिकी संवर्ग)"}, {"num": 36, "id": "TOP-46", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "मूलभूत समानताओं वाले व्यक्तिगत जीवों का समूह है—", "q_plain": "मूलभूत समानताओं वाले व्यक्तिगत जीवों का समूह है—", "svg": "", "opts": ["कुल", "प्रजाति", "वर्ग", "जगत"], "ans": 1, "ans_note": "", "ncert": "वर्गिकी अध्ययन में जीवों के वर्ग, जिसमें मौलिक समानता होती है, उसे जाति (स्पीशीज) कहते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.1 जाति)"}, {"num": 37, "id": "TOP-47", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "इंडिका, ट्यूबरोसम और लियो — ये सभी दर्शाते हैं—", "q_plain": "इंडिका, ट्यूबरोसम और लियो — ये सभी दर्शाते हैं—", "svg": "", "opts": ["कुल", "वंश", "श्रेणियाँ", "प्रजाति विशेषण"], "ans": 3, "ans_note": "", "ncert": "मैंजीफेरा इंडिका (आम), सोलेनम ट्यूबरोसम (आलू) तथा पैंथेरा लियो (शेर) में इंडिका, ट्यूबरोसम तथा लियो जाति संकेत पद (प्रजाति विशेषण) को दर्शाते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.1 जाति)"}, {"num": 38, "id": "TOP-48", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "निम्नलिखित में से कौन-सा <mark class=\"kw\">प्रजाति विशेषण</mark> वंश पेंथेरा से संबंधित नहीं है?", "q_plain": "निम्नलिखित में से कौन-सा प्रजाति विशेषण वंश पेंथेरा से संबंधित नहीं है?", "svg": "", "opts": ["लियो", "टिग्रिस", "पार्डस", "मेलोंगेना"], "ans": 3, "ans_note": "", "ncert": "पैंथेरा वंश में शेर (पैंथेरा लियो), बाघ (पैंथेरा टिग्रिस) तथा तेंदुआ (पैंथेरा पार्डस) आते हैं, जबकि मेलोंगेना (बैंगन) वंश सोलेनम की जाति है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.2 वंश)"}, {"num": 39, "id": "TOP-49", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "वंश की तुलना में कम सामान्य लक्षणों वाली श्रेणी कौन-सी है?", "q_plain": "वंश की तुलना में कम सामान्य लक्षणों वाली श्रेणी कौन-सी है?", "svg": "", "opts": ["कुल", "वर्ग", "डिवीजन", "प्रजाति (अधिक समान) / कुल (विकल्प 1)"], "ans": 0, "ans_note": "", "ncert": "कुल (Family) में संबंधित वंश आते हैं। वंश तथा स्पीशीज की तुलना में कुल में कम समानताएँ प्रदर्शित होती हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.3 कुल)"}, {"num": 40, "id": "TOP-50", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "वंश सोलेनम से संबंधित न होने वाली प्रजाति का चयन कीजिए—", "q_plain": "वंश सोलेनम से संबंधित न होने वाली प्रजाति का चयन कीजिए—", "svg": "", "opts": ["टैबेकम", "ट्यूबरोसम", "नाइग्रम", "मेलोंगेना"], "ans": 0, "ans_note": "", "ncert": "आलू (सोलेनम ट्यूबरोसम), मकोई (सोलेनम नाइग्रम) तथा बैंगन (सोलेनम मेलोंगेना) वंश सोलेनम में आते हैं, जबकि तंबाकू (Nicotiana tabacum) निकोटियाना वंश में आता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.1 जाति एवं 1.2.2 वंश)"}, {"num": 41, "id": "TOP-51", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "प्रजाति को माना जाता है—", "q_plain": "प्रजाति को माना जाता है—", "svg": "", "opts": ["वर्गीकरण की मूल इकाई के रूप में", "वर्गीकरण की सबसे बड़ी इकाई", "मानव मस्तिष्क की एक कृत्रिम अवधारणा, जिसे पूर्णतः परिभाषित नहीं किया जा सकता", "वर्गिकीविदों द्वारा निर्मित वर्गीकरण की वास्तविक इकाई"], "ans": 0, "ans_note": "", "ncert": "जाति (स्पीशीज) वर्गीकरण की आधारभूत/मूल इकाई है जो मौलिक समानताओं वाले जीवों के समूह का प्रतिनिधित्व करती है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.1 जाति)"}, {"num": 42, "id": "TOP-52", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "वंश दर्शाता है—", "q_plain": "वंश दर्शाता है—", "svg": "", "opts": ["किसी एकल पौधे या पशु को", "पादपों या जंतुओं का एक संग्रह", "पादपों या जंतुओं की संबंधित प्रजातियों का समूह", "किसी क्षेत्र विशेष में पाए जाने वाले पौधों का समूह"], "ans": 2, "ans_note": "", "ncert": "वंश में संबंधित स्पीशीज का एक वर्ग आता है जिसमें स्पीशीज के गुण अन्य वंश में स्थित स्पीशीज की तुलना में समान होते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.2 वंश)"}, {"num": 43, "id": "TOP-53", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "लिनियस ने समान प्रजातियों को एक बड़े समूह में रखा, जिसे कहा गया—", "q_plain": "लिनियस ने समान प्रजातियों को एक बड़े समूह में रखा, जिसे कहा गया—", "svg": "", "opts": ["प्रजाति", "कुल", "जगत", "वंश"], "ans": 3, "ans_note": "", "ncert": "निकट संबंधित प्रजातियों के समूह को वंश (Genus) कहा जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.2 वंश)"}, {"num": 44, "id": "TOP-54", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "वर्गिकी <mark class=\"kw\">पदानुक्रम</mark> में वंश स्थित होता है—", "q_plain": "वर्गिकी पदानुक्रम में वंश स्थित होता है—", "svg": "", "opts": ["जगत और वर्ग के बीच", "संघ और गण के बीच", "गण और प्रजाति के बीच", "कुल और प्रजाति के बीच"], "ans": 3, "ans_note": "", "ncert": "वर्गिकीय पदानुक्रम (जाति → वंश → कुल → गण → वर्ग → संघ/भाग → जगत) में वंश, कुल (Family) तथा जाति (Species) के बीच स्थित होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 7, चित्र 1.1"}, {"num": 45, "id": "TOP-55", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "कुल के ठीक नीचे स्थित वर्गिकी श्रेणी है—", "q_plain": "कुल के ठीक नीचे स्थित वर्गिकी श्रेणी है—", "svg": "", "opts": ["वर्ग", "गण", "संघ", "वंश"], "ans": 3, "ans_note": "", "ncert": "अवरोही क्रम में कुल (Family) के ठीक नीचे वंश (Genus) आता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 7, चित्र 1.1"}, {"num": 46, "id": "TOP-56", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "आलू, तंबाकू, बैंगन, आम कितने वंशों से संबंधित हैं?", "q_plain": "आलू, तंबाकू, बैंगन, आम कितने वंशों से संबंधित हैं?", "svg": "", "opts": ["5", "3", "4", "2"], "ans": 1, "ans_note": "", "ncert": "आलू (Solanum) तथा बैंगन (Solanum) एक ही वंश सोलेनम में आते हैं, तंबाकू वंश निकोटियाना (Nicotiana) में तथा आम वंश मैंजीफेरा (Mangifera) में आता है — कुल 3 वंश।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.2 वंश)"}, {"num": 47, "id": "TOP-57", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "निम्नलिखित प्रजातियाँ (मनुष्य, घरेलू मक्खी, आम, गेहूँ, कुत्ता, बिल्ली, शेर, बाघ, आलू, बैंगन, मकोई और तेंदुआ) कितने विभिन्न कुलों से संबंधित हैं?", "q_plain": "निम्नलिखित प्रजातियाँ (मनुष्य, घरेलू मक्खी, आम, गेहूँ, कुत्ता, बिल्ली, शेर, बाघ, आलू, बैंगन, मकोई और तेंदुआ) कितने विभिन्न कुलों से संबंधित हैं?", "svg": "", "opts": ["4", "7", "5", "6"], "ans": 1, "ans_note": "", "ncert": "7 कुल: (1) मनुष्य — होमिनिडी, (2) घरेलू मक्खी — मस्किडी, (3) आम — एनाकार्डिएसी, (4) गेहूँ — पोएसी, (5) कुत्ता — कैनिडी, (6) बिल्ली, शेर, बाघ, तेंदुआ — फेलिडी, (7) आलू, बैंगन, मकोई — सोलेनेसी।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6–8 (1.2.3 कुल एवं तालिका 1.1)"}, {"num": 48, "id": "TOP-58", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "वर्गिकी <mark class=\"kw\">पदानुक्रम</mark> में गण के ठीक नीचे की श्रेणी है—", "q_plain": "वर्गिकी पदानुक्रम में गण के ठीक नीचे की श्रेणी है—", "svg": "", "opts": ["वर्ग", "प्रजाति", "संघ", "कुल"], "ans": 3, "ans_note": "", "ncert": "गण (Order) में संबंधित कुल (Families) आते हैं; अतः गण के ठीक नीचे कुल स्थित है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 7, चित्र 1.1"}, {"num": 49, "id": "TOP-59", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "ट्रिटिकम एस्टिवम (गेहूँ) का कुल और गण है—", "q_plain": "ट्रिटिकम एस्टिवम (गेहूँ) का कुल और गण है—", "svg": "", "opts": ["पोएसी, एकबीजपत्री", "पोएसी, पोएल्स", "पोएल्स, एकबीजपत्री", "इनमें से कोई नहीं"], "ans": 1, "ans_note": "", "ncert": "तालिका 1.1 के अनुसार गेहूँ (Triticum aestivum) का कुल पोएसी (Poaceae) तथा गण पोएल्स (Poales) है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8, तालिका 1.1"}, {"num": 50, "id": "TOP-60", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "PYQ • 2016", "is_pyq": true, "y2027": true, "q_html": "मस्का डोमेस्टिका (घरेलू मक्खी) का कुल, गण, वर्ग क्रमशः है—", "q_plain": "मस्का डोमेस्टिका (घरेलू मक्खी) का कुल, गण, वर्ग क्रमशः है—", "svg": "", "opts": ["मस्किडी, इन्सेक्टा, हायमेनोप्टेरा", "मस्किडी, डिप्टेरा, मैंडिबुलेटा", "हायमेनोप्टेरा, इन्सेक्टा, मैंडिबुलेटा", "मस्किडी, डिप्टेरा, इन्सेक्टा"], "ans": 3, "ans_note": "", "ncert": "तालिका 1.1 के अनुसार घरेलू मक्खी (Musca domestica) का कुल मस्किडी, गण डिप्टेरा तथा वर्ग इन्सेक्टा है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8, तालिका 1.1"}, {"num": 51, "id": "TOP-61", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "मनुष्य (होमो सेपियन्स) का कुल है—", "q_plain": "मनुष्य (होमो सेपियन्स) का कुल है—", "svg": "", "opts": ["होमिनिडी", "होमिनिनी", "प्राइमेटा", "फैबोइडी"], "ans": 0, "ans_note": "", "ncert": "तालिका 1.1 के अनुसार मनुष्य (Homo sapiens) का कुल होमिनिडी (Hominidae) है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8, तालिका 1.1"}, {"num": 52, "id": "TOP-62", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "कुत्ता और बिल्ली क्रमशः किस कुल से संबंधित हैं?", "q_plain": "कुत्ता और बिल्ली क्रमशः किस कुल से संबंधित हैं?", "svg": "", "opts": ["फेलिडी और कैनिडी", "कैनिडी और फेलिडी", "इक्विडी और फेलिडी", "फेलिडी और इक्विडी"], "ans": 1, "ans_note": "", "ncert": "बिल्ली और कुत्ता में कुछ समानताएँ तथा कुछ अंतर होते हैं; इन्हें दो विभिन्न कुलों क्रमशः फेलिडी (बिल्ली) तथा कैनिडी (कुत्ता) में रखा गया है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.3 कुल)"}, {"num": 53, "id": "TOP-63", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "वर्गिकी <mark class=\"kw\">पदानुक्रम</mark> में कुल (फैमिली) स्थित होता है—", "q_plain": "वर्गिकी पदानुक्रम में कुल (फैमिली) स्थित होता है—", "svg": "", "opts": ["जगत और वर्ग के बीच", "वर्ग और गण के बीच", "गण और वंश के बीच", "वर्ग और वंश के बीच"], "ans": 2, "ans_note": "", "ncert": "आरोही पदानुक्रम (जाति → वंश → कुल → गण → वर्ग → संघ → जगत) में कुल, गण तथा वंश के मध्य स्थित होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 7, चित्र 1.1"}, {"num": 54, "id": "TOP-64", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "गण <mark class=\"kw\">पॉलीमोनिएल्स</mark> में शामिल हैं—", "q_plain": "गण पॉलीमोनिएल्स में शामिल हैं—", "svg": "", "opts": ["कॉन्वोल्वुलेसी", "सोलेनेसी", "(1) और (2) दोनों", "इनमें से कोई नहीं"], "ans": 2, "ans_note": "", "ncert": "पादप कुल जैसे कॉन्वोल्वुलेसी तथा सोलेनेसी को पॉलीमोनिएल्स (Polymoniales) गण में रखा गया है। इसका मुख्य आधार पुष्पीय लक्षण हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6–7 (1.2.4 गण)"}, {"num": 55, "id": "TOP-65", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "<mark class=\"kw\">कार्निवोरा</mark> में शामिल हैं—", "q_plain": "कार्निवोरा में शामिल हैं—", "svg": "", "opts": ["कैनिडी", "फेलिडी", "(1) और (2) दोनों", "इनमें से कोई नहीं"], "ans": 2, "ans_note": "", "ncert": "प्राणी गण कार्निवोरा (Carnivora) में फेलिडी तथा कैनिडी कुलों को रखा गया है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 7 (1.2.4 गण)"}, {"num": 56, "id": "TOP-66", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "गण <mark class=\"kw\">पॉलीमोनिएल्स</mark> आधारित है—", "q_plain": "गण पॉलीमोनिएल्स आधारित है—", "svg": "", "opts": ["शाकीय लक्षणों पर", "पुष्पीय लक्षणों पर", "उत्क्रान्तीय लक्षणों पर", "इनमें से कोई नहीं"], "ans": 1, "ans_note": "", "ncert": "पादप कुल जैसे कॉन्वोल्वुलेसी तथा सोलेनेसी को पॉलीमोनिएल्स गण में रखा गया है। इसका मुख्य आधार पुष्पीय लक्षण हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6–7 (1.2.4 गण)"}, {"num": 57, "id": "TOP-67", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "डिप्टेरा किसका गण है?", "q_plain": "डिप्टेरा किसका गण है?", "svg": "", "opts": ["आम", "घरेलू मक्खी", "मक्का", "मनुष्य"], "ans": 1, "ans_note": "", "ncert": "तालिका 1.1 के अनुसार घरेलू मक्खी (Musca domestica) का गण डिप्टेरा (Diptera) है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8, तालिका 1.1"}, {"num": 58, "id": "TOP-68", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "डाइकोटाइलिडोनी किसका वर्ग है?", "q_plain": "डाइकोटाइलिडोनी किसका वर्ग है?", "svg": "", "opts": ["आम", "मक्का", "गेहूँ", "बाजरा"], "ans": 0, "ans_note": "", "ncert": "तालिका 1.1 के अनुसार आम (Mangifera indica) का वर्ग डाइकोटाइलिडोनी (Dicotyledonae) है, जबकि गेहूँ, मक्का व बाजरा एकबीजपत्री हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8, तालिका 1.1"}, {"num": 59, "id": "TOP-69", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "जब जीव एक ही वर्ग में हों लेकिन एक ही कुल में न हों, तो वह वर्गिकी पद कहलाता है:", "q_plain": "जब जीव एक ही वर्ग में हों लेकिन एक ही कुल में न हों, तो वह वर्गिकी पद कहलाता है:", "svg": "", "opts": ["गण", "वंश", "कुल", "प्रजाति"], "ans": 0, "ans_note": "", "ncert": "गण (Order) उच्चतर वर्ग होने के कारण कुलों का समूह है जिसके कुछ लक्षण एक समान होते हैं; संबंधित कुल एक ही गण तथा एक ही वर्ग में आते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.4 गण)"}, {"num": 60, "id": "TOP-70", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "संबंधित गण को शामिल करने वाली श्रेणी है—", "q_plain": "संबंधित गण को शामिल करने वाली श्रेणी है—", "svg": "", "opts": ["कुल", "संघ", "वर्ग", "जगत"], "ans": 2, "ans_note": "", "ncert": "इस संवर्ग (वर्ग / Class) में संबंधित गण आते हैं। उदाहरणार्थ, प्राइमेटा गण (बंदर, गोरिल्ला, गिब्बन) तथा कार्निवोरा गण (बाघ, बिल्ली, कुत्ता) दोनों मैमेलिया वर्ग में रखे गए हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 7 (1.2.5 वर्ग)"}, {"num": 61, "id": "TOP-71", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "वर्गिकी <mark class=\"kw\">पदानुक्रम</mark> में वर्ग स्थित होती है—", "q_plain": "वर्गिकी पदानुक्रम में वर्ग स्थित होती है—", "svg": "", "opts": ["कुल और वंश के बीच", "संघ और गण के बीच", "गण और कुल के बीच", "जगत और संघ के बीच"], "ans": 1, "ans_note": "", "ncert": "वर्गिकीय पदानुक्रम में वर्ग (Class), संघ/भाग (Phylum/Division) तथा गण (Order) के मध्य स्थित होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 7, चित्र 1.1"}, {"num": 62, "id": "TOP-72", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "घरेलू मक्खी किससे संबंधित है—", "q_plain": "घरेलू मक्खी किससे संबंधित है—", "svg": "", "opts": ["गण इंसेक्टा", "कुल- मस्का", "वंश डिप्टेरा", "संघ आर्थोपोडा"], "ans": 3, "ans_note": "", "ncert": "तालिका 1.1 के अनुसार घरेलू मक्खी का वंश मस्का, कुल मस्किडी, गण डिप्टेरा, वर्ग इन्सेक्टा तथा संघ आर्थोपोडा है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8, तालिका 1.1"}, {"num": 63, "id": "TOP-73", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "गेहूँ और आम किस विभाग से संबंधित हैं—", "q_plain": "गेहूँ और आम किस विभाग से संबंधित हैं—", "svg": "", "opts": ["एंजियोस्पर्मी", "मोनोकोटाइलिडोनी", "प्लांटी", "डाइकोटाइलिडोनी"], "ans": 0, "ans_note": "", "ncert": "तालिका 1.1 के अनुसार आम और गेहूँ दोनों का विभाग (Division) एंजियोस्पर्मी (Angiospermae) है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8, तालिका 1.1"}, {"num": 64, "id": "TOP-74", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "दो प्राणी एक ही जगत में हैं लेकिन अलग-अलग वर्ग में। वे एक ही किसमें हो सकते हैं—", "q_plain": "दो प्राणी एक ही जगत में हैं लेकिन अलग-अलग वर्ग में। वे एक ही किसमें हो सकते हैं—", "svg": "", "opts": ["संघ", "गण", "वर्ग", "कुल"], "ans": 0, "ans_note": "", "ncert": "विभिन्न वर्ग जैसे मत्स्य, उभयचर, सरीसृप, पक्षी तथा स्तनधारी (मैमेलिया) एक ही उच्चतर संवर्ग संघ (Phylum - कॉर्डेटा) में सम्मिलित किए जाते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 7 (1.2.6 संघ)"}, {"num": 65, "id": "TOP-75", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "पौधों के मामले में, जिन वर्गों में कुछ समान लक्षण होते हैं, उन्हें एक उच्च श्रेणी में रखा जाता है जिसे कहते हैं—", "q_plain": "पौधों के मामले में, जिन वर्गों में कुछ समान लक्षण होते हैं, उन्हें एक उच्च श्रेणी में रखा जाता है जिसे कहते हैं—", "svg": "", "opts": ["संघ", "गण", "विभाग", "कुल"], "ans": 2, "ans_note": "", "ncert": "पौधों में कुछ एकसमान लक्षणों वाले वर्गों को एक उच्चतर संवर्ग जिसे भाग अथवा विभाग (Division) कहते हैं, में रखा जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 7 (1.2.6 संघ)"}, {"num": 66, "id": "TOP-76", "section": "NCERT विषय-वार बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "समान विशेषताओं के आधार पर, मछलियाँ, उभयचर, सरीसृप और पक्षी किसमें शामिल किए जाते हैं—", "q_plain": "समान विशेषताओं के आधार पर, मछलियाँ, उभयचर, सरीसृप और पक्षी किसमें शामिल किए जाते हैं—", "svg": "", "opts": ["आर्थोपोडा", "कॉर्डेटा", "मैमेलिया", "इंसेक्टा"], "ans": 1, "ans_note": "", "ncert": "वर्ग जिसमें जंतु जैसे मछली, उभयचर, सरीसृप, पक्षी तथा स्तनधारी आते हैं, अगले उच्चतर संवर्ग जिसे संघ (कॉर्डेटा) कहते हैं, का निर्माण करते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 7 (1.2.6 संघ)"}, {"num": 67, "id": "MAT-1", "section": "सुमेलन प्रकार के बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "स्तंभों का मिलान करें और सही कॉम्बिनेशन पता करें:<br>स्तंभ-I (सामान्य नाम) : (a) तेंदुआ, (b) आलू, (c) बैंगन, (d) गेहूँ<br>स्तंभ-II (जैविक नाम) : (i) मैंजीफेरा इंडिका, (ii) ट्रिटिकम एस्टिवम, (iii) पेंथेरा पार्डस, (iv) सोलनम ट्यूबरोसम, (v) सोलेनम मेलोंगेना", "q_plain": "स्तंभों का मिलान करें और सही कॉम्बिनेशन पता करें:\nस्तंभ-I (सामान्य नाम) : (a) तेंदुआ, (b) आलू, (c) बैंगन, (d) गेहूँ\nस्तंभ-II (जैविक नाम) : (i) मैंजीफेरा इंडिका, (ii) ट्रिटिकम एस्टिवम, (iii) पेंथेरा पार्डस, (iv) सोलनम ट्यूबरोसम, (v) सोलेनम मेलोंगेना", "svg": "", "opts": ["(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)", "(a)-(iii), (b)-(iv), (c)-(v), (d)-(ii)", "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)", "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)"], "ans": 1, "ans_note": "", "ncert": "तेंदुआ — पैंथेरा पार्डस (Panthera pardus), आलू — सोलेनम ट्यूबरोसम, बैंगन — सोलेनम मेलोंगेना, गेहूँ — ट्रिटिकम एस्टिवम।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 व 8"}, {"num": 68, "id": "MAT-2", "section": "सुमेलन प्रकार के बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "स्तंभों का मिलान करें और सही कॉम्बिनेशन पता करें:<br>स्तंभ-I : (a) कुल, (b) जगत, (c) गण, (d) वंश<br>स्तंभ-II : (i) फेलिस, (ii) सैपिंडेल्स, (iii) सोलनम, (iv) एनिमेलिया, (v) एनाकार्डिएसी", "q_plain": "स्तंभों का मिलान करें और सही कॉम्बिनेशन पता करें:\nस्तंभ-I : (a) कुल, (b) जगत, (c) गण, (d) वंश\nस्तंभ-II : (i) फेलिस, (ii) सैपिंडेल्स, (iii) सोलनम, (iv) एनिमेलिया, (v) एनाकार्डिएसी", "svg": "", "opts": ["(a)-(v), (b)-(iv), (c)-(ii), (d)-(iii)", "(a)-(iv), (b)-(v), (c)-(iii), (d)-(ii)", "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)", "(a)-(iii), (b)-(ii), (c)-(iv), (d)-(v)"], "ans": 0, "ans_note": "", "ncert": "एनाकार्डिएसी एक कुल है, एनिमेलिया एक जगत है, सैपिंडेल्स एक गण है तथा सोलेनम व फेलिस वंश हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6–8"}, {"num": 69, "id": "MAT-3", "section": "सुमेलन प्रकार के बहुविकल्पीय प्रश्न", "tag": "PYQ • 2016", "is_pyq": true, "y2027": true, "q_html": "स्तंभों का मिलान करें और सही कॉम्बिनेशन पता करें:<br>स्तंभ-I : (a) मैंगीफेरा इंडिका, (b) ट्रिटिकम एस्टिवम, (c) मस्का डोमेस्टिका, (d) होमो सेपियन्स<br>स्तंभ-II : (i) सैपिंडेल्स, (ii) होमिनिडे, (iii) मोनोकोटीलिडनी, (iv) डिप्टेरा", "q_plain": "स्तंभों का मिलान करें और सही कॉम्बिनेशन पता करें:\nस्तंभ-I : (a) मैंगीफेरा इंडिका, (b) ट्रिटिकम एस्टिवम, (c) मस्का डोमेस्टिका, (d) होमो सेपियन्स\nस्तंभ-II : (i) सैपिंडेल्स, (ii) होमिनिडे, (iii) मोनोकोटीलिडनी, (iv) डिप्टेरा", "svg": "", "opts": ["(a)-(i), (b)-(iii), (c)-(iv), (d)-(ii)", "(a)-(ii), (b)-(i), (c)-(iii), (d)-(iv)", "(a)-(iii), (b)-(ii), (c)-(i), (d)-(iv)", "(a)-(i), (b)-(iv), (c)-(ii), (d)-(iii)"], "ans": 0, "ans_note": "", "ncert": "तालिका 1.1: आम (मैंगीफेरा इंडिका) का गण सैपिंडेल्स, गेहूँ (ट्रिटिकम एस्टिवम) का वर्ग मोनोकोटीलिडनी, घरेलू मक्खी (मस्का डोमेस्टिका) का गण डिप्टेरा तथा मनुष्य (होमो सेपियन्स) का कुल होमिनिडी है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8, तालिका 1.1"}, {"num": 70, "id": "MAT-5", "section": "सुमेलन प्रकार के बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "स्तंभों का मिलान करें और सही कॉम्बिनेशन पता करें:<br>स्तंभ-I : (a) प्राइमेटा, (b) एनाकार्डियासी, (c) ट्रिटिकम, (d) कॉर्डेटा, (e) डिकोटिलेडोनाई<br>स्तंभ-II : (i) संघ, (ii) वंश, (iii) कुल, (iv) गण, (v) वर्ग", "q_plain": "स्तंभों का मिलान करें और सही कॉम्बिनेशन पता करें:\nस्तंभ-I : (a) प्राइमेटा, (b) एनाकार्डियासी, (c) ट्रिटिकम, (d) कॉर्डेटा, (e) डिकोटिलेडोनाई\nस्तंभ-II : (i) संघ, (ii) वंश, (iii) कुल, (iv) गण, (v) वर्ग", "svg": "", "opts": ["(a)-(iii), (b)-(v), (c)-(ii), (d)-(i), (e)-(iv)", "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii), (e)-(v)", "(a)-(i), (b)-(ii), (c)-(iii), (d)-(v), (e)-(iv)", "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i), (e)-(v)"], "ans": 3, "ans_note": "", "ncert": "प्राइमेटा — गण, एनाकार्डिएसी — कुल, ट्रिटिकम — वंश, कॉर्डेटा — संघ, डाइकोटीलिडनी — वर्ग।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8, तालिका 1.1"}, {"num": 71, "id": "MAT-6", "section": "सुमेलन प्रकार के बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "स्तंभों का मिलान करें और सही कॉम्बिनेशन पता करें:<br>स्तंभ-I (Genus) : (a) धतूरा, (b) पैंथेरा, (c) केनिस, (d) मैंजीफेरा<br>स्तंभ-II (Family) : (i) फेलिडी, (ii) एनाकार्डिएसी, (iii) कैनीडी, (iv) सोलानेसी", "q_plain": "स्तंभों का मिलान करें और सही कॉम्बिनेशन पता करें:\nस्तंभ-I (Genus) : (a) धतूरा, (b) पैंथेरा, (c) केनिस, (d) मैंजीफेरा\nस्तंभ-II (Family) : (i) फेलिडी, (ii) एनाकार्डिएसी, (iii) कैनीडी, (iv) सोलानेसी", "svg": "", "opts": ["(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)", "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)", "(a)-(iv), (b)-(i), (c)-(iii), (d)-(ii)", "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)"], "ans": 2, "ans_note": "", "ncert": "धतूरा — सोलेनेसी कुल, पैंथेरा — फेलिडी कुल, केनिस (कुत्ता) — कैनिडी कुल, मैंजीफेरा — एनाकार्डिएसी कुल।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 व 8"}, {"num": 72, "id": "MAT-7", "section": "सुमेलन प्रकार के बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "स्तंभों का मिलान करें और सही संयोजन का चयन करें:<br>स्तंभ-I (टर्म) : (a) नामकरण, (b) पहचान, (c) द्विपद नामकरण, (d) सामान्य नाम<br>स्तंभ-II (विवरण) : (i) किसी जीव का सही-सही वर्णन करने की प्रक्रिया ताकि उसका नाम सही तरीके से उससे जोड़ा जा सके। (ii) हर जीव का नाम रखने की एक मानकीकृत प्रक्रिया। (iii) प्रणाली जिसमें दो भाग होते हैं: जेनेरिक नाम और विशिष्ट विशेषण। (iv) किसी जीव के वैज्ञानिक नाम का शुरुआती हिस्सा जो हमें बताता है कि वह किस वंश से संबंधित है।", "q_plain": "स्तंभों का मिलान करें और सही संयोजन का चयन करें:\nस्तंभ-I (टर्म) : (a) नामकरण, (b) पहचान, (c) द्विपद नामकरण, (d) सामान्य नाम\nस्तंभ-II (विवरण) : (i) किसी जीव का सही-सही वर्णन करने की प्रक्रिया ताकि उसका नाम सही तरीके से उससे जोड़ा जा सके। (ii) हर जीव का नाम रखने की एक मानकीकृत प्रक्रिया। (iii) प्रणाली जिसमें दो भाग होते हैं: जेनेरिक नाम और विशिष्ट विशेषण। (iv) किसी जीव के वैज्ञानिक नाम का शुरुआती हिस्सा जो हमें बताता है कि वह किस वंश से संबंधित है।", "svg": "", "opts": ["(a)-(iii), (b)-(i), (c)-(ii), (d)-(iv)", "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)", "(a)-(ii), (b)-(i), (c)-(iii), (d)-(iv)", "(a)-(i), (b)-(iv), (c)-(ii), (d)-(iii)"], "ans": 2, "ans_note": "उत्तर बदला गया: पुस्तक की उत्तरमाला में इस प्रश्न का उत्तर रिक्त था; NCERT के अनुसार (a)-(ii) नामकरण, (b)-(i) पहचान, (c)-(iii) द्विपद नामकरण तथा (d)-(iv) वंश/जेनेरिक नाम सही मिलान है।", "ncert": "नामपद्धति जीवों को मानक नाम देने की प्रक्रिया है, पहचान जीव के सही वर्णन से नाम जोड़ने की प्रक्रिया है तथा द्विपद नामपद्धति में वंश व जाति संकेत पद दो घटक होते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4 (1.1 जीव जगत में विविधता)"}, {"num": 73, "id": "MAT-8", "section": "सुमेलन प्रकार के बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "गलत-युग्म ज्ञात कीजिए।", "q_plain": "गलत-युग्म ज्ञात कीजिए।", "svg": "", "opts": ["गण प्राइमेटा — बंदर, गिब्बन, गोरिल्ला", "गण कार्निवोरा — शेर, बिल्ली, कुत्ता", "संघ कॉर्डेटा — हाउसफ्लाई, छिपकली, मनुष्य", "गण पॉलीमोनिएल्स — आलू, बैंगन, पेटुनिया"], "ans": 2, "ans_note": "", "ncert": "हाउसफ्लाई (घरेलू मक्खी) संघ आर्थोपोडा से संबंधित है, संघ कॉर्डेटा से नहीं; छिपकली और मनुष्य कॉर्डेटा में आते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 7–8"}, {"num": 74, "id": "MAT-9", "section": "सुमेलन प्रकार के बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "निम्नलिखित में से कौन-सा गलत रूप से मेल खाता है?", "q_plain": "निम्नलिखित में से कौन-सा गलत रूप से मेल खाता है?", "svg": "", "opts": ["टैक्सोनॉमी — चरित्रांकन, पहचान, वर्गीकरण और नामकरण", "सिस्टेमा नेचर — अरस्तू", "द्विनाम नामकरण — कैरोलस लिनियस", "जन्तुओं के वर्गों का संघात या एकत्रीकरण — संघ"], "ans": 1, "ans_note": "", "ncert": "'सिस्टेमा नैचुरी' (Systema Naturae) कैरोलस लिनियस द्वारा लिखा गया प्रकाशन था, अरस्तू द्वारा नहीं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 5 (1.1 जीव जगत में विविधता)"}, {"num": 75, "id": "TF-1", "section": "सही एवं गलत बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "निम्नलिखित में से सही कथनों का चयन कीजिए:<br>(a) वर्गिकी पदानुक्रम में सात अनिवार्य श्रेणियाँ होती हैं।<br>(b) प्रत्येक टैक्सॉन वर्गीकरण की एक इकाई का प्रतिनिधित्व करता है।<br>(c) प्रत्येक संवर्ग वास्तव में एक पद को दर्शाता है।", "q_plain": "निम्नलिखित में से सही कथनों का चयन कीजिए:\n(a) वर्गिकी पदानुक्रम में सात अनिवार्य श्रेणियाँ होती हैं।\n(b) प्रत्येक टैक्सॉन वर्गीकरण की एक इकाई का प्रतिनिधित्व करता है।\n(c) प्रत्येक संवर्ग वास्तव में एक पद को दर्शाता है।", "svg": "", "opts": ["(a) एवं (b)", "(b) एवं (c)", "(a) एवं (c)", "सभी सही हैं"], "ans": 3, "ans_note": "", "ncert": "वर्गिकीय पदानुक्रम में सात अनिवार्य संवर्ग होते हैं तथा प्रत्येक संवर्ग वर्गीकरण की एक इकाई व पद (टैक्सॉन) को प्रदर्शित करता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 5–7 (1.2 वर्गिकी संवर्ग)"}, {"num": 76, "id": "TF-2", "section": "सही एवं गलत बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "निम्नलिखित कथनों को पढ़िए और सही कथनों की पहचान कीजिए:<br>(a) जैव विविधता पृथ्वी पर उपस्थित जीवों की संख्या और प्रकार को दर्शाती है।<br>(b) स्थानीय नाम स्थान-स्थान पर भिन्न होते हैं, यहाँ तक कि एक ही देश के भीतर भी।<br>(c) ज्ञात और वर्णित प्रजातियों की संख्या लगभग 1.7-1.8 मिलियन के बीच है।<br>(d) अंतर्राष्ट्रीय वनस्पति नामकरण संहिता (ICBN) पौधों के वैज्ञानिक नाम प्रदान करती है।<br>(e) नामकरण तभी संभव है जब जीव का सही ढंग से वर्णन किया गया हो।", "q_plain": "निम्नलिखित कथनों को पढ़िए और सही कथनों की पहचान कीजिए:\n(a) जैव विविधता पृथ्वी पर उपस्थित जीवों की संख्या और प्रकार को दर्शाती है।\n(b) स्थानीय नाम स्थान-स्थान पर भिन्न होते हैं, यहाँ तक कि एक ही देश के भीतर भी।\n(c) ज्ञात और वर्णित प्रजातियों की संख्या लगभग 1.7-1.8 मिलियन के बीच है।\n(d) अंतर्राष्ट्रीय वनस्पति नामकरण संहिता (ICBN) पौधों के वैज्ञानिक नाम प्रदान करती है।\n(e) नामकरण तभी संभव है जब जीव का सही ढंग से वर्णन किया गया हो।", "svg": "", "opts": ["केवल (a) और (b)", "केवल (a), (b) और (c)", "केवल (a), (d) और (c)", "ये सभी सही हैं।"], "ans": 3, "ans_note": "", "ncert": "पृथ्वी पर ज्ञात व वर्णित स्पीशीज 1.7–1.8 मिलियन हैं (जैव विविधता), स्थानीय नाम बदलते रहते हैं, पौधों के वैज्ञानिक नाम ICBN पर आधारित हैं तथा नामकरण तभी संभव है जब जीव का सही वर्णन (पहचान) हो।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 3–4 (1.1 जीव जगत में विविधता)"}, {"num": 77, "id": "TF-3", "section": "सही एवं गलत बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "गलत कथन है:", "q_plain": "गलत कथन है:", "svg": "", "opts": ["सिस्टमैटिक्स जीवों के बीच विकासात्मक संबंधों को ध्यान में रखता है।", "चरित्रांकन वह प्रक्रिया है जिसमें अध्ययन किए जाने वाले जीव का उसके सभी आकारिकी तथा अन्य लक्षणों के आधार पर वर्णन किया जाता है।", "संबंधित वंश को एक ही कुल में रखा जाता है।", "श्रेणी रैंक को दर्शाती है और ये श्रेणियाँ या रैंक केवल आकारिकी समूह मात्र होती हैं।"], "ans": 3, "ans_note": "", "ncert": "वर्गिकीय संवर्ग/श्रेणियाँ केवल आकारिकीय समूहन (morphological aggregates) नहीं हैं, बल्कि स्पष्ट जैविक अस्तित्व (distinct biological entities) हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2 वर्गिकी संवर्ग)"}, {"num": 78, "id": "TF-4", "section": "सही एवं गलत बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "निम्नलिखित में से गलत कथन चुनिए:<br>(a) प्राणी, स्तनधारी और कुत्ता विभिन्न स्तरों पर टैक्सा को दर्शाते हैं।<br>(b) जीवविज्ञान पृथ्वी पर जीवों के विकास की कहानी है।<br>(c) सिस्टमैटिक्स शब्द जीवों की व्यवस्थित व्यवस्था को संदर्भित करता है।<br>(d) प्रत्येक संवर्ग केवल एक आकारिकी समूहन मात्र है, कोई जैविक इकाई नहीं।", "q_plain": "निम्नलिखित में से गलत कथन चुनिए:\n(a) प्राणी, स्तनधारी और कुत्ता विभिन्न स्तरों पर टैक्सा को दर्शाते हैं।\n(b) जीवविज्ञान पृथ्वी पर जीवों के विकास की कहानी है।\n(c) सिस्टमैटिक्स शब्द जीवों की व्यवस्थित व्यवस्था को संदर्भित करता है।\n(d) प्रत्येक संवर्ग केवल एक आकारिकी समूहन मात्र है, कोई जैविक इकाई नहीं।", "svg": "", "opts": ["केवल (c)", "केवल (b)", "केवल (a)", "केवल (d)"], "ans": 3, "ans_note": "", "ncert": "प्रत्येक वर्गिकीय संवर्ग स्पष्ट जैविक अस्तित्व (distinct biological entity) को दर्शाता है, न कि केवल आकारिकीय समूहन को।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 5–6"}, {"num": 79, "id": "TF-6", "section": "सही एवं गलत बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "निम्नलिखित कथनों पर विचार कीजिए और विकल्पों में से सही कथनों का समूह चुनिए:<br>(a) वर्गिकीय संवर्ग केवल आकारिकी समूहन मात्र होते हैं।<br>(b) धतूरा, पिटूनिया और सोलेनम को कुल सोलेनेसी में रखा जाता है।<br>(c) सामान्यतः कुल और गण की पहचान केवल कायिक लक्षणों के समूह के आधार पर की जाती है।<br>(d) वर्ग मैमेलिया में प्राइमेटा और कार्निवोरा जैसे गण सम्मिलित होते हैं।", "q_plain": "निम्नलिखित कथनों पर विचार कीजिए और विकल्पों में से सही कथनों का समूह चुनिए:\n(a) वर्गिकीय संवर्ग केवल आकारिकी समूहन मात्र होते हैं।\n(b) धतूरा, पिटूनिया और सोलेनम को कुल सोलेनेसी में रखा जाता है।\n(c) सामान्यतः कुल और गण की पहचान केवल कायिक लक्षणों के समूह के आधार पर की जाती है।\n(d) वर्ग मैमेलिया में प्राइमेटा और कार्निवोरा जैसे गण सम्मिलित होते हैं।", "svg": "", "opts": ["(b), (c) और (d)", "(a), (c) और (d)", "(b) और (d)", "(a), (b), (c) और (d)"], "ans": 2, "ans_note": "", "ncert": "पौधों में तीन विभिन्न वंश सोलेनम, पिटूनिया तथा धतूरा को सोलेनेसी कुल में रखते हैं; तथा वर्ग मैमेलिया में प्राइमेटा व कार्निवोरा गण आते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6–7 (1.2.3 कुल एवं 1.2.5 वर्ग)"}, {"num": 80, "id": "TF-7", "section": "सही एवं गलत बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "निम्नलिखित कथनों को ध्यानपूर्वक पढ़िए और सही विकल्प चुनिए।", "q_plain": "निम्नलिखित कथनों को ध्यानपूर्वक पढ़िए और सही विकल्प चुनिए।", "svg": "", "opts": ["पदानुक्रम में ऊपर जाने पर समान लक्षणों की संख्या बढ़ती जाती है।", "जैविक नामों का पहला अक्षर छोटे अक्षर से लिखा जाता है।", "नामकरण जीवों के नामों का मानकीकरण करता है ताकि किसी विशेष जीव को पूरे विश्व में एक ही नाम से जाना जाए।", "वर्गीकरण एक एक-चरणीय प्रक्रिया है।"], "ans": 2, "ans_note": "", "ncert": "प्रत्येक जीव का एक मानक नाम होता है जिससे वह उसी नाम से सारे विश्व में जाना जाता है। इस प्रक्रिया को नामपद्धति (नामकरण) कहते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4 (1.1 जीव जगत में विविधता)"}, {"num": 81, "id": "TF-8", "section": "सही एवं गलत बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "निम्नलिखित में से कौन-से कथन सही हैं?<br>(a) वैज्ञानिक नाम लैटिन भाषा से लिए गए होते हैं।<br>(b) गण उन वंशों का समूह है जिनमें कुछ समान लक्षण होते हैं।<br>(c) चूँकि लैटिन एक मृत भाषा है, इसलिए समय के साथ नामों के अर्थ और वर्तनी में परिवर्तन की संभावना बहुत कम होती है।<br>(d) किसी वंश में सम्मिलित प्रजातियाँ अनेक लक्षणों में एक-दूसरे से मिलती-जुलती होती हैं।", "q_plain": "निम्नलिखित में से कौन-से कथन सही हैं?\n(a) वैज्ञानिक नाम लैटिन भाषा से लिए गए होते हैं।\n(b) गण उन वंशों का समूह है जिनमें कुछ समान लक्षण होते हैं।\n(c) चूँकि लैटिन एक मृत भाषा है, इसलिए समय के साथ नामों के अर्थ और वर्तनी में परिवर्तन की संभावना बहुत कम होती है।\n(d) किसी वंश में सम्मिलित प्रजातियाँ अनेक लक्षणों में एक-दूसरे से मिलती-जुलती होती हैं।", "svg": "", "opts": ["(a), (b) और (c)", "(a) और (d)", "(a), (c) और (d)", "(b), (c) और (d)"], "ans": 2, "ans_note": "", "ncert": "जैविक नाम लैटिन भाषा में होते हैं तथा एक वंश में संबंधित स्पीशीज के गुण समान होते हैं; गण कुलों का समूह है (न कि वंशों का)।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4–6"}, {"num": 82, "id": "TF-9", "section": "सही एवं गलत बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "निम्नलिखित में से कौन-सा कथन गलत है?", "q_plain": "निम्नलिखित में से कौन-सा कथन गलत है?", "svg": "", "opts": ["संरक्षी लक्षण वर्गीकरण में अधिक उपयोगी होते हैं।", "लिनियस को वर्गिकी का जनक माना जाता है।", "द्विनाम नामकरण अपने मूल की परवाह किए बिना लैटिनीकरण किए जाते हैं या लैटिन से लिए जाते हैं।", "प्रजातियाँ निकट संबंधित वंशों का समूह होती हैं।"], "ans": 3, "ans_note": "", "ncert": "वंश (Genus) निकट संबंधित प्रजातियों (स्पीशीज) का समूह होता है, न कि प्रजातियाँ वंशों का समूह होती हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.2 वंश)"}, {"num": 83, "id": "TF-10", "section": "सही एवं गलत बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "निम्नलिखित में से गलत कथन चुनिए:<br>(a) द्विनाम नाम में विशिष्ट विशेषण का पहला अक्षर बड़े अक्षर में लिखा जाता है।<br>(b) टैक्सा विभिन्न स्तरों की श्रेणियों को दर्शा सकते हैं।<br>(c) लेखक का नाम हमेशा तिरछे (इटैलिक) अक्षरों में छापा जाता है।<br>(d) द्विनाम नामकरण में केवल पहला शब्द तिरछे अक्षरों (इटैलिक्स) में मुद्रित किया जाता है।", "q_plain": "निम्नलिखित में से गलत कथन चुनिए:\n(a) द्विनाम नाम में विशिष्ट विशेषण का पहला अक्षर बड़े अक्षर में लिखा जाता है।\n(b) टैक्सा विभिन्न स्तरों की श्रेणियों को दर्शा सकते हैं।\n(c) लेखक का नाम हमेशा तिरछे (इटैलिक) अक्षरों में छापा जाता है।\n(d) द्विनाम नामकरण में केवल पहला शब्द तिरछे अक्षरों (इटैलिक्स) में मुद्रित किया जाता है।", "svg": "", "opts": ["(a), (b) और (c)", "(b), (c) और (d)", "(a), (c) और (d)", "(a), (b) और (d)"], "ans": 2, "ans_note": "", "ncert": "विशिष्ट विशेषण का पहला अक्षर छोटा होता है, लेखक का नाम संक्षेप में सामान्य (रोमन) अक्षरों में लिखा जाता है तथा द्विनाम के दोनों शब्दों को छपाई में तिरछा लिखा जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4–5"}, {"num": 84, "id": "TF-12", "section": "सही एवं गलत बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "निम्नलिखित कथनों को ध्यानपूर्वक पढ़िए और गलत कथन चुनिए।", "q_plain": "निम्नलिखित कथनों को ध्यानपूर्वक पढ़िए और गलत कथन चुनिए।", "svg": "", "opts": ["लक्षणों के आधार पर सभी जीवों को विभिन्न टैक्सा में वर्गीकृत किया जा सकता है। इस प्रक्रिया को पहचान कहते हैं।", "जैविक नामों को हाथ से लिखने पर दोनों शब्दों को अलग-अलग रेखांकित किया जाता है।", "वर्गिकी की मूल बातें जैसे पहचान, नामकरण और वर्गीकरण अंतरराष्ट्रीय कोडों के अंतर्गत सार्वभौमिक रूप से विकसित की गई हैं।", "जैसे-जैसे हम वर्गीकीय पदानुक्रम में ऊपर जाते हैं, वर्गीकरण की समस्या अधिक जटिल होती जाती है।"], "ans": 0, "ans_note": "", "ncert": "गुणों के आधार पर सभी जीवों को विभिन्न वर्गकों में वर्गीकृत कर सकते हैं; गुणों के आधार पर वर्गीकरण की यह प्रक्रिया 'वर्गीकरण' (Classification) कहलाती है, पहचान नहीं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 5 (1.1 जीव जगत में विविधता)"}, {"num": 85, "id": "TF-13", "section": "सही एवं गलत बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "गलत कथन चुनिए:<br>(a) टैक्सॉन जितना निम्न होता है, उसके सदस्यों में उतने ही अधिक समान लक्षण पाए जाते हैं।<br>(b) गण उन कुलों का समूह है जिनमें कुछ समान लक्षण होते हैं।<br>(c) बिल्ली और कुत्ता एक ही कुल फेलिडी में सम्मिलित हैं।<br>(d) द्विनाम नामकरण की शुरुआत कैरोलस लिनियस ने की थी।", "q_plain": "गलत कथन चुनिए:\n(a) टैक्सॉन जितना निम्न होता है, उसके सदस्यों में उतने ही अधिक समान लक्षण पाए जाते हैं।\n(b) गण उन कुलों का समूह है जिनमें कुछ समान लक्षण होते हैं।\n(c) बिल्ली और कुत्ता एक ही कुल फेलिडी में सम्मिलित हैं।\n(d) द्विनाम नामकरण की शुरुआत कैरोलस लिनियस ने की थी।", "svg": "", "opts": ["(a), (b) और (c)", "(b), (c) और (d)", "(a) और (d)", "केवल (c)"], "ans": 3, "ans_note": "", "ncert": "बिल्ली कुल फेलिडी (Felidae) में तथा कुत्ता कुल कैनिडी (Canidae) में रखा गया है; दोनों एक ही कुल में नहीं हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.3 कुल)"}, {"num": 86, "id": "TF-16", "section": "सही एवं गलत बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "कितने कथन गलत हैं?<br>(a) तेंदुए का सही लिखा हुआ वैज्ञानिक नाम पैंथेरा पार्डस है।<br>(b) वंश संबंधित प्रजातियों का समूह होता है, जिनमें अन्य वंशों की प्रजातियों की तुलना में अधिक समान लक्षण होते हैं।<br>(c) वैज्ञानिक नाम रोमन भाषा से व्युत्पन्न होते हैं।<br>(d) वर्गीकरण की आधारभूत इकाई जगत है।", "q_plain": "कितने कथन गलत हैं?\n(a) तेंदुए का सही लिखा हुआ वैज्ञानिक नाम पैंथेरा पार्डस है।\n(b) वंश संबंधित प्रजातियों का समूह होता है, जिनमें अन्य वंशों की प्रजातियों की तुलना में अधिक समान लक्षण होते हैं।\n(c) वैज्ञानिक नाम रोमन भाषा से व्युत्पन्न होते हैं।\n(d) वर्गीकरण की आधारभूत इकाई जगत है।", "svg": "", "opts": ["एक", "दो", "तीन", "चार"], "ans": 1, "ans_note": "", "ncert": "कथन (c) गलत है (वैज्ञानिक नाम लैटिन भाषा से व्युत्पन्न होते हैं) तथा कथन (d) गलत है (वर्गीकरण की आधारभूत इकाई जाति/स्पीशीज है)। अतः दो कथन गलत हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4–6"}, {"num": 87, "id": "TF-17", "section": "सही एवं गलत बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "निम्नलिखित में से सही कथन/कथनों का चयन कीजिए।", "q_plain": "निम्नलिखित में से सही कथन/कथनों का चयन कीजिए।", "svg": "", "opts": ["वंश फेलिस में बिल्लियाँ शामिल होती हैं।", "आम का वैज्ञानिक नाम मैंजीफेरा नाइग्रम लिखा जाता है।", "कुल का वर्णन पौधों की प्रजातियों के शाकीय तथा जनन दोनों लक्षणों के आधार पर किया जाता है।", "(1) और (3) दोनों"], "ans": 3, "ans_note": "", "ncert": "फेलिस वंश में बिल्लियाँ आती हैं तथा पौधों के कुल का विशेषीकरण कायिक (शाकीय) तथा जनन दोनों गुणों के आधार पर किया जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.2 वंश एवं 1.2.3 कुल)"}, {"num": 88, "id": "TF-19", "section": "सही एवं गलत बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "वंश (जीनस) में सदैव केवल एक प्रजाति होती है, जबकि गण (आर्डर) में अनेक संबंधित कुल होते हैं। निम्नलिखित में से सही उत्तर चुनिए:", "q_plain": "वंश (जीनस) में सदैव केवल एक प्रजाति होती है, जबकि गण (आर्डर) में अनेक संबंधित कुल होते हैं। निम्नलिखित में से सही उत्तर चुनिए:", "svg": "", "opts": ["कथन वंश के लिए सही है लेकिन गण के लिए गलत है।", "कथन वंश और गण दोनों के लिए सही है।", "कथन वंश के लिए गलत है लेकिन गण के लिए सही है।", "कथन वंश और गण दोनों के लिए गलत है।"], "ans": 2, "ans_note": "", "ncert": "एक वंश में एक या एक से अधिक संबंधित प्रजातियाँ हो सकती हैं (जैसे पैंथेरा में शेर, बाघ, तेंदुआ); जबकि गण में अनेक संबंधित कुल होते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.2 वंश एवं 1.2.4 गण)"}, {"num": 89, "id": "STM-1", "section": "कथन आधारित बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "कथन-I: वंश दूर से संबंधित प्रजातियों का समुच्चय होता है।<br>कथन-II: कुल के लक्षण, जीनस के लक्षणों की तुलना में अधिक सामान्य होते हैं।", "q_plain": "कथन-I: वंश दूर से संबंधित प्रजातियों का समुच्चय होता है।\nकथन-II: कुल के लक्षण, जीनस के लक्षणों की तुलना में अधिक सामान्य होते हैं।", "svg": "", "opts": ["कथन-I और कथन-II दोनों सही हैं।", "कथन-I और कथन-II दोनों गलत हैं।", "कथन-I सही है तथा कथन-II गलत है।", "कथन-I गलत है तथा कथन-II सही है।"], "ans": 3, "ans_note": "", "ncert": "वंश निकट संबंधित प्रजातियों का समूह होता है (अतः कथन-I गलत है); जबकि कुल में वंश तथा स्पीशीज की तुलना में कम समानताएँ (अधिक सामान्य लक्षण) होती हैं (कथन-II सही है)।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.2 वंश एवं 1.2.3 कुल)"}, {"num": 90, "id": "STM-2", "section": "कथन आधारित बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "कथन-I: <mark class=\"kw\">द्विनाम पद्धति</mark> में पहला शब्द विशिष्ट उपनाम होता है।<br>कथन-II: द्विनाम नामों में, जब हस्तलिखित हों, तो रेखांकन उनका लैटिन मूल दर्शाता है।", "q_plain": "कथन-I: द्विनाम पद्धति में पहला शब्द विशिष्ट उपनाम होता है।\nकथन-II: द्विनाम नामों में, जब हस्तलिखित हों, तो रेखांकन उनका लैटिन मूल दर्शाता है।", "svg": "", "opts": ["कथन-I और कथन-II दोनों सही हैं।", "कथन-I और कथन-II दोनों गलत हैं।", "कथन-I सही है तथा कथन-II गलत है।", "कथन-I गलत है तथा कथन-II सही है।"], "ans": 3, "ans_note": "", "ncert": "द्विनाम पद्धति में पहला शब्द वंश नाम तथा दूसरा शब्द विशिष्ट उपनाम (जाति संकेत पद) होता है; हाथ से लिखने पर रेखांकन उनके लैटिन उद्भव को दर्शाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4–5"}, {"num": 91, "id": "STM-3", "section": "कथन आधारित बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "कथन-I: जीवविज्ञान पृथ्वी पर जीवन की कहानी है।<br>कथन-II: सभी जीवधारी समान आनुवंशिक पदार्थ के साझा होने के कारण एक-दूसरे से जुड़े हुए हैं।", "q_plain": "कथन-I: जीवविज्ञान पृथ्वी पर जीवन की कहानी है।\nकथन-II: सभी जीवधारी समान आनुवंशिक पदार्थ के साझा होने के कारण एक-दूसरे से जुड़े हुए हैं।", "svg": "", "opts": ["कथन-I और कथन-II दोनों सही हैं।", "कथन-I और कथन-II दोनों गलत हैं।", "कथन-I सही है तथा कथन-II गलत है।", "कथन-I गलत है तथा कथन-II सही है।"], "ans": 0, "ans_note": "", "ncert": "जीवविज्ञान पृथ्वी पर जीवन की कहानी है तथा सभी जीवधारी सामान्य आनुवंशिक पदार्थ (DNA/RNA) की साझेदारी के कारण एक-दूसरे से जुड़े हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 3 (भूमिका)"}, {"num": 92, "id": "STM-4", "section": "कथन आधारित बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "कथन-I: कुल की विशेषता पौधों की प्रजातियों के शाकीय एवं प्रजननात्मक लक्षणों के आधार पर निर्धारित की जाती है।<br>कथन-II: कुल संबंधित जीनसों का समूह होता है, जिनमें जीनस और प्रजाति की तुलना में कम समानताएँ होती हैं।", "q_plain": "कथन-I: कुल की विशेषता पौधों की प्रजातियों के शाकीय एवं प्रजननात्मक लक्षणों के आधार पर निर्धारित की जाती है।\nकथन-II: कुल संबंधित जीनसों का समूह होता है, जिनमें जीनस और प्रजाति की तुलना में कम समानताएँ होती हैं।", "svg": "", "opts": ["कथन-I और कथन-II दोनों सही हैं।", "कथन-I और कथन-II दोनों गलत हैं।", "कथन-I सही है तथा कथन-II गलत है।", "कथन-I गलत है तथा कथन-II सही है।"], "ans": 0, "ans_note": "", "ncert": "कुल में संबंधित वंश आते हैं, वंश तथा स्पीशीज की तुलना में कुल में कम समानताएँ प्रदर्शित होती हैं। कुल के वर्गीकरण का आधार पौधों के कायिक तथा जनन गुण हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.3 कुल)"}, {"num": 93, "id": "STM-6", "section": "कथन आधारित बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "कथन-I: वर्गीकरण प्रणालियाँ समय-समय पर बदलती रहती हैं।<br>कथन-II: अर्न्स्ट मेयर को 20वीं शताब्दी का \"डार्विन\" कहा जाता था (जिन्हें जीवविज्ञान का त्रिक पुरस्कार — बाल्ज़ान, जीवविज्ञान के लिए अंतर्राष्ट्रीय पुरस्कार एवं क्रैफूर्ड पुरस्कार प्राप्त हुआ)।", "q_plain": "कथन-I: वर्गीकरण प्रणालियाँ समय-समय पर बदलती रहती हैं।\nकथन-II: अर्न्स्ट मेयर को 20वीं शताब्दी का \"डार्विन\" कहा जाता था (जिन्हें जीवविज्ञान का त्रिक पुरस्कार — बाल्ज़ान, जीवविज्ञान के लिए अंतर्राष्ट्रीय पुरस्कार एवं क्रैफूर्ड पुरस्कार प्राप्त हुआ)।", "svg": "", "opts": ["कथन-I और कथन-II दोनों सही हैं।", "कथन-I और कथन-II दोनों गलत हैं।", "कथन-I सही है तथा कथन-II गलत है।", "कथन-I गलत है तथा कथन-II सही है।"], "ans": 0, "ans_note": "", "ncert": "अर्न्स्ट मेयर (Ernst Mayr, 1904–2004) को '20वीं शताब्दी का डार्विन' कहा गया; उन्हें जीवविज्ञान का त्रिक पुरस्कार (बाल्ज़ान पुरस्कार 1983, जीवविज्ञान के लिए अंतर्राष्ट्रीय पुरस्कार 1994, क्रैफूर्ड पुरस्कार 1999) प्रदान किया गया।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 2 (अर्न्स्ट मेयर जीवनी)"}, {"num": 94, "id": "STM-7", "section": "कथन आधारित बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "कथन-I: वैज्ञानिक नाम <mark class=\"kw\">लैटिन</mark> से व्युत्पन्न होते हैं।<br>कथन-II: लैटिन एक जीवित भाषा है।", "q_plain": "कथन-I: वैज्ञानिक नाम लैटिन से व्युत्पन्न होते हैं।\nकथन-II: लैटिन एक जीवित भाषा है।", "svg": "", "opts": ["कथन-I और कथन-II दोनों सही हैं।", "कथन-I और कथन-II दोनों गलत हैं।", "कथन-I सही है तथा कथन-II गलत है।", "कथन-I गलत है तथा कथन-II सही है।"], "ans": 2, "ans_note": "", "ncert": "जैविक नाम लैटिन भाषा से व्युत्पन्न होते हैं; लैटिन एक मृत (शास्त्रीय) भाषा है जिसमें समय के साथ परिवर्तन नहीं होता, जीवित भाषा नहीं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4 (1.1 जीव जगत में विविधता)"}, {"num": 95, "id": "STM-8", "section": "कथन आधारित बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "कथन-I: किसी वंश में सम्मिलित प्रजातियाँ सबसे कम समान लक्षणों में समान होती हैं।<br>कथन-II: किसी वंश की सभी प्रजातियों का एक सामान्य पूर्वज होता है।", "q_plain": "कथन-I: किसी वंश में सम्मिलित प्रजातियाँ सबसे कम समान लक्षणों में समान होती हैं।\nकथन-II: किसी वंश की सभी प्रजातियों का एक सामान्य पूर्वज होता है।", "svg": "", "opts": ["कथन-I और कथन-II दोनों सही हैं।", "कथन-I और कथन-II दोनों गलत हैं।", "कथन-I सही है तथा कथन-II गलत है।", "कथन-I गलत है तथा कथन-II सही है।"], "ans": 3, "ans_note": "", "ncert": "वंश की प्रजातियों में अन्य वंशों की प्रजातियों की तुलना में अधिक समान लक्षण होते हैं (कथन-I गलत) तथा वे सामान्य पूर्वज से विकसित निकट संबंधित प्रजातियाँ होती हैं (कथन-II सही)।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.2 वंश)"}, {"num": 96, "id": "STM-9", "section": "कथन आधारित बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "कथन-I: गण <mark class=\"kw\">कार्निवोरा</mark> में फेलिडी, कैनिडी और <mark class=\"kw\">होमिनिडी</mark> कुल शामिल होते हैं।<br>कथन-II: गण कुलों का ऐसा समुच्चय होता है, जिनमें कुछ समान लक्षण पाए जाते हैं।", "q_plain": "कथन-I: गण कार्निवोरा में फेलिडी, कैनिडी और होमिनिडी कुल शामिल होते हैं।\nकथन-II: गण कुलों का ऐसा समुच्चय होता है, जिनमें कुछ समान लक्षण पाए जाते हैं।", "svg": "", "opts": ["कथन-I और कथन-II दोनों सही हैं।", "कथन-I और कथन-II दोनों गलत हैं।", "कथन-I सही है तथा कथन-II गलत है।", "कथन-I गलत है तथा कथन-II सही है।"], "ans": 3, "ans_note": "", "ncert": "गण कार्निवोरा में फेलिडी तथा कैनिडी कुल शामिल हैं, जबकि होमिनिडी कुल गण प्राइमेटा में आता है। गण कुलों का समूह है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 7–8"}, {"num": 97, "id": "AR-1", "section": "अभिकथन और कारण बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "अभिकथन (A): किसी जैविक नाम के दोनों शब्द, जब हस्तलिखित होते हैं, तो उन्हें अलग-अलग रेखांकित किया जाता है या छपाई में तिरछे अक्षरों में लिखा जाता है।<br>कारण (R): यह उनके लैटिन मूल को दर्शाने के लिए किया जाता है।", "q_plain": "अभिकथन (A): किसी जैविक नाम के दोनों शब्द, जब हस्तलिखित होते हैं, तो उन्हें अलग-अलग रेखांकित किया जाता है या छपाई में तिरछे अक्षरों में लिखा जाता है।\nकारण (R): यह उनके लैटिन मूल को दर्शाने के लिए किया जाता है।", "svg": "", "opts": ["अभिकथन और कारण दोनों सत्य हैं तथा कारण, अभिकथन की सही व्याख्या करता है।", "अभिकथन और कारण दोनों सत्य हैं, परन्तु कारण, अभिकथन की सही व्याख्या नहीं करता।", "अभिकथन सत्य है, लेकिन कारण असत्य है।", "अभिकथन असत्य है, लेकिन कारण सत्य है।"], "ans": 0, "ans_note": "", "ncert": "जैविक नाम के दोनों शब्दों को जब हाथ से लिखते हैं, तो उन्हें अलग-अलग रेखांकित करते हैं अथवा छपाई में तिरछा लिखते हैं। यह रेखांकन उनके लैटिन उद्भव को दर्शाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4 (द्विनाम पद्धति के नियम)"}, {"num": 98, "id": "AR-2", "section": "अभिकथन और कारण बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "अभिकथन (A): आलू और बैंगन एक ही जीनस सोलेनम से संबंधित हैं।<br>कारण (R): अन्य जीनस की प्रजातियों की तुलना में इनमें अधिक समान लक्षण पाए जाते हैं।", "q_plain": "अभिकथन (A): आलू और बैंगन एक ही जीनस सोलेनम से संबंधित हैं।\nकारण (R): अन्य जीनस की प्रजातियों की तुलना में इनमें अधिक समान लक्षण पाए जाते हैं।", "svg": "", "opts": ["अभिकथन और कारण दोनों सत्य हैं तथा कारण, अभिकथन की सही व्याख्या करता है।", "अभिकथन और कारण दोनों सत्य हैं, परन्तु कारण, अभिकथन की सही व्याख्या नहीं करता।", "अभिकथन सत्य है, लेकिन कारण असत्य है।", "अभिकथन असत्य है, लेकिन कारण सत्य है।"], "ans": 0, "ans_note": "", "ncert": "आलू (सोलेनम ट्यूबरोसम) तथा बैंगन (सोलेनम मेलोंगेना) दोनों अलग-अलग स्पीशीज हैं, लेकिन ये सभी सोलेनम वंश में आती हैं क्योंकि इनमें अन्य वंश की स्पीशीज की तुलना में अधिक समान गुण होते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.2 वंश)"}, {"num": 99, "id": "AR-4", "section": "अभिकथन और कारण बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "अभिकथन (A): वर्गीकरण की जटिलता किंगडम से प्रजाति की ओर बढ़ती जाती है।<br>कारण (R): किंगडम से प्रजाति की ओर सामान्य लक्षणों की संख्या बढ़ती जाती है।", "q_plain": "अभिकथन (A): वर्गीकरण की जटिलता किंगडम से प्रजाति की ओर बढ़ती जाती है।\nकारण (R): किंगडम से प्रजाति की ओर सामान्य लक्षणों की संख्या बढ़ती जाती है।", "svg": "", "opts": ["अभिकथन और कारण दोनों सत्य हैं तथा कारण, अभिकथन की सही व्याख्या करता है।", "अभिकथन और कारण दोनों सत्य हैं, परन्तु कारण, अभिकथन की सही व्याख्या नहीं करता।", "अभिकथन सत्य है, लेकिन कारण असत्य है।", "अभिकथन असत्य है, लेकिन कारण सत्य है।"], "ans": 3, "ans_note": "", "ncert": "स्पीशीज से जगत की ओर ऊपर जाने पर वर्गीकरण की समस्या/जटिलता अधिक कठिन होती जाती है (अतः किंगडम से प्रजाति की ओर जटिलता घटती है— A असत्य है), जबकि किंगडम से प्रजाति की ओर सामान्य लक्षण बढ़ते हैं (R सत्य है)।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8 (1.2 वर्गिकी संवर्ग)"}, {"num": 100, "id": "AR-6", "section": "अभिकथन और कारण बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "अभिकथन (A): आम का गण <mark class=\"kw\">सैपिंडेल्स</mark> है।<br>कारण (R): गेहूँ डाइकोटीलिडनी वर्ग से संबंधित है।", "q_plain": "अभिकथन (A): आम का गण सैपिंडेल्स है।\nकारण (R): गेहूँ डाइकोटीलिडनी वर्ग से संबंधित है।", "svg": "", "opts": ["अभिकथन और कारण दोनों सत्य हैं तथा कारण, अभिकथन की सही व्याख्या करता है।", "अभिकथन और कारण दोनों सत्य हैं, परन्तु कारण, अभिकथन की सही व्याख्या नहीं करता।", "अभिकथन सत्य है, लेकिन कारण असत्य है।", "अभिकथन असत्य है, लेकिन कारण सत्य है।"], "ans": 2, "ans_note": "", "ncert": "तालिका 1.1 के अनुसार आम का गण सैपिंडेल्स है (सत्य), जबकि गेहूँ का वर्ग मोनोकोटीलिडनी है, डाइकोटीलिडनी नहीं (कारण असत्य)।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8, तालिका 1.1"}, {"num": 101, "id": "AR-7", "section": "अभिकथन और कारण बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "अभिकथन (A): द्विनाम नाम <mark class=\"kw\">लैटिन</mark>ीकरण किए जाते हैं।<br>कारण (R): लैटिन एक नई भाषा है।", "q_plain": "अभिकथन (A): द्विनाम नाम लैटिनीकरण किए जाते हैं।\nकारण (R): लैटिन एक नई भाषा है।", "svg": "", "opts": ["अभिकथन और कारण दोनों सत्य हैं तथा कारण, अभिकथन की सही व्याख्या करता है।", "अभिकथन और कारण दोनों सत्य हैं, परन्तु कारण, अभिकथन की सही व्याख्या नहीं करता।", "अभिकथन सत्य है, लेकिन कारण असत्य है।", "अभिकथन असत्य है, लेकिन कारण सत्य है।"], "ans": 2, "ans_note": "", "ncert": "जैविक नाम लैटिन भाषा के व्युत्पन्न या लैटिनीकृत किए जाते हैं (अभिकथन सत्य), परंतु लैटिन एक प्राचीन मृत भाषा है, नई भाषा नहीं (कारण असत्य)।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 4 (1.1 जीव जगत में विविधता)"}, {"num": 102, "id": "AR-9", "section": "अभिकथन और कारण बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "अभिकथन (A): गण एक व्यापक श्रेणी है जो वर्ग और कुल के बीच स्थित होती है।<br>कारण (R): गण, उच्च श्रेणी होने के कारण, उन कुलों का समुच्चय होता है जिनमें कुछ समान लक्षण पाए जाते हैं।", "q_plain": "अभिकथन (A): गण एक व्यापक श्रेणी है जो वर्ग और कुल के बीच स्थित होती है।\nकारण (R): गण, उच्च श्रेणी होने के कारण, उन कुलों का समुच्चय होता है जिनमें कुछ समान लक्षण पाए जाते हैं।", "svg": "", "opts": ["अभिकथन और कारण दोनों सत्य हैं तथा कारण, अभिकथन की सही व्याख्या करता है।", "अभिकथन और कारण दोनों सत्य हैं, परन्तु कारण, अभिकथन की सही व्याख्या नहीं करता।", "अभिकथन सत्य है, लेकिन कारण असत्य है।", "अभिकथन असत्य है, लेकिन कारण सत्य है।"], "ans": 0, "ans_note": "", "ncert": "गण उच्चतर वर्ग होने के कारण कुलों का समूह है जिसके कुछ लक्षण एक समान होते हैं; यह वर्ग और कुल के बीच स्थित होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6–7 (1.2.4 गण)"}, {"num": 103, "id": "DIA-1", "section": "चित्र आधारित बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "चित्र में रिक्त बॉक्स [ ? ] में उपयुक्त वर्गीकीय श्रेणी को पहचानिए:<br>गण (आर्डर) → [ ? ] → संघ (फाइलम) या भाग (डिविजन)", "q_plain": "चित्र में रिक्त बॉक्स [ ? ] में उपयुक्त वर्गीकीय श्रेणी को पहचानिए:\nगण (आर्डर) → [ ? ] → संघ (फाइलम) या भाग (डिविजन)", "svg": "<div style=\"display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin:6px 0;\">\n  <div style=\"background:#e0f2fe;border:2px solid #0284c7;border-radius:8px;padding:10px 14px;font-weight:700;color:#0c4a6e;font-size:14px;\">गण (आर्डर)</div>\n  <svg width=\"34\" height=\"20\" viewBox=\"0 0 34 20\"><line x1=\"2\" y1=\"10\" x2=\"26\" y2=\"10\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"24,5 33,10 24,15\" fill=\"#1e293b\"/></svg>\n  <div style=\"background:#fef3c7;border:2.5px dashed #d97706;border-radius:8px;padding:10px 22px;font-weight:800;color:#92400e;font-size:16px;\">[ ? ]</div>\n  <svg width=\"34\" height=\"20\" viewBox=\"0 0 34 20\"><line x1=\"2\" y1=\"10\" x2=\"26\" y2=\"10\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"24,5 33,10 24,15\" fill=\"#1e293b\"/></svg>\n  <div style=\"background:#dcfce7;border:2px solid #16a34a;border-radius:8px;padding:10px 14px;font-weight:700;color:#14532d;font-size:14px;\">संघ (फाइलम) या भाग (डिविजन)</div>\n</div>", "opts": ["कुल", "वर्ग", "वंश", "जगत"], "ans": 1, "ans_note": "", "ncert": "चित्र 1.1 (आरोही क्रम में पदानुक्रम दर्शाते हुए वर्गिकीय संवर्ग): जाति → वंश → कुल → गण → वर्ग → संघ अथवा भाग → जगत।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 7, चित्र 1.1"}, {"num": 104, "id": "DIA-2", "section": "चित्र आधारित बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "दिया गया चित्र (आम — Mangifera indica) किस गण से संबंधित है, पहचानिए।", "q_plain": "दिया गया चित्र (आम — Mangifera indica) किस गण से संबंधित है, पहचानिए।", "svg": "<div style=\"display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin:6px 0;text-align:left;\">\n  <div style=\"background:#fefce8;border:1.5px solid #ca8a04;border-radius:10px;padding:8px 12px;text-align:center;min-width:145px;\">\n    <svg width=\"96\" height=\"84\" viewBox=\"0 0 110 95\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path d=\"M56 14 C56 6, 72 5, 82 12\" stroke=\"#713f12\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\"/>\n      <path d=\"M58 13 C76 6, 92 13, 88 24 C77 26, 65 22, 58 13 Z\" fill=\"#16a34a\"/>\n      <path d=\"M50 18 C28 22, 22 54, 33 77 C42 93, 68 93, 77 75 C86 56, 74 16, 50 18 Z\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"2\"/>\n      <ellipse cx=\"44\" cy=\"45\" rx=\"6\" ry=\"14\" transform=\"rotate(-18 44 45)\" fill=\"#fde68a\" opacity=\"0.75\"/>\n    </svg>\n    <div style=\"font-size:12.5px;font-weight:700;color:#78350f;margin-top:2px;\">आम (Mangifera indica)</div>\n  </div>\n  <div style=\"background:#ffffff;border:1.5px solid #cbd5e1;border-radius:8px;padding:9px 13px;font-size:13.5px;line-height:1.6;color:#1e293b;\">\n    <div><strong>जगत:</strong> प्लांटी &nbsp;|&nbsp; <strong>भाग:</strong> एंजियोस्पर्मी</div>\n    <div><strong>वर्ग:</strong> डाइकोटीलिडनी</div>\n    <div style=\"color:#b45309;font-weight:800;\">गण (Order): [ ? ]</div>\n    <div><strong>कुल:</strong> एनाकार्डिएसी &nbsp;|&nbsp; <strong>वंश:</strong> मैंजीफेरा</div>\n  </div>\n</div>", "opts": ["कुकुरबिटेल्स", "एरिकेल्स", "पोएल्स", "सैपिंडेल्स"], "ans": 3, "ans_note": "", "ncert": "तालिका 1.1 के अनुसार आम (Mangifera indica) का गण सैपिंडेल्स (Sapindales) तथा कुल एनाकार्डिएसी है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8, तालिका 1.1"}, {"num": 105, "id": "DIA-3", "section": "चित्र आधारित बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "नीचे दिखाए गए प्राणी (तेंदुआ — चित्तीदार वल्लीय कोट एवं लंबी पूँछ वाला पैंथेरा सदस्य) के लिए वर्गीकीय श्रेणियों को सही रूप से पहचानने वाले विकल्प को चिह्नित कीजिए:<br>[प्रजाति | वंश | कुल | क्रम (गण)]", "q_plain": "नीचे दिखाए गए प्राणी (तेंदुआ — चित्तीदार वल्लीय कोट एवं लंबी पूँछ वाला पैंथेरा सदस्य) के लिए वर्गीकीय श्रेणियों को सही रूप से पहचानने वाले विकल्प को चिह्नित कीजिए:\n[प्रजाति | वंश | कुल | क्रम (गण)]", "svg": "<div style=\"display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin:6px 0;text-align:left;\">\n  <div style=\"background:#fffbeb;border:1.5px solid #d97706;border-radius:10px;padding:8px 12px;text-align:center;min-width:150px;\">\n    <svg width=\"96\" height=\"82\" viewBox=\"0 0 110 92\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"29\" cy=\"24\" r=\"10\" fill=\"#f59e0b\" stroke=\"#92400e\" stroke-width=\"2\"/>\n      <circle cx=\"81\" cy=\"24\" r=\"10\" fill=\"#f59e0b\" stroke=\"#92400e\" stroke-width=\"2\"/>\n      <circle cx=\"55\" cy=\"50\" r=\"32\" fill=\"#f59e0b\" stroke=\"#92400e\" stroke-width=\"2\"/>\n      <circle cx=\"43\" cy=\"44\" r=\"3.5\" fill=\"#1e293b\"/>\n      <circle cx=\"67\" cy=\"44\" r=\"3.5\" fill=\"#1e293b\"/>\n      <polygon points=\"50,55 60,55 55,62\" fill=\"#78350f\"/>\n      <path d=\"M47 67 Q55 73 63 67\" stroke=\"#78350f\" stroke-width=\"2\" fill=\"none\"/>\n      <circle cx=\"38\" cy=\"34\" r=\"2.5\" fill=\"#78350f\"/><circle cx=\"72\" cy=\"34\" r=\"2.5\" fill=\"#78350f\"/>\n      <circle cx=\"35\" cy=\"57\" r=\"2.5\" fill=\"#78350f\"/><circle cx=\"75\" cy=\"57\" r=\"2.5\" fill=\"#78350f\"/>\n    </svg>\n    <div style=\"font-size:12.5px;font-weight:700;color:#78350f;margin-top:2px;\">तेंदुआ (Panthera pardus)</div>\n  </div>\n  <div style=\"background:#ffffff;border:1.5px solid #cbd5e1;border-radius:8px;padding:9px 13px;font-size:13.5px;line-height:1.6;color:#1e293b;\">\n    <div style=\"font-weight:800;color:#0f172a;\">पहचान: चित्तीदार तेंदुआ (Leopard)</div>\n    <div><strong>प्रजाति:</strong> ? &nbsp;|&nbsp; <strong>वंश:</strong> ?</div>\n    <div><strong>कुल:</strong> ? &nbsp;|&nbsp; <strong>क्रम (गण):</strong> ?</div>\n    <div style=\"font-size:12px;color:#64748b;\">(सही वर्गिकीय संवर्ग क्रम चुनें)</div>\n  </div>\n</div>", "opts": ["टाइग्रिस | पैंथेरा | कैनीडी | कार्निवोरा", "लियो | केनिस | कैनीडी | कार्निवोरा", "जुबेटस | पैंथेरा | फेलिडी | कार्निवोरा", "पार्डस | पैंथेरा | फेलिडी | कार्निवोरा"], "ans": 3, "ans_note": "", "ncert": "तेंदुआ का वैज्ञानिक नाम पैंथेरा पार्डस (Panthera pardus) है; इसकी प्रजाति पार्डस, वंश पैंथेरा, कुल फेलिडी तथा गण कार्निवोरा है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6–7"}, {"num": 106, "id": "SEQ-1", "section": "अनुक्रम एवं बहु-सत्य बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "निम्नलिखित वर्गीकीय श्रेणियों को <mark class=\"kw\">पदानुक्रम</mark> के आरोही क्रम में व्यवस्थित कीजिए:<br>(a) कुल   (b) गण   (c) वंश   (d) वर्ग", "q_plain": "निम्नलिखित वर्गीकीय श्रेणियों को पदानुक्रम के आरोही क्रम में व्यवस्थित कीजिए:\n(a) कुल   (b) गण   (c) वंश   (d) वर्ग", "svg": "", "opts": ["(c), (a), (b), (d)", "(c), (a), (d), (b)", "(a), (c), (b), (d)", "(d), (b), (a), (c)"], "ans": 0, "ans_note": "", "ncert": "चित्र 1.1 के अनुसार आरोही क्रम (निम्न से उच्च संवर्ग): वंश (c) → कुल (a) → गण (b) → वर्ग (d)।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 7, चित्र 1.1"}, {"num": 107, "id": "SEQ-4", "section": "अनुक्रम एवं बहु-सत्य बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "घर की मक्खी की वर्गीकीय श्रेणियों को सबसे व्यापक से सबसे विशिष्ट क्रम में सही रूप से व्यवस्थित करने वाला अनुक्रम चुनिए:", "q_plain": "घर की मक्खी की वर्गीकीय श्रेणियों को सबसे व्यापक से सबसे विशिष्ट क्रम में सही रूप से व्यवस्थित करने वाला अनुक्रम चुनिए:", "svg": "", "opts": ["मस्का, म्यूसीडी, डिप्टेरा, इन्सेक्टा, आर्थोपोडा", "आर्थोपोडा, इन्सेक्टा, डिप्टेरा, म्यूसीडी, मस्का", "डिप्टेरा, म्यूसीडी, मस्का, इन्सेक्टा, आर्थोपोडा", "म्यूसीडी, मस्का, डिप्टेरा, इन्सेक्टा, आर्थोपोडा"], "ans": 1, "ans_note": "", "ncert": "सबसे व्यापक (संघ) से सबसे विशिष्ट (वंश) क्रम: आर्थोपोडा (संघ) → इन्सेक्टा (वर्ग) → डिप्टेरा (गण) → मस्किडी (कुल) → मस्का (वंश)।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8, तालिका 1.1"}, {"num": 108, "id": "SEQ-5", "section": "अनुक्रम एवं बहु-सत्य बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "निम्नलिखित में से कौन पैंथेरा वंश के उदाहरण हैं?<br>(a) शेर   (b) बाघ   (c) तेंदुआ   (d) बिल्ली   (e) कुत्ता", "q_plain": "निम्नलिखित में से कौन पैंथेरा वंश के उदाहरण हैं?\n(a) शेर   (b) बाघ   (c) तेंदुआ   (d) बिल्ली   (e) कुत्ता", "svg": "", "opts": ["(a), (b) और (c)", "(b), (c) और (d)", "(c), (d) और (e)", "(a), (c) और (e)"], "ans": 0, "ans_note": "उत्तर बदला गया: मूल प्रश्न में (c) विकल्प मुद्रण त्रुटिवश छूट गया था; NCERT के अनुसार पैंथेरा वंश में शेर (पैंथेरा लियो), बाघ (पैंथेरा टिग्रिस) तथा तेंदुआ (पैंथेरा पार्डस) तीनों आते हैं, अतः (a), (b) और (c) सही है।", "ncert": "शेर (पैंथेरा लियो), बाघ (पैंथेरा टिग्रिस) तथा तेंदुआ (पैंथेरा पार्डस) जिनमें बहुत से गुण समान हैं, सभी पैंथेरा वंश में आते हैं; जबकि बिल्ली फेलिस वंश में आती है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.2 वंश)"}, {"num": 109, "id": "HO-2", "section": "उच्च स्तरीय समय-साध्य बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "निम्नलिखित में से कौन-सा कथन सही नहीं है?", "q_plain": "निम्नलिखित में से कौन-सा कथन सही नहीं है?", "svg": "", "opts": ["जैव-विविधता जीवन के विभिन्न रूपों की उपस्थिति है, जो आकृति, शरीर रचना, आवास तथा आदतों में भिन्न होते हैं।", "सिस्टमैटिक्स जीव-विज्ञान की वह शाखा है जो पौधों, जंतुओं तथा अन्य जीवों को ऐसी श्रेणियों में वर्गीकृत करने से संबंधित है जिन्हें नाम दिया जा सके, याद रखा जा सके, तुलना की जा सके और अध्ययन किया जा सके।", "टैक्सोनॉमी जीव-विज्ञान की वह शाखा है जो जीवों की पहचान तथा नामकरण के सिद्धांतों और प्रक्रियाओं से संबंधित है।", "जैव-विविधता केवल आकृतिक लक्षणों के आधार पर जलीय जीवन रूपों का अध्ययन है।"], "ans": 3, "ans_note": "", "ncert": "जैव-विविधता पृथ्वी पर स्थित सभी जीवों (स्थलीय, जलीय आदि) की कुल संख्या तथा प्रकार को दर्शाती है, न कि केवल जलीय जीवों को।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 3 (1.1 जीव जगत में विविधता)"}, {"num": 110, "id": "HO-3", "section": "उच्च स्तरीय समय-साध्य बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "<mark class=\"kw\">टैक्सॉन</mark> 'वंश' के संदर्भ में गलत कथन का चयन कीजिए—", "q_plain": "टैक्सॉन 'वंश' के संदर्भ में गलत कथन का चयन कीजिए—", "svg": "", "opts": ["यह संबंधित प्रजाति का एक समूह या संकलन होता है।", "एक वंश में अनिवार्य रूप से एक से अधिक प्रजाति होती हैं।", "शेर, बाघ तथा तेंदुआ निकट संबंधित प्रजाति हैं, जिन्हें वंश पैंथेरा में रखा गया है और इनके वैज्ञानिक नाम क्रमशः पैंथेरा लियो, पी. टाइग्रिस और पी. पार्डस हैं।", "सोलनम, मैंजीफेरा, मस्का और ट्रिटिकम जीनस के उदाहरण हैं।"], "ans": 1, "ans_note": "", "ncert": "एक वंश में एक या एक से अधिक प्रजातियाँ हो सकती हैं (एकप्ररूपी वंश / monotypic genus में केवल एक ही स्पीशीज होती है); अतः 'अनिवार्य रूप से एक से अधिक प्रजाति होती हैं' गलत कथन है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.2 वंश)"}, {"num": 111, "id": "HO-4", "section": "उच्च स्तरीय समय-साध्य बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "परिदृश्य (Scenario): कल्पना कीजिए कि आप एक शोधकर्ता हैं और नई खोजों को उपयुक्त टैक्सा में वर्गीकृत करने का कार्य कर रहे हैं। आपको एक रहस्यमय जीव मिलता है, जिसमें पादप और जंतु दोनों के लक्षण दिखाई देते हैं (इसमें पत्तीनुमा संरचनाएँ हैं, परंतु यह गमन भी दर्शाता है)। इस परिदृश्य के आधार पर वर्गीकरण और वर्गिकी के संदर्भ में कौन-सा कथन सबसे अधिक उपयुक्त होगा?", "q_plain": "परिदृश्य (Scenario): कल्पना कीजिए कि आप एक शोधकर्ता हैं और नई खोजों को उपयुक्त टैक्सा में वर्गीकृत करने का कार्य कर रहे हैं। आपको एक रहस्यमय जीव मिलता है, जिसमें पादप और जंतु दोनों के लक्षण दिखाई देते हैं (इसमें पत्तीनुमा संरचनाएँ हैं, परंतु यह गमन भी दर्शाता है)। इस परिदृश्य के आधार पर वर्गीकरण और वर्गिकी के संदर्भ में कौन-सा कथन सबसे अधिक उपयुक्त होगा?", "svg": "", "opts": ["जीव में स्पष्ट रूप से दिखाई देने वाले लक्षण होने के कारण उसका वर्गीकरण करना आसान होगा।", "इस जीव को केवल किसी एक टैक्सा में ही वर्गीकृत किया जा सकता है— या तो पादप के रूप में या जंतु के रूप में, दोनों में नहीं।", "यह परिदृश्य लक्षणों के अनोखे संयोजन के कारण किसी भिन्न स्तर पर एक नया टैक्सा परिभाषित करने का अवसर प्रस्तुत करता है।", "चूँकि प्रारंभिक वर्गीकरण 'उपयोगिता' पर आधारित थे, इसलिए आप मुख्य रूप से इस जीव की भोजन, वस्त्र या आवास के लिए संभावित उपयोगिता पर ध्यान केंद्रित करेंगे।"], "ans": 2, "ans_note": "", "ncert": "प्रत्येक वर्गिकीय संवर्ग/टैक्सॉन स्पष्ट जैविक अस्तित्व है; जब किसी नए खोजे गए जीव में लक्षणों का अनूठा संयोजन मिलता है, तो उसे उपयुक्त स्तर पर नए टैक्सॉन में परिभाषित किया जा सकता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 5–6"}, {"num": 112, "id": "HO-5", "section": "उच्च स्तरीय समय-साध्य बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "प्रवाह-आरेख (मैंजीफेरा → A → B → C → <mark class=\"kw\">एंजियोस्पर्मी</mark>) का विश्लेषण करके वर्गिकी <mark class=\"kw\">पदानुक्रम</mark> से संबंधित सही विकल्पों का चयन कीजिए:<br>1) 'A', मस्किडी के तुलनीय है, जबकि 'B', प्राइमेटा के समान स्तर पर है।<br>2) 'C' में वे सभी एंजियोस्पर्म शामिल हैं, जिनके बीजों में केवल एक बीजपत्र होता है।<br>3) गेहूँ के लिए 'A' = पोएसी, 'B' = पोएल्स तथा 'C' = मोनोकोटाइलिडनी है।<br>4) कथन 1 और 3 सही हैं।", "q_plain": "प्रवाह-आरेख (मैंजीफेरा → A → B → C → एंजियोस्पर्मी) का विश्लेषण करके वर्गिकी पदानुक्रम से संबंधित सही विकल्पों का चयन कीजिए:\n1) 'A', मस्किडी के तुलनीय है, जबकि 'B', प्राइमेटा के समान स्तर पर है।\n2) 'C' में वे सभी एंजियोस्पर्म शामिल हैं, जिनके बीजों में केवल एक बीजपत्र होता है।\n3) गेहूँ के लिए 'A' = पोएसी, 'B' = पोएल्स तथा 'C' = मोनोकोटाइलिडनी है।\n4) कथन 1 और 3 सही हैं।", "svg": "<div style=\"display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin:6px 0;\">\n  <div style=\"background:#e0f2fe;border:1.8px solid #0284c7;border-radius:7px;padding:7px 11px;font-weight:700;color:#0c4a6e;font-size:13px;\">मैंजीफेरा</div>\n  <svg width=\"24\" height=\"16\" viewBox=\"0 0 24 16\"><line x1=\"1\" y1=\"8\" x2=\"17\" y2=\"8\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"15,4 23,8 15,12\" fill=\"#334155\"/></svg>\n  <div style=\"background:#fef3c7;border:2px solid #d97706;border-radius:7px;padding:7px 13px;font-weight:800;color:#92400e;font-size:14px;\">A</div>\n  <svg width=\"24\" height=\"16\" viewBox=\"0 0 24 16\"><line x1=\"1\" y1=\"8\" x2=\"17\" y2=\"8\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"15,4 23,8 15,12\" fill=\"#334155\"/></svg>\n  <div style=\"background:#fef3c7;border:2px solid #d97706;border-radius:7px;padding:7px 13px;font-weight:800;color:#92400e;font-size:14px;\">B</div>\n  <svg width=\"24\" height=\"16\" viewBox=\"0 0 24 16\"><line x1=\"1\" y1=\"8\" x2=\"17\" y2=\"8\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"15,4 23,8 15,12\" fill=\"#334155\"/></svg>\n  <div style=\"background:#fef3c7;border:2px solid #d97706;border-radius:7px;padding:7px 13px;font-weight:800;color:#92400e;font-size:14px;\">C</div>\n  <svg width=\"24\" height=\"16\" viewBox=\"0 0 24 16\"><line x1=\"1\" y1=\"8\" x2=\"17\" y2=\"8\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"15,4 23,8 15,12\" fill=\"#334155\"/></svg>\n  <div style=\"background:#dcfce7;border:1.8px solid #16a34a;border-radius:7px;padding:7px 11px;font-weight:700;color:#14532d;font-size:13px;\">एंजियोस्पर्मी</div>\n</div>", "opts": ["'A', मस्किडी के तुलनीय है, जबकि 'B', प्राइमेटा के समान स्तर पर है।", "'C' में वे सभी एंजियोस्पर्म शामिल हैं, जिनके बीजों में केवल एक बीजपत्र होता है।", "गेहूँ के लिए 'A' = पोएसी, 'B' = पोएल्स तथा 'C' = मोनोकोटाइलिडनी है।", "कथन 1 और 3 सही हैं।"], "ans": 3, "ans_note": "", "ncert": "मैंजीफेरा (वंश) → A = कुल (एनाकार्डिएसी, जो मस्किडी कुल के तुलनीय है) → B = गण (सैपिंडेल्स, जो प्राइमेटा गण के तुलनीय है) → C = वर्ग (डाइकोटीलिडनी); गेहूँ में A = पोएसी, B = पोएल्स, C = मोनोकोटीलिडनी।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8, तालिका 1.1"}, {"num": 113, "id": "HO-6", "section": "उच्च स्तरीय समय-साध्य बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "निम्नलिखित कथनों को पढ़िए:<br>(a) गेहूँ के लिए वर्गिकी पदानुक्रम इस प्रकार लिखा जा सकता है: प्लांटी → एंजियोस्पर्मी → मोनोकोटीलिडनी → पोएल्स → पोएसी → ट्रिटिकम → टी. एस्टिवम।<br>(b) प्रजाति का नाम बड़े अक्षर से तथा वंश का नाम छोटे अक्षर से प्रारंभ होता है।<br>(c) टैक्सा जितना निम्न स्तर का होता है, उस टैक्सोन के सदस्यों में उतनी ही अधिक समान विशेषताएँ पाई जाती हैं।<br>(d) प्रत्येक संवर्ग वर्गीकरण की एक इकाई को प्रदर्शित करता है।<br>उपरोक्त कथनों में से कौन-सा संयोजन सही है?", "q_plain": "निम्नलिखित कथनों को पढ़िए:\n(a) गेहूँ के लिए वर्गिकी पदानुक्रम इस प्रकार लिखा जा सकता है: प्लांटी → एंजियोस्पर्मी → मोनोकोटीलिडनी → पोएल्स → पोएसी → ट्रिटिकम → टी. एस्टिवम।\n(b) प्रजाति का नाम बड़े अक्षर से तथा वंश का नाम छोटे अक्षर से प्रारंभ होता है।\n(c) टैक्सा जितना निम्न स्तर का होता है, उस टैक्सोन के सदस्यों में उतनी ही अधिक समान विशेषताएँ पाई जाती हैं।\n(d) प्रत्येक संवर्ग वर्गीकरण की एक इकाई को प्रदर्शित करता है।\nउपरोक्त कथनों में से कौन-सा संयोजन सही है?", "svg": "", "opts": ["(a) और (b)", "(a) और (c)", "(c) और (d)", "(a), (c) और (d)"], "ans": 3, "ans_note": "", "ncert": "कथन (a), (c) और (d) पूर्णतः सत्य हैं; कथन (b) गलत है क्योंकि वंश का पहला अक्षर बड़ा तथा जाति संकेत पद का पहला अक्षर छोटा होता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 5–8"}, {"num": 114, "id": "HO-7", "section": "उच्च स्तरीय समय-साध्य बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "निम्नलिखित में से कौन-सा सही सुमेलित है?", "q_plain": "निम्नलिखित में से कौन-सा सही सुमेलित है?", "svg": "", "opts": ["मानव — प्राइमेटा — कुल", "घरेलू मक्खी — मस्का — गण", "बाघ — टिग्रिस — प्रजाति", "कटलफिश — मोलस्का — वर्ग"], "ans": 2, "ans_note": "", "ncert": "बाघ (Panthera tigris) में 'टिग्रिस' जाति संकेत पद (प्रजाति) है; जबकि मानव में प्राइमेटा गण है तथा घरेलू मक्खी में मस्का वंश है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6–8"}, {"num": 115, "id": "HO-8", "section": "उच्च स्तरीय समय-साध्य बहुविकल्पीय प्रश्न", "tag": "PYQ • 2016", "is_pyq": true, "y2027": true, "q_html": "निम्नलिखित क्रमों का अध्ययन कीजिए, जिनमें कुल; गण; वर्ग तथा संघ/विभाग दिए गए हैं:<br>(a) होमिनिडी — प्राइमेटा — मैमेलिया — कॉर्डेटा<br>(b) मस्किडी — डिप्टेरा — इंसेक्टा — आर्थोपोडा<br>(c) एनाकार्डिएसी — सैपिंडेल्स — डाइकोटीलिडनी — एंजियोस्पर्मी<br>(d) पोएसी — पोएल्स — मोनोकोटीलिडनी — एंजियोस्पर्मी<br>सही अनुक्रम हैं—", "q_plain": "निम्नलिखित क्रमों का अध्ययन कीजिए, जिनमें कुल; गण; वर्ग तथा संघ/विभाग दिए गए हैं:\n(a) होमिनिडी — प्राइमेटा — मैमेलिया — कॉर्डेटा\n(b) मस्किडी — डिप्टेरा — इंसेक्टा — आर्थोपोडा\n(c) एनाकार्डिएसी — सैपिंडेल्स — डाइकोटीलिडनी — एंजियोस्पर्मी\n(d) पोएसी — पोएल्स — मोनोकोटीलिडनी — एंजियोस्पर्मी\nसही अनुक्रम हैं—", "svg": "", "opts": ["(a) और (b)", "(b), (c) और (d)", "(a) और (d)", "(a), (b), (c) और (d)"], "ans": 3, "ans_note": "", "ncert": "तालिका 1.1 में दिए गए चारों जीवों (मनुष्य, घरेलू मक्खी, आम तथा गेहूँ) के कुल → गण → वर्ग → संघ/विभाग के चारों अनुक्रम सही हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8, तालिका 1.1"}, {"num": 116, "id": "EXM-1", "section": "NCERT उदाहरणात्मक बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "वर्गिकी <mark class=\"kw\">पदानुक्रम</mark> में जब हम जाति से जगत की ओर बढ़ते हैं तब सामान्य अभिलक्षणों की संख्या—", "q_plain": "वर्गिकी पदानुक्रम में जब हम जाति से जगत की ओर बढ़ते हैं तब सामान्य अभिलक्षणों की संख्या—", "svg": "", "opts": ["घटती है", "बढ़ती है", "एक-सी रहती है", "घट अथवा बढ़ सकती है"], "ans": 0, "ans_note": "", "ncert": "जैसे-जैसे हम स्पीशीज से जगत की ओर ऊपर जाते हैं, वैसे ही समान गुणों में कमी आती जाती है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8 (1.2 वर्गिकी संवर्ग)"}, {"num": 117, "id": "EXM-2", "section": "NCERT उदाहरणात्मक बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "पादपों के वर्गीकरण की इकाइयों के लिए किए जाने वाले निम्नलिखित प्रत्ययों में से किसका प्रयोग वर्गिकी वर्ग 'कुल' की ओर संकेत करता है?", "q_plain": "पादपों के वर्गीकरण की इकाइयों के लिए किए जाने वाले निम्नलिखित प्रत्ययों में से किसका प्रयोग वर्गिकी वर्ग 'कुल' की ओर संकेत करता है?", "svg": "", "opts": ["Ales", "Onae", "Aceae", "Ae"], "ans": 2, "ans_note": "", "ncert": "पादप कुलों के नाम के अंत में '-aceae' प्रत्यय लगता है; जैसे— सोलेनेसी (Solanaceae), एनाकार्डिएसी (Anacardiaceae), पोएसी (Poaceae), कॉन्वोल्वुलेसी (Convolvulaceae)।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6–8"}, {"num": 118, "id": "EXM-3", "section": "NCERT उदाहरणात्मक बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "\"वर्गिकी विज्ञान\" (Systematics) शब्द इनमें से किससे संबंधित है?", "q_plain": "\"वर्गिकी विज्ञान\" (Systematics) शब्द इनमें से किससे संबंधित है?", "svg": "", "opts": ["पादपों तथा प्राणियों की पहचान तथा वर्गीकरण", "पादपों तथा प्राणियों की नाम पद्धति तथा पहचान", "जीवों की किस्मों की विविधता तथा उनमें आपसी संबंध", "भिन्न किस्मों के जीव तथा उनका वर्गीकरण"], "ans": 2, "ans_note": "", "ncert": "जीवों के विभिन्न प्रकार, उनकी विविधता तथा उनके बीच विकासीय संबंधों के अध्ययन को वर्गीकरण पद्धति (सिस्टेमैटिक्स) कहते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 5 (1.1 जीव जगत में विविधता)"}, {"num": 119, "id": "EXM-4", "section": "NCERT उदाहरणात्मक बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "निम्नलिखित में से आप 'वंश' किसे कहेंगे?", "q_plain": "निम्नलिखित में से आप 'वंश' किसे कहेंगे?", "svg": "", "opts": ["व्यक्तिगत पादप अथवा प्राणी", "पादपों अथवा प्राणियों का संग्रह", "घनिष्ठ रूप से संबंधित पादपों अथवा प्राणियों का समूह", "इनमें से कोई नहीं"], "ans": 2, "ans_note": "", "ncert": "वंश (Genus) में घनिष्ठ रूप से संबंधित स्पीशीज का एक वर्ग आता है जिसमें स्पीशीज के गुण अन्य वंश में स्थित स्पीशीज की तुलना में अधिक समान होते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6 (1.2.2 वंश)"}, {"num": 120, "id": "EXM-5", "section": "NCERT उदाहरणात्मक बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "जंतुओं के वर्गीकरण में वर्गिकी इकाई फाइलम (संघ) पादपों के वर्गीकरण के किस <mark class=\"kw\">पदानुक्रम</mark>ीय स्तर के बराबर होता है?", "q_plain": "जंतुओं के वर्गीकरण में वर्गिकी इकाई फाइलम (संघ) पादपों के वर्गीकरण के किस पदानुक्रमीय स्तर के बराबर होता है?", "svg": "", "opts": ["वर्ग", "गण", "प्रभाग (डिवीजन)", "कुल"], "ans": 2, "ans_note": "", "ncert": "जंतुओं में जिस उच्चतर संवर्ग को संघ (फाइलम) कहते हैं, पौधों में उसे भाग अथवा प्रभाग (डिवीजन / Division) कहा जाता है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 7 (1.2.6 संघ)"}, {"num": 121, "id": "EXM-8", "section": "NCERT उदाहरणात्मक बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": false, "q_html": "सभी सजीव जीव एक-दूसरे से जुड़े होते हैं क्योंकि—", "q_plain": "सभी सजीव जीव एक-दूसरे से जुड़े होते हैं क्योंकि—", "svg": "", "opts": ["इनमें एक ही किस्म का सामान्य आनुवंशिक पदार्थ पाया जाता है।", "यह सामान्य आनुवंशिक पदार्थ की हिस्सेदारी करते हैं, परंतु हिस्सेदारी की डिग्री अलग-अलग होती है।", "इनमें समान कोशिकीय संगठन होता है।", "उपरोक्त सभी"], "ans": 1, "ans_note": "", "ncert": "सभी वर्तमान जीव एक-दूसरे से तथा भूतकाल में हुए सभी जीवों से सामान्य आनुवंशिक पदार्थ की साझेदारी (परंतु विभिन्न अंशों में) के कारण जुड़े होते हैं।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 3 (भूमिका)"}, {"num": 122, "id": "EXM-10", "section": "NCERT उदाहरणात्मक बहुविकल्पीय प्रश्न", "tag": "MCQ", "is_pyq": false, "y2027": true, "q_html": "निम्नलिखित का मिलान कीजिए तथा सही विकल्प का चयन कीजिए:<br>सूची-I : (a) कुल, (b) जगत, (c) गण, (d) प्रजाति, (e) वंश<br>सूची-II : (i) ट्यूबरोसम, (ii) पॉलीमोनिएल्स, (iii) सोलेनम, (iv) प्लांटी, (v) सोलेनेसी", "q_plain": "निम्नलिखित का मिलान कीजिए तथा सही विकल्प का चयन कीजिए:\nसूची-I : (a) कुल, (b) जगत, (c) गण, (d) प्रजाति, (e) वंश\nसूची-II : (i) ट्यूबरोसम, (ii) पॉलीमोनिएल्स, (iii) सोलेनम, (iv) प्लांटी, (v) सोलेनेसी", "svg": "", "opts": ["(a)-(iv), (b)-(iii), (c)-(v), (d)-(ii), (e)-(i)", "(a)-(v), (b)-(iv), (c)-(ii), (d)-(i), (e)-(iii)", "(a)-(iv), (b)-(v), (c)-(ii), (d)-(i), (e)-(iii)", "(a)-(v), (b)-(iii), (c)-(ii), (d)-(i), (e)-(iv)"], "ans": 1, "ans_note": "", "ncert": "कुल — सोलेनेसी, जगत — प्लांटी, गण — पॉलीमोनिएल्स, प्रजाति — ट्यूबरोसम, वंश — सोलेनम।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 6–7"}, {"num": 123, "id": "PYQ-1", "section": "NEET के विगत वर्षों के बहुविकल्पीय प्रश्न", "tag": "PYQ • 2022", "is_pyq": true, "y2027": true, "q_html": "प्राणियों में वर्गिकी संवर्ग का कौन-सा अधिक्रमिक विन्यास आरोही क्रम में सही है?", "q_plain": "प्राणियों में वर्गिकी संवर्ग का कौन-सा अधिक्रमिक विन्यास आरोही क्रम में सही है?", "svg": "", "opts": ["जगत, वर्ग, संघ, कुल, गण, वंश, स्पीशीज", "जगत, गण, वर्ग, संघ, कुल, वंश, स्पीशीज", "जगत, गण, संघ, वर्ग, कुल, वंश, स्पीशीज", "जगत, संघ, वर्ग, गण, कुल, वंश, स्पीशीज"], "ans": 3, "ans_note": "उत्तर बदला गया: प्रश्न की शब्दावली में 'आरोही क्रम' लिखा है, किंतु विकल्प 4 (जगत → संघ → वर्ग → गण → कुल → वंश → स्पीशीज) उच्च से निम्न (अवरोही) क्रम को दर्शाता है और आधिकारिक NTA NEET 2022 उत्तर कुंजी में यही सही माना गया है।", "ncert": "चित्र 1.1 के अनुसार वर्गिकीय संवर्गों का पदानुक्रम: जगत — संघ — वर्ग — गण — कुल — वंश — जाति (स्पीशीज)।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 7, चित्र 1.1"}, {"num": 124, "id": "PYQ-2", "section": "NEET के विगत वर्षों के बहुविकल्पीय प्रश्न", "tag": "PYQ • 2021", "is_pyq": true, "y2027": true, "q_html": "निम्न में कौन <mark class=\"kw\">मस्किडी</mark> कुल में आता है?", "q_plain": "निम्न में कौन मस्किडी कुल में आता है?", "svg": "", "opts": ["जुगनू", "टिड्डा", "तिलचट्टा", "मक्खी"], "ans": 3, "ans_note": "", "ncert": "तालिका 1.1 के अनुसार घरेलू मक्खी (Musca domestica) कुल मस्किडी (Muscidae) के अंतर्गत आती है।", "ref": "कक्षा 11 जीव विज्ञान, अध्याय 1: जीव जगत, पृष्ठ 8, तालिका 1.1"}];
+  const FILTER_NOTE = "अध्याय 1: जीव जगत (संशोधित NCERT 2026-27 एवं NMC NEET UG 2027 पाठ्यक्रम के अनुसार) — कुल 124 पाठ्यक्रम-सम्मत प्रश्न शामिल किए गए हैं। हटाए गए विषय बहिष्कृत: (1) 'जीव' क्या है? (वृद्धि, प्रजनन, उपापचय, कोशिकीय संगठन, चेतना — विषय-वार प्र. 1–10 तथा अन्य खंडों के संबंधित 20 प्रश्न) एवं (2) वर्गिकी सहायता साधन / Taxonomical Aids (हर्बेरियम, वनस्पति उद्यान, प्राणी उद्यान, संग्रहालय, कुंजी/Key — Exemplar प्र. 6–7 एवं NEET 2022 Re प्र. 3) क्योंकि ये दोनों खंड संशोधित NCERT (Reprint 2026-27) और NMC 2027 पाठ्यक्रम से हटा दिए गए हैं।";
+  const BATCH_LABEL = "Master (सभी 124 प्रश्न)";
+
+  let curIdx = 0;
+  let mode = "revision";
+  let userAnswers = new Array(QUESTIONS.length).fill(null);
+  let testSubmitted = false;
+  let timerSec = QUESTIONS.length * 60;
+  let timerHandle = null;
+
+  let ttsMuted = true;
+  let ttsRate = 1.0;
+  let cachedVoices = [];
+  let ttsTimer = null;
+
+  const el = (id) => document.getElementById(id);
+  el("filterNote").textContent = FILTER_NOTE;
+
+  function loadVoices() {
+    if (!("speechSynthesis" in window)) return;
+    const v = window.speechSynthesis.getVoices();
+    if (v && v.length) cachedVoices = v;
+  }
+  loadVoices();
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+  document.addEventListener("touchstart", loadVoices, { once: true, passive: true });
+  document.addEventListener("click", loadVoices, { once: true });
+
+  function pickHindiVoice() {
+    loadVoices();
+    if (!cachedVoices.length) return null;
+    return (
+      cachedVoices.find(v => (v.lang || "").toLowerCase() === "hi-in") ||
+      cachedVoices.find(v => (v.lang || "").toLowerCase().startsWith("hi")) ||
+      cachedVoices.find(v => /hindi/i.test(v.name || "")) ||
+      cachedVoices.find(v => (v.lang || "").toLowerCase() === "en-in") ||
+      cachedVoices.find(v => (v.lang || "").toLowerCase().startsWith("en")) ||
+      cachedVoices[0]
+    );
+  }
+
+  function stopSpeech() {
+    if (ttsTimer) {
+      clearTimeout(ttsTimer);
+      ttsTimer = null;
+    }
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    el("ttsStatus").textContent = ttsMuted ? "TTS: Muted" : "TTS: Ready";
+  }
+
+  function speakRevisionFeedback(qObj, isCorrect) {
+    if (ttsMuted || mode !== "revision") return;
+    if (!("speechSynthesis" in window)) {
+      el("ttsStatus").textContent = "TTS: Unavailable";
+      return;
+    }
+    stopSpeech();
+    const ansText = qObj.opts[qObj.ans] || "";
+    const prefix = isCorrect ? "" : "गलत। ";
+    const speechText = prefix + "प्रश्न: " + qObj.q_plain + "। सही उत्तर: " + ansText + "। एनसीईआरटी पंक्ति: " + qObj.ncert;
+
+    ttsTimer = setTimeout(() => {
+      try {
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+        const utt = new SpeechSynthesisUtterance(speechText);
+        utt.lang = "hi-IN";
+        const voice = pickHindiVoice();
+        if (voice) utt.voice = voice;
+        utt.rate = ttsRate;
+        utt.onstart = () => { el("ttsStatus").textContent = "TTS: Speaking..."; };
+        utt.onend = () => { el("ttsStatus").textContent = "TTS: Done"; };
+        utt.onerror = () => { el("ttsStatus").textContent = "TTS: Ready"; };
+        window.speechSynthesis.speak(utt);
+      } catch (e) {
+        el("ttsStatus").textContent = "TTS: Ready";
+      }
+    }, 90);
+  }
+
+  function populateJump() {
+    const sel = el("jumpSel");
+    sel.innerHTML = "";
+    QUESTIONS.forEach((q, i) => {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = "Q." + (i + 1) + " (" + q.id + ")";
+      sel.appendChild(opt);
+    });
+  }
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  function stopTimer() {
+    if (timerHandle) {
+      clearInterval(timerHandle);
+      timerHandle = null;
+    }
+  }
+
+  function startTimer() {
+    stopTimer();
+    timerSec = QUESTIONS.length * 60;
+    el("timerBox").textContent = "Time: " + formatTime(timerSec);
+    timerHandle = setInterval(() => {
+      if (timerSec <= 0) {
+        stopTimer();
+        finishTest();
+        return;
+      }
+      timerSec -= 1;
+      el("timerBox").textContent = "Time: " + formatTime(timerSec);
+      if (timerSec <= 0) {
+        stopTimer();
+        finishTest();
+      }
+    }, 1000);
+  }
+
+  function finishTest() {
+    if (testSubmitted) return;
+    testSubmitted = true;
+    stopTimer();
+    stopSpeech();
+    el("submitTestBtn").disabled = true;
+
+    let right = 0, wrong = 0, skip = 0;
+    QUESTIONS.forEach((q, i) => {
+      const u = userAnswers[i];
+      if (u === null) skip++;
+      else if (u === q.ans) right++;
+      else wrong++;
+    });
+    const totalScore = (right * 4) - (wrong * 1);
+    el("scTotal").textContent = totalScore + " / " + (QUESTIONS.length * 4);
+    el("scRight").textContent = right;
+    el("scWrong").textContent = wrong;
+    el("scSkip").textContent = skip;
+    el("scorePanel").classList.add("visible");
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = QUESTIONS[curIdx];
+    const card = el("qCard");
+    card.className = "q-card" + (q.is_pyq ? " pyq-card" : "");
+
+    el("qNum").textContent = "प्रश्न " + q.num + " / " + QUESTIONS.length;
+    el("qSec").textContent = " • " + q.section;
+
+    const badges = el("qBadges");
+    badges.innerHTML = "";
+    const bTag = document.createElement("span");
+    bTag.className = "badge " + (q.is_pyq ? "badge-pyq" : "badge-mcq");
+    bTag.textContent = q.tag;
+    badges.appendChild(bTag);
+
+    if (q.y2027) {
+      const b27 = document.createElement("span");
+      b27.className = "badge badge-2027";
+      b27.textContent = "2027";
+      badges.appendChild(b27);
+    }
+
+    el("qText").innerHTML = q.q_html;
+
+    const svgWrap = el("svgWrap");
+    if (q.svg) {
+      svgWrap.style.display = "block";
+      svgWrap.innerHTML = q.svg;
+    } else {
+      svgWrap.style.display = "none";
+      svgWrap.innerHTML = "";
+    }
+
+    const optsList = el("optsList");
+    optsList.innerHTML = "";
+    const chosen = userAnswers[curIdx];
+    const showSolution = (mode === "revision" && chosen !== null) || (mode === "test" && testSubmitted);
+
+    q.opts.forEach((optText, oIdx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+
+      if (showSolution) {
+        if (oIdx === q.ans) {
+          btn.classList.add("correct");
+        } else if (chosen === oIdx && oIdx !== q.ans) {
+          btn.classList.add("wrong");
+        }
+      } else if (chosen === oIdx) {
+        btn.classList.add("selected");
+      }
+
+      const idxSpan = document.createElement("span");
+      idxSpan.className = "opt-idx";
+      idxSpan.textContent = String(oIdx + 1);
+
+      const txtSpan = document.createElement("span");
+      txtSpan.textContent = optText;
+
+      btn.appendChild(idxSpan);
+      btn.appendChild(txtSpan);
+
+      btn.addEventListener("click", () => {
+        if (mode === "test" && testSubmitted) return;
+        userAnswers[curIdx] = oIdx;
+        renderQuestion();
+        if (mode === "revision") {
+          speakRevisionFeedback(q, oIdx === q.ans);
+        }
+      });
+
+      optsList.appendChild(btn);
+    });
+
+    const revealBox = el("revealBox");
+    if (showSolution) {
+      revealBox.classList.add("visible");
+      let ansHtml = "Answer: विकल्प (" + (q.ans + 1) + ") — " + q.opts[q.ans];
+      if (q.ans_note) {
+        ansHtml += '<div class="ans-changed">' + q.ans_note + '</div>';
+      }
+      el("ansBox").innerHTML = ansHtml;
+      el("ncertText").textContent = q.ncert;
+      el("refText").textContent = q.ref;
+    } else {
+      revealBox.classList.remove("visible");
+    }
+
+    el("jumpSel").value = String(curIdx);
+    el("prevBtn").disabled = (curIdx === 0);
+    el("nextBtn").disabled = (curIdx === QUESTIONS.length - 1);
+  }
+
+  el("revModeBtn").addEventListener("click", () => {
+    if (mode === "revision") return;
+    stopSpeech();
+    stopTimer();
+    mode = "revision";
+    testSubmitted = false;
+    userAnswers = new Array(QUESTIONS.length).fill(null);
+    el("revModeBtn").classList.add("btn-active");
+    el("testModeBtn").classList.remove("btn-active");
+    el("timerBox").style.display = "none";
+    el("submitTestBtn").style.display = "none";
+    el("scorePanel").classList.remove("visible");
+    renderQuestion();
+  });
+
+  el("testModeBtn").addEventListener("click", () => {
+    if (mode === "test") return;
+    stopSpeech();
+    mode = "test";
+    testSubmitted = false;
+    userAnswers = new Array(QUESTIONS.length).fill(null);
+    el("testModeBtn").classList.add("btn-active");
+    el("revModeBtn").classList.remove("btn-active");
+    el("timerBox").style.display = "inline-block";
+    el("submitTestBtn").style.display = "inline-block";
+    el("submitTestBtn").disabled = false;
+    el("scorePanel").classList.remove("visible");
+    startTimer();
+    renderQuestion();
+  });
+
+  el("submitTestBtn").addEventListener("click", finishTest);
+
+  el("prevBtn").addEventListener("click", () => {
+    if (curIdx > 0) {
+      stopSpeech();
+      curIdx--;
+      renderQuestion();
+    }
+  });
+
+  el("nextBtn").addEventListener("click", () => {
+    if (curIdx < QUESTIONS.length - 1) {
+      stopSpeech();
+      curIdx++;
+      renderQuestion();
+    }
+  });
+
+  el("jumpSel").addEventListener("change", (e) => {
+    stopSpeech();
+    curIdx = parseInt(e.target.value, 10) || 0;
+    renderQuestion();
+  });
+
+  el("restartBtn").addEventListener("click", () => {
+    stopSpeech();
+    curIdx = 0;
+    userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (mode === "test") {
+      testSubmitted = false;
+      el("submitTestBtn").disabled = false;
+      el("scorePanel").classList.remove("visible");
+      startTimer();
+    }
+    renderQuestion();
+  });
+
+  el("toggleCrBtn").addEventListener("click", () => {
+    const cr = el("controlRoom");
+    const isHidden = cr.classList.toggle("hidden");
+    el("toggleCrBtn").textContent = isHidden ? "Show" : "Hide";
+  });
+
+  el("focusBtn").addEventListener("click", () => {
+    const active = document.body.classList.toggle("focus-mode");
+    el("focusBtn").classList.toggle("btn-active", active);
+  });
+
+  el("scientistToggleBtn").addEventListener("click", () => {
+    const sb = el("scientistBox");
+    const isHidden = sb.classList.toggle("hidden");
+    el("scientistToggleBtn").textContent = isHidden ? "Open: अर्न्स्ट मेयर" : "Close: अर्न्स्ट मेयर";
+  });
+
+  el("muteBtn").addEventListener("click", () => {
+    ttsMuted = !ttsMuted;
+    el("muteBtn").textContent = ttsMuted ? "Unmute" : "Mute";
+    el("muteBtn").setAttribute("aria-pressed", String(ttsMuted));
+    if (ttsMuted) {
+      stopSpeech();
+    } else {
+      loadVoices();
+      el("ttsStatus").textContent = "TTS: Ready";
+    }
+  });
+
+  el("speedSel").addEventListener("change", (e) => {
+    ttsRate = parseFloat(e.target.value) || 1.0;
+  });
+
+  populateJump();
+  renderQuestion();
+})();
+</script>
+</body>
+</html>

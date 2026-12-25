@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अध्याय 3: वनस्पति जगत — Master Sonic Book (100% Line-by-Line)</title>
+<style>
+  :root {
+    --bg: #fdfbf7; --paper: #ffffff; --ink: #1e2428; --muted: #5a6570;
+    --border: #d5cfc2; --accent: #1b5e20; --pyq-bg: #ffe5e5; --pyq-fg: #b71c1c;
+    --imp-bg: #fff3c4; --imp-fg: #8d6e00; --ok-bg: #e8f5e9; --ok-fg: #1b5e20;
+    --speaking: #e3f2fd; --speaking-border: #1565c0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif; line-height: 1.75; }
+  .toolbar { position: sticky; top: 0; z-index: 1000; background: #14361d; color: #fff; padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); font-size: 13px; }
+  .toolbar .brand { font-weight: 700; margin-right: auto; }
+  .toolbar button, .toolbar select { background: #235330; color: #fff; border: 1px solid #4c8c5e; border-radius: 4px; padding: 5px 10px; font-size: 13px; cursor: pointer; }
+  .toolbar button:hover { background: #2e6b3f; }
+  .toolbar button.active { background: #f9a825; color: #111; border-color: #f9a825; font-weight: 700; }
+  .toolbar button.stop { background: #b71c1c; border-color: #e57373; }
+  .book-page { max-width: 900px; margin: 22px auto; background: var(--paper); border: 1px solid var(--border); box-shadow: 0 3px 12px rgba(0,0,0,0.06); padding: 28px 36px 26px; position: relative; }
+  .running-header { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 18px; font-weight: 600; }
+  .running-footer { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; margin-top: 22px; }
+  .chapter-title { border-left: 6px solid var(--accent); background: #eef6ef; padding: 12px 16px; margin: 0 0 18px; font-size: 26px; color: var(--accent); cursor: pointer; scroll-margin-top: 84px; }
+  .topic-heading { border-left: 5px solid #2e7d32; border-bottom: 1px solid #c8e6c9; background: #f3f9f3; padding: 8px 14px; margin: 22px 0 12px; font-size: 20px; color: #1b5e20; cursor: pointer; scroll-margin-top: 84px; }
+  .subtopic-heading { border-left: 4px solid #f57f17; background: #fffdf2; padding: 6px 12px; margin: 18px 0 10px; font-size: 17px; color: #795548; cursor: pointer; scroll-margin-top: 84px; }
+  .para-block { margin: 10px 0 14px; text-indent: 1.4em; text-align: justify; }
+  .play-para { text-indent: 0; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-right: 6px; background: #e8f5e9; border: 1px solid #81c784; border-radius: 50%; color: #1b5e20; font-size: 11px; cursor: pointer; vertical-align: middle; }
+  .play-para:hover { background: #c8e6c9; }
+  .line { cursor: pointer; border-radius: 3px; padding: 1px 2px; scroll-margin-top: 90px; transition: background 0.15s; }
+  .line:hover { background: #f1f8e9; }
+  .speaking { background: var(--speaking) !important; outline: 2px solid var(--speaking-border); border-radius: 4px; }
+  .pyq { background: var(--pyq-bg); color: var(--pyq-fg); font-weight: 700; padding: 0 3px; border-radius: 3px; }
+  .imp { background: var(--imp-bg); color: var(--imp-fg); font-weight: 700; padding: 0 3px; border-radius: 3px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; margin: 10px 0 14px; padding: 8px 12px; border: 1px dashed var(--border); background: #fafaf7; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .mm-box { cursor: pointer; }
+  .mm-box:hover rect { stroke-width: 2.5; }
+  .mm-box.speaking rect { stroke: #1565c0 !important; stroke-width: 3.5 !important; fill: #e3f2fd !important; }
+  table.ncert-table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 14px; }
+  table.ncert-table th, table.ncert-table td { border: 1px solid #9e9e9e; padding: 8px 10px; vertical-align: top; text-align: left; }
+  table.ncert-table th { background: #e8f5e9; color: #1b5e20; font-weight: 700; }
+  table.ncert-table tr:nth-child(even) td { background: #fafafa; }
+  .svg-wrap { margin: 16px 0; text-align: center; border: 1px solid var(--border); background: #fcfcfb; padding: 12px; }
+  .svg-caption { font-size: 13px; color: #37474f; margin-top: 8px; font-weight: 600; }
+  @media (max-width: 680px) { .book-page { padding: 18px 14px; margin: 10px; } .chapter-title { font-size: 21px; } }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <span class="brand">Master: अध्याय 3 — वनस्पति जगत</span>
+  <button id="btnVoice" onclick="toggleVoice()">Voice On</button>
+  <select id="speedSel" onchange="setSpeed(this.value)" title="पढ़ने की गति">
+    <option value="0.75">0.75x</option><option value="1" selected>1.0x</option><option value="1.25">1.25x</option>
+    <option value="1.5">1.5x</option><option value="2">2.0x</option><option value="2.5">2.5x</option><option value="3">3.0x</option>
+  </select>
+  <button onclick="readFull()">Read Full Chapter</button>
+  <button onclick="readOnlyPyq()">Only PYQ</button>
+  <button id="btnAutoScroll" class="active" onclick="toggleAutoScroll()">Auto-Scroll: ON</button>
+  <button class="stop" onclick="stopSpeech()">Stop</button>
+</div>
+
+<section class="book-page">
+  <div class="running-header"><span>माइंड मैप (पेज 1 / 2) — वनस्पति जगत (Plant Kingdom)</span><span>NCERT 2026-27 • NMC NEET UG</span></div>
+  <h2 class="topic-heading speakable" onclick="speakEl(this)">माइंड मैप 1: वर्गीकरण तंत्र एवं शैवाल (Algae) — NEET PYQ भार सहित</h2>
+  <div class="legend">
+    <span><i class="swatch" style="background:#ffe5e5;border:1px solid #b71c1c;"></i> लाल = PYQ अति-महत्वपूर्ण</span>
+    <span><i class="swatch" style="background:#fff3c4;border:1px solid #8d6e00;"></i> पीला = IMP मुख्य तथ्य/अपवाद</span>
+    <span><i class="swatch" style="background:#e8f5e9;border:1px solid #1b5e20;"></i> हरा = मूल अवधारणा/वर्ग</span>
+    <span><strong>PYQ वार्षिक भार (अध्याय 3):</strong> औसतन 3–4 प्रश्न/वर्ष (12–16 अंक)</span>
+  </div>
+  <svg viewBox="0 0 860 500" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="माइंड मैप भाग 1">
+    <line x1="430" y1="250" x2="155" y2="95" stroke="#546e7a" stroke-width="2" stroke-dasharray="6,4"/>
+    <line x1="430" y1="250" x2="705" y2="95" stroke="#546e7a" stroke-width="2" stroke-dasharray="6,4"/>
+    <line x1="430" y1="250" x2="155" y2="405" stroke="#546e7a" stroke-width="2" stroke-dasharray="6,4"/>
+    <line x1="430" y1="250" x2="705" y2="405" stroke="#546e7a" stroke-width="2" stroke-dasharray="6,4"/>
+    <line x1="430" y1="250" x2="430" y2="430" stroke="#546e7a" stroke-width="2" stroke-dasharray="6,4"/>
+    <g class="mm-box" onclick="speakBox(this, 'वनस्पति जगत, प्लांटी किंगडम। इसमें शैवाल, ब्रायोफाइट, टेरिडोफाइट, जिम्नोस्पर्म तथा एंजियोस्पर्म आते हैं।')">
+      <rect x="310" y="210" width="240" height="80" rx="12" fill="#e8f5e9" stroke="#1b5e20" stroke-width="3"/>
+      <text x="430" y="242" text-anchor="middle" font-size="18" font-weight="700" fill="#1b5e20">वनस्पति जगत (Plantae)</text>
+      <text x="430" y="266" text-anchor="middle" font-size="12" fill="#2e7d32">विटेकर (1969) • 5 समूह →</text>
+      <text x="430" y="282" text-anchor="middle" font-size="11" fill="#b71c1c">PYQ: ~3–4 प्रश्न / वर्ष</text>
+    </g>
+    <g class="mm-box" onclick="speakBox(this, 'वर्गीकरण तंत्र। कृत्रिम वर्गीकरण लीनियस ने दिया। प्राकृतिक वर्गीकरण जॉर्ज बेंथम तथा जोसेफ़ डॉल्टन हूकर ने दिया। जातिवृत्तीय वर्गीकरण विकासीय संबंध पर आधारित है।')">
+      <rect x="20" y="25" width="270" height="130" rx="10" fill="#fff3c4" stroke="#8d6e00" stroke-width="2"/>
+      <text x="155" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#6d4c00">1. वर्गीकरण तंत्र (PYQ: 1/वर्ष)</text>
+      <text x="34" y="70" font-size="12" fill="#222">• कृत्रिम: लीनियस (कायिक व पुमंग)</text>
+      <text x="34" y="90" font-size="12" fill="#b71c1c">• प्राकृतिक: बेंथम व हूकर (बाह्य+भीतरी)</text>
+      <text x="34" y="110" font-size="12" fill="#222">• जातिवृत्तीय: विकासीय संबंध</text>
+      <text x="34" y="130" font-size="12" fill="#222">• संख्यात्मक, कोशिका व रसायन वर्गिकी</text>
+    </g>
+    <g class="mm-box" onclick="speakBox(this, 'शैवाल के सामान्य लक्षण। क्लोरोफिलयुक्त, सरल, थैलॉयड, स्वपोषी, मुख्यतः जलीय।')">
+      <rect x="570" y="25" width="270" height="130" rx="10" fill="#ffe5e5" stroke="#b71c1c" stroke-width="2"/>
+      <text x="705" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#b71c1c">2. शैवाल: लक्षण व जनन (PYQ: 1–2/वर्ष)</text>
+      <text x="584" y="70" font-size="12" fill="#222">• थैलॉयड, स्वपोषी, CO₂ का ~50% स्थिरीकरण</text>
+      <text x="584" y="90" font-size="12" fill="#b71c1c">• समयुग्मकी: यूलोथ्रिक्स, स्पाइरोगायरा</text>
+      <text x="584" y="110" font-size="12" fill="#b71c1c">• असमयुग्मकी: यूडोराइना</text>
+      <text x="584" y="130" font-size="12" fill="#b71c1c">• विषमयुग्मकी: वॉलवॉक्स, फ्यूकस</text>
+    </g>
+    <g class="mm-box" onclick="speakBox(this, 'शैवाल का आर्थिक महत्व। भोजन में 70 समुद्री स्पीशीज जैसे पोरफायरा, लैमिनेरिया, सरगासम। एगार जिलेडियम व ग्रेसिलेरिया से।')">
+      <rect x="20" y="340" width="270" height="125" rx="10" fill="#ffe5e5" stroke="#b71c1c" stroke-width="2"/>
+      <text x="155" y="364" text-anchor="middle" font-size="14" font-weight="700" fill="#b71c1c">3. आर्थिक महत्व (PYQ: बार-बार)</text>
+      <text x="34" y="386" font-size="12" fill="#222">• भोजन (70 स्पी.): पोरफायरा, लैमिनेरिया, सरगासम</text>
+      <text x="34" y="406" font-size="12" fill="#b71c1c">• एगार: जिलेडियम, ग्रेसिलेरिया</text>
+      <text x="34" y="426" font-size="12" fill="#222">• कैरागीन: लाल शैवाल • एल्जिन: भूरे शैवाल</text>
+      <text x="34" y="446" font-size="12" fill="#b71c1c">• प्रोटीन: क्लोरैला, स्प्रुलाइना (अंतरिक्ष)</text>
+    </g>
+    <g class="mm-box" onclick="speakBox(this, 'शैवाल के तीन वर्ग: क्लोरोफाइसी, फीयोफाइसी और रोडोफाइसी।')">
+      <rect x="570" y="340" width="270" height="125" rx="10" fill="#e8f5e9" stroke="#1b5e20" stroke-width="2"/>
+      <text x="705" y="364" text-anchor="middle" font-size="14" font-weight="700" fill="#1b5e20">4. शैवाल के 3 वर्ग (तालिका 3.1)</text>
+      <text x="584" y="386" font-size="12" fill="#222">• क्लोरोफाइसी: Chl a,b | स्टार्च | 2–8 शीर्ष</text>
+      <text x="584" y="406" font-size="12" fill="#222">• फीयोफाइसी: Chl a,c | मैनीटोल | 2 पार्श्वीय</text>
+      <text x="584" y="426" font-size="12" fill="#b71c1c">• रोडोफाइसी: Chl a,d | फ्लोरिडियन | 0 फ्लैजिला</text>
+      <text x="584" y="446" font-size="12" fill="#222">• सदस्य: क्लैमाइडोमोनास, केल्प, पोरफायरा</text>
+    </g>
+    <g class="mm-box" onclick="speakBox(this, 'सायनोबैक्टीरिया जिन्हें पहले नील हरित शैवाल कहते थे, अब प्लांटी से निकाल दिए गए हैं।')">
+      <rect x="305" y="410" width="250" height="54" rx="8" fill="#fff3c4" stroke="#8d6e00" stroke-width="2"/>
+      <text x="430" y="432" text-anchor="middle" font-size="12" font-weight="700" fill="#6d4c00">अपवाद / बदलाव (IMP)</text>
+      <text x="430" y="450" text-anchor="middle" font-size="11" fill="#222">सायनोबैक्टीरिया अब शैवाल नहीं है!</text>
+    </g>
+  </svg>
+  <div class="running-footer"><span>जीव विज्ञान कक्षा 11 • अध्याय 3</span><span>माइंड मैप पेज 1</span></div>
+</section>
+<section class="book-page">
+  <div class="running-header"><span>माइंड मैप (पेज 2 / 2) — ब्रायोफाइट से एंजियोस्पर्म तक</span><span>NCERT 2026-27 • NMC NEET UG</span></div>
+  <h2 class="topic-heading speakable" onclick="speakEl(this)">माइंड मैप 2: उच्च पादप समूहों का क्रम व मुख्य अंतर</h2>
+  <svg viewBox="0 0 860 320" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="माइंड मैप भाग 2">
+    <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1b5e20"/></marker></defs>
+    <line x1="205" y1="150" x2="235" y2="150" stroke="#1b5e20" stroke-width="2.5" marker-end="url(#arr)"/>
+    <line x1="420" y1="150" x2="450" y2="150" stroke="#1b5e20" stroke-width="2.5" marker-end="url(#arr)"/>
+    <line x1="635" y1="150" x2="665" y2="150" stroke="#1b5e20" stroke-width="2.5" marker-end="url(#arr)"/>
+    <g class="mm-box" onclick="speakBox(this, 'ब्रायोफाइट: पादप जगत के जलस्थलचर।')">
+      <rect x="20" y="65" width="185" height="170" rx="10" fill="#e8f5e9" stroke="#1b5e20" stroke-width="2"/>
+      <text x="112" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#1b5e20">ब्रायोफाइट (PYQ: 1/वर्ष)</text>
+      <text x="32" y="118" font-size="12" fill="#222">• पादप जगत के जलस्थलचर</text>
+      <text x="32" y="140" font-size="12" fill="#222">• मुख्य: युग्मकोद्भिद् (n)</text>
+      <text x="32" y="162" font-size="12" fill="#b71c1c">• लिवरवर्ट: मारकेंशिया (जेमा)</text>
+      <text x="32" y="184" font-size="12" fill="#222">• मॉस: फ्यूनेरिया, स्फैगनम</text>
+    </g>
+    <g class="mm-box" onclick="speakBox(this, 'टेरिडोफाइट: प्रथम संवहन पादप।')">
+      <rect x="235" y="65" width="185" height="170" rx="10" fill="#ffe5e5" stroke="#b71c1c" stroke-width="2"/>
+      <text x="327" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#b71c1c">टेरिडोफाइट (PYQ: 1/वर्ष)</text>
+      <text x="247" y="118" font-size="12" fill="#222">• प्रथम संवहन ऊतक वाले पौधे</text>
+      <text x="247" y="140" font-size="12" fill="#222">• मुख्य: स्पोरोफाइट (2n)</text>
+      <text x="247" y="162" font-size="12" fill="#b71c1c">• विषमबीजाणुक: सिलैजिनेला, साल्वीनिया</text>
+    </g>
+    <g class="mm-box" onclick="speakBox(this, 'जिम्नोस्पर्म: अनावृत बीजी पौधे।')">
+      <rect x="450" y="65" width="185" height="170" rx="10" fill="#fff3c4" stroke="#8d6e00" stroke-width="2"/>
+      <text x="542" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#6d4c00">जिम्नोस्पर्म (PYQ: 1/वर्ष)</text>
+      <text x="462" y="118" font-size="12" fill="#222">• अनावृत बीजांड व बीज</text>
+      <text x="462" y="140" font-size="12" fill="#b71c1c">• कवक मूल: पाइनस</text>
+      <text x="462" y="162" font-size="12" fill="#b71c1c">• प्रवाल मूल: साइकस (N₂)</text>
+    </g>
+    <g class="mm-box" onclick="speakBox(this, 'एंजियोस्पर्म: पुष्पी पादप, बीज फलों के भीतर।')">
+      <rect x="665" y="65" width="175" height="170" rx="10" fill="#e8f5e9" stroke="#1b5e20" stroke-width="2"/>
+      <text x="752" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#1b5e20">एंजियोस्पर्म</text>
+      <text x="677" y="118" font-size="12" fill="#222">• पुष्पी पादप (सबसे बड़ा)</text>
+      <text x="677" y="140" font-size="12" fill="#222">• बीज फलों के भीतर</text>
+      <text x="677" y="162" font-size="12" fill="#222">• छोटा: वुल्फिया • ऊँचा: यूकेलिप्टस</text>
+    </g>
+  </svg>
+  <div class="running-footer"><span>जीव विज्ञान कक्षा 11 • अध्याय 3</span><span>माइंड मैप पेज 2</span></div>
+</section>
+
+<section class="book-page">
+  <div class="running-header"><span>अध्याय 3: वनस्पति जगत</span><span>NCERT पृष्ठ 23–26 (Reprint 2026-27)</span></div>
+  <h1 class="chapter-title speakable" onclick="speakEl(this)">अध्याय 3 — वनस्पति जगत</h1>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">पिछले अध्याय में हमने <span class="imp">विटेकर (1969)</span> द्वारा सुझाए सजीवों के प्रमुख वर्ग के विषय में पढ़ा था।</span>
+    <span class="line" onclick="speakLine(this)">इसमें उन्होंने पाँच किंगडम <span class="imp">मोनेरा, प्रोटिस्टा, फंजाई, एनिमेलिया तथा प्लांटी</span> सुझाए थे।</span>
+    <span class="line" onclick="speakLine(this)">इस अध्याय में हम प्लांटी जगत, जिसे वनस्पति जगत भी कहते हैं, के बारे में तथा वर्गीकरण के विषय में विस्तार से पढ़ेंगे।</span>
+  </div>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">हमें यहाँ पर इस बात पर ध्यान देने की आवश्यकता है कि वनस्पति जगत के विषय में समयानुसार परिवर्तन आया है।</span>
+    <span class="line" onclick="speakLine(this)"><span class="imp">फंजाई (कवक) तथा मोनेरा तथा प्रोटिस्टा</span> वर्ग के सदस्य, जिनमें कोशिका भित्ति होती है, अब प्लांटी वर्ग से निकाल दिए गए हैं।</span>
+    <span class="line" onclick="speakLine(this)">यद्यपि वे पहले दिए गए वर्गीकरण के अनुसार एक ही जगत में होते थे।</span>
+    <span class="line" onclick="speakLine(this)">इसलिए <span class="pyq">सायनोबैक्टीरिया</span>, जिन्हें नील हरित शैवाल कहते थे अब शैवाल नहीं है।</span>
+    <span class="line" onclick="speakLine(this)">इस अध्याय में हम प्लांटी के अंतर्गत शैवाल, ब्रायोफाइट, टैरिडोफाइट, जिम्नोस्पर्म तथा एंजियोस्पर्म के विषय में पढ़ेंगे।</span>
+  </div>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">आओ, इस तंत्र को प्रभावित करने वाले बिंदुओं को समझने के लिए एंजियोस्पर्म के वर्गीकरण को देखें।</span>
+    <span class="line" onclick="speakLine(this)">पहले दिए वर्गीकरण में हम आकारिकी के गुणों जैसे प्रकृति, रंग, पत्तियों की संख्या तथा आकृति के आधार आदि पर वर्गीकरण करते थे।</span>
+    <span class="line" onclick="speakLine(this)">वे मुख्यतः कायिक गुणों अथवा पुमंग की रचना के आधार पर हैं तथा (<span class="pyq">लीनियस के अनुसार</span>) ऐसे वर्गीकरण <span class="pyq">कृत्रिम</span> थे, क्योंकि उन्होंने बहुत ही समीप वाली संबंधित स्पीशीज को अलग कर दिया था।</span>
+    <span class="line" onclick="speakLine(this)">इसका कारण था कि वे बहुत ही कम गुणों पर आधारित थे।</span>
+    <span class="line" onclick="speakLine(this)">कृत्रिम वर्गीकरण में कायिक तथा लैंगिक गुणों को समान मान्यता दी गई थी।</span>
+    <span class="line" onclick="speakLine(this)">यह अब स्वीकार नहीं है, क्योंकि हम जानते हैं कि कायिक गुणों में प्रायः पर्यावरण के अनुसार परिवर्तन हो जाता है।</span>
+    <span class="line" onclick="speakLine(this)">इसके विपरीत, <span class="pyq">प्राकृतिक वर्गीकरण</span> जीवों में प्राकृतिक संबंध तथा बाह्य गुणों के साथ-साथ भीतरी गुणों, जैसे-परा-रचना, शारीर, भ्रूण विज्ञान तथा पादप रसायन के आधार पर विकसित हुआ है।</span>
+    <span class="line" onclick="speakLine(this)">पुष्पी पादपों के इस वर्गीकरण को <span class="pyq">जॉर्ज बेंथम तथा जोसेफ़ डॉल्टन हूकर</span> ने सुझाया था।</span>
+  </div>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">वर्तमान में हम <span class="pyq">जातिवृत्तीय वर्गीकरण तंत्र</span>, जो विभिन्न जीवों में विकासीय संबंध पर आधारित है, को स्वीकार करते हैं।</span>
+    <span class="line" onclick="speakLine(this)">इससे यह पता लगता है कि समान टैक्सा के जीव के पूर्वज एक ही थे।</span>
+    <span class="line" onclick="speakLine(this)">अब, हम वर्गीकरण की कठिनाइयों को हल करने के लिए विभिन्न सूचनाओं तथा अन्य स्रोतों का उपयोग करते हैं।</span>
+    <span class="line" onclick="speakLine(this)">यह तब और भी कठिन हो जाता है, उसके पक्ष में कोई भी जीवाश्मी प्रमाण उपलब्ध न हो।</span>
+    <span class="line" onclick="speakLine(this)"><span class="imp">संख्यात्मक वर्गिकी</span> जिसे अब सरलता से कंप्यूटरीकृत किया जा सकता है, सभी अवलोकनीय गुणों पर आधारित है।</span>
+    <span class="line" onclick="speakLine(this)">सजीवों के सभी गुणों को एक नंबर तथा एक कोड दिया गया है और इसके बाद इसे प्रोसेस किया जाता है।</span>
+    <span class="line" onclick="speakLine(this)">इस प्रकार प्रत्येक गुण को समान महत्व दिया गया है और उसी समय सैकड़ों गुणों को ध्यान में रख सकते हैं।</span>
+    <span class="line" onclick="speakLine(this)">आज कल वर्गिकीविद् भ्रांतियों को दूर करने के लिए <span class="pyq">कोशिका वर्गिकी</span> के कोशिका विज्ञानीय सूचनाओं जैसे क्रोमोसोम की संख्या, रचना, व्यवहार तथा <span class="pyq">रसायन वर्गिकी</span> जो पादपों के रसायनिक कारकों का उपयोग करते हैं।</span>
+  </div>
+  <h2 class="topic-heading speakable" onclick="speakEl(this)">3.1 शैवाल (Algae)</h2>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">शैवाल <span class="imp">क्लोरोफिलयुक्त, सरल, थैलॉयड, स्वपोषी</span> तथा मुख्यतः जलीय (अलवणीय जल तथा समुद्री दोनों का) जीव है।</span>
+    <span class="line" onclick="speakLine(this)">वे अन्य आवास जैसे नमयुक्त पत्थरों, मिट्टी तथा लकड़ी में भी पाए जाते हैं।</span>
+    <span class="line" onclick="speakLine(this)">उनमें से कुछ कवक (लाइकेन में) तथा प्राणियों के संगठन में भी पाए जाते हैं (जैसे <span class="imp">स्लाथ रीछ</span>)।</span>
+  </div>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">शैवाल के माप तथा आकार में बहुत विभिन्नता होती है।</span>
+    <span class="line" onclick="speakLine(this)">ये कॉलोनिय जैसे <span class="pyq">वॉल्वॉक्स</span> तथा तंतुमयी जैसे <span class="pyq">यूलोथ्रिक्स, स्पाइरोगायरा</span> (चित्र 3.1) तक हो सकते हैं।</span>
+    <span class="line" onclick="speakLine(this)">इनमें से कुछ, शैवाल जैसे <span class="imp">केल्प</span>, बहुत विशालकाय होते हैं।</span>
+  </div>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">शैवाल कायिक, अलैंगिक तथा लैंगिक जनन करते हैं।</span>
+    <span class="line" onclick="speakLine(this)">कायिक जनन <span class="imp">विखंडन विधि</span> द्वारा होता है।</span>
+    <span class="line" onclick="speakLine(this)">इसके प्रत्येक खंड से थैलस बन जाता है।</span>
+    <span class="line" onclick="speakLine(this)">अलैंगिक जनन विभिन्न प्रकार के बीजाणुओं द्वारा होता है।</span>
+    <span class="line" onclick="speakLine(this)">सामान्यतः ये बीजाणु <span class="pyq">जूस्पोर</span> होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">इनमें कशाभिक (फ्लैजिला) होता है और ये चलायमान होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">अंकुरण के बाद इनसे पौधे बन जाते हैं।</span>
+    <span class="line" onclick="speakLine(this)">लैंगिक जनन में दो युग्मक संगलित होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">ये युग्मक कशाभिक युक्त (फ्लैजिला युक्त) तथा माप में समान हो सकते हैं (जैसे <span class="pyq">यूलोथ्रिक्स</span>) अथवा फ्लैजिला विहीन लेकिन समान माप वाले हो सकते हैं (जैसे <span class="pyq">स्पाइरोगायरा</span>)।</span>
+    <span class="line" onclick="speakLine(this)">ऐसे जनन को <span class="pyq">समयुग्मकी</span> कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">जब विभिन्न माप वाले दो युग्मक संगलित होते हैं तब उसे <span class="pyq">असमयुग्मकी</span> कहते हैं (जैसे <span class="pyq">यूडोराइना</span>) की कुछ स्पीशीज।</span>
+    <span class="line" onclick="speakLine(this)"><span class="pyq">विषमयुग्मकी</span> लैंगिक जनन में एक बड़े अचल (स्थैनिक) मादा युग्मक से एक छोटा चलायमान नरयुग्मक संमलित होता है। जैसे <span class="pyq">वॉलवॉक्स, फ्यूकस</span>।</span>
+  </div>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">शैवाल वर्ग तथा उनके महत्वपूर्ण गुणों का सारांश तालिका में दिया गया है।</span>
+    <span class="line" onclick="speakLine(this)">मनुष्य के लिए शैवाल बहुत उपयोगी हैं।</span>
+    <span class="line" onclick="speakLine(this)">पृथ्वी पर प्रकाश संश्लेषण के दौरान कुल स्थिरीकृत कार्बनडाइऑक्साइड का लगभग <span class="pyq">आधा भाग</span> शैवाल स्थिर करते हैं।</span>
+  </div>
+  <div class="svg-wrap">
+    <svg viewBox="0 0 820 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 3.1 शैवाल">
+      <!-- (अ) हरित शैवाल -->
+      <rect x="10" y="10" width="250" height="200" rx="8" fill="#f1f8e9" stroke="#388e3c" stroke-width="1.5"/>
+      <text x="135" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e20">(अ) हरित शैवाल (क्लोरोफाइसी)</text>
+      <!-- Volvox -->
+      <circle cx="78" cy="105" r="42" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2" stroke-dasharray="4,3"/>
+      <circle cx="64" cy="92" r="10" fill="#66bb6a" stroke="#1b5e20" stroke-width="1.2"/>
+      <circle cx="94" cy="112" r="12" fill="#66bb6a" stroke="#1b5e20" stroke-width="1.2"/>
+      <circle cx="74" cy="128" r="6" fill="#4caf50"/>
+      <circle cx="52" cy="112" r="4" fill="#2e7d32"/>
+      <circle cx="102" cy="85" r="4" fill="#2e7d32"/>
+      <text x="78" y="168" text-anchor="middle" font-size="10.5" fill="#1b5e20" font-weight="700">(i) वॉल्वॉक्स</text>
+      <text x="78" y="182" text-anchor="middle" font-size="9.5" fill="#333">संतति व जनक कॉलोनी</text>
+      <!-- Ulothrix -->
+      <rect x="175" y="52" width="32" height="96" fill="#a5d6a7" stroke="#2e7d32" stroke-width="1.5"/>
+      <line x1="175" y1="68" x2="207" y2="68" stroke="#2e7d32" stroke-width="1.2"/>
+      <line x1="175" y1="84" x2="207" y2="84" stroke="#2e7d32" stroke-width="1.2"/>
+      <line x1="175" y1="100" x2="207" y2="100" stroke="#2e7d32" stroke-width="1.2"/>
+      <line x1="175" y1="116" x2="207" y2="116" stroke="#2e7d32" stroke-width="1.2"/>
+      <line x1="175" y1="132" x2="207" y2="132" stroke="#2e7d32" stroke-width="1.2"/>
+      <rect x="180" y="56" width="22" height="8" fill="#4caf50" rx="2"/>
+      <rect x="180" y="72" width="22" height="8" fill="#4caf50" rx="2"/>
+      <rect x="180" y="88" width="22" height="8" fill="#4caf50" rx="2"/>
+      <rect x="180" y="104" width="22" height="8" fill="#4caf50" rx="2"/>
+      <rect x="180" y="120" width="22" height="8" fill="#4caf50" rx="2"/>
+      <text x="191" y="168" text-anchor="middle" font-size="10.5" fill="#1b5e20" font-weight="700">(ii) यूलोथ्रिक्स</text>
+      <text x="191" y="182" text-anchor="middle" font-size="9.5" fill="#333">तंतुमयी • Chl a, b</text>
+
+      <!-- (ब) भूरे शैवाल -->
+      <rect x="285" y="10" width="250" height="200" rx="8" fill="#fff8e1" stroke="#8d6e63" stroke-width="1.5"/>
+      <text x="410" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#5d4037">(ब) भूरे शैवाल (फीयोफाइसी)</text>
+      <!-- Laminaria -->
+      <path d="M342 152 C328 118, 330 82, 342 48 C354 82, 356 118, 342 152 Z" fill="#a1887f" stroke="#5d4037" stroke-width="1.5"/>
+      <line x1="342" y1="152" x2="342" y2="160" stroke="#4e342e" stroke-width="3"/>
+      <ellipse cx="342" cy="160" rx="7" ry="3" fill="#4e342e"/>
+      <text x="342" y="176" text-anchor="middle" font-size="10" fill="#5d4037" font-weight="700">(i) लैमिनेरिया</text>
+      <text x="342" y="190" text-anchor="middle" font-size="9" fill="#333">प्रपर्ण • वृंत • स्थापपांग</text>
+      <!-- Fucus -->
+      <path d="M412 154 L412 125 L395 88 L385 56 M412 125 L429 88 L439 56" stroke="#6d4c41" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="396" cy="90" r="3.8" fill="#fff3e0" stroke="#4e342e"/>
+      <circle cx="428" cy="90" r="3.8" fill="#fff3e0" stroke="#4e342e"/>
+      <line x1="412" y1="154" x2="412" y2="160" stroke="#4e342e" stroke-width="4"/>
+      <text x="412" y="176" text-anchor="middle" font-size="10" fill="#5d4037" font-weight="700">(ii) फ्यूकस</text>
+      <text x="412" y="190" text-anchor="middle" font-size="9" fill="#333">वायु ब्लैडर • मध्य शिरा</text>
+      <!-- Dictyota -->
+      <path d="M488 154 L488 122 L472 95 L462 68 M472 95 L482 68 M488 122 L504 95 L494 68 M504 95 L514 68" stroke="#8d6e63" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+      <text x="488" y="176" text-anchor="middle" font-size="10" fill="#5d4037" font-weight="700">(iii) डिक्टाइओटा</text>
+      <text x="488" y="190" text-anchor="middle" font-size="9" fill="#333">द्विशाखी प्रपर्ण</text>
+
+      <!-- (स) लाल शैवाल -->
+      <rect x="560" y="10" width="250" height="200" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+      <text x="685" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#b71c1c">(स) लाल शैवाल (रोडोफाइसी)</text>
+      <!-- Porphyra -->
+      <path d="M628 150 C596 122, 600 72, 628 50 C656 72, 660 122, 628 150 Z" fill="#ef9a9a" stroke="#b71c1c" stroke-width="1.5"/>
+      <path d="M628 148 Q628 100 628 58" stroke="#c62828" stroke-width="1.5" fill="none"/>
+      <text x="628" y="172" text-anchor="middle" font-size="10.5" fill="#b71c1c" font-weight="700">(i) पोरफायरा</text>
+      <text x="628" y="186" text-anchor="middle" font-size="9.5" fill="#333">पत्ती जैसा प्रपर्ण</text>
+      <!-- Polysiphonia -->
+      <line x1="742" y1="152" x2="742" y2="52" stroke="#b71c1c" stroke-width="3.2"/>
+      <path d="M742 132 L714 112 M742 118 L770 98 M742 102 L718 82 M742 88 L766 70 M742 74 L724 58" stroke="#c62828" stroke-width="2" stroke-linecap="round"/>
+      <text x="742" y="172" text-anchor="middle" font-size="10.5" fill="#b71c1c" font-weight="700">(ii) पॉलीसाइफोनिया</text>
+      <text x="742" y="186" text-anchor="middle" font-size="9.5" fill="#333">मुख्य अक्ष • शाखाएं</text>
+    </svg>
+    <div class="svg-caption">चित्र 3.1 शैवाल — (अ) हरित शैवाल (i) वॉल्वॉक्स (ii) यूलोथ्रिक्स; (ब) भूरे शैवाल (i) लैमिनेरिया (ii) फ्यूकस (iii) डिक्टाइओटा; (स) लाल शैवाल (i) पोरफायरा (ii) पॉलीसाइफोनिया</div>
+  </div>
+  <h3 class="subtopic-heading speakable" onclick="speakEl(this)">तालिका 3.1 शैवाल के डिवीजन अनुभाग तथा उनके प्रमुख अभिलक्षण</h3>
+  <table class="ncert-table">
+    <thead><tr><th>डिविजन</th><th>सामान्य नाम</th><th>प्रमुख वर्णक</th><th>संचित भोजन</th><th>कोशिका भित्ति</th><th>फ्लैजिला</th><th>आवास</th></tr></thead>
+    <tbody>
+      <tr class="line" onclick="speakLine(this)"><td><strong>क्लोरोफाइसी</strong></td><td>हरे शैवाल</td><td><span class="pyq">क्लोरोफ़िल a, b</span></td><td><span class="pyq">स्टार्च</span></td><td>सेल्यूलोज</td><td>2–8, समान, शीर्ष</td><td>अलवणजल, लवणीय जल, खारा जल</td></tr>
+      <tr class="line" onclick="speakLine(this)"><td><strong>फीयोफाइसी</strong></td><td>भूरे शैवाल</td><td><span class="pyq">क्लोरोफ़िल a, c, फ्यूकोजैंथिन</span></td><td><span class="pyq">मैनीटोल, लैमिनेरिन</span></td><td>सेल्यूलोज तथा एलजिन</td><td><span class="imp">2, असमान, पार्श्वीय</span></td><td>अलवणजल (बहुत कम), खारा जल, लवणीयजल</td></tr>
+      <tr class="line" onclick="speakLine(this)"><td><strong>रोडोफाइसी</strong></td><td>लाल शैवाल</td><td><span class="pyq">क्लोरोफ़िल a, d, फाइकोऐरीथ्रिन</span></td><td><span class="pyq">फ्लोरिडिऑन स्टार्च</span></td><td>सेल्यूलोज</td><td><span class="pyq">अनुपस्थित</span></td><td>अलवण जल (कुछ), खारा जल, लवण जल (अधिकांश)</td></tr>
+    </tbody>
+  </table>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">प्रकाश-संश्लेषी जीव होने के कारण शैवाल अपने आस-पास के पर्यावरण में घुलित ऑक्सीजन का स्तर बढ़ा देते हैं।</span>
+    <span class="line" onclick="speakLine(this)">ये ऊर्जा के प्राथमिक उत्पादक होने के कारण बहुत महत्वपूर्ण हैं क्योंकि ये जलीय प्राणियों के खाद्य चक्रों का आधार हैं।</span>
+    <span class="line" onclick="speakLine(this)"><span class="imp">पोरफायरा, लैमिनेरिया तथा सरगासम</span> की बहुत सी स्पीशीज (प्रजातियाँ), जो समुद्र की <span class="imp">70 स्पीशीज</span> (प्रजातियाँ) में से हैं, भोजन के रूप में उपयोग की जाती हैं।</span>
+    <span class="line" onclick="speakLine(this)">कुछ समुद्री भूरे तथा लाल शैवाल बहुत ही अधिक <span class="pyq">कैरागीन (लाल शैवाल से)</span> का उत्पादन करते हैं, जिनका व्यवसायिक उपयोग होता है।</span>
+    <span class="line" onclick="speakLine(this)"><span class="pyq">जिलेडियम तथा ग्रेसिलेरिया से एगार</span> प्राप्त होता है जिसका उपयोग सूक्ष्म जीवियों के संवर्धन में तथा आइसक्रीम और जैली बनाने में किया जाता है।</span>
+    <span class="line" onclick="speakLine(this)"><span class="pyq">क्लोरैला तथा स्प्रुलाइना</span> एक कोशिक शैवाल हैं।</span>
+    <span class="line" onclick="speakLine(this)">इनमें प्रोटीन प्रचुर मात्रा में होता है।</span>
+    <span class="line" onclick="speakLine(this)">यहाँ तक कि इसका उपयोग <span class="pyq">अंतरिक्ष यात्री</span> भी भोजन के रूप में करते हैं।</span>
+    <span class="line" onclick="speakLine(this)">शैवाल तीन प्रमुख भागों में विभक्त किया जाता है: क्लोरोफाइसी, फीयोफाइसी तथा रोडोफाइसी।</span>
+  </div>
+  <div class="running-footer"><span>जीव विज्ञान • Batch 1</span><span>पृष्ठ 23–26</span></div>
+</section>
+
+<section class="book-page">
+  <div class="running-header"><span>अध्याय 3: वनस्पति जगत — शैवाल के वर्ग एवं ब्रायोफाइट</span><span>NCERT पृष्ठ 26–30 (Reprint 2026-27)</span></div>
+  <h3 class="subtopic-heading speakable" onclick="speakEl(this)">3.1.1 क्लोरोफाइसी (Chlorophyceae)</h3>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">क्लोरोफाइसी के सदस्यों को प्रायः <span class="imp">हरा शैवाल</span> कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">ये एक कोशिक, कॉलोनीमय अथवा तंतुमयी हो सकते हैं।</span>
+    <span class="line" onclick="speakLine(this)"><span class="pyq">क्लोरोफिल a तथा b</span> के प्रभावी होने के कारण इनका रंग हरी घास की तरह होता है।</span>
+    <span class="line" onclick="speakLine(this)">वर्णक सुस्पष्ट क्लोरोप्लास्ट में होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">क्लोरोप्लास्ट डिस्क, प्लेट की तरह, जालिकाकार, कप के आकार, सर्पिल अथवा रिबन के आकार के हो सकते हैं।</span>
+    <span class="line" onclick="speakLine(this)">इसके अधिकांश सदस्यों के क्लोरोप्लास्ट में एक अथवा एक से अधिक <span class="pyq">पाइरीनॉइड</span> होते हैं।</span>
+    <span class="line" onclick="speakLine(this)"><span class="imp">पाइरीनॉइड स्टार्च</span> होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">कुछ शैवाल <span class="imp">तेलबुदंक</span> के रूप में भोजन संचित करते हैं।</span>
+    <span class="line" onclick="speakLine(this)">हरे शैवाल में प्रायः एक कठोर कोशिका भित्ति होती है।</span>
+    <span class="line" onclick="speakLine(this)">जिसकी भीतरी सतह <span class="pyq">सेल्यूलोज</span> की तथा बाहरी सतह <span class="pyq">पेक्टोज</span> की बनी होती है।</span>
+  </div>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">कायिक जनन प्रायः तंतु के टूटने से अथवा विभिन्न प्रकार के बीजाणु (स्पोर) के बनने से होता है।</span>
+    <span class="line" onclick="speakLine(this)">अलैंगिक जनन फ्लैजिलायुक्त <span class="imp">जूस्पोर</span> से होता है।</span>
+    <span class="line" onclick="speakLine(this)">जूस्पोर <span class="imp">जूस्पोरेजिंया</span> (चल बीजाणुधानी) में बनते हैं।</span>
+    <span class="line" onclick="speakLine(this)">लैंगिक जनन में लैंगिक कोशिकाओं के बनने में बहुत विभिन्नता दिखाई पड़ती है।</span>
+    <span class="line" onclick="speakLine(this)">ये समयुगमकी, असमयुगमकी अथवा विषमयुमकी हो सकते हैं।</span>
+    <span class="line" onclick="speakLine(this)">इसके सामान्य सदस्य <span class="pyq">क्लैमाइडोमोनास, वॉलवॉक्स, यूलोथ्रिक्स, स्पाइरोगायरा तथा कारा</span> (चित्र 3.1 अ) हैं।</span>
+  </div>
+  <h3 class="subtopic-heading speakable" onclick="speakEl(this)">3.1.2 फीयोफाइसी (Phaeophyceae)</h3>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">फीयोफाइसी अथवा <span class="imp">भूरे शैवाल</span> मुख्यतः समुद्री आवास में पाए जाते हैं।</span>
+    <span class="line" onclick="speakLine(this)">उनके माप तथा आकार में बहुत विभिन्नताएं होती हैं।</span>
+    <span class="line" onclick="speakLine(this)">ये सरल शाखित, तंतुमयी (<span class="imp">एक्टोकार्पस</span>) से लेकर सघन शाखित जैसे <span class="pyq">केल्प</span> तक हो सकते हैं।</span>
+    <span class="line" onclick="speakLine(this)">केल्प की ऊँचाई <span class="pyq">100 मीटर</span> तक हो सकती है।</span>
+    <span class="line" onclick="speakLine(this)">इनमें <span class="pyq">क्लोरोफिल a, c, कैरोटिनॉइड तथा जैथोफिल</span> होता है।</span>
+    <span class="line" onclick="speakLine(this)">इनका रंग जैतूनी हरे से लेकर भूरे के विभिन्न शेड तक हो सकता है।</span>
+    <span class="line" onclick="speakLine(this)">ये शेड जैथोफिल वर्णक, <span class="pyq">फ्युकोजैंथिन</span> की मात्रा पर निर्भर करते हैं।</span>
+    <span class="line" onclick="speakLine(this)">इनमें जटिल कार्बोहाइड्रेट के रूप में भोजन संचित होता है।</span>
+    <span class="line" onclick="speakLine(this)">यह भोजन <span class="pyq">लैमिनेरिन अथवा मैनीटोल</span> के रूप में हो सकता है।</span>
+    <span class="line" onclick="speakLine(this)">कायिक कोशिका में सेल्यूलोज से बनी कोशिका भित्ति होती है जिसके बाहर की ओर <span class="pyq">एल्जिन</span> का जिलैटिनी अस्तर होता है।</span>
+    <span class="line" onclick="speakLine(this)">प्रोटोप्लास्ट में लवक के अतिरिक्त केंद्र में रसधानी तथा केंद्रक होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">पौधा प्रायः संलग्नक द्वारा अधः स्तर (स्बस्ट्रेटम) से जुड़ा रहता है और इसमें एक वृंत तथा पत्ती की तरह का प्रकाश-संश्लेषी अंग होता है।</span>
+    <span class="line" onclick="speakLine(this)">इसमें कायिक जनन विखंडन विधि द्वारा होता है।</span>
+    <span class="line" onclick="speakLine(this)">अलैंगिक जनन नाशपाती के आकार वाले दो फ्लैजिला युक्त जूस्पोर द्वारा होता है।</span>
+    <span class="line" onclick="speakLine(this)">इसके फ्लैजिला <span class="imp">असमान</span> होते हैं तथा वे <span class="imp">पार्श्वीय</span> रूप से जुड़े होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">इसमें लैंगिक जनन समयुग्मकी, असमयुग्मकी अथवा विषययुग्मकी हो सकता है।</span>
+    <span class="line" onclick="speakLine(this)">युग्मकों का संगम जल में अथवा अंडधानी (विषमयुग्मकी स्पीशीज) (प्रजाति) में हो सकता है।</span>
+    <span class="line" onclick="speakLine(this)">युग्मक <span class="imp">पाइरीफोर्म</span> (नाशपाती आकार) की होती हैं और इसके पार्श्व में दो फ्लेजिला होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">इसके सामान्य सदस्य- <span class="pyq">एक्टोकार्पस, डिक्टयोटा, लैमिनेरिया, सरगासम तथा फ्यूकस</span> हैं (चित्र 3.1 ब)।</span>
+  </div>
+  <h3 class="subtopic-heading speakable" onclick="speakEl(this)">3.1.3 रोडोफाइसी (Rhodophyceae)</h3>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">रोडोफाइसी <span class="imp">लाल शैवाल</span> हैं।</span>
+    <span class="line" onclick="speakLine(this)">इनका लाल रंग लाल वर्णक, <span class="pyq">आर-फाइकोएरिथ्रिन</span> के कारण है।</span>
+    <span class="line" onclick="speakLine(this)">अधिकांश लाल शैवाल समुद्र में पाए जाते हैं और इनकी बहुलता समुद्र के <span class="imp">गरम क्षेत्र</span> में अधिक होती है।</span>
+    <span class="line" onclick="speakLine(this)">ये पानी की सतह पर, जहाँ अधिक प्रकाश होता है, वहाँ भी पाए जाते हैं और समुद्र की गहराई में भी और जहाँ प्रकाश कम होता है, वहाँ भी पाए जाते हैं।</span>
+    <span class="line" onclick="speakLine(this)">लाल शैवाल का लाल थैलस अधिकांशतः बहुकोशिक होता है और इनमें से कुछ की संरचना बड़ी जटिल होती है।</span>
+    <span class="line" onclick="speakLine(this)">भोजन <span class="pyq">फ्लोरिडियन स्टार्च</span> के रूप में संचित होता है।</span>
+    <span class="line" onclick="speakLine(this)">इस स्टार्च की रचना <span class="imp">एमाइलो प्रोटीन तथा ग्लाइकोजन</span> की तरह होती है।</span>
+    <span class="line" onclick="speakLine(this)">इसमें कायिक जनन विखंडन, अलैंगिक जनन <span class="imp">अचल स्पोर</span> (बीजाणु) और लैंगिक जनन <span class="imp">अचल युग्मकों</span> द्वारा होता है।</span>
+    <span class="line" onclick="speakLine(this)">लैंगिक जनन <span class="pyq">विषमयुग्मकी</span> होता है और इसके पश्चात निषेचनोत्तर विकास होता है।</span>
+    <span class="line" onclick="speakLine(this)">इसके सामान्य सदस्य <span class="pyq">पोलीसाइफोनिया, ग्रेसिलेरिया, पोरफायरा तथा जिलेडियम</span> हैं (चित्र 3.1 स)।</span>
+  </div>
+  <h2 class="topic-heading speakable" onclick="speakEl(this)">3.2 ब्रायोफाइट (Bryophytes)</h2>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">ब्रायोफाइट में <span class="imp">मॉस तथा लिवरवर्ट</span> आते हैं जो प्रायः पहाड़ियों में नम तथा छायादार क्षेत्रों में पाए जाते हैं (चित्र 3.2)।</span>
+    <span class="line" onclick="speakLine(this)">ब्रायोफाइट को <span class="pyq">पादप जगत के जलस्थलचर</span> भी कहते हैं; क्योंकि ये भूमि पर भी जीवित रह सकते हैं, किंतु <span class="pyq">लैंगिक जनन के लिए जल</span> पर निर्भर करते हैं।</span>
+    <span class="line" onclick="speakLine(this)">ये प्रायः नम, सीलन (आर्द्र), तथा छायादार स्थानों पर पाए जाते हैं।</span>
+    <span class="line" onclick="speakLine(this)">ये <span class="imp">अनुक्रमण</span> में महत्वपूर्ण भूमिका निभाते हैं।</span>
+  </div>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">इनकी पादपकाय शैवाल की अपेक्षा अधिक विभेदित होती है।</span>
+    <span class="line" onclick="speakLine(this)">यह थैलस की तरह होता है और शयान अथवा सीधा होता है और एक कोशिक तथा बहुकोशिक <span class="imp">मूलाभ</span> द्वारा स्बस्ट्रेटम से जुड़ा रहता है।</span>
+    <span class="line" onclick="speakLine(this)">इनमें वास्तविक मूल, तना अथवा पत्तियाँ नहीं होती।</span>
+    <span class="line" onclick="speakLine(this)">इनमें मूलसम, पत्तीसम अथवा तनासम संरचना होती है।</span>
+    <span class="line" onclick="speakLine(this)">ब्रायोफाइट की मुख्यकाय <span class="pyq">अगुणित</span> होती है।</span>
+    <span class="line" onclick="speakLine(this)">ये युग्मक उत्पन्न करते हैं, इसलिए इन्हें <span class="pyq">युग्मकोद्भिद्</span> कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">ब्रायोफाइट में लैंगिक अंग बहुकोशिक होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">नर लैंगिक अंग को <span class="imp">पुंधानी</span> कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">ये द्विकशाभिक पुमंग उत्पन्न करते हैं।</span>
+    <span class="line" onclick="speakLine(this)">मादा जनन अंग को <span class="imp">स्त्रीधानी</span> कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">यह <span class="pyq">फ्लास्क के आकार</span> का होता है जिसमें एक अंड होता है।</span>
+    <span class="line" onclick="speakLine(this)">पुमंग को पानी में छोड़ दिया जाता है।</span>
+    <span class="line" onclick="speakLine(this)">ये स्त्रीधानी के संपर्क में आते हैं और अंडे से संगलित हो जाते हैं, जिसके कारण युग्मनज बनता है।</span>
+    <span class="line" onclick="speakLine(this)">युग्मनज में तुरंत न्यूनीकरण विभाजन नहीं होता और इससे एक बहुकोशिक <span class="imp">बीजाणु-उद्भिद् (स्पोरोफाइट)</span> बन जाता है।</span>
+    <span class="line" onclick="speakLine(this)">स्पोरोफाइट मुक्तजीवी नहीं है, बल्कि यह प्रकाश संश्लेषी युग्मकोद्भिद् से जुड़ा रहता है और इससे अपना पोषण प्राप्त करता है।</span>
+    <span class="line" onclick="speakLine(this)">स्पोरोफाइट की कुछ कोशिकाओं में न्यूनीकरण विभाजन होता है, जिससे अगुणित बीजाणु अंकुरित हो कर युग्मकोद्भिद् में विकसित हो जाते हैं।</span>
+  </div>
+  <div class="svg-wrap">
+    <svg viewBox="0 0 820 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 3.2 ब्रायोफाइट">
+      <!-- (अ/ब) मारकैंशिया -->
+      <rect x="10" y="10" width="250" height="200" rx="8" fill="#f1f8e9" stroke="#2e7d32" stroke-width="1.5"/>
+      <text x="135" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e20">(अ/ब) मारकैंशिया (लिवरवर्ट)</text>
+      <path d="M40 138 Q88 108 135 126 Q182 108 230 138 Q182 168 135 154 Q88 168 40 138 Z" fill="#a5d6a7" stroke="#1b5e20" stroke-width="2"/>
+      <!-- Archegoniophore -->
+      <line x1="88" y1="122" x2="88" y2="58" stroke="#2e7d32" stroke-width="3"/>
+      <circle cx="88" cy="54" r="14" fill="#c5e1a5" stroke="#1b5e20" stroke-width="1.5"/>
+      <path d="M74 54 L102 54 M88 40 L88 68 M78 44 L98 64 M98 44 L78 64" stroke="#2e7d32" stroke-width="1.5"/>
+      <!-- Gemma cups -->
+      <circle cx="145" cy="136" r="7" fill="#388e3c" stroke="#1b5e20"/>
+      <circle cx="165" cy="140" r="6" fill="#388e3c" stroke="#1b5e20"/>
+      <!-- Rhizoids -->
+      <path d="M110 156 L104 166 M125 156 L122 166 M145 156 L148 166 M160 156 L166 166" stroke="#5d4037" stroke-width="1.5"/>
+      <text x="135" y="182" text-anchor="middle" font-size="10.5" fill="#1b5e20" font-weight="700">स्त्रीधानीधर / पुंधानीधर</text>
+      <text x="135" y="198" text-anchor="middle" font-size="10" fill="#b71c1c" font-weight="700">जेमा कप • मूलाभ</text>
+
+      <!-- (स) फ्यूनेरिया -->
+      <rect x="285" y="10" width="250" height="200" rx="8" fill="#e8f5e9" stroke="#1b5e20" stroke-width="1.5"/>
+      <text x="410" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e20">(स) फ्यूनेरिया (मॉस)</text>
+      <!-- Gametophyte base -->
+      <line x1="410" y1="160" x2="410" y2="112" stroke="#2e7d32" stroke-width="4"/>
+      <path d="M410 148 L388 134 M410 148 L432 134 M410 132 L390 118 M410 132 L430 118" stroke="#4caf50" stroke-width="3" stroke-linecap="round"/>
+      <!-- Seta + Capsule -->
+      <path d="M410 112 Q408 82 410 58" stroke="#689f38" stroke-width="2.5" fill="none"/>
+      <ellipse cx="410" cy="52" rx="11" ry="16" fill="#8bc34a" stroke="#33691e" stroke-width="1.5"/>
+      <!-- Rhizoids -->
+      <path d="M410 160 L398 169 M410 160 L410 170 M410 160 L422 169" stroke="#5d4037" stroke-width="1.8"/>
+      <text x="410" y="184" text-anchor="middle" font-size="10.5" fill="#1b5e20" font-weight="700">युग्मकोद्भिद् + स्पोरोफाइट</text>
+      <text x="410" y="198" text-anchor="middle" font-size="10" fill="#333">सीटा • कैप्स्यूल • मुख्य अक्ष • मूलाभ</text>
+
+      <!-- (द) स्फैगनम -->
+      <rect x="560" y="10" width="250" height="200" rx="8" fill="#f1f8e9" stroke="#388e3c" stroke-width="1.5"/>
+      <text x="685" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e20">(द) स्फैगनम युग्मकोद्भिद्</text>
+      <line x1="685" y1="164" x2="685" y2="48" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>
+      <path d="M685 72 L636 56 M685 72 L734 56 M685 98 L628 86 M685 98 L742 86 M685 124 L632 118 M685 124 L738 118 M685 148 L644 146 M685 148 L726 146" stroke="#4caf50" stroke-width="3.2" stroke-linecap="round"/>
+      <text x="685" y="182" text-anchor="middle" font-size="10.5" fill="#1b5e20" font-weight="700">शाखाएं • प्रपर्ण • स्त्रीधानी शाखा</text>
+      <text x="685" y="198" text-anchor="middle" font-size="10" fill="#b71c1c" font-weight="700">पीट (ईंधन एवं पैकिंग)</text>
+    </svg>
+    <div class="svg-caption">चित्र 3.2 ब्रायोफाइट — (अ/ब) मारकैंशिया (लिवरवर्ट), (स) फ्यूनेरिया (मॉस), (द) स्फैगनम युग्मकोद्भिद्</div>
+  </div>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">ब्रायोफाइट का बहुत कम आर्थिक महत्त्व है।</span>
+    <span class="line" onclick="speakLine(this)">लेकिन कुछ मॉस शाकाहारी स्तनधारियों, पक्षियों तथा अन्य प्राणियों को भोजन प्रदान करते हैं।</span>
+    <span class="line" onclick="speakLine(this)"><span class="pyq">स्फैगनम</span> की कुछ स्पीशीज (जाति) <span class="pyq">पीट</span> प्रदान करती हैं जिसका उपयोग ईंधन के रूप में करते हैं।</span>
+    <span class="line" onclick="speakLine(this)">इसका उपयोग पैकिंग में और सजीव पदार्थों को स्थानांतरित करने में भी करते हैं।</span>
+    <span class="line" onclick="speakLine(this)">इसका कारण यह है कि इनमें पानी को रोकने की क्षमता बहुत अधिक होती है।</span>
+    <span class="line" onclick="speakLine(this)"><span class="imp">लाइकेन समेत मॉस</span> सर्वप्रथम ऐसे सजीव हैं, जो चट्टानों पर उगते हैं।</span>
+    <span class="line" onclick="speakLine(this)">इनका परिस्थितिक दृष्टि से बहुत महत्व हैं।</span>
+    <span class="line" onclick="speakLine(this)">इन्होंने चट्टानों को अपघटित किया और अन्य उच्च कोटि के पौधों को उगने के अनुरूप बनाया।</span>
+    <span class="line" onclick="speakLine(this)">चूंकि मॉस मिट्टी पर एक सघन परत बना देते हैं, इसलिए वर्षा की बौछारें मृदा को अधिक हानि नहीं पहुँचा पाती और इस प्रकार ये <span class="imp">मृदा अपक्षरण</span> को रोकते हैं।</span>
+    <span class="line" onclick="speakLine(this)">ब्रायोफाइट को <span class="imp">लिवरवर्ट तथा मॉस</span> में विभक्त कर सकते हैं (चित्र 3.2)।</span>
+  </div>
+  <h3 class="subtopic-heading speakable" onclick="speakEl(this)">3.2.1 लिवरवर्ट (Liverworts)</h3>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">लिवरवर्ट प्रायः नमी छायादार स्थानों जैसे नदियों के किनारे, दल-दले स्थानों, गीली मिट्टी, पेड़ों की छालों आदि पर उगते हैं।</span>
+    <span class="line" onclick="speakLine(this)">लिवरवर्ट की पादपकाय थैलासाभ (<span class="pyq">मारकेंशिया</span>) होती हैं।</span>
+    <span class="line" onclick="speakLine(this)">थैलस <span class="imp">पृष्ठाधर</span> होते हैं तथा अधःस्तर बिल्कुल चिपके रहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">इसके पत्तीदार सदस्यों में पत्तियों की तरह की छोटी-छोटी संरचनाएँ होती हैं जो तने की तरह की रचना पर दो कतारों में होती हैं।</span>
+    <span class="line" onclick="speakLine(this)">लिवरवर्ट में अलैंगिक जनन थैलस के विखंडन अथवा विशिष्ट संरचना <span class="pyq">जेमा</span> द्वारा होता है।</span>
+    <span class="line" onclick="speakLine(this)">जेमा हरी बहुकोशिक अलैंगिक कलियाँ हैं।</span>
+    <span class="line" onclick="speakLine(this)">ये छोटे-छोटे पात्रों, जिन्हें <span class="pyq">जेमा कप</span> कहते हैं, में स्थित होती हैं।</span>
+    <span class="line" onclick="speakLine(this)">ये अपने पैतृक पादप से अलग हो जाती हैं और इससे एक नया पादप उग आता है।</span>
+    <span class="line" onclick="speakLine(this)">लैंगिक जनन के दौरान नर तथा मादा लैंगिक अंग या तो उसी थैलस पर अथवा दूसरे थैलस पर बनते हैं।</span>
+    <span class="line" onclick="speakLine(this)">स्पोरोफाइट में एक <span class="imp">पाद, सीटा तथा कैप्स्यूल</span> (मारकेंशिया) होता है।</span>
+    <span class="line" onclick="speakLine(this)">मिऑसिस के बाद कैप्सूल में स्पोर बनते हैं।</span>
+    <span class="line" onclick="speakLine(this)">स्पोर से अंकुरण होने के कारण मुक्तजीवी युग्मकोद्भिद् बनते हैं।</span>
+  </div>
+  <h3 class="subtopic-heading speakable" onclick="speakEl(this)">3.2.2 मॉस (Mosses)</h3>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">जीवन चक्र की प्रभावी अवस्था युग्मकोद्भिद् होती है, जिसकी दो अवस्थाएँ होती हैं।</span>
+    <span class="line" onclick="speakLine(this)">पहली अवस्था <span class="pyq">प्रथम तंतु</span> है जो स्पोर से बनता है।</span>
+    <span class="line" onclick="speakLine(this)">यह विसर्पी, हरा, शाखित तथा प्रायः तंतुमयी होता है।</span>
+    <span class="line" onclick="speakLine(this)">इसकी दूसरी अवस्था <span class="imp">पत्ती की तरह</span> की होती है जो प्रथम तंतु से पार्श्वीय कली के रूप में उत्पन्न होती है।</span>
+    <span class="line" onclick="speakLine(this)">इसमें एक सीधा, पतला तना सा होता है।</span>
+    <span class="line" onclick="speakLine(this)">जिस पर सर्पिल रूप में पत्तियां लगी रहती हैं।</span>
+    <span class="line" onclick="speakLine(this)">ये बहुकोशिक तथा शाखित मूलाभ द्वारा मिट्टी से जुड़ी रहती हैं।</span>
+    <span class="line" onclick="speakLine(this)">इस अवस्था में लैंगिक अंग विकसित होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">मॉस में कायिक जनन <span class="imp">द्वितीयक प्रथम तंतु</span> के विखंडन तथा मुकुलन द्वारा होता है।</span>
+    <span class="line" onclick="speakLine(this)">लैंगिक जनन में लैंगिक अंग पुंधानी तथा स्त्रीधानी पत्तीदार प्ररोह की चोटी पर स्थित होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">निषेचन के बाद, युग्मनज से स्पोरोफाइट विकसित होता है जो पाद, सीटा तथा कैप्स्यूल में विभेदित रहता है।</span>
+    <span class="line" onclick="speakLine(this)">मॉस में स्पोरोफाइट लिवरवर्ट की अपेक्षा अधिक विकसित होता है।</span>
+    <span class="line" onclick="speakLine(this)">कैप्स्यूल में स्पोर होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">मिऑसिस के बाद स्पोर बनते हैं।</span>
+    <span class="line" onclick="speakLine(this)">मॉस में स्पोर विकिरण की बहुत विस्तृत प्रणाली होती हैं।</span>
+    <span class="line" onclick="speakLine(this)">इसके सामान्य सदस्य- <span class="pyq">फ्यूनेरिया, पोलिट्राइकम तथा स्फंगनम</span> (चित्र 3.2) होते हैं।</span>
+  </div>
+  <div class="running-footer"><span>जीव विज्ञान • Batch 2</span><span>पृष्ठ 26–30</span></div>
+</section>
+
+<section class="book-page">
+  <div class="running-header"><span>अध्याय 3: वनस्पति जगत — टैरिडोफाइट, जिम्नोस्पर्म, एंजियोस्पर्म व सारांश</span><span>NCERT पृष्ठ 30–35 (Reprint 2026-27)</span></div>
+  <h2 class="topic-heading speakable" onclick="speakEl(this)">3.3 टैरिडोफाइट (Pteridophytes)</h2>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">टैरिडोफाइट का सजावट में बहुत अधिक आर्थिक महत्व है।</span>
+    <span class="line" onclick="speakLine(this)">फूल वाले अधिकांश फर्न का उपयोग सजाने में करते हैं और सजावटी पौधे के रूप में उगाते हैं।</span>
+    <span class="line" onclick="speakLine(this)">विकास की दृष्टि से ये स्थल पर उगने वाले सर्वप्रथम पौधे हैं, जिनमें <span class="pyq">संवहन ऊतक जाइलम तथा फ्लोएम</span> होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">आप इन ऊतकों के विषय में विस्तार से अध्याय 6 में पढ़ेंगे।</span>
+    <span class="line" onclick="speakLine(this)">जीवाश्मी रिकार्ड के अनुसार टैरिडोफाइट <span class="imp">350 मिलियन वर्ष पूर्व</span> प्रभावी वनस्पति थे और वे तने रूपी थे।</span>
+    <span class="line" onclick="speakLine(this)">टैरिडोफाइट के अंतर्गत <span class="imp">हॉर्सटेल तथा फर्न</span> आते हैं।</span>
+    <span class="line" onclick="speakLine(this)">टैरिडोफाइट ठंडे, गीले, छायादार स्थानों पर पाए जाते हैं।</span>
+    <span class="line" onclick="speakLine(this)">यद्यपि कुछ रेतीली मिट्टी में भी अच्छी तरह उगते हैं।</span>
+  </div>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">आपको याद होगा कि ब्रायोफाइट के जीवन में युग्मकोद्भिद् प्रभावी अवस्था होती है (चित्र 3.3)।</span>
+    <span class="line" onclick="speakLine(this)">लेकिन टेरिडोफाइट में मुख्य पादपकाय <span class="pyq">स्पोरोफाइट</span> है, जिसमें वास्तविक मूल, तना तथा पत्तियाँ होती हैं।</span>
+    <span class="line" onclick="speakLine(this)">इन अंगों में सुस्पष्ट संवहन ऊतक होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">टैरिडोफाइट में पत्तियाँ छोटी, <span class="imp">लघुपर्ण</span> उदाहरणतः <span class="pyq">सिलैजिनैला</span> अथवा बड़ी, <span class="imp">बृहत्पर्ण</span> हो सकती है; जैसे <span class="pyq">फर्न</span>।</span>
+    <span class="line" onclick="speakLine(this)">स्पोरोफाइट में <span class="imp">बीजाणुधानी</span> होती हैं; जो पत्ती की तरह के <span class="imp">बीजाणुपर्ण</span> पर लगी रहती हैं।</span>
+    <span class="line" onclick="speakLine(this)">कुछ टैरिडोफाइट में बीजाणुपर्ण सघन होकर एक सुस्पष्ट रचना बनाते हैं जिन्हें <span class="pyq">शंकु</span> कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">उदाहरणतः <span class="pyq">सिलैजिनेला, इक्वीसीटम</span>।</span>
+    <span class="line" onclick="speakLine(this)">बीजाणुधानी के स्थित बीजाणुमातृ कोशिका में मिऑसिस के कारण बीजाणु बनते हैं।</span>
+    <span class="line" onclick="speakLine(this)">बीजाणु अंकुरित होने पर एक अस्पष्ट, छोटा बहुकोशिक, मुक्तजीवी, अधिकांशतः प्रकाशसंश्लेषी थैलाभ युग्मकोद्भिद् बनाते हैं; जिसे <span class="pyq">प्रोथैलस</span> कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">इन युग्मकोद्भिदों को उगने के लिए ठंडा, गीला, छायादार स्थान चाहिए।</span>
+    <span class="line" onclick="speakLine(this)">इसकी विशिष्ट, सीमित आवश्यकताएँ और निषेचन के लिए पानी की आवश्यकता कम होने के कारण जीवित टैरिडोफाइट का फैलाव भी सीमित है और कम भौगोलिक क्षेत्रों तक सीमित हैं।</span>
+    <span class="line" onclick="speakLine(this)">युग्मकोद्भिद् के नर तथा मादा अंग होते हैं; जिन्हें क्रमशः <span class="imp">पुंधानी तथा स्त्रीधानी</span> कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">पुंधानी से पुमणु के निकलने के बाद उसे स्त्रीधानी के मुँह तक पहुँचने के लिए पानी की आवश्यकता होती हैं।</span>
+    <span class="line" onclick="speakLine(this)">स्त्रीधानी में स्थित अंडे से नर युग्मक संगलन हो जाता है और युग्मनज बनता है।</span>
+    <span class="line" onclick="speakLine(this)">उसके बाद युग्मनज से बहुकोशिक, सुस्पष्ट स्पोरोफाइट बन जाता है जो टैरिडोफाइट की प्रभावी अवस्था है।</span>
+    <span class="line" onclick="speakLine(this)">यद्यपि अधिकांश टैरिडोफाइट में, जहाँ स्पोर एक ही प्रकार के होते हैं, उन पौधों को <span class="imp">समबीजाणुक</span> कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)"><span class="pyq">सिलैजिनेला, साल्वीनिया</span> में दो प्रकार के बृहद् (बड़े) तथा लघु (छोटे) स्पोर बनते हैं; जिन्हें <span class="pyq">विषमबीजाणु</span> कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">बड़े बृहद् बीजाणु (मादा) तथा छोटे लघु बीजाणु (नर) से क्रमशः मादा तथा नर युग्मकोद्भिद् बन जाते हैं।</span>
+    <span class="line" onclick="speakLine(this)">ऐसे पौधों में मादा युग्मकोद्भिद् अपनी आवश्यकताओं की पूर्ति के लिए पैतृक स्पोरोफाइट से जुड़ा रहता है।</span>
+    <span class="line" onclick="speakLine(this)">मादा युग्मकोद्भिद् में युग्मनज का विकास होता है; जिससे एक नया शैशव भ्रूण बनता है।</span>
+    <span class="line" onclick="speakLine(this)">यह घटना बहुत महत्त्वपूर्ण समझी जाती है जो <span class="pyq">बीजी प्रकृति</span> की ओर ले जाती है।</span>
+    <span class="line" onclick="speakLine(this)">टैरिडोफाइट के चार वर्ग (क्लास) होते हैं: <span class="pyq">साइलोपसीडा (साइलोटम), लाइकोपसीडा (सिलैजिनेला तथा लाइकोपोडियम), स्फीनोपसीडा (इक्वीसीटम) तथा टीरोपसीडा (ड्रायोप्टेरीस, टैरिस तथा एडिएंटम)</span>।</span>
+  </div>
+  <div class="svg-wrap">
+    <svg viewBox="0 0 820 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 3.3 टैरिडोफाइट">
+      <!-- (अ) सिलैजिनैला -->
+      <rect x="10" y="10" width="190" height="200" rx="8" fill="#f1f8e9" stroke="#2e7d32" stroke-width="1.5"/>
+      <text x="105" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e20">(अ) सिलैजिनैला</text>
+      <path d="M55 125 L105 55 L155 125" stroke="#2e7d32" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M75 95 L55 82 M135 95 L155 82 M85 112 L65 104 M125 112 L145 104" stroke="#4caf50" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="105" cy="52" rx="8" ry="12" fill="#8bc34a" stroke="#33691e"/>
+      <path d="M105 125 L105 162 M105 142 L85 160 M105 148 L125 162" stroke="#5d4037" stroke-width="2.5" fill="none"/>
+      <text x="105" y="182" text-anchor="middle" font-size="10" fill="#333">लघुपर्ण • स्तम्भ • मूल</text>
+      <text x="105" y="198" text-anchor="middle" font-size="9.5" fill="#b71c1c" font-weight="700">विषमबीजाणुक</text>
+
+      <!-- (ब) इक्वीसीटम -->
+      <rect x="215" y="10" width="190" height="200" rx="8" fill="#e8f5e9" stroke="#1b5e20" stroke-width="1.5"/>
+      <text x="310" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e20">(ब) इक्वीसीटम (हॉर्सटेल)</text>
+      <rect x="304" y="64" width="12" height="96" fill="#8bc34a" stroke="#33691e"/>
+      <ellipse cx="310" cy="52" rx="11" ry="16" fill="#558b2f" stroke="#1b5e20"/>
+      <line x1="270" y1="90" x2="350" y2="90" stroke="#2e7d32" stroke-width="2.5"/>
+      <line x1="265" y1="118" x2="355" y2="118" stroke="#2e7d32" stroke-width="2.5"/>
+      <line x1="275" y1="145" x2="345" y2="145" stroke="#2e7d32" stroke-width="2.5"/>
+      <path d="M270 162 Q310 172 350 162" stroke="#5d4037" stroke-width="3" fill="none"/>
+      <text x="310" y="182" text-anchor="middle" font-size="10" fill="#333">स्ट्रोबिलस (शंकु) • पर्व</text>
+      <text x="310" y="198" text-anchor="middle" font-size="9.5" fill="#1b5e20">संधि/गाँठ • राइजोम</text>
+
+      <!-- (स) फर्न -->
+      <rect x="420" y="10" width="190" height="200" rx="8" fill="#f1f8e9" stroke="#388e3c" stroke-width="1.5"/>
+      <text x="515" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e20">(स) फर्न</text>
+      <path d="M515 162 Q485 112 458 62 M515 162 Q515 102 515 48 M515 162 Q545 112 572 62" stroke="#2e7d32" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M475 95 L455 88 M482 115 L462 112 M555 95 L575 88 M548 115 L568 112 M505 78 L490 70 M525 78 L540 70" stroke="#4caf50" stroke-width="3" stroke-linecap="round"/>
+      <text x="515" y="182" text-anchor="middle" font-size="10" fill="#333">बृहत्पर्ण • संवहनी ऊतक</text>
+      <text x="515" y="198" text-anchor="middle" font-size="9.5" fill="#1b5e20">सजावटी पौधा</text>
+
+      <!-- (द) साल्वीनिया -->
+      <rect x="625" y="10" width="185" height="200" rx="8" fill="#e8f5e9" stroke="#1b5e20" stroke-width="1.5"/>
+      <text x="717" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e20">(द) साल्वीनिया</text>
+      <line x1="655" y1="88" x2="775" y2="88" stroke="#2e7d32" stroke-width="3"/>
+      <ellipse cx="680" cy="78" rx="18" ry="10" fill="#66bb6a" stroke="#1b5e20"/>
+      <ellipse cx="718" cy="74" rx="18" ry="10" fill="#66bb6a" stroke="#1b5e20"/>
+      <ellipse cx="755" cy="80" rx="17" ry="9" fill="#66bb6a" stroke="#1b5e20"/>
+      <path d="M685 88 Q678 125 670 158 M718 88 Q718 128 712 162 M750 88 Q758 125 765 156" stroke="#5d4037" stroke-width="2" fill="none"/>
+      <circle cx="718" cy="112" r="5" fill="#c62828"/>
+      <text x="717" y="182" text-anchor="middle" font-size="10" fill="#333">जलीय फर्न • तैरती पत्तियाँ</text>
+      <text x="717" y="198" text-anchor="middle" font-size="9.5" fill="#b71c1c" font-weight="700">विषमबीजाणुक</text>
+    </svg>
+    <div class="svg-caption">चित्र 3.3 टैरिडोफाइट — (अ) सिलैजिनैला (ब) इक्वीसीटम (स) फर्न (द) साल्वीनिया</div>
+  </div>
+  <h2 class="topic-heading speakable" onclick="speakEl(this)">3.4 जिम्नोस्पर्म (Gymnosperms)</h2>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">जिम्नोस्पर्म (जिम्नोस अनावृत, स्पर्म बीज) ऐसे पौधे हैं; जिनमें <span class="pyq">बीजांड अंडाशय भित्ति से ढके हुए नहीं होते</span> और ये निषेचन से पूर्व तथा बाद में भी अनावृत ही रहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">जिम्नोस्पर्म में मध्यम अथवा लंबे वृक्ष तथा झाड़ियाँ होती हैं (चित्र 3.4)।</span>
+    <span class="line" onclick="speakLine(this)">जिम्नोस्पर्म का <span class="pyq">सिकुआ वृक्ष</span> सबसे लंबा है।</span>
+    <span class="line" onclick="speakLine(this)">इनकी मूल प्रायः <span class="imp">मूसला मूल</span> होती हैं।</span>
+    <span class="line" onclick="speakLine(this)">इसके कुछ जीनस की मूल कवक से सहयोग कर लेती हैं, जिसे <span class="pyq">कवक मूल</span> कहते हैं, उदाहरण- <span class="pyq">पाइनस</span>।</span>
+    <span class="line" onclick="speakLine(this)">जबकि कुछ अन्यों की छोटी विशिष्ट मूल नाइट्रोजन स्थिर करने वाले सायनो बैक्टीरिया के साथ सहयोग कर लेती हैं जिसे <span class="pyq">प्रवाल मूल</span> कहते हैं उदाहरणतः <span class="pyq">साइकैस</span>।</span>
+    <span class="line" onclick="speakLine(this)">इसके तने अशाखीय (<span class="imp">साइकैस</span>) अथवा शाखित (<span class="imp">पाइनस, सीड्स</span>) होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">इनकी पत्तियां सरल तथा संयुक्त होती हैं।</span>
+    <span class="line" onclick="speakLine(this)">साइकैस में पिच्छाकार पत्तियाँ कुछ वर्षों तक रहती है।</span>
+    <span class="line" onclick="speakLine(this)">जिम्नोस्पर्म में पत्तियाँ अधिक ताप, नमी, तथा वायु को सहन कर सकती हैं।</span>
+    <span class="line" onclick="speakLine(this)">शंक्वाकार पौधों में पत्तियाँ सुई की तरह होती हैं।</span>
+    <span class="line" onclick="speakLine(this)">इनकी पत्तियों का सतही क्षेत्रफल कम, <span class="pyq">मोटी क्यूटिकल तथा गर्तिकरंध्र</span> होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">इन गुणों के कारण पानी की हानि कम होती है।</span>
+  </div>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">जिम्नोस्पर्म <span class="imp">विषम बीजाणु</span> होते हैं; वे अगुणित लघुबीजाणु तथा वृहद् बीजाणु बनाते हैं।</span>
+    <span class="line" onclick="speakLine(this)">बीजाणुधानी में दो प्रकार के बीजाणु उत्पन्न होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">बीजाणुधानी बीजाणुपर्ण पर होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">बीजाणुपर्ण सर्पिल की तरह तने पर लगे रहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">ये शलथ अथवा सघन शंकु बनाते हैं।</span>
+    <span class="line" onclick="speakLine(this)">शंकु जिन पर लघुबीजाणुपर्ण तथा लघुबीजाणुधानी होती हैं; उन्हें लघुबीजाणुधानिक अथवा <span class="imp">नरशंकु</span> कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">प्रत्येक लघुबीजाणु से नर युग्मकोद्भिद् संतति उत्पन्न होती है, जो बहुत ही न्यूनीकृत होती है और यह कुछ ही कोशिकाओं में सीमित रहती हैं।</span>
+    <span class="line" onclick="speakLine(this)">इस न्यूनीकृत नर युग्मकोद्भिद् को <span class="imp">परागकण</span> कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">परागकणों का विकास लघुबीजाणुधानी में होता है।</span>
+    <span class="line" onclick="speakLine(this)">जिस शंकु पर गुरु बीजाणुपर्ण तथा गुरु बीजाणुधानी होती है; उन्हें गुरु बीजाणुधानिक अथवा <span class="imp">मादा शंकु</span> कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">दो प्रकार के नर अथवा मादा शंकु एक ही वृक्ष (<span class="pyq">पाइनस</span>) अथवा विभिन्न वृक्षों पर (<span class="pyq">साइकैस</span>) पर स्थित हो सकते हैं।</span>
+    <span class="line" onclick="speakLine(this)">गुरु बीजाणु मातृ कोशिका बीजांड काय की एक कोशिका से विभेदित हो जाता है।</span>
+    <span class="line" onclick="speakLine(this)">बीजांडकाय एक अस्तर द्वारा सुरक्षित रहता है और इस सघन रचना को <span class="imp">बीजांड</span> कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">बीजांड गुरु बीजाणुपर्ण पर होते हैं, जो एक गुच्छा बनाकर मादा शंकु बनाते हैं।</span>
+    <span class="line" onclick="speakLine(this)">गुरु बीजाणु मातृ कोशिका में मिऑसिस द्वारा चार गुरु बीजाणु बन जाते हैं।</span>
+    <span class="line" onclick="speakLine(this)">गुरु बीजाणुधानी (बीजांडकाय) स्थित अकेला गुरुबीजाणु मादा युग्मकोद्भिद् में विकसित होता है।</span>
+    <span class="line" onclick="speakLine(this)">इसमें दो अथवा दो से अधिक स्त्रीधानी अथवा मादा जनन अंग होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">बहुकोशिक मादा युग्मकोद्भिद् भी गुरु बीजाणुधानी में ही रह जाता है।</span>
+    <span class="line" onclick="speakLine(this)">जिम्नोस्पर्म में दोनों ही नर तथा मादा युग्मकोद्भिद् ब्रायोफाइट तथा टैरिडोफाइट की तरह <span class="pyq">स्वतंत्र नहीं होते</span>।</span>
+    <span class="line" onclick="speakLine(this)">वे स्पोरोफाइट पर बीजाणुधानी में ही रहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">बीजाणुधानी से परागकण बाहर निकलते हैं।</span>
+    <span class="line" onclick="speakLine(this)">ये गुरु बीजाणुपर्ण पर स्थित बीजांड के छिद्र तक <span class="imp">हवा द्वारा</span> ले जाए जाते हैं।</span>
+    <span class="line" onclick="speakLine(this)">परागकण से एक परागनली बनती है जिसमें नर युग्मक होता हैं।</span>
+    <span class="line" onclick="speakLine(this)">यह परागनली स्त्रीधानी की ओर जाती है और वहाँ पर शुक्राणु छोड़ देती है।</span>
+    <span class="line" onclick="speakLine(this)">निषेचन के बाद युग्मनज बनता है, जिससे भ्रूण विकसित होता है और बीजांड से बीज बनते हैं।</span>
+    <span class="line" onclick="speakLine(this)">ये बीज ढके हुए नहीं होते।</span>
+  </div>
+  <div class="svg-wrap">
+    <svg viewBox="0 0 820 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 3.4 जिम्नोस्पर्म">
+      <!-- (अ) साइकस -->
+      <rect x="10" y="10" width="250" height="200" rx="8" fill="#f1f8e9" stroke="#2e7d32" stroke-width="1.5"/>
+      <text x="135" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e20">(अ) साइकस</text>
+      <rect x="123" y="104" width="24" height="58" rx="4" fill="#8d6e63" stroke="#5d4037"/>
+      <path d="M135 104 Q90 88 50 62 M135 104 Q100 68 85 45 M135 104 L135 42 M135 104 Q170 68 185 45 M135 104 Q180 88 220 62" stroke="#2e7d32" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M135 104 Q95 105 60 95 M135 104 Q175 105 210 95" stroke="#388e3c" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="135" cy="96" rx="9" ry="12" fill="#fbc02d" stroke="#8d6e00"/>
+      <text x="135" y="182" text-anchor="middle" font-size="11" fill="#1b5e20">अशाखीय तना • पिच्छाकार पत्तियाँ</text>
+      <text x="135" y="198" text-anchor="middle" font-size="10" fill="#b71c1c" font-weight="700">प्रवाल मूल (N₂ स्थिरीकरण)</text>
+
+      <!-- (ब) पाइनस -->
+      <rect x="285" y="10" width="250" height="200" rx="8" fill="#e8f5e9" stroke="#1b5e20" stroke-width="1.5"/>
+      <text x="410" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e20">(ब) पाइनस</text>
+      <rect x="404" y="54" width="12" height="108" fill="#6d4c41" stroke="#4e342e"/>
+      <polygon points="410,44 375,86 445,86" fill="#388e3c" stroke="#1b5e20" stroke-width="1.5"/>
+      <polygon points="410,72 358,118 462,118" fill="#2e7d32" stroke="#1b5e20" stroke-width="1.5"/>
+      <polygon points="410,102 345,146 475,146" fill="#1b5e20" stroke="#14361d" stroke-width="1.5"/>
+      <circle cx="385" cy="112" r="5" fill="#d7ccc8" stroke="#5d4037"/>
+      <circle cx="435" cy="136" r="5" fill="#d7ccc8" stroke="#5d4037"/>
+      <text x="410" y="182" text-anchor="middle" font-size="11" fill="#1b5e20">शाखित तना • सुई जैसी पत्तियाँ</text>
+      <text x="410" y="198" text-anchor="middle" font-size="10" fill="#b71c1c" font-weight="700">कवक मूल • नर व मादा शंकु एक वृक्ष पर</text>
+
+      <!-- (स) गिंकगो -->
+      <rect x="560" y="10" width="250" height="200" rx="8" fill="#f1f8e9" stroke="#388e3c" stroke-width="1.5"/>
+      <text x="685" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e20">(स) गिंकगो</text>
+      <line x1="685" y1="158" x2="685" y2="54" stroke="#5d4037" stroke-width="5" stroke-linecap="round"/>
+      <line x1="685" y1="95" x2="640" y2="75" stroke="#5d4037" stroke-width="3"/>
+      <line x1="685" y1="115" x2="732" y2="95" stroke="#5d4037" stroke-width="3"/>
+      <path d="M640 75 Q615 48 652 50 Q665 62 640 75 Z" fill="#81c784" stroke="#2e7d32" stroke-width="1.5"/>
+      <path d="M685 60 Q662 32 702 35 Q714 50 685 60 Z" fill="#81c784" stroke="#2e7d32" stroke-width="1.5"/>
+      <path d="M732 95 Q710 66 748 68 Q760 80 732 95 Z" fill="#81c784" stroke="#2e7d32" stroke-width="1.5"/>
+      <circle cx="660" cy="122" r="9" fill="#c5e1a5" stroke="#33691e" stroke-width="1.5"/>
+      <circle cx="716" cy="130" r="9" fill="#c5e1a5" stroke="#33691e" stroke-width="1.5"/>
+      <text x="685" y="182" text-anchor="middle" font-size="11" fill="#1b5e20">बामन शाखा • लंब प्ररोह</text>
+      <text x="685" y="198" text-anchor="middle" font-size="10" fill="#1b5e20">अनावृत बीज (नग्न बीज)</text>
+    </svg>
+    <div class="svg-caption">चित्र 3.4 जिम्नोस्पर्म — (अ) साइकस (ब) पाइनस (स) गिंकगो</div>
+  </div>
+  <h2 class="topic-heading speakable" onclick="speakEl(this)">3.5 एंजियोस्पर्म (Angiosperms)</h2>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">पुष्पी पादपों अथवा एंजियोस्पर्म में परागकण तथा बीजांड विशिष्ट रचना के रूप में विकसित होते हैं जिसे <span class="imp">पुष्प</span> कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">जबकि जिम्नोस्पर्म में बीजांड अनावृत होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">एंजियोस्पर्म पुष्पी पादप हैं, जिसमें <span class="pyq">बीज फलों के भीतर</span> होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">यह पादपों में सबसे बड़ा वर्ग है।</span>
+    <span class="line" onclick="speakLine(this)">उनके वासस्थान भी बहुत व्यापक हैं।</span>
+    <span class="line" onclick="speakLine(this)">इनका माप सूक्ष्मदर्शी जीवों <span class="pyq">वुल्फिया</span> से लेकर सबसे ऊंचे वृक्ष <span class="pyq">यूकेल्पिट्स</span> (<span class="imp">100 मीटर से अधिक ऊंचाई</span>) तक होता है।</span>
+    <span class="line" onclick="speakLine(this)">इनसे हमें भोजन, चारा, ईंधन, औषधियाँ तथा अन्य दूसरे आर्थिक महत्त्व के उत्पाद प्राप्त होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">ये दो वर्गों <span class="imp">द्विबीजपत्री तथा एकबीजपत्री</span> में विभक्त होते हैं (चित्र 3.5)।</span>
+  </div>
+  <div class="svg-wrap">
+    <svg viewBox="0 0 820 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 3.5 एंजियोस्पर्म">
+      <!-- (अ) द्विबीजपत्री -->
+      <rect x="20" y="10" width="370" height="170" rx="8" fill="#fffde7" stroke="#f9a825" stroke-width="1.5"/>
+      <text x="205" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#8d6e00">(अ) द्विबीजपत्री (Dicotyledons)</text>
+      <line x1="150" y1="138" x2="150" y2="75" stroke="#388e3c" stroke-width="4"/>
+      <ellipse cx="128" cy="112" rx="18" ry="10" transform="rotate(-25 128 112)" fill="#81c784" stroke="#2e7d32"/>
+      <ellipse cx="172" cy="108" rx="18" ry="10" transform="rotate(25 172 108)" fill="#81c784" stroke="#2e7d32"/>
+      <circle cx="150" cy="68" r="16" fill="#fbc02d" stroke="#f57f17" stroke-width="1.5"/>
+      <circle cx="150" cy="68" r="6" fill="#6d4c41"/>
+      <ellipse cx="265" cy="95" rx="28" ry="40" fill="#a5d6a7" stroke="#1b5e20" stroke-width="1.5"/>
+      <line x1="265" y1="55" x2="265" y2="135" stroke="#1b5e20" stroke-width="2"/>
+      <path d="M265 75 L245 68 M265 92 L242 88 M265 110 L246 108 M265 75 L285 68 M265 92 L288 88 M265 110 L284 108" stroke="#1b5e20" stroke-width="1.5"/>
+      <text x="205" y="164" text-anchor="middle" font-size="11" fill="#5d4037">2 बीजपत्र • पुष्प व फल • जालिकावत शिराविन्यास</text>
+
+      <!-- (ब) एकबीजपत्री -->
+      <rect x="430" y="10" width="370" height="170" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+      <text x="615" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e20">(ब) एकबीजपत्री (Monocotyledons)</text>
+      <path d="M555 138 Q540 95 520 55 M565 138 Q565 90 565 48 M575 138 Q590 95 610 55" stroke="#2e7d32" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M565 138 Q535 120 515 105 M565 138 Q595 120 615 105" stroke="#4caf50" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="665" y="55" width="36" height="80" rx="16" fill="#a5d6a7" stroke="#1b5e20" stroke-width="1.5"/>
+      <line x1="675" y1="62" x2="675" y2="128" stroke="#1b5e20" stroke-width="1.2"/>
+      <line x1="683" y1="58" x2="683" y2="132" stroke="#1b5e20" stroke-width="1.5"/>
+      <line x1="691" y1="62" x2="691" y2="128" stroke="#1b5e20" stroke-width="1.2"/>
+      <text x="615" y="164" text-anchor="middle" font-size="11" fill="#1b5e20">1 बीजपत्र • बीज फलों के भीतर • समांतर शिराविन्यास</text>
+    </svg>
+    <div class="svg-caption">चित्र 3.5 एंजियोस्पर्म — (अ) द्विबीजपत्री (ब) एकबीजपत्री</div>
+  </div>
+  <h2 class="topic-heading speakable" onclick="speakEl(this)">सारांश (Summary — 100% Line-by-Line)</h2>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">पादप जगत में शैवाल, ब्रायोफाइट, टैरिडोफाइट, जिम्नोस्पर्म तथा एंजियोस्पर्म आते हैं।</span>
+    <span class="line" onclick="speakLine(this)">शैवाल में क्लोरोफिल होता है।</span>
+    <span class="line" onclick="speakLine(this)">वे सरल, थैलासाभ, स्वपोषी तथा मुख्यतः जलीय जीव हैं।</span>
+    <span class="line" onclick="speakLine(this)">वर्णक के प्रकार तथा भोजन संग्रह के प्रकार के आधार पर शैवाल को तीन वर्गों (क्लास) में विभक्त किए गए हैं, ये हैं क्लोरोफाइसी, फीयोफाइसी तथा रोडोफाइसी।</span>
+    <span class="line" onclick="speakLine(this)">शैवाल प्रायः विखंडन द्वारा कायिक प्रवर्धन करते हैं।</span>
+    <span class="line" onclick="speakLine(this)">अलैंगिक जनन में विभिन्न प्रकार के बीजाणु द्वारा तथा लैंगिक जनन लैंगिक कोशिकाओं द्वारा करते हैं।</span>
+    <span class="line" onclick="speakLine(this)">लैंगिक कोशिकाएँ समयुग्मकी, असमयुग्मकी तथा विषमयुग्मकी हो सकती हैं।</span>
+  </div>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">ब्रायोफाइट ऐसे पौधे हैं जो मिट्टी में उगते हैं लेकिन उनका लैंगिक जनन पानी पर निर्भर करता है।</span>
+    <span class="line" onclick="speakLine(this)">शैवाल की अपेक्षा उनकी पादपकाय अधिक विभेदित होती है।</span>
+    <span class="line" onclick="speakLine(this)">यह थैलस की तरह होता है और शयान अथवा सीधा हो सकता है।</span>
+    <span class="line" onclick="speakLine(this)">ये मूलाभ द्वारा स्बस्ट्रेटम से जुड़े रहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">इनमें मूल की तरह, तने की तरह तथा पत्तियों की तरह की रचनाएँ होती है।</span>
+    <span class="line" onclick="speakLine(this)">ब्रायोफाइट लिवरवर्ट तथा मॉस में विभक्त होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">लिवरवर्ट थैलसाभ तथा पृष्ठाधर होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">मॉस सीधे, पतले तने वाले होते हैं जिस पर पत्तियाँ सर्पिल ढंग से लगी रहती हैं।</span>
+    <span class="line" onclick="speakLine(this)">ब्रायोफाइट की मुख्यकाय युग्मकोद्भिद् होती है जो युग्मकों को उत्पन्न करते हैं।</span>
+    <span class="line" onclick="speakLine(this)">इसमें नर लैंगिक अंग होते है जिसे पुंधानी कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">मादा लैंगिक अंग को स्त्रीधानी कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">नर तथा मादा युग्मक इससे पैदा होते हैं जो संगलित हो कर युग्मनज बनाते हैं।</span>
+    <span class="line" onclick="speakLine(this)">युग्मनज से बहुकोशिक रचना बनती है, जिसे बीजाणु उद्भिद् कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">इससे अगुणित बीजाणु बनते हैं।</span>
+    <span class="line" onclick="speakLine(this)">बीजाणुओं से युग्मकोद्भिद् बनते हैं।</span>
+  </div>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">टैरिडोफाइट में मुख्य पौधा बीजाणु-उद्भिद् होता है।</span>
+    <span class="line" onclick="speakLine(this)">इसमें वास्तविक मूल, तना तथा पत्तियाँ होती हैं।</span>
+    <span class="line" onclick="speakLine(this)">इसमें सुविकसित संवहन ऊतक होते हैं।</span>
+    <span class="line" onclick="speakLine(this)">बीजाणु-उद्भिद् में बीजाणुधानी होती है जिसमें मिऑसिस द्वारा बीजाणु बनते हैं।</span>
+    <span class="line" onclick="speakLine(this)">बीजाणु अंकुरित होकर युग्मकोद्भिद् बनाते हैं।</span>
+    <span class="line" onclick="speakLine(this)">इन्हें वृद्धि के लिए ठंडे, नम स्थानों की आवश्यकता होती है।</span>
+    <span class="line" onclick="speakLine(this)">युग्मकोद्भिद् में नर तथा मादा लैंगिक अंग होते हैं; जिन्हें क्रमशः पुंधानी तथा स्त्रीधानी कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">नरयुग्मक के मादा युग्मक तक जाने के लिए पानी की आवश्यकता होती है।</span>
+    <span class="line" onclick="speakLine(this)">निषेचन के बाद युग्मनज बनता है।</span>
+    <span class="line" onclick="speakLine(this)">युग्मनज से बीजाणु-उद्भिद् बनता है।</span>
+  </div>
+  <div class="para-block"><button class="play-para" onclick="playParagraph(this)">▶</button>
+    <span class="line" onclick="speakLine(this)">जिम्नोस्पर्म वे पौधे होते हैं, जिनमें बीजांड किसी अंडाशय भित्ति से ढका नहीं होता।</span>
+    <span class="line" onclick="speakLine(this)">निषेचन के बाद बीज अनावृत रहते हैं और इसीलिए इन्हें अनावृत बीजी पौधे कहते हैं।</span>
+    <span class="line" onclick="speakLine(this)">जिम्नोस्पर्म लघु बीजाणु तथा गुरु बीजाणु उत्पन्न करते हैं, जो लघु बीजाणुधानी तथा गुरु बीजाणुधानी (बीजांड) में बनते हैं।</span>
+    <span class="line" onclick="speakLine(this)">ये धानियाँ बीजाणु पर्ण में होती हैं।</span>
+    <span class="line" onclick="speakLine(this)">बीजाणु पर्ण- लघु बीजाणुपर्ण तथा गुरु बीजाणुपर्ण अक्ष पर सर्पिल रूप में लगी रहती हैं।</span>
+    <span class="line" onclick="speakLine(this)">जिनसे क्रमशः नर शंकु तथा मादा शंकु बनते हैं।</span>
+    <span class="line" onclick="speakLine(this)">परागकण अंकुरित होते हैं और पराग नली बनती है; जिससे नर युग्मक अंडाशय में निकल जाता है।</span>
+    <span class="line" onclick="speakLine(this)">यहाँ पर यह स्त्रीधानी में स्थित अंडकोशिका से संगलन हो जाता है।</span>
+    <span class="line" onclick="speakLine(this)">निषेचन के बाद, युग्मनज भ्रूण में तथा बीजांड बीज में विकसित हो जाता है।</span>
+  </div>
+  <div class="running-footer"><span>जीव विज्ञान • Batch 3</span><span>पृष्ठ 30–35</span></div>
+</section>
+
+<script>
+  let voiceOn = true, rate = 1.0, autoScroll = true, manualPauseUntil = 0, queue = [], qIdx = 0, currentBtn = null;
+  window.addEventListener('wheel', () => { manualPauseUntil = Date.now() + 4000; }, { passive: true });
+  window.addEventListener('touchmove', () => { manualPauseUntil = Date.now() + 4000; }, { passive: true });
+  function toggleVoice() { voiceOn = !voiceOn; document.getElementById('btnVoice').textContent = voiceOn ? 'Voice On' : 'Muted'; if (!voiceOn) stopSpeech(); }
+  function setSpeed(v) { rate = parseFloat(v) || 1; }
+  function toggleAutoScroll() { autoScroll = !autoScroll; const b = document.getElementById('btnAutoScroll'); b.textContent = 'Auto-Scroll: ' + (autoScroll ? 'ON' : 'OFF'); b.classList.toggle('active', autoScroll); }
+  function clearHighlight() { document.querySelectorAll('.speaking').forEach(e => e.classList.remove('speaking')); if (currentBtn) { currentBtn.textContent = '▶'; currentBtn = null; } }
+  function stopSpeech() { window.speechSynthesis.cancel(); queue = []; qIdx = 0; clearHighlight(); }
+  function scrollToEl(el) { if (!autoScroll || Date.now() < manualPauseUntil || !el) return; el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  function speakText(text, el, onEnd) {
+    if (!voiceOn || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel(); clearHighlight();
+    if (el) { el.classList.add('speaking'); scrollToEl(el); }
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'hi-IN'; u.rate = rate;
+    u.onend = () => { if (el) el.classList.remove('speaking'); if (onEnd) onEnd(); };
+    window.speechSynthesis.speak(u);
+  }
+  function speakLine(el) { speakText(el.innerText.trim(), el); }
+  function speakEl(el) { speakText(el.innerText.trim(), el); }
+  function speakBox(el, text) { speakText(text, el); }
+  function runQueue() { if (qIdx >= queue.length) { clearHighlight(); return; } const el = queue[qIdx++]; speakText(el.innerText.trim(), el, runQueue); }
+  function playParagraph(btn) { stopSpeech(); currentBtn = btn; btn.textContent = '⏸'; queue = Array.from(btn.parentElement.querySelectorAll('.line')); qIdx = 0; runQueue(); }
+  function readFull() { stopSpeech(); queue = Array.from(document.querySelectorAll('.speakable, .topic-heading, .subtopic-heading, .line')); qIdx = 0; runQueue(); }
+  function readOnlyPyq() { stopSpeech(); queue = Array.from(document.querySelectorAll('.line')).filter(l => l.querySelector('.pyq')); qIdx = 0; runQueue(); }
+</script>
+</body>
+</html>
