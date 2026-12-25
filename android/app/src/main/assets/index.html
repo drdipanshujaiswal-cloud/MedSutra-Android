@@ -937,6 +937,50 @@
       color: var(--text);
     }
 
+
+    /* Full Screen Lecture Reader Overlay */
+    .lecture-reader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 96;
+      background: #000000;
+      display: none;
+      flex-direction: column;
+    }
+    .lecture-reader-overlay.open { display: flex; }
+    .lecture-top-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .lecture-stage {
+      flex: 1;
+      position: relative;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .lecture-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #000000;
+    }
+    .lecture-offline-msg {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 340px;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1111,10 +1155,19 @@
           <button type="button" class="btn danger" id="pdf-local-remove-btn" style="display:none;">Remove PDF</button>
         </div>
       </div>
-      <div class="form-row" id="pdf-url-row" style="margin-top:0;">
-        <input type="url" class="text-input" id="pdf-url-input" placeholder="https://drive.google.com/file/d/.../preview" />
-        <button type="button" class="btn" id="pdf-url-save-btn">Save</button>
-      </div>
+    </div>
+  </div>
+
+  <!-- Full Screen Lecture Reader Overlay -->
+  <div class="lecture-reader-overlay" id="lecture-reader-overlay">
+    <div class="lecture-top-bar">
+      <button type="button" class="pdf-back-btn" id="lec-back-btn">&lt; BACK</button>
+      <div class="pdf-title" id="lec-reader-title">Lecture</div>
+      <button type="button" class="pdf-act-btn" id="lec-fullscreen-btn">Full Screen</button>
+    </div>
+    <div class="lecture-stage">
+      <iframe class="lecture-iframe" id="lec-iframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen title="Lecture Player"></iframe>
+      <div class="lecture-offline-msg" id="lec-offline-msg" style="display:none;">Connect to the internet to stream this lecture.</div>
     </div>
   </div>
 
@@ -1130,7 +1183,7 @@
       var LS_PDF_ANN = 'medsutra_pdf_ann_v1';
       var DB_NAME = 'medsutra_offline_db';
       var DB_VERSION = 3;
-      var CACHE_NAME = 'medsutra-v23-locked-v6';
+      var CACHE_NAME = 'medsutra-v23-locked-v7';
 
       var state = {
         nav: 'HOME',
@@ -1778,9 +1831,6 @@
       var pdfLocalOpenBtn = document.getElementById('pdf-local-open-btn');
       var pdfLocalPickBtn = document.getElementById('pdf-local-pick-btn');
       var pdfLocalRemoveBtn = document.getElementById('pdf-local-remove-btn');
-      var pdfUrlInput = document.getElementById('pdf-url-input');
-      var pdfUrlSaveBtn = document.getElementById('pdf-url-save-btn');
-      var pdfUrlRow = document.getElementById('pdf-url-row');
       var pdfAnnImportInput = document.getElementById('pdf-ann-import-input');
 
       function resizePdfCanvas() {
@@ -1896,7 +1946,7 @@
         var key = 'book_' + chapter.id + '_' + bookCard.key;
         var docKey = chapter.id + ':' + bookCard.label;
         var saved = state.savedBooks[key];
-        var savedUrl = state.previewUrls[key] || bookCard.drivePreviewUrl || '';
+        var savedUrl = bookCard.drivePreviewUrl || '';
         var onlineNow = isOnline();
         var embedUrl = onlineNow ? toEmbedUrl(savedUrl, 'book') : '';
 
@@ -1909,8 +1959,6 @@
         pdfReader.laserPoints = [];
 
         pdfTitleEl.textContent = bookCard.label + ' · ' + chapter.code;
-        pdfUrlInput.value = savedUrl;
-        pdfUrlRow.style.display = onlineNow ? 'flex' : 'none';
         pdfLocalOpenBtn.style.display = saved ? 'inline-flex' : 'none';
         pdfLocalRemoveBtn.style.display = saved ? 'inline-flex' : 'none';
         pdfLocalPickBtn.textContent = saved ? 'Replace PDF' : 'Add Local PDF';
@@ -1927,7 +1975,7 @@
           pdfEmptyTitle.textContent = saved ? 'Local PDF Ready' : 'Offline Only — Add local PDF';
           pdfEmptyDesc.textContent = saved
             ? (saved.name + ' · ' + formatSize(saved.size) + ' (IndexedDB). Tap Open Local PDF below.')
-            : (onlineNow ? 'Pick a local PDF for offline reading, or paste an online preview URL below.' : 'You are offline. Online preview is paused; add a local PDF to read offline.');
+            : (onlineNow ? 'Pick a local PDF from device storage for offline reading.' : 'You are offline. Online preview is paused; add a local PDF to read offline.');
         }
 
         pdfOverlay.classList.add('open');
@@ -1949,7 +1997,7 @@
       });
       pdfReloadBtn.addEventListener('click', function () {
         if (!pdfReader.chapter || !pdfReader.bookCard) return;
-        var savedUrl = state.previewUrls[pdfReader.storageKey] || pdfReader.bookCard.drivePreviewUrl || '';
+        var savedUrl = pdfReader.bookCard.drivePreviewUrl || '';
         var embedUrl = isOnline() ? toEmbedUrl(savedUrl, 'book') : '';
         if (embedUrl) {
           pdfIframe.src = 'about:blank';
@@ -2135,57 +2183,59 @@
           openBookSheet(pdfReader.chapter, pdfReader.bookCard);
         });
       });
-      pdfUrlSaveBtn.addEventListener('click', function () {
-        var v = (pdfUrlInput.value || '').trim();
-        if (v && !/^https:\/\//i.test(v)) { showToast('Use an https:// URL'); return; }
-        state.previewUrls[pdfReader.storageKey] = v;
-        saveJson(LS_PREVIEW_URLS, state.previewUrls);
-        openBookSheet(pdfReader.chapter, pdfReader.bookCard);
+
+
+      var lecOverlay = document.getElementById('lecture-reader-overlay');
+      var lecTitleEl = document.getElementById('lec-reader-title');
+      var lecFsBtn = document.getElementById('lec-fullscreen-btn');
+      var lecIframe = document.getElementById('lec-iframe');
+      var lecOfflineMsg = document.getElementById('lec-offline-msg');
+
+      function closeLectureReader() {
+        lecOverlay.classList.remove('open');
+        lecFsBtn.classList.remove('active');
+        lecFsBtn.textContent = 'Full Screen';
+        lecIframe.src = 'about:blank';
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {});
+        }
+      }
+
+      document.getElementById('lec-back-btn').addEventListener('click', closeLectureReader);
+      lecFsBtn.addEventListener('click', function () {
+        var entering = !document.fullscreenElement;
+        if (entering && lecOverlay.requestFullscreen) {
+          lecOverlay.requestFullscreen().then(function () {
+            lecFsBtn.classList.add('active');
+            lecFsBtn.textContent = 'Exit Full';
+          }).catch(function () {
+            var active = lecFsBtn.classList.toggle('active');
+            lecFsBtn.textContent = active ? 'Exit Full' : 'Full Screen';
+          });
+        } else if (!entering && document.exitFullscreen) {
+          document.exitFullscreen().then(function () {
+            lecFsBtn.classList.remove('active');
+            lecFsBtn.textContent = 'Full Screen';
+          }).catch(function () {});
+        } else {
+          var active = lecFsBtn.classList.toggle('active');
+          lecFsBtn.textContent = active ? 'Exit Full' : 'Full Screen';
+        }
       });
 
       function openLectureSheet(chapter, lecCard) {
-        var key = 'lec_' + chapter.id + '_' + lecCard.key;
-        var savedUrl = state.previewUrls[key] || lecCard.embedUrl || '';
-        var onlineNow = isOnline();
-        var embedUrl = onlineNow ? toEmbedUrl(savedUrl, 'lecture') : '';
-
-        sheetTitle.textContent = lecCard.label + ' · ' + chapter.code;
-        var html = '';
+        var embedUrl = isOnline() ? toEmbedUrl(lecCard.embedUrl || '', 'lecture') : '';
+        lecTitleEl.textContent = lecCard.label + ' · ' + chapter.code;
         if (embedUrl) {
-          html += '<iframe class="preview-frame" src="' + esc(embedUrl) + '" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen title="' + esc(lecCard.label) + '"></iframe>';
+          lecIframe.style.display = 'block';
+          lecOfflineMsg.style.display = 'none';
+          lecIframe.src = embedUrl;
+        } else {
+          lecIframe.style.display = 'none';
+          lecIframe.src = 'about:blank';
+          lecOfflineMsg.style.display = 'block';
         }
-        html += '<div class="panel-card" style="margin-bottom:10px;">' +
-          '<h3>Offline Only — No streaming</h3>' +
-          '<p>' + esc(onlineNow ? 'Add a YouTube link below for online viewing, or open the bundled local notes offline.' : 'You are offline. Video streaming is paused; open the bundled local notes below.') + '</p>' +
-          (chapter.lectureNotesHref ? '<button type="button" class="btn" id="sheet-open-notes">' + esc(chapter.lectureNotesLabel || 'Open Bundled Notes') + '</button>' : '') +
-        '</div>';
-        if (onlineNow) {
-          html += '<div class="panel-card" style="margin-bottom:0;">' +
-            '<h3>Optional YouTube / Lecture URL</h3>' +
-            '<div class="form-row">' +
-              '<input type="url" class="text-input" id="sheet-lec-url" placeholder="https://www.youtube.com/watch?v=..." value="' + esc(savedUrl) + '" />' +
-              '<button type="button" class="btn" id="sheet-save-lec-url">Save</button>' +
-            '</div>' +
-          '</div>';
-        }
-        sheetBody.innerHTML = html;
-        previewSheet.classList.add('open');
-
-        var notesBtn = document.getElementById('sheet-open-notes');
-        if (notesBtn) notesBtn.addEventListener('click', function () {
-          previewSheet.classList.remove('open');
-          var pool = chapter.questions.concat(chapter.extraModules || []);
-          var found = pool.find(function (m) { return m.href === chapter.lectureNotesHref; });
-          if (found) openModule(chapter, found);
-        });
-        var saveBtn = document.getElementById('sheet-save-lec-url');
-        if (saveBtn) saveBtn.addEventListener('click', function () {
-          var v = (document.getElementById('sheet-lec-url').value || '').trim();
-          if (v && !/^https:\/\//i.test(v)) { showToast('Use an https:// URL'); return; }
-          state.previewUrls[key] = v;
-          saveJson(LS_PREVIEW_URLS, state.previewUrls);
-          openLectureSheet(chapter, lecCard);
-        });
+        lecOverlay.classList.add('open');
       }
 
       /* Chrome & Renders */
@@ -2626,6 +2676,7 @@ screenEl.innerHTML =
       });
 
       window.__medsutraHandleBack = function () {
+        if (lecOverlay.classList.contains('open')) { closeLectureReader(); return true; }
         if (pdfOverlay.classList.contains('open')) { closeBookReader(); return true; }
         if (previewSheet.classList.contains('open')) { previewSheet.classList.remove('open'); return true; }
         if (viewerOverlay.classList.contains('open')) { closeModuleViewer(); return true; }
