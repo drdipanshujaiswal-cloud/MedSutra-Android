@@ -796,6 +796,147 @@
       margin-bottom: 12px;
     }
 
+
+    /* PDF / NcertVault Reader Overlay */
+    .pdf-reader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+    }
+    .pdf-reader-overlay.open { display: flex; }
+    .pdf-reader-overlay.fullscreen .pdf-footer-bar { display: none; }
+    .pdf-top-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 9px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .pdf-back-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pdf-title {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.86rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text);
+      padding: 0 3px;
+    }
+    .pdf-act-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pdf-act-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+    .pdf-annotate-bar {
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 10px;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .pdf-annotate-bar.open { display: flex; }
+    .color-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid #475569;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+    }
+    .color-dot.active {
+      border-color: #14b8a6;
+      box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.35);
+    }
+    .pdf-stage {
+      flex: 1;
+      position: relative;
+      background: #0f172a;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pdf-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #ffffff;
+    }
+    .pdf-empty {
+      padding: 24px;
+      text-align: center;
+      max-width: 360px;
+    }
+    .pdf-empty h3 { margin: 0 0 6px; font-size: 1rem; color: var(--text); }
+    .pdf-empty p { margin: 0 0 14px; font-size: 0.82rem; color: var(--muted); }
+    .pdf-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      touch-action: none;
+      z-index: 5;
+    }
+    .pdf-canvas.drawing {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+    .pdf-footer-bar {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .pdf-pager-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pdf-page-ind {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -923,6 +1064,60 @@
     </div>
   </div>
 
+  <input type="file" id="pdf-ann-import-input" class="hidden-input" accept=".json,application/json" />
+
+  <!-- PDF / NcertVault Reader Overlay -->
+  <div class="pdf-reader-overlay" id="pdf-reader-overlay">
+    <div class="pdf-top-bar">
+      <button type="button" class="pdf-back-btn" id="pdf-back-btn">&lt; BACK</button>
+      <div class="pdf-title" id="pdf-reader-title">NcertVault</div>
+      <button type="button" class="pdf-act-btn" id="pdf-annotate-toggle">Annotate</button>
+      <button type="button" class="pdf-act-btn" id="pdf-reload-btn">Reload</button>
+      <button type="button" class="pdf-act-btn" id="pdf-fullscreen-btn">Full Screen</button>
+    </div>
+
+    <div class="pdf-annotate-bar" id="pdf-annotate-bar">
+      <button type="button" class="pdf-act-btn" id="pdf-draw-toggle">DRAW</button>
+      <button type="button" class="color-dot active" data-pcolor="#f59e0b" style="background:#f59e0b;" aria-label="Yellow"></button>
+      <button type="button" class="color-dot" data-pcolor="#14b8a6" style="background:#14b8a6;" aria-label="Teal"></button>
+      <button type="button" class="color-dot" data-pcolor="#ef4444" style="background:#ef4444;" aria-label="Red"></button>
+      <button type="button" class="color-dot" data-pcolor="#3b82f6" style="background:#3b82f6;" aria-label="Blue"></button>
+      <button type="button" class="color-dot" data-pcolor="#ffffff" style="background:#ffffff;" aria-label="White"></button>
+      <button type="button" class="pdf-act-btn active" data-ptool="pen">Pen</button>
+      <button type="button" class="pdf-act-btn" data-ptool="hi">Hi</button>
+      <button type="button" class="pdf-act-btn" data-ptool="laser">Laser</button>
+      <button type="button" class="pdf-act-btn" data-ptool="erase">Erase</button>
+      <button type="button" class="pdf-act-btn" id="pdf-reset-strokes">Reset</button>
+      <button type="button" class="pdf-act-btn" id="pdf-export-strokes">Export JSON</button>
+      <button type="button" class="pdf-act-btn" id="pdf-import-strokes">Import JSON</button>
+    </div>
+
+    <div class="pdf-stage" id="pdf-stage">
+      <iframe class="pdf-iframe" id="pdf-iframe" title="PDF Reader" style="display:none;"></iframe>
+      <div class="pdf-empty" id="pdf-empty" style="display:none;">
+        <h3 id="pdf-empty-title">Offline Only — Add local PDF</h3>
+        <p id="pdf-empty-desc">Pick a local PDF from device storage or save an online Google Drive /preview link below.</p>
+        <button type="button" class="btn" id="pdf-empty-pick-btn">Add Local PDF</button>
+      </div>
+      <canvas class="pdf-canvas" id="pdf-canvas"></canvas>
+    </div>
+
+    <div class="pdf-footer-bar" id="pdf-footer-bar">
+      <div class="pdf-pager-row">
+        <span class="pdf-page-ind" id="pdf-page-ind">Page 1 / 1</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn outline" id="pdf-local-open-btn" style="display:none;">Open Local PDF</button>
+          <button type="button" class="btn" id="pdf-local-pick-btn">Add Local PDF</button>
+          <button type="button" class="btn danger" id="pdf-local-remove-btn" style="display:none;">Remove PDF</button>
+        </div>
+      </div>
+      <div class="form-row" id="pdf-url-row" style="margin-top:0;">
+        <input type="url" class="text-input" id="pdf-url-input" placeholder="https://drive.google.com/file/d/.../preview" />
+        <button type="button" class="btn" id="pdf-url-save-btn">Save</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -932,9 +1127,10 @@
       var LS_PREVIEW_URLS = 'medsutra_preview_urls_v2';
       var LS_TTS_LANG = 'medsutra_tts_lang_v1';
       var LS_NOTES_FALLBACK = 'medsutra_notes_fallback_v1';
+      var LS_PDF_ANN = 'medsutra_pdf_ann_v1';
       var DB_NAME = 'medsutra_offline_db';
-      var DB_VERSION = 2;
-      var CACHE_NAME = 'medsutra-v23-locked-v5';
+      var DB_VERSION = 3;
+      var CACHE_NAME = 'medsutra-v23-locked-v6';
 
       var state = {
         nav: 'HOME',
@@ -1085,6 +1281,7 @@
             if (!db.objectStoreNames.contains('imported_modules')) db.createObjectStore('imported_modules', { keyPath: 'id' });
             if (!db.objectStoreNames.contains('books')) db.createObjectStore('books', { keyPath: 'chapterId' });
             if (!db.objectStoreNames.contains('annotations')) db.createObjectStore('annotations', { keyPath: 'id' });
+            if (!db.objectStoreNames.contains('pdf_annotations')) db.createObjectStore('pdf_annotations', { keyPath: 'docKey' });
           };
           req.onsuccess = function () { dbInstance = req.result; resolve(dbInstance); };
           req.onerror = function () { reject(req.error); };
@@ -1195,6 +1392,21 @@
             return mid.indexOf('./') === 0 && !sets.hrefs[mid];
           }).map(function (r) { return idbDelete('annotations', r.id); }));
         }).catch(function () {}));
+
+        tasks.push(idbGetAll('pdf_annotations').then(function (rows) {
+          return Promise.all(rows.filter(function (r) {
+            var cid = String(r.docKey || '').split(':')[0];
+            return cid && !sets.chapters[cid];
+          }).map(function (r) { return idbDelete('pdf_annotations', r.docKey); }));
+        }).catch(function () {}));
+
+        var pdfAnnMap = loadJson(LS_PDF_ANN, {});
+        var paChanged = false;
+        Object.keys(pdfAnnMap).forEach(function (dk) {
+          var cid = dk.split(':')[0];
+          if (cid && !sets.chapters[cid]) { delete pdfAnnMap[dk]; paChanged = true; }
+        });
+        if (paChanged) saveJson(LS_PDF_ANN, pdfAnnMap);
 
         // Purge deleted paths from Cache Storage
         if ('caches' in window) {
@@ -1535,79 +1747,401 @@
       }
 
       /* BOOK & LECTURE Sheets */
+      var pdfReader = {
+        open: false,
+        chapter: null,
+        bookCard: null,
+        storageKey: '',
+        docKey: '',
+        drawOn: false,
+        tool: 'pen',
+        color: '#f59e0b',
+        strokes: [],
+        laserPoints: [],
+        laserTimer: null,
+        activeStroke: null
+      };
+
+      var pdfOverlay = document.getElementById('pdf-reader-overlay');
+      var pdfTitleEl = document.getElementById('pdf-reader-title');
+      var pdfAnnToggle = document.getElementById('pdf-annotate-toggle');
+      var pdfAnnBar = document.getElementById('pdf-annotate-bar');
+      var pdfReloadBtn = document.getElementById('pdf-reload-btn');
+      var pdfFsBtn = document.getElementById('pdf-fullscreen-btn');
+      var pdfDrawToggle = document.getElementById('pdf-draw-toggle');
+      var pdfIframe = document.getElementById('pdf-iframe');
+      var pdfEmpty = document.getElementById('pdf-empty');
+      var pdfEmptyTitle = document.getElementById('pdf-empty-title');
+      var pdfEmptyDesc = document.getElementById('pdf-empty-desc');
+      var pdfCanvas = document.getElementById('pdf-canvas');
+      var pdfPageInd = document.getElementById('pdf-page-ind');
+      var pdfLocalOpenBtn = document.getElementById('pdf-local-open-btn');
+      var pdfLocalPickBtn = document.getElementById('pdf-local-pick-btn');
+      var pdfLocalRemoveBtn = document.getElementById('pdf-local-remove-btn');
+      var pdfUrlInput = document.getElementById('pdf-url-input');
+      var pdfUrlSaveBtn = document.getElementById('pdf-url-save-btn');
+      var pdfUrlRow = document.getElementById('pdf-url-row');
+      var pdfAnnImportInput = document.getElementById('pdf-ann-import-input');
+
+      function resizePdfCanvas() {
+        var stage = document.getElementById('pdf-stage');
+        if (!stage) return;
+        var rect = stage.getBoundingClientRect();
+        var dpr = window.devicePixelRatio || 1;
+        pdfCanvas.width = Math.max(1, Math.round(rect.width * dpr));
+        pdfCanvas.height = Math.max(1, Math.round(rect.height * dpr));
+        drawPdfAnnotations();
+      }
+
+      function drawPdfAnnotations() {
+        var ctx = pdfCanvas.getContext('2d');
+        if (!ctx) return;
+        var w = pdfCanvas.width;
+        var h = pdfCanvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        function paintStroke(s) {
+          if (!s.points || !s.points.length) return;
+          ctx.save();
+          ctx.strokeStyle = s.color || '#f59e0b';
+          ctx.globalAlpha = s.tool === 'hi' ? 0.36 : 0.96;
+          ctx.lineWidth = Math.max(2, (s.widthNorm || 0.0045) * w);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(s.points[0][0] * w, s.points[0][1] * h);
+          if (s.points.length === 1) {
+            ctx.lineTo(s.points[0][0] * w + 1, s.points[0][1] * h + 1);
+          } else {
+            for (var i = 1; i < s.points.length; i++) {
+              ctx.lineTo(s.points[i][0] * w, s.points[i][1] * h);
+            }
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        pdfReader.strokes.forEach(paintStroke);
+        if (pdfReader.activeStroke) paintStroke(pdfReader.activeStroke);
+
+        if (pdfReader.laserPoints.length) {
+          ctx.save();
+          ctx.strokeStyle = '#ff2d55';
+          ctx.fillStyle = '#ff2d55';
+          ctx.globalAlpha = 0.85;
+          ctx.lineWidth = Math.max(4, w * 0.008);
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(pdfReader.laserPoints[0][0] * w, pdfReader.laserPoints[0][1] * h);
+          for (var j = 1; j < pdfReader.laserPoints.length; j++) {
+            ctx.lineTo(pdfReader.laserPoints[j][0] * w, pdfReader.laserPoints[j][1] * h);
+          }
+          ctx.stroke();
+          var last = pdfReader.laserPoints[pdfReader.laserPoints.length - 1];
+          ctx.beginPath();
+          ctx.arc(last[0] * w, last[1] * h, Math.max(7, w * 0.013), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function loadPdfStrokes(docKey) {
+        return idbGet('pdf_annotations', docKey).then(function (rec) {
+          if (rec && Array.isArray(rec.strokes)) return rec.strokes;
+          var fallback = loadJson(LS_PDF_ANN, {});
+          return Array.isArray(fallback[docKey]) ? fallback[docKey] : [];
+        }).catch(function () {
+          var fallback = loadJson(LS_PDF_ANN, {});
+          return Array.isArray(fallback[docKey]) ? fallback[docKey] : [];
+        });
+      }
+
+      function persistPdfStrokes() {
+        var docKey = pdfReader.docKey;
+        var payload = { docKey: docKey, strokes: pdfReader.strokes, updatedAt: Date.now() };
+        var map = loadJson(LS_PDF_ANN, {});
+        map[docKey] = pdfReader.strokes;
+        saveJson(LS_PDF_ANN, map);
+        idbPut('pdf_annotations', payload).catch(function () {});
+      }
+
+      function syncPdfToolbarUI() {
+        pdfDrawToggle.classList.toggle('active', pdfReader.drawOn);
+        pdfDrawToggle.textContent = pdfReader.drawOn ? 'DRAW: ON' : 'DRAW';
+        pdfCanvas.classList.toggle('drawing', pdfReader.drawOn);
+        pdfAnnBar.querySelectorAll('[data-ptool]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-ptool') === pdfReader.tool);
+        });
+        pdfAnnBar.querySelectorAll('[data-pcolor]').forEach(function (dot) {
+          dot.classList.toggle('active', dot.getAttribute('data-pcolor') === pdfReader.color);
+        });
+      }
+
+      function closeBookReader() {
+        pdfReader.open = false;
+        pdfReader.drawOn = false;
+        pdfReader.laserPoints = [];
+        pdfOverlay.classList.remove('open');
+        pdfOverlay.classList.remove('fullscreen');
+        pdfFsBtn.classList.remove('active');
+        pdfFsBtn.textContent = 'Full Screen';
+        pdfIframe.src = 'about:blank';
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {});
+        }
+        render();
+      }
+
       function openBookSheet(chapter, bookCard) {
         var key = 'book_' + chapter.id + '_' + bookCard.key;
+        var docKey = chapter.id + ':' + bookCard.label;
         var saved = state.savedBooks[key];
         var savedUrl = state.previewUrls[key] || bookCard.drivePreviewUrl || '';
         var onlineNow = isOnline();
         var embedUrl = onlineNow ? toEmbedUrl(savedUrl, 'book') : '';
 
-        sheetTitle.textContent = bookCard.label + ' · ' + chapter.code;
-        var html = '';
-        if (embedUrl) {
-          html += '<iframe class="preview-frame" src="' + esc(embedUrl) + '" title="' + esc(bookCard.label) + '"></iframe>';
-        }
-        if (saved) {
-          html += '<div class="panel-card" style="margin-bottom:10px;">' +
-            '<h3>Local PDF Ready</h3>' +
-            '<p>' + esc(saved.name) + ' · ' + esc(formatSize(saved.size)) + ' (IndexedDB)</p>' +
-            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-              '<button type="button" class="btn" id="sheet-open-pdf">Open Local PDF</button>' +
-              '<button type="button" class="btn outline" id="sheet-pick-pdf">Replace PDF</button>' +
-              '<button type="button" class="btn danger" id="sheet-del-pdf">Remove</button>' +
-            '</div>' +
-          '</div>';
-        } else {
-          html += '<div class="panel-card" style="margin-bottom:10px;">' +
-            '<h3>Offline Only — Add local PDF</h3>' +
-            '<p>' + esc(onlineNow ? 'Pick a local PDF for offline viewing in the built-in reader, or add an optional Google Drive / PDF link below.' : 'Offline mode: online preview is paused. Pick a local PDF from device storage.') + '</p>' +
-            '<button type="button" class="btn" id="sheet-pick-pdf">Add Local PDF</button>' +
-          '</div>';
-        }
-        if (onlineNow) {
-          html += '<div class="panel-card" style="margin-bottom:0;">' +
-            '<h3>Optional Online Preview URL</h3>' +
-            '<div class="form-row">' +
-              '<input type="url" class="text-input" id="sheet-url-input" placeholder="https://drive.google.com/file/d/.../view" value="' + esc(savedUrl) + '" />' +
-              '<button type="button" class="btn" id="sheet-save-url">Save</button>' +
-            '</div>' +
-          '</div>';
-        }
-        sheetBody.innerHTML = html;
-        previewSheet.classList.add('open');
+        pdfReader.open = true;
+        pdfReader.chapter = chapter;
+        pdfReader.bookCard = bookCard;
+        pdfReader.storageKey = key;
+        pdfReader.docKey = docKey;
+        pdfReader.drawOn = false;
+        pdfReader.laserPoints = [];
 
-        var pickBtn = document.getElementById('sheet-pick-pdf');
-        if (pickBtn) pickBtn.addEventListener('click', function () {
-          state.pdfTargetKey = key;
-          pdfInput.value = '';
-          pdfInput.click();
-        });
-        var openBtn = document.getElementById('sheet-open-pdf');
-        if (openBtn) openBtn.addEventListener('click', function () {
-          idbGet('books', key).then(function (rec) {
-            if (!rec || !rec.dataUrl) { showToast('PDF not found'); return; }
-            if (window.AndroidApp && window.AndroidApp.openLocalPdf) window.AndroidApp.openLocalPdf(rec.name, rec.dataUrl);
-            else showToast('PDF viewer unavailable');
-          });
-        });
-        var delBtn = document.getElementById('sheet-del-pdf');
-        if (delBtn) delBtn.addEventListener('click', function () {
-          idbDelete('books', key).then(function () {
-            delete state.savedBooks[key];
-            previewSheet.classList.remove('open');
-            showToast('Local PDF removed');
-            render();
-          });
-        });
-        var saveUrlBtn = document.getElementById('sheet-save-url');
-        if (saveUrlBtn) saveUrlBtn.addEventListener('click', function () {
-          var v = (document.getElementById('sheet-url-input').value || '').trim();
-          if (v && !/^https:\/\//i.test(v)) { showToast('Use an https:// URL'); return; }
-          state.previewUrls[key] = v;
-          saveJson(LS_PREVIEW_URLS, state.previewUrls);
-          openBookSheet(chapter, bookCard);
+        pdfTitleEl.textContent = bookCard.label + ' · ' + chapter.code;
+        pdfUrlInput.value = savedUrl;
+        pdfUrlRow.style.display = onlineNow ? 'flex' : 'none';
+        pdfLocalOpenBtn.style.display = saved ? 'inline-flex' : 'none';
+        pdfLocalRemoveBtn.style.display = saved ? 'inline-flex' : 'none';
+        pdfLocalPickBtn.textContent = saved ? 'Replace PDF' : 'Add Local PDF';
+        pdfPageInd.textContent = saved ? ('Local PDF · ' + saved.name) : 'Page 1 / 1';
+
+        if (embedUrl) {
+          pdfIframe.style.display = 'block';
+          pdfEmpty.style.display = 'none';
+          pdfIframe.src = embedUrl;
+        } else {
+          pdfIframe.style.display = 'none';
+          pdfIframe.src = 'about:blank';
+          pdfEmpty.style.display = 'block';
+          pdfEmptyTitle.textContent = saved ? 'Local PDF Ready' : 'Offline Only — Add local PDF';
+          pdfEmptyDesc.textContent = saved
+            ? (saved.name + ' · ' + formatSize(saved.size) + ' (IndexedDB). Tap Open Local PDF below.')
+            : (onlineNow ? 'Pick a local PDF for offline reading, or paste an online preview URL below.' : 'You are offline. Online preview is paused; add a local PDF to read offline.');
+        }
+
+        pdfOverlay.classList.add('open');
+        pdfAnnBar.classList.remove('open');
+        pdfAnnToggle.classList.remove('active');
+        syncPdfToolbarUI();
+
+        loadPdfStrokes(docKey).then(function (strokes) {
+          pdfReader.strokes = strokes;
+          resizePdfCanvas();
         });
       }
+
+      document.getElementById('pdf-back-btn').addEventListener('click', closeBookReader);
+      pdfAnnToggle.addEventListener('click', function () {
+        var openNow = pdfAnnBar.classList.toggle('open');
+        pdfAnnToggle.classList.toggle('active', openNow);
+        setTimeout(resizePdfCanvas, 40);
+      });
+      pdfReloadBtn.addEventListener('click', function () {
+        if (!pdfReader.chapter || !pdfReader.bookCard) return;
+        var savedUrl = state.previewUrls[pdfReader.storageKey] || pdfReader.bookCard.drivePreviewUrl || '';
+        var embedUrl = isOnline() ? toEmbedUrl(savedUrl, 'book') : '';
+        if (embedUrl) {
+          pdfIframe.src = 'about:blank';
+          setTimeout(function () { pdfIframe.src = embedUrl; }, 60);
+        }
+        loadPdfStrokes(pdfReader.docKey).then(function (strokes) {
+          pdfReader.strokes = strokes;
+          resizePdfCanvas();
+        });
+        showToast('Reloaded');
+      });
+      pdfFsBtn.addEventListener('click', function () {
+        var isFs = pdfOverlay.classList.toggle('fullscreen');
+        pdfFsBtn.classList.toggle('active', isFs);
+        pdfFsBtn.textContent = isFs ? 'Exit Full' : 'Full Screen';
+        if (isFs && pdfOverlay.requestFullscreen) {
+          pdfOverlay.requestFullscreen().catch(function () {});
+        } else if (!isFs && document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {});
+        }
+        setTimeout(resizePdfCanvas, 60);
+      });
+      pdfDrawToggle.addEventListener('click', function () {
+        pdfReader.drawOn = !pdfReader.drawOn;
+        syncPdfToolbarUI();
+      });
+      pdfAnnBar.querySelectorAll('[data-pcolor]').forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          pdfReader.color = dot.getAttribute('data-pcolor');
+          if (pdfReader.tool === 'erase') pdfReader.tool = 'pen';
+          syncPdfToolbarUI();
+        });
+      });
+      pdfAnnBar.querySelectorAll('[data-ptool]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          pdfReader.tool = btn.getAttribute('data-ptool');
+          pdfReader.drawOn = true;
+          syncPdfToolbarUI();
+        });
+      });
+      document.getElementById('pdf-reset-strokes').addEventListener('click', function () {
+        pdfReader.strokes = [];
+        pdfReader.laserPoints = [];
+        persistPdfStrokes();
+        drawPdfAnnotations();
+        showToast('Annotations cleared');
+      });
+      document.getElementById('pdf-export-strokes').addEventListener('click', function () {
+        var fname = pdfReader.docKey.replace(/[^a-zA-Z0-9._-]/g, '_') + '_annotations.json';
+        exportFile(fname, 'application/json', JSON.stringify({ docKey: pdfReader.docKey, strokes: pdfReader.strokes }, null, 2));
+      });
+      document.getElementById('pdf-import-strokes').addEventListener('click', function () {
+        pdfAnnImportInput.value = '';
+        pdfAnnImportInput.click();
+      });
+      pdfAnnImportInput.addEventListener('change', function (ev) {
+        var f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        var r = new FileReader();
+        r.onload = function () {
+          try {
+            var parsed = JSON.parse(String(r.result || '{}'));
+            var arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.strokes) ? parsed.strokes : null);
+            if (!arr) throw new Error('bad');
+            pdfReader.strokes = arr;
+            persistPdfStrokes();
+            drawPdfAnnotations();
+            showToast('Imported ' + arr.length + ' strokes');
+          } catch (e) { showToast('Invalid annotations JSON'); }
+        };
+        r.readAsText(f);
+      });
+
+      function pdfPointerPos(ev) {
+        var rect = pdfCanvas.getBoundingClientRect();
+        var clientX = ev.touches && ev.touches[0] ? ev.touches[0].clientX : ev.clientX;
+        var clientY = ev.touches && ev.touches[0] ? ev.touches[0].clientY : ev.clientY;
+        return [
+          Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width))),
+          Math.max(0, Math.min(1, (clientY - rect.top) / Math.max(1, rect.height)))
+        ];
+      }
+      function eraseStrokeAt(nx, ny) {
+        var changed = false;
+        for (var i = pdfReader.strokes.length - 1; i >= 0; i--) {
+          var pts = pdfReader.strokes[i].points || [];
+          for (var j = 0; j < pts.length; j++) {
+            var dx = pts[j][0] - nx, dy = pts[j][1] - ny;
+            if (dx * dx + dy * dy < 0.0018) {
+              pdfReader.strokes.splice(i, 1);
+              changed = true;
+              break;
+            }
+          }
+        }
+        if (changed) { persistPdfStrokes(); drawPdfAnnotations(); }
+      }
+      function startPdfDraw(ev) {
+        if (!pdfReader.drawOn) return;
+        ev.preventDefault();
+        var pt = pdfPointerPos(ev);
+        if (pdfReader.tool === 'laser') {
+          clearTimeout(pdfReader.laserTimer);
+          pdfReader.laserPoints = [pt];
+          drawPdfAnnotations();
+          return;
+        }
+        if (pdfReader.tool === 'erase') {
+          eraseStrokeAt(pt[0], pt[1]);
+          return;
+        }
+        pdfReader.activeStroke = {
+          tool: pdfReader.tool,
+          color: pdfReader.color,
+          widthNorm: pdfReader.tool === 'hi' ? 0.026 : 0.0045,
+          points: [pt]
+        };
+        drawPdfAnnotations();
+      }
+      function movePdfDraw(ev) {
+        if (!pdfReader.drawOn) return;
+        if (pdfReader.tool !== 'laser' && pdfReader.tool !== 'erase' && !pdfReader.activeStroke) return;
+        ev.preventDefault();
+        var pt = pdfPointerPos(ev);
+        if (pdfReader.tool === 'laser') {
+          pdfReader.laserPoints.push(pt);
+          if (pdfReader.laserPoints.length > 24) pdfReader.laserPoints.shift();
+          drawPdfAnnotations();
+          return;
+        }
+        if (pdfReader.tool === 'erase') {
+          eraseStrokeAt(pt[0], pt[1]);
+          return;
+        }
+        pdfReader.activeStroke.points.push(pt);
+        drawPdfAnnotations();
+      }
+      function endPdfDraw() {
+        if (pdfReader.tool === 'laser') {
+          clearTimeout(pdfReader.laserTimer);
+          pdfReader.laserTimer = setTimeout(function () {
+            pdfReader.laserPoints = [];
+            drawPdfAnnotations();
+          }, 650);
+          return;
+        }
+        if (pdfReader.activeStroke) {
+          pdfReader.strokes.push(pdfReader.activeStroke);
+          pdfReader.activeStroke = null;
+          persistPdfStrokes();
+          drawPdfAnnotations();
+        }
+      }
+      pdfCanvas.addEventListener('pointerdown', startPdfDraw);
+      pdfCanvas.addEventListener('pointermove', movePdfDraw);
+      pdfCanvas.addEventListener('pointerup', endPdfDraw);
+      pdfCanvas.addEventListener('pointercancel', endPdfDraw);
+      window.addEventListener('resize', function () { if (pdfReader.open) resizePdfCanvas(); });
+
+      function triggerPdfPick() {
+        state.pdfTargetKey = pdfReader.storageKey;
+        pdfInput.value = '';
+        pdfInput.click();
+      }
+      pdfLocalPickBtn.addEventListener('click', triggerPdfPick);
+      document.getElementById('pdf-empty-pick-btn').addEventListener('click', triggerPdfPick);
+      pdfLocalOpenBtn.addEventListener('click', function () {
+        idbGet('books', pdfReader.storageKey).then(function (rec) {
+          if (!rec || !rec.dataUrl) { showToast('PDF not found'); return; }
+          if (window.AndroidApp && window.AndroidApp.openLocalPdfWithKey) {
+            window.AndroidApp.openLocalPdfWithKey(rec.name, rec.dataUrl, pdfReader.docKey);
+          } else if (window.AndroidApp && window.AndroidApp.openLocalPdf) {
+            window.AndroidApp.openLocalPdf(rec.name, rec.dataUrl);
+          } else {
+            showToast('PDF viewer unavailable');
+          }
+        });
+      });
+      pdfLocalRemoveBtn.addEventListener('click', function () {
+        idbDelete('books', pdfReader.storageKey).then(function () {
+          delete state.savedBooks[pdfReader.storageKey];
+          showToast('Local PDF removed');
+          openBookSheet(pdfReader.chapter, pdfReader.bookCard);
+        });
+      });
+      pdfUrlSaveBtn.addEventListener('click', function () {
+        var v = (pdfUrlInput.value || '').trim();
+        if (v && !/^https:\/\//i.test(v)) { showToast('Use an https:// URL'); return; }
+        state.previewUrls[pdfReader.storageKey] = v;
+        saveJson(LS_PREVIEW_URLS, state.previewUrls);
+        openBookSheet(pdfReader.chapter, pdfReader.bookCard);
+      });
 
       function openLectureSheet(chapter, lecCard) {
         var key = 'lec_' + chapter.id + '_' + lecCard.key;
@@ -1692,13 +2226,7 @@
           '</div>';
         }
 
-        var chapterOptions = getAllChapters().map(function (p) {
-          return '<option value="' + esc(p.chapter.id) + '"' + (p.chapter.id === state.importTargetChapterId ? ' selected' : '') + '>' +
-            esc(p.subject.name + ' · ' + p.chapter.code + ' — ' + p.chapter.title) +
-          '</option>';
-        }).join('');
-
-        screenEl.innerHTML =
+screenEl.innerHTML =
           '<div class="home-grid">' +
             '<div class="home-card tone-' + cch.accent + '" data-open-subject="CCH">' +
               '<div class="home-card-top">' +
@@ -1731,20 +2259,7 @@
               '</div>' + chevSvg() +
             '</div>' +
           '</div>' +
-          resumeHtml +
-          '<div class="section-kicker">External Downloads &amp; Offline Import</div>' +
-          '<div class="panel-card">' +
-            '<h3>Import HTML / ZIP into IndexedDB</h3>' +
-            '<p>Add new chapters without rebuilding the APK, or download external files using Android DownloadManager.</p>' +
-            '<div class="form-row">' +
-              '<select class="select-input" id="home-import-ch">' + chapterOptions + '</select>' +
-              '<button type="button" class="btn" id="home-import-btn">Import HTML / ZIP</button>' +
-            '</div>' +
-            '<div class="form-row">' +
-              '<input type="url" class="text-input" id="home-dl-url" placeholder="https://... (.html, .zip, or .pdf)" />' +
-              '<button type="button" class="btn outline" id="home-dl-btn">Download</button>' +
-            '</div>' +
-          '</div>';
+          resumeHtml;
 
         screenEl.querySelectorAll('[data-open-subject]').forEach(function (card) {
           card.addEventListener('click', function () { switchNav(card.getAttribute('data-open-subject')); });
@@ -1763,27 +2278,7 @@
           });
         }
 
-        var chSel = document.getElementById('home-import-ch');
-        if (chSel) chSel.addEventListener('change', function () { state.importTargetChapterId = chSel.value; });
-        var impBtn = document.getElementById('home-import-btn');
-        if (impBtn) impBtn.addEventListener('click', function () {
-          state.importTargetChapterId = chSel ? chSel.value : 'bio-ch01';
-          importInput.value = '';
-          importInput.click();
-        });
-        var dlBtn = document.getElementById('home-dl-btn');
-        if (dlBtn) dlBtn.addEventListener('click', function () {
-          var url = (document.getElementById('home-dl-url').value || '').trim();
-          if (!/^https?:\/\//i.test(url)) { showToast('Enter a valid http(s) URL'); return; }
-          if (!isOnline()) { showToast('Offline — connect to download'); return; }
-          if (window.AndroidApp && window.AndroidApp.downloadExternal) {
-            var mime = url.toLowerCase().indexOf('.zip') !== -1 ? 'application/zip' :
-                       url.toLowerCase().indexOf('.pdf') !== -1 ? 'application/pdf' : 'text/html';
-            window.AndroidApp.downloadExternal(url, mime);
-          } else {
-            window.open(url, '_blank');
-          }
-        });
+
       }
 
       function renderSubject(subject) {
@@ -2042,6 +2537,7 @@
             state.savedBooks[key] = { name: rec.name, size: rec.size, savedAt: rec.savedAt };
             previewSheet.classList.remove('open');
             showToast('Local PDF saved offline');
+            if (pdfReader.open && pdfReader.storageKey === key) openBookSheet(pdfReader.chapter, pdfReader.bookCard);
             render();
           }).catch(function () { showToast('PDF too large for IndexedDB'); });
         };
@@ -2130,6 +2626,7 @@
       });
 
       window.__medsutraHandleBack = function () {
+        if (pdfOverlay.classList.contains('open')) { closeBookReader(); return true; }
         if (previewSheet.classList.contains('open')) { previewSheet.classList.remove('open'); return true; }
         if (viewerOverlay.classList.contains('open')) { closeModuleViewer(); return true; }
         if (state.chapterId) { state.chapterId = null; render(); return true; }

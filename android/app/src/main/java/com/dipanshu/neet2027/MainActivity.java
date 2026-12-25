@@ -642,6 +642,11 @@ public class MainActivity extends AppCompatActivity {
 
         @JavascriptInterface
         public boolean openLocalPdf(String filename, String base64Data) {
+            return openLocalPdfWithKey(filename, base64Data, filename);
+        }
+
+        @JavascriptInterface
+        public boolean openLocalPdfWithKey(String filename, String base64Data, String docKey) {
             if (TextUtils.isEmpty(base64Data)) {
                 return false;
             }
@@ -667,11 +672,13 @@ public class MainActivity extends AppCompatActivity {
                     fos.write(bytes);
                     fos.flush();
                 }
+                final String resolvedDocKey = TextUtils.isEmpty(docKey) ? safeName : docKey;
                 runOnUiThread(() -> {
                     Intent intent = new Intent(MainActivity.this, PdfViewerActivity.class);
                     intent.putExtra(PdfViewerActivity.EXTRA_PDF_PATH, outFile.getAbsolutePath());
                     intent.putExtra(PdfViewerActivity.EXTRA_PDF_TITLE,
                             TextUtils.isEmpty(filename) ? "Local PDF" : filename);
+                    intent.putExtra(PdfViewerActivity.EXTRA_DOC_KEY, resolvedDocKey);
                     startActivity(intent);
                 });
                 return true;
