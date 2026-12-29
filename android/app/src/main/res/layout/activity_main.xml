@@ -9,17 +9,7 @@
         android:id="@+id/web_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@color/surface_bg"
         android:overScrollMode="ifContentScrolls" />
-
-    <ProgressBar
-        android:id="@+id/progress_bar"
-        style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="match_parent"
-        android:layout_height="3dp"
-        android:layout_gravity="top"
-        android:max="100"
-        android:progressTint="@color/brand_accent"
-        android:progressBackgroundTint="@android:color/transparent"
-        android:visibility="gone" />
 
 </FrameLayout>

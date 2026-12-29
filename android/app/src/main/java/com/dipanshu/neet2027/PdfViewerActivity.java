@@ -52,11 +52,10 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * MedSutra Dark Mode offline PDF Reader powered by Android's native PdfRenderer.
- * Top bar: < BACK | Title | Annotate | Reload | Full Screen.
- * Inline Annotate toolbar: DRAW toggle, 5 color dots, Pen, Hi (highlighter),
- * Laser (temporary pointer, never persisted), and Erase.
- * Strokes persist per docKey (e.g. bio-ch01:NcertVault) + page index as JSON.
+ * MedSutra Core Midnight Indigo PDF Reader powered by Android PdfRenderer.
+ * Single-line bar: Back + Title | Annotate | Reload | Full Screen (no Next/Prev steppers).
+ * Continuous vertical page scroll with aligned Annotate overlay:
+ * DRAW toggle, 5 color dots, Pen, Hi, ~2.2s non-saved Laser trail, Erase, Undo, Clear.
  */
 public class PdfViewerActivity extends AppCompatActivity {
 
@@ -64,15 +63,16 @@ public class PdfViewerActivity extends AppCompatActivity {
     public static final String EXTRA_PDF_TITLE = "pdf_title";
     public static final String EXTRA_DOC_KEY = "doc_key";
 
+    private static final long LASER_FADE_MS = 2200L;
     private static final int[] PALETTE = new int[]{
-            Color.parseColor("#F59E0B"), // yellow/amber
-            Color.parseColor("#14B8A6"), // teal
+            Color.parseColor("#F59E0B"), // amber
+            Color.parseColor("#06B6D4"), // cyan
+            Color.parseColor("#8B5CF6"), // violet
             Color.parseColor("#EF4444"), // red
-            Color.parseColor("#3B82F6"), // blue
-            Color.parseColor("#FFFFFF")  // white
+            Color.parseColor("#F8FAFC")  // white
     };
     private static final String[] PALETTE_HEX = new String[]{
-            "#F59E0B", "#14B8A6", "#EF4444", "#3B82F6", "#FFFFFF"
+            "#F59E0B", "#06B6D4", "#8B5CF6", "#EF4444", "#F8FAFC"
     };
 
     private static final String TOOL_PEN = "pen";
@@ -82,21 +82,14 @@ public class PdfViewerActivity extends AppCompatActivity {
 
     private ParcelFileDescriptor fileDescriptor;
     private PdfRenderer pdfRenderer;
-    private PdfRenderer.Page currentPage;
-    private Bitmap currentBitmap;
+    private final List<Bitmap> renderedBitmaps = new ArrayList<>();
 
     private String pdfPath = "";
     private String docKey = "default";
-    private int pageIndex = 0;
 
-    private LinearLayout topBar;
+    private LinearLayout pagesContainer;
     private LinearLayout annotateBar;
-    private LinearLayout bottomBar;
-    private ImageView pageImage;
     private AnnotationOverlayView overlayView;
-    private TextView pageInfo;
-    private Button prevBtn;
-    private Button nextBtn;
     private Button annotateToggleBtn;
     private Button fullScreenBtn;
     private Button drawToggleBtn;
@@ -109,14 +102,14 @@ public class PdfViewerActivity extends AppCompatActivity {
     private String activeTool = TOOL_PEN;
     private int activeColorIndex = 0;
 
-    private final Map<Integer, List<Stroke>> strokesByPage = new HashMap<>();
+    private final List<Stroke> strokes = new ArrayList<>();
 
     private static final class Stroke {
         final String tool;
         final String colorHex;
         final int colorInt;
         final float widthNorm;
-        final List<float[]> points = new ArrayList<>(); // normalized [0..1, 0..1]
+        final List<float[]> points = new ArrayList<>();
 
         Stroke(String tool, String colorHex) {
             this.tool = tool;
@@ -142,9 +135,7 @@ public class PdfViewerActivity extends AppCompatActivity {
         }
 
         static Stroke fromJson(JSONObject o) throws Exception {
-            String tool = o.optString("tool", TOOL_PEN);
-            String color = o.optString("color", "#F59E0B");
-            Stroke s = new Stroke(tool, color);
+            Stroke s = new Stroke(o.optString("tool", TOOL_PEN), o.optString("color", "#F59E0B"));
             JSONArray pts = o.optJSONArray("points");
             if (pts != null) {
                 for (int i = 0; i < pts.length(); i++) {
@@ -159,7 +150,7 @@ public class PdfViewerActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        int bgDark = Color.parseColor("#0B1120");
+        int bgDark = Color.parseColor("#06060D");
         EdgeToEdge.enable(this, SystemBarStyle.dark(bgDark), SystemBarStyle.dark(bgDark));
 
         pdfPath = getIntent().getStringExtra(EXTRA_PDF_PATH);
@@ -181,20 +172,20 @@ public class PdfViewerActivity extends AppCompatActivity {
             return WindowInsetsCompat.CONSUMED;
         });
 
-        // Top Bar: < BACK | Title | Annotate | Reload | Full Screen
-        topBar = new LinearLayout(this);
+        // Single-line header: Back + Title | Annotate | Reload | Full Screen
+        LinearLayout topBar = new LinearLayout(this);
         topBar.setOrientation(LinearLayout.HORIZONTAL);
         topBar.setGravity(Gravity.CENTER_VERTICAL);
-        topBar.setBackgroundColor(Color.parseColor("#131C31"));
+        topBar.setBackgroundColor(Color.parseColor("#0D0F1D"));
         topBar.setPadding(dp(8), dp(8), dp(8), dp(8));
 
-        Button backBtn = makeChipButton("< BACK", Color.parseColor("#1A2640"), Color.WHITE);
+        Button backBtn = makeChipButton("←", Color.parseColor("#14182D"), Color.WHITE);
         backBtn.setOnClickListener(v -> finish());
         topBar.addView(backBtn, wrapLp(0, 0, dp(6), 0));
 
         TextView titleView = new TextView(this);
-        titleView.setText(!TextUtils.isEmpty(rawTitle) ? rawTitle : "NcertVault");
-        titleView.setTextColor(Color.parseColor("#F8FAFC"));
+        titleView.setText(!TextUtils.isEmpty(rawTitle) ? rawTitle : "Document");
+        titleView.setTextColor(Color.parseColor("#F1F5F9"));
         titleView.setTextSize(14f);
         titleView.setSingleLine(true);
         titleView.setEllipsize(TextUtils.TruncateAt.END);
@@ -202,7 +193,7 @@ public class PdfViewerActivity extends AppCompatActivity {
         titleLp.rightMargin = dp(6);
         topBar.addView(titleView, titleLp);
 
-        annotateToggleBtn = makeChipButton("Annotate", Color.parseColor("#1A2640"), Color.WHITE);
+        annotateToggleBtn = makeChipButton("Annotate", Color.parseColor("#14182D"), Color.WHITE);
         annotateToggleBtn.setOnClickListener(v -> {
             annotateBarVisible = !annotateBarVisible;
             annotateBar.setVisibility(annotateBarVisible ? View.VISIBLE : View.GONE);
@@ -210,25 +201,25 @@ public class PdfViewerActivity extends AppCompatActivity {
         });
         topBar.addView(annotateToggleBtn, wrapLp(0, 0, dp(4), 0));
 
-        Button reloadBtn = makeChipButton("Reload", Color.parseColor("#1A2640"), Color.WHITE);
+        Button reloadBtn = makeChipButton("Reload", Color.parseColor("#14182D"), Color.WHITE);
         reloadBtn.setOnClickListener(v -> {
-            reloadPdf();
+            renderAllPages();
             Toast.makeText(this, "Reloaded", Toast.LENGTH_SHORT).show();
         });
         topBar.addView(reloadBtn, wrapLp(0, 0, dp(4), 0));
 
-        fullScreenBtn = makeChipButton("Full", Color.parseColor("#1A2640"), Color.WHITE);
+        fullScreenBtn = makeChipButton("Full", Color.parseColor("#14182D"), Color.WHITE);
         fullScreenBtn.setOnClickListener(v -> toggleFullScreen());
         topBar.addView(fullScreenBtn, wrapLp(0, 0, 0, 0));
 
         root.addView(topBar, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        // Inline Toggleable Annotate Toolbar
+        // Inline Toggleable Annotate Toolbar: DRAW | 5 dots | Pen | Hi | Laser | Erase | Undo | Clear
         annotateBar = new LinearLayout(this);
         annotateBar.setOrientation(LinearLayout.HORIZONTAL);
         annotateBar.setGravity(Gravity.CENTER_VERTICAL);
-        annotateBar.setBackgroundColor(Color.parseColor("#1A2640"));
+        annotateBar.setBackgroundColor(Color.parseColor("#14182D"));
         annotateBar.setPadding(dp(8), dp(6), dp(8), dp(6));
         annotateBar.setVisibility(View.GONE);
 
@@ -238,7 +229,7 @@ public class PdfViewerActivity extends AppCompatActivity {
         toolRow.setOrientation(LinearLayout.HORIZONTAL);
         toolRow.setGravity(Gravity.CENTER_VERTICAL);
 
-        drawToggleBtn = makeChipButton("DRAW", Color.parseColor("#253352"), Color.WHITE);
+        drawToggleBtn = makeChipButton("DRAW", Color.parseColor("#222847"), Color.WHITE);
         drawToggleBtn.setOnClickListener(v -> {
             drawEnabled = !drawEnabled;
             updateToolbarStyles();
@@ -252,9 +243,7 @@ public class PdfViewerActivity extends AppCompatActivity {
             dlp.rightMargin = dp(6);
             dot.setOnClickListener(v -> {
                 activeColorIndex = idx;
-                if (TOOL_ERASE.equals(activeTool)) {
-                    activeTool = TOOL_PEN;
-                }
+                if (TOOL_ERASE.equals(activeTool)) activeTool = TOOL_PEN;
                 updateToolbarStyles();
             });
             colorDots.add(dot);
@@ -266,14 +255,23 @@ public class PdfViewerActivity extends AppCompatActivity {
         addToolButton(toolRow, TOOL_LASER, "Laser");
         addToolButton(toolRow, TOOL_ERASE, "Erase");
 
-        Button clearPageBtn = makeChipButton("Reset", Color.parseColor("#361217"), Color.parseColor("#EF4444"));
-        clearPageBtn.setOnClickListener(v -> {
-            strokesByPage.remove(pageIndex);
+        Button undoBtn = makeChipButton("Undo", Color.parseColor("#222847"), Color.WHITE);
+        undoBtn.setOnClickListener(v -> {
+            if (!strokes.isEmpty()) {
+                strokes.remove(strokes.size() - 1);
+                saveAnnotationsToDisk();
+                overlayView.invalidate();
+            }
+        });
+        toolRow.addView(undoBtn, wrapLp(dp(2), 0, dp(4), 0));
+
+        Button clearBtn = makeChipButton("Clear", Color.parseColor("#3B1219"), Color.parseColor("#FCA5A5"));
+        clearBtn.setOnClickListener(v -> {
+            strokes.clear();
             saveAnnotationsToDisk();
             overlayView.invalidate();
-            Toast.makeText(this, "Page strokes cleared", Toast.LENGTH_SHORT).show();
         });
-        toolRow.addView(clearPageBtn, wrapLp(dp(4), 0, 0, 0));
+        toolRow.addView(clearBtn, wrapLp(0, 0, 0, 0));
 
         toolScroll.addView(toolRow);
         annotateBar.addView(toolScroll, new LinearLayout.LayoutParams(
@@ -281,72 +279,44 @@ public class PdfViewerActivity extends AppCompatActivity {
         root.addView(annotateBar, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        // Scrollable PDF page + aligned annotation canvas
+        // Continuous vertical scroll (no Next/Prev steppers) + vector annotation canvas
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
-        FrameLayout pageContainer = new FrameLayout(this);
-        pageImage = new ImageView(this);
-        pageImage.setAdjustViewBounds(true);
-        pageImage.setScaleType(ImageView.ScaleType.FIT_START);
-        pageImage.setBackgroundColor(Color.WHITE);
-        pageContainer.addView(pageImage, new FrameLayout.LayoutParams(
+        FrameLayout docFrame = new FrameLayout(this);
+
+        pagesContainer = new LinearLayout(this);
+        pagesContainer.setOrientation(LinearLayout.VERTICAL);
+        pagesContainer.setBackgroundColor(Color.parseColor("#06060D"));
+        docFrame.addView(pagesContainer, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         overlayView = new AnnotationOverlayView(this);
-        pageContainer.addView(overlayView, new FrameLayout.LayoutParams(
+        docFrame.addView(overlayView, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        scroll.addView(pageContainer, new ViewGroup.LayoutParams(
+        scroll.addView(docFrame, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(scroll, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        // Bottom pager bar: Prev | Page X / Y | Next
-        bottomBar = new LinearLayout(this);
-        bottomBar.setOrientation(LinearLayout.HORIZONTAL);
-        bottomBar.setGravity(Gravity.CENTER_VERTICAL);
-        bottomBar.setBackgroundColor(Color.parseColor("#131C31"));
-        bottomBar.setPadding(dp(10), dp(8), dp(10), dp(8));
-
-        prevBtn = makeChipButton("Prev", Color.parseColor("#0F766E"), Color.WHITE);
-        prevBtn.setOnClickListener(v -> showPage(pageIndex - 1));
-        bottomBar.addView(prevBtn, wrapLp(0, 0, 0, 0));
-
-        pageInfo = new TextView(this);
-        pageInfo.setTextColor(Color.parseColor("#F8FAFC"));
-        pageInfo.setGravity(Gravity.CENTER);
-        pageInfo.setTextSize(13.5f);
-        bottomBar.addView(pageInfo, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        nextBtn = makeChipButton("Next", Color.parseColor("#0F766E"), Color.WHITE);
-        nextBtn.setOnClickListener(v -> showPage(pageIndex + 1));
-        bottomBar.addView(nextBtn, wrapLp(0, 0, 0, 0));
-
-        root.addView(bottomBar, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
         setContentView(root);
         updateToolbarStyles();
 
-        if (pdfPath == null || !openRenderer(new File(pdfPath))) {
+        if (!renderAllPages()) {
             Toast.makeText(this, R.string.pdf_open_failed, Toast.LENGTH_SHORT).show();
             finish();
-            return;
         }
-        showPage(0);
     }
 
     private void addToolButton(LinearLayout parent, String key, String label) {
-        Button b = makeChipButton(label, Color.parseColor("#253352"), Color.WHITE);
+        Button b = makeChipButton(label, Color.parseColor("#222847"), Color.WHITE);
         b.setOnClickListener(v -> {
             activeTool = key;
-            if (!drawEnabled) {
-                drawEnabled = true;
-            }
+            if (!drawEnabled) drawEnabled = true;
             updateToolbarStyles();
         });
         toolButtons.put(key, b);
-        parent.addView(b, wrapLp(0, 0, dp(5), 0));
+        parent.addView(b, wrapLp(0, 0, dp(4), 0));
     }
 
     private Button makeChipButton(String text, int bg, int fg) {
@@ -359,7 +329,7 @@ public class PdfViewerActivity extends AppCompatActivity {
         b.setMinimumWidth(0);
         b.setMinHeight(0);
         b.setMinimumHeight(0);
-        b.setPadding(dp(10), dp(6), dp(10), dp(6));
+        b.setPadding(dp(9), dp(6), dp(9), dp(6));
         setRoundedBg(b, bg, dp(8), Color.TRANSPARENT, 0);
         return b;
     }
@@ -368,9 +338,7 @@ public class PdfViewerActivity extends AppCompatActivity {
         GradientDrawable gd = new GradientDrawable();
         gd.setColor(fill);
         gd.setCornerRadius(radiusPx);
-        if (strokePx > 0) {
-            gd.setStroke(strokePx, strokeColor);
-        }
+        if (strokePx > 0) gd.setStroke(strokePx, strokeColor);
         v.setBackground(gd);
     }
 
@@ -382,25 +350,24 @@ public class PdfViewerActivity extends AppCompatActivity {
     }
 
     private void updateToolbarStyles() {
-        int teal = Color.parseColor("#0F766E");
-        int idle = Color.parseColor("#253352");
-        int topIdle = Color.parseColor("#1A2640");
-        setRoundedBg(annotateToggleBtn, annotateBarVisible ? teal : topIdle, dp(8), Color.TRANSPARENT, 0);
-        setRoundedBg(fullScreenBtn, fullScreen ? teal : topIdle, dp(8), Color.TRANSPARENT, 0);
+        int violet = Color.parseColor("#7C3AED");
+        int idle = Color.parseColor("#222847");
+        int topIdle = Color.parseColor("#14182D");
+        setRoundedBg(annotateToggleBtn, annotateBarVisible ? violet : topIdle, dp(8), Color.TRANSPARENT, 0);
+        setRoundedBg(fullScreenBtn, fullScreen ? violet : topIdle, dp(8), Color.TRANSPARENT, 0);
         fullScreenBtn.setText(fullScreen ? "Exit" : "Full");
-        setRoundedBg(drawToggleBtn, drawEnabled ? teal : idle, dp(8), Color.TRANSPARENT, 0);
+        setRoundedBg(drawToggleBtn, drawEnabled ? violet : idle, dp(8), Color.TRANSPARENT, 0);
         drawToggleBtn.setText(drawEnabled ? "DRAW: ON" : "DRAW");
 
         for (Map.Entry<String, Button> e : toolButtons.entrySet()) {
-            boolean active = e.getKey().equals(activeTool);
-            setRoundedBg(e.getValue(), active ? teal : idle, dp(8), Color.TRANSPARENT, 0);
+            setRoundedBg(e.getValue(), e.getKey().equals(activeTool) ? violet : idle, dp(8), Color.TRANSPARENT, 0);
         }
         for (int i = 0; i < colorDots.size(); i++) {
             GradientDrawable gd = new GradientDrawable();
             gd.setShape(GradientDrawable.OVAL);
             gd.setColor(PALETTE[i]);
             gd.setStroke(dp(i == activeColorIndex ? 3 : 1),
-                    i == activeColorIndex ? Color.parseColor("#14B8A6") : Color.parseColor("#475569"));
+                    i == activeColorIndex ? Color.parseColor("#06B6D4") : Color.parseColor("#475569"));
             colorDots.get(i).setBackground(gd);
         }
     }
@@ -409,29 +376,16 @@ public class PdfViewerActivity extends AppCompatActivity {
         fullScreen = !fullScreen;
         WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
         if (fullScreen) {
-            bottomBar.setVisibility(View.GONE);
             if (controller != null) {
                 controller.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
                 controller.hide(WindowInsetsCompat.Type.systemBars());
             }
         } else {
-            bottomBar.setVisibility(View.VISIBLE);
             if (controller != null) {
                 controller.show(WindowInsetsCompat.Type.systemBars());
             }
         }
         updateToolbarStyles();
-    }
-
-    private void reloadPdf() {
-        int savedPage = pageIndex;
-        closeRenderer();
-        if (pdfPath != null && openRenderer(new File(pdfPath))) {
-            int max = pdfRenderer.getPageCount() - 1;
-            showPage(Math.min(savedPage, Math.max(0, max)));
-        } else {
-            Toast.makeText(this, R.string.pdf_open_failed, Toast.LENGTH_SHORT).show();
-        }
     }
 
     private int dp(int value) {
@@ -444,42 +398,24 @@ public class PdfViewerActivity extends AppCompatActivity {
             //noinspection ResultOfMethodCallIgnored
             dir.mkdirs();
         }
-        String safe = docKey.replaceAll("[^a-zA-Z0-9._-]", "_");
-        return new File(dir, safe + ".json");
+        return new File(dir, docKey.replaceAll("[^a-zA-Z0-9._-]", "_") + ".json");
     }
 
     private void loadAnnotationsFromDisk() {
-        strokesByPage.clear();
+        strokes.clear();
         File f = getAnnotationFile();
-        if (!f.exists()) {
-            return;
-        }
+        if (!f.exists()) return;
         try (FileInputStream fis = new FileInputStream(f);
              ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
             byte[] buf = new byte[4096];
             int n;
-            while ((n = fis.read(buf)) != -1) {
-                baos.write(buf, 0, n);
-            }
+            while ((n = fis.read(buf)) != -1) baos.write(buf, 0, n);
             JSONObject root = new JSONObject(baos.toString(StandardCharsets.UTF_8.name()));
-            JSONObject pages = root.optJSONObject("pages");
-            if (pages == null) {
-                return;
-            }
-            JSONArray names = pages.names();
-            if (names == null) {
-                return;
-            }
-            for (int i = 0; i < names.length(); i++) {
-                String k = names.getString(i);
-                int pIdx = Integer.parseInt(k);
-                JSONArray arr = pages.optJSONArray(k);
-                if (arr == null) continue;
-                List<Stroke> list = new ArrayList<>();
-                for (int j = 0; j < arr.length(); j++) {
-                    list.add(Stroke.fromJson(arr.getJSONObject(j)));
+            JSONArray arr = root.optJSONArray("strokes");
+            if (arr != null) {
+                for (int i = 0; i < arr.length(); i++) {
+                    strokes.add(Stroke.fromJson(arr.getJSONObject(i)));
                 }
-                strokesByPage.put(pIdx, list);
             }
         } catch (Throwable ignored) {
         }
@@ -489,16 +425,9 @@ public class PdfViewerActivity extends AppCompatActivity {
         try {
             JSONObject root = new JSONObject();
             root.put("docKey", docKey);
-            JSONObject pages = new JSONObject();
-            for (Map.Entry<Integer, List<Stroke>> e : strokesByPage.entrySet()) {
-                if (e.getValue() == null || e.getValue().isEmpty()) continue;
-                JSONArray arr = new JSONArray();
-                for (Stroke s : e.getValue()) {
-                    arr.put(s.toJson());
-                }
-                pages.put(String.valueOf(e.getKey()), arr);
-            }
-            root.put("pages", pages);
+            JSONArray arr = new JSONArray();
+            for (Stroke s : strokes) arr.put(s.toJson());
+            root.put("strokes", arr);
             try (FileOutputStream fos = new FileOutputStream(getAnnotationFile())) {
                 fos.write(root.toString().getBytes(StandardCharsets.UTF_8));
                 fos.flush();
@@ -507,29 +436,54 @@ public class PdfViewerActivity extends AppCompatActivity {
         }
     }
 
-    private boolean openRenderer(File file) {
-        if (!file.exists()) {
-            return false;
-        }
+    private boolean renderAllPages() {
+        releaseBitmapsAndRenderer();
+        pagesContainer.removeAllViews();
+        if (pdfPath == null) return false;
+        File file = new File(pdfPath);
+        if (!file.exists()) return false;
         try {
             fileDescriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY);
             pdfRenderer = new PdfRenderer(fileDescriptor);
-            return pdfRenderer.getPageCount() > 0;
-        } catch (IOException | SecurityException e) {
+            int count = pdfRenderer.getPageCount();
+            if (count <= 0) return false;
+
+            DisplayMetrics dm = getResources().getDisplayMetrics();
+            int targetWidth = Math.max(Math.min(dm.widthPixels, 1080), 720);
+            int maxPages = Math.min(count, 40);
+
+            for (int i = 0; i < maxPages; i++) {
+                PdfRenderer.Page page = pdfRenderer.openPage(i);
+                int targetHeight = Math.max(1, Math.round((float) targetWidth * page.getHeight() / page.getWidth()));
+                Bitmap bmp = Bitmap.createBitmap(targetWidth, targetHeight, Bitmap.Config.ARGB_8888);
+                bmp.eraseColor(Color.WHITE);
+                page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+                page.close();
+                renderedBitmaps.add(bmp);
+
+                ImageView iv = new ImageView(this);
+                iv.setAdjustViewBounds(true);
+                iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                iv.setBackgroundColor(Color.WHITE);
+                iv.setImageBitmap(bmp);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                lp.bottomMargin = dp(8);
+                pagesContainer.addView(iv, lp);
+            }
+            overlayView.invalidate();
+            return true;
+        } catch (Throwable t) {
             return false;
         }
     }
 
-    private void closeRenderer() {
+    private void releaseBitmapsAndRenderer() {
+        for (Bitmap b : renderedBitmaps) {
+            if (b != null && !b.isRecycled()) b.recycle();
+        }
+        renderedBitmaps.clear();
         try {
-            if (currentPage != null) {
-                currentPage.close();
-                currentPage = null;
-            }
-            if (currentBitmap != null && !currentBitmap.isRecycled()) {
-                currentBitmap.recycle();
-                currentBitmap = null;
-            }
             if (pdfRenderer != null) {
                 pdfRenderer.close();
                 pdfRenderer = null;
@@ -542,55 +496,12 @@ public class PdfViewerActivity extends AppCompatActivity {
         }
     }
 
-    private void showPage(int index) {
-        if (pdfRenderer == null) {
-            return;
-        }
-        int count = pdfRenderer.getPageCount();
-        if (index < 0 || index >= count) {
-            return;
-        }
-        try {
-            if (currentPage != null) {
-                currentPage.close();
-                currentPage = null;
-            }
-            currentPage = pdfRenderer.openPage(index);
-            DisplayMetrics dm = getResources().getDisplayMetrics();
-            int targetWidth = Math.max(dm.widthPixels, 720);
-            int targetHeight = Math.max(1, Math.round(
-                    (float) targetWidth * currentPage.getHeight() / currentPage.getWidth()));
-
-            if (currentBitmap != null && !currentBitmap.isRecycled()) {
-                currentBitmap.recycle();
-            }
-            currentBitmap = Bitmap.createBitmap(targetWidth, targetHeight, Bitmap.Config.ARGB_8888);
-            currentBitmap.eraseColor(Color.WHITE);
-            currentPage.render(currentBitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
-            pageImage.setImageBitmap(currentBitmap);
-
-            pageIndex = index;
-            pageInfo.setText("Page " + (pageIndex + 1) + " / " + count);
-            prevBtn.setEnabled(pageIndex > 0);
-            nextBtn.setEnabled(pageIndex < count - 1);
-            prevBtn.setAlpha(pageIndex > 0 ? 1f : 0.45f);
-            nextBtn.setAlpha(pageIndex < count - 1 ? 1f : 0.45f);
-            overlayView.invalidate();
-        } catch (Throwable t) {
-            Toast.makeText(this, R.string.pdf_open_failed, Toast.LENGTH_SHORT).show();
-        }
-    }
-
     @Override
     protected void onDestroy() {
-        closeRenderer();
+        releaseBitmapsAndRenderer();
         super.onDestroy();
     }
 
-    /**
-     * Transparent vector annotation canvas aligned over the PDF page.
-     * Supports Pen, Highlighter (Hi), temporary Laser (never saved), and point Erase.
-     */
     private final class AnnotationOverlayView extends View {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path path = new Path();
@@ -611,17 +522,13 @@ public class PdfViewerActivity extends AppCompatActivity {
 
         @Override
         public boolean onTouchEvent(MotionEvent event) {
-            if (!drawEnabled) {
-                return false;
-            }
+            if (!drawEnabled) return false;
             int w = getWidth();
             int h = getHeight();
-            if (w <= 0 || h <= 0) {
-                return false;
-            }
+            if (w <= 0 || h <= 0) return false;
+
             float nx = Math.max(0f, Math.min(1f, event.getX() / w));
             float ny = Math.max(0f, Math.min(1f, event.getY() / h));
-
             getParent().requestDisallowInterceptTouchEvent(true);
 
             if (TOOL_LASER.equals(activeTool)) {
@@ -631,18 +538,31 @@ public class PdfViewerActivity extends AppCompatActivity {
                     laserPoints.add(new float[]{nx, ny});
                 } else if (event.getAction() == MotionEvent.ACTION_MOVE) {
                     laserPoints.add(new float[]{nx, ny});
-                    if (laserPoints.size() > 24) {
-                        laserPoints.remove(0);
-                    }
+                    if (laserPoints.size() > 36) laserPoints.remove(0);
                 } else {
-                    laserHandler.postDelayed(clearLaser, 650L);
+                    laserHandler.postDelayed(clearLaser, LASER_FADE_MS);
                 }
                 invalidate();
                 return true;
             }
 
             if (TOOL_ERASE.equals(activeTool)) {
-                eraseNear(nx, ny);
+                boolean removed = false;
+                for (int i = strokes.size() - 1; i >= 0; i--) {
+                    for (float[] p : strokes.get(i).points) {
+                        float dx = p[0] - nx;
+                        float dy = p[1] - ny;
+                        if (dx * dx + dy * dy < 0.0008f) {
+                            strokes.remove(i);
+                            removed = true;
+                            break;
+                        }
+                    }
+                }
+                if (removed) {
+                    saveAnnotationsToDisk();
+                    invalidate();
+                }
                 return true;
             }
 
@@ -661,12 +581,7 @@ public class PdfViewerActivity extends AppCompatActivity {
                 case MotionEvent.ACTION_UP:
                 case MotionEvent.ACTION_CANCEL:
                     if (activeStroke != null) {
-                        List<Stroke> list = strokesByPage.get(pageIndex);
-                        if (list == null) {
-                            list = new ArrayList<>();
-                            strokesByPage.put(pageIndex, list);
-                        }
-                        list.add(activeStroke);
+                        strokes.add(activeStroke);
                         activeStroke = null;
                         saveAnnotationsToDisk();
                         invalidate();
@@ -677,46 +592,16 @@ public class PdfViewerActivity extends AppCompatActivity {
             }
         }
 
-        private void eraseNear(float nx, float ny) {
-            List<Stroke> list = strokesByPage.get(pageIndex);
-            if (list == null || list.isEmpty()) return;
-            boolean removed = false;
-            for (int i = list.size() - 1; i >= 0; i--) {
-                Stroke s = list.get(i);
-                for (float[] p : s.points) {
-                    float dx = p[0] - nx;
-                    float dy = p[1] - ny;
-                    if (dx * dx + dy * dy < 0.0018f) {
-                        list.remove(i);
-                        removed = true;
-                        break;
-                    }
-                }
-            }
-            if (removed) {
-                saveAnnotationsToDisk();
-                invalidate();
-            }
-        }
-
         @Override
         protected void onDraw(Canvas canvas) {
             super.onDraw(canvas);
             int w = getWidth();
             int h = getHeight();
             if (w <= 0 || h <= 0) return;
-
-            List<Stroke> saved = strokesByPage.get(pageIndex);
-            if (saved != null) {
-                for (Stroke s : saved) {
-                    drawStroke(canvas, s, w, h);
-                }
-            }
-            if (activeStroke != null) {
-                drawStroke(canvas, activeStroke, w, h);
-            }
+            for (Stroke s : strokes) drawStroke(canvas, s, w, h);
+            if (activeStroke != null) drawStroke(canvas, activeStroke, w, h);
             if (!laserPoints.isEmpty()) {
-                paint.setColor(Color.parseColor("#FF2D55"));
+                paint.setColor(Color.parseColor("#06B6D4"));
                 paint.setAlpha(210);
                 paint.setStrokeWidth(Math.max(4f, w * 0.008f));
                 path.reset();
@@ -728,10 +613,10 @@ public class PdfViewerActivity extends AppCompatActivity {
                 }
                 canvas.drawPath(path, paint);
                 float[] last = laserPoints.get(laserPoints.size() - 1);
-                Paint dotPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-                dotPaint.setColor(Color.parseColor("#FF2D55"));
-                dotPaint.setStyle(Paint.Style.FILL);
-                canvas.drawCircle(last[0] * w, last[1] * h, Math.max(8f, w * 0.014f), dotPaint);
+                Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG);
+                dot.setColor(Color.parseColor("#22D3EE"));
+                dot.setStyle(Paint.Style.FILL);
+                canvas.drawCircle(last[0] * w, last[1] * h, Math.max(8f, w * 0.014f), dot);
             }
         }
 
