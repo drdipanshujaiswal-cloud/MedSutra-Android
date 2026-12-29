@@ -851,6 +851,7 @@
       z-index: 9999 !important;
       width: 100vw !important;
       height: 100vh !important;
+      background: #06060d !important;
     }
 
     .reader-bar {
@@ -1074,7 +1075,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      transform-origin: 0 0;
+      transform-origin: top center;
       will-change: transform;
     }
 
@@ -1126,10 +1127,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       background: #0a0b16;
       border-top: 1px solid var(--border);
       flex-shrink: 0;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
     }
 
     .timer-chip {
@@ -1141,6 +1149,25 @@
       border-radius: 999px;
       background: rgba(6, 182, 212, 0.12);
       border: 1px solid rgba(34, 211, 238, 0.28);
+      flex-shrink: 0;
+    }
+
+    .open-tab-link {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: #c4b5fd;
+      text-decoration: none;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: rgba(124, 58, 237, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .open-tab-link:active {
+      background: rgba(124, 58, 237, 0.32);
+      color: #fff;
     }
 
     .submit-btn {
@@ -1152,6 +1179,8 @@
       background: linear-gradient(135deg, var(--violet), var(--cyan));
       border: 1px solid rgba(255, 255, 255, 0.2);
       box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .submit-btn:active {
@@ -1249,7 +1278,7 @@
           <button id="btn-zoom-out" class="zbtn" type="button" title="Zoom Out (-)" aria-label="Zoom Out">−</button>
           <span id="zoom-readout" class="zoom-readout">100%</span>
           <button id="btn-zoom-in" class="zbtn" type="button" title="Zoom In (+)" aria-label="Zoom In">+</button>
-          <button id="btn-zoom-reset" class="zbtn zreset" type="button" title="Reset Zoom (1x)" aria-label="Reset Zoom">1x</button>
+          <button id="btn-zoom-reset" class="zbtn zreset" type="button" title="Fit Width / 100%" aria-label="Fit Width / 100%">Fit</button>
         </div>
         <button id="btn-annotate" class="rbtn" type="button">Annotate</button>
         <button id="btn-reload" class="rbtn" type="button">Reload</button>
@@ -1289,7 +1318,10 @@
     </div>
 
     <div class="reader-footer">
-      <span id="timer-chip" class="timer-chip">00:00</span>
+      <div class="footer-left">
+        <span id="timer-chip" class="timer-chip">00:00</span>
+        <a id="open-new-tab" class="open-tab-link hidden" href="#" target="_blank" rel="noopener noreferrer">Open in New Tab ↗</a>
+      </div>
       <button id="submit-btn" class="submit-btn" type="button">सबमिट करें</button>
     </div>
   </section>
@@ -1314,7 +1346,7 @@
       const LAST_OPENED_KEY = 'medsutra_last_opened_v1';
       const LASER_TTL_MS = 2200;
       const ZOOM_MIN = 0.75;
-      const ZOOM_MAX = 2.5;
+      const ZOOM_MAX = 2.0;
       const ZOOM_STEP = 0.25;
 
       const COLORS = [
@@ -1668,6 +1700,7 @@
       const drawCanvas = document.getElementById('draw-canvas');
       const laserCanvas = document.getElementById('laser-canvas');
       const timerChip = document.getElementById('timer-chip');
+      const openNewTabLink = document.getElementById('open-new-tab');
       const submitBtn = document.getElementById('submit-btn');
       const congratsOverlay = document.getElementById('congrats-overlay');
       const congratsText = document.getElementById('congrats-text');
@@ -2265,7 +2298,7 @@
         }
       }
 
-      // Zoom helpers (0.75x .. 2.5x, step 0.25x)
+      // Zoom helpers (75% .. 200%, step 25%; transform-origin: top center, zero clipping)
       function clampZoom(val) {
         return Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Math.round(val * 100) / 100));
       }
@@ -2281,30 +2314,42 @@
       function applyZoom(nextZoom, preserveCenter) {
         const prev = state.zoom;
         const z = clampZoom(nextZoom);
-        const bw = state.baseStageW || Math.max(1, readerStage.clientWidth);
-        const bh = state.baseStageH || Math.max(1, readerStage.clientHeight);
+        const sw = Math.max(1, readerStage.clientWidth);
+        const sh = Math.max(1, readerStage.clientHeight);
+        const bw = state.baseStageW || sw;
+        const bh = state.baseStageH || sh;
+
+        const prevScaledW = Math.max(1, Math.ceil(bw * prev));
+        const prevScaledH = Math.max(1, Math.ceil(bh * prev));
+        const prevSizerW = Math.max(sw, prevScaledW);
+        const prevSizerH = Math.max(sh, prevScaledH);
 
         let centerXRatio = 0.5;
         let centerYRatio = 0.5;
         if (preserveCenter && prev > 0) {
-          const prevW = Math.max(1, bw * prev);
-          const prevH = Math.max(1, bh * prev);
-          centerXRatio = (readerStage.scrollLeft + readerStage.clientWidth * 0.5) / prevW;
-          centerYRatio = (readerStage.scrollTop + readerStage.clientHeight * 0.5) / prevH;
+          centerXRatio = (readerStage.scrollLeft + sw * 0.5) / prevSizerW;
+          centerYRatio = (readerStage.scrollTop + sh * 0.5) / prevSizerH;
         }
 
         state.zoom = z;
         const scaledW = Math.max(1, Math.ceil(bw * z));
         const scaledH = Math.max(1, Math.ceil(bh * z));
-        readerZoomSizer.style.width = `${scaledW}px`;
-        readerZoomSizer.style.height = `${scaledH}px`;
+        const sizerW = Math.max(sw, scaledW);
+        const sizerH = Math.max(sh, scaledH);
+
+        readerZoomSizer.style.width = `${sizerW}px`;
+        readerZoomSizer.style.height = `${sizerH}px`;
         readerZoomInner.style.width = `${bw}px`;
         readerZoomInner.style.height = `${bh}px`;
+        // Center unscaled box horizontally inside sizer so top-center scale never overflows left/right
+        readerZoomInner.style.left = `${Math.round((sizerW - bw) / 2)}px`;
+        readerZoomInner.style.top = '0px';
+        readerZoomInner.style.transformOrigin = 'top center';
         readerZoomInner.style.transform = `scale(${z})`;
 
         if (preserveCenter) {
-          readerStage.scrollLeft = Math.max(0, centerXRatio * scaledW - readerStage.clientWidth * 0.5);
-          readerStage.scrollTop = Math.max(0, centerYRatio * scaledH - readerStage.clientHeight * 0.5);
+          readerStage.scrollLeft = Math.max(0, centerXRatio * sizerW - sw * 0.5);
+          readerStage.scrollTop = Math.max(0, centerYRatio * sizerH - sh * 0.5);
         } else if (Math.abs(z - 1) < 0.001) {
           readerStage.scrollLeft = 0;
           readerStage.scrollTop = 0;
@@ -2319,6 +2364,17 @@
 
       function resetZoom() {
         applyZoom(1, false);
+      }
+
+      function syncOpenInNewTab(item) {
+        const isDrivePdf = item && item.kind === 'pdf' && /^https:\/\/drive\.google\.com\//i.test(item.url);
+        if (isDrivePdf) {
+          openNewTabLink.href = item.url;
+          openNewTabLink.classList.remove('hidden');
+        } else {
+          openNewTabLink.href = '#';
+          openNewTabLink.classList.add('hidden');
+        }
       }
 
       function openReader(chapterId, itemId) {
@@ -2339,6 +2395,7 @@
         setLastOpened(chapterId, itemId);
 
         readerTitleEl.textContent = `${entry.chapter.code} · ${entry.item.title}`;
+        syncOpenInNewTab(entry.item);
         annotateBar.classList.add('hidden');
         btnAnnotate.classList.remove('active');
         syncDrawUi();
@@ -2372,7 +2429,7 @@
           state.isFullscreen = true;
           readerOverlay.classList.add('reader-fs');
           btnFullscreen.classList.add('active');
-          btnFullscreen.textContent = 'Exit Full';
+          btnFullscreen.textContent = 'Exit Full Screen';
           try {
             if (readerOverlay.requestFullscreen) {
               readerOverlay.requestFullscreen().catch(() => {});
@@ -2391,6 +2448,7 @@
         stopReadingTimer();
         exitFullscreenIfActive();
         resetZoom();
+        syncOpenInNewTab(null);
         state.readerOpen = false;
         state.activeChapterId = null;
         state.activeItemId = null;
@@ -2762,7 +2820,11 @@
       btnReload.addEventListener('click', () => {
         if (!state.activeItemId) return;
         const entry = itemIndex.get(state.activeItemId);
-        if (entry) loadItemFrame(entry.item);
+        if (entry) {
+          loadItemFrame(entry.item);
+          resizeCanvases();
+          redrawStrokes();
+        }
       });
 
       btnFullscreen.addEventListener('click', toggleFullscreen);
@@ -2789,6 +2851,20 @@
           redrawStrokes();
         }
       });
+
+      if (typeof ResizeObserver === 'function') {
+        const ro = new ResizeObserver(() => {
+          if (state.readerOpen) {
+            const nw = Math.max(1, Math.floor(readerStage.clientWidth));
+            const nh = Math.max(1, Math.floor(readerStage.clientHeight));
+            if (nw !== state.baseStageW || nh !== state.baseStageH) {
+              resizeCanvases();
+              redrawStrokes();
+            }
+          }
+        });
+        ro.observe(readerStage);
+      }
 
       // Android hardware back button hook
       window.__medsutraHandleBack = function () {
