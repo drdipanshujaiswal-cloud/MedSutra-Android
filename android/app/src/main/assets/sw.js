@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medsutra-core-v1';
+const CACHE_NAME = 'medsutra-core-v2';
 
 const PRECACHE_ASSETS = [
   './',

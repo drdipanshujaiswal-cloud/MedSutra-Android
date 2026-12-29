@@ -855,8 +855,9 @@
 
     .reader-bar {
       height: 50px;
-      padding: 0 8px;
+      padding: 0 6px;
       display: flex;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
@@ -864,51 +865,120 @@
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
       white-space: nowrap;
+      overflow: hidden;
     }
 
     .reader-left {
       display: flex;
+      flex-wrap: nowrap;
       align-items: center;
-      gap: 6px;
-      min-width: 0;
-      flex: 1;
+      gap: 5px;
+      min-width: 56px;
+      flex: 1 1 auto;
+      overflow: hidden;
     }
 
     .reader-back {
-      padding: 6px 10px;
-      border-radius: 9px;
-      font-size: 0.85rem;
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 0.78rem;
       font-weight: 800;
       background: rgba(139, 92, 246, 0.16);
       border: 1px solid var(--border);
       color: var(--text);
       flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .reader-title {
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      min-width: 0;
     }
 
     .reader-actions {
       display: flex;
+      flex-wrap: nowrap;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+      flex-shrink: 0;
+      max-width: 78vw;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .reader-actions::-webkit-scrollbar {
+      display: none;
+    }
+
+    .zoom-group {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 1px;
+      padding: 1px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .zbtn {
+      min-width: 22px;
+      height: 24px;
+      padding: 0 5px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.05);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .zbtn:active:not(:disabled) {
+      background: rgba(124, 58, 237, 0.45);
+    }
+
+    .zbtn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .zbtn.zreset {
+      font-size: 0.66rem;
+      padding: 0 5px;
+      color: #c4b5fd;
+    }
+
+    .zoom-readout {
+      min-width: 34px;
+      padding: 0 2px;
+      text-align: center;
+      font-size: 0.67rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--cyan-light);
       flex-shrink: 0;
     }
 
     .rbtn {
-      padding: 6px 9px;
+      padding: 5px 7px;
       border-radius: 8px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: #e2e8f0;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .rbtn.active {
@@ -986,7 +1056,26 @@
       flex: 1;
       min-height: 0;
       background: #06060d;
-      overflow: hidden;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+    }
+
+    .reader-zoom-sizer {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      margin: 0 auto;
+    }
+
+    .reader-zoom-inner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: 0 0;
+      will-change: transform;
     }
 
     .reader-frame {
@@ -1156,6 +1245,12 @@
         <span id="reader-title" class="reader-title">Reader</span>
       </div>
       <div class="reader-actions">
+        <div class="zoom-group" role="group" aria-label="Zoom controls">
+          <button id="btn-zoom-out" class="zbtn" type="button" title="Zoom Out (-)" aria-label="Zoom Out">−</button>
+          <span id="zoom-readout" class="zoom-readout">100%</span>
+          <button id="btn-zoom-in" class="zbtn" type="button" title="Zoom In (+)" aria-label="Zoom In">+</button>
+          <button id="btn-zoom-reset" class="zbtn zreset" type="button" title="Reset Zoom (1x)" aria-label="Reset Zoom">1x</button>
+        </div>
         <button id="btn-annotate" class="rbtn" type="button">Annotate</button>
         <button id="btn-reload" class="rbtn" type="button">Reload</button>
         <button id="btn-fullscreen" class="rbtn" type="button">Full Screen</button>
@@ -1174,19 +1269,23 @@
     </div>
 
     <div id="reader-stage" class="reader-stage">
-      <iframe
-        id="reader-frame"
-        class="reader-frame"
-        title="Study Content"
-        allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-        allowfullscreen
-      ></iframe>
-      <div id="reader-offline" class="reader-offline hidden">
-        <strong>इंटरनेट कनेक्शन उपलब्ध नहीं है</strong>
-        <span>यह सामग्री ऑनलाइन लोड होती है। कृपया नेटवर्क चालू करें और Reload दबाएँ।</span>
+      <div id="reader-zoom-sizer" class="reader-zoom-sizer">
+        <div id="reader-zoom-inner" class="reader-zoom-inner">
+          <iframe
+            id="reader-frame"
+            class="reader-frame"
+            title="Study Content"
+            allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+          <div id="reader-offline" class="reader-offline hidden">
+            <strong>इंटरनेट कनेक्शन उपलब्ध नहीं है</strong>
+            <span>यह सामग्री ऑनलाइन लोड होती है। कृपया नेटवर्क चालू करें और Reload दबाएँ।</span>
+          </div>
+          <canvas id="draw-canvas" class="draw-canvas"></canvas>
+          <canvas id="laser-canvas" class="laser-canvas"></canvas>
+        </div>
       </div>
-      <canvas id="draw-canvas" class="draw-canvas"></canvas>
-      <canvas id="laser-canvas" class="laser-canvas"></canvas>
     </div>
 
     <div class="reader-footer">
@@ -1210,9 +1309,13 @@
       'use strict';
 
       const TRACKER_KEY = 'medsutra_auto_tracker_v1';
-      const ANNOTATIONS_KEY = 'medsutra_annotations_v1';
+      const CANVAS_PREFIX = 'medsutra_canvas_';
+      const LEGACY_ANNOTATIONS_KEY = 'medsutra_annotations_v1';
       const LAST_OPENED_KEY = 'medsutra_last_opened_v1';
       const LASER_TTL_MS = 2200;
+      const ZOOM_MIN = 0.75;
+      const ZOOM_MAX = 2.5;
+      const ZOOM_STEP = 0.25;
 
       const COLORS = [
         { id: 'amber', value: '#f59e0b', label: 'Amber' },
@@ -1530,7 +1633,13 @@
         isDrawing: false,
         activeStroke: null,
         laserPoints: [],
-        laserRaf: null
+        laserRaf: null,
+        zoom: 1,
+        baseStageW: 0,
+        baseStageH: 0,
+        pinchStartDist: 0,
+        pinchStartZoom: 1,
+        touchCount: 0
       };
 
       // DOM Refs
@@ -1539,6 +1648,10 @@
       const readerOverlay = document.getElementById('reader-overlay');
       const readerBackBtn = document.getElementById('reader-back');
       const readerTitleEl = document.getElementById('reader-title');
+      const btnZoomOut = document.getElementById('btn-zoom-out');
+      const btnZoomIn = document.getElementById('btn-zoom-in');
+      const btnZoomReset = document.getElementById('btn-zoom-reset');
+      const zoomReadout = document.getElementById('zoom-readout');
       const btnAnnotate = document.getElementById('btn-annotate');
       const btnReload = document.getElementById('btn-reload');
       const btnFullscreen = document.getElementById('btn-fullscreen');
@@ -1547,6 +1660,9 @@
       const colorDotsEl = document.getElementById('color-dots');
       const btnUndo = document.getElementById('btn-undo');
       const btnClear = document.getElementById('btn-clear');
+      const readerStage = document.getElementById('reader-stage');
+      const readerZoomSizer = document.getElementById('reader-zoom-sizer');
+      const readerZoomInner = document.getElementById('reader-zoom-inner');
       const readerFrame = document.getElementById('reader-frame');
       const readerOffline = document.getElementById('reader-offline');
       const drawCanvas = document.getElementById('draw-canvas');
@@ -1581,12 +1697,33 @@
         }
       }
 
+      function canvasKey(itemId) {
+        return CANVAS_PREFIX + itemId;
+      }
+
       function getTracker() {
         return readJson(TRACKER_KEY, {});
       }
 
-      function getAnnotationsMap() {
-        return readJson(ANNOTATIONS_KEY, {});
+      function migrateLegacyAnnotations() {
+        try {
+          const raw = localStorage.getItem(LEGACY_ANNOTATIONS_KEY);
+          if (!raw) return;
+          const legacy = JSON.parse(raw);
+          if (legacy && typeof legacy === 'object') {
+            for (const [id, strokes] of Object.entries(legacy)) {
+              if (validItemIds.has(id) && Array.isArray(strokes) && strokes.length > 0) {
+                const key = canvasKey(id);
+                if (!localStorage.getItem(key)) {
+                  localStorage.setItem(key, JSON.stringify(strokes));
+                }
+              }
+            }
+          }
+          localStorage.removeItem(LEGACY_ANNOTATIONS_KEY);
+        } catch (e) {
+          // silent guard
+        }
       }
 
       function getItemRecord(itemId) {
@@ -1616,6 +1753,8 @@
       }
 
       function purgeDeletedChapters() {
+        migrateLegacyAnnotations();
+
         const tracker = getTracker();
         let trackerDirty = false;
         for (const k of Object.keys(tracker)) {
@@ -1626,15 +1765,21 @@
         }
         if (trackerDirty) writeJson(TRACKER_KEY, tracker);
 
-        const ann = getAnnotationsMap();
-        let annDirty = false;
-        for (const k of Object.keys(ann)) {
-          if (!validItemIds.has(k)) {
-            delete ann[k];
-            annDirty = true;
+        try {
+          const orphanKeys = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith(CANVAS_PREFIX)) {
+              const id = k.slice(CANVAS_PREFIX.length);
+              if (!validItemIds.has(id)) {
+                orphanKeys.push(k);
+              }
+            }
           }
-        }
-        if (annDirty) writeJson(ANNOTATIONS_KEY, ann);
+          for (const k of orphanKeys) {
+            localStorage.removeItem(k);
+          }
+        } catch (e) {}
 
         const last = readJson(LAST_OPENED_KEY, null);
         if (last && !validItemIds.has(last.itemId)) {
@@ -2120,6 +2265,62 @@
         }
       }
 
+      // Zoom helpers (0.75x .. 2.5x, step 0.25x)
+      function clampZoom(val) {
+        return Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Math.round(val * 100) / 100));
+      }
+
+      function syncZoomButtons() {
+        const z = state.zoom;
+        zoomReadout.textContent = `${Math.round(z * 100)}%`;
+        btnZoomOut.disabled = z <= ZOOM_MIN + 0.001;
+        btnZoomIn.disabled = z >= ZOOM_MAX - 0.001;
+        btnZoomReset.disabled = Math.abs(z - 1) < 0.001;
+      }
+
+      function applyZoom(nextZoom, preserveCenter) {
+        const prev = state.zoom;
+        const z = clampZoom(nextZoom);
+        const bw = state.baseStageW || Math.max(1, readerStage.clientWidth);
+        const bh = state.baseStageH || Math.max(1, readerStage.clientHeight);
+
+        let centerXRatio = 0.5;
+        let centerYRatio = 0.5;
+        if (preserveCenter && prev > 0) {
+          const prevW = Math.max(1, bw * prev);
+          const prevH = Math.max(1, bh * prev);
+          centerXRatio = (readerStage.scrollLeft + readerStage.clientWidth * 0.5) / prevW;
+          centerYRatio = (readerStage.scrollTop + readerStage.clientHeight * 0.5) / prevH;
+        }
+
+        state.zoom = z;
+        const scaledW = Math.max(1, Math.ceil(bw * z));
+        const scaledH = Math.max(1, Math.ceil(bh * z));
+        readerZoomSizer.style.width = `${scaledW}px`;
+        readerZoomSizer.style.height = `${scaledH}px`;
+        readerZoomInner.style.width = `${bw}px`;
+        readerZoomInner.style.height = `${bh}px`;
+        readerZoomInner.style.transform = `scale(${z})`;
+
+        if (preserveCenter) {
+          readerStage.scrollLeft = Math.max(0, centerXRatio * scaledW - readerStage.clientWidth * 0.5);
+          readerStage.scrollTop = Math.max(0, centerYRatio * scaledH - readerStage.clientHeight * 0.5);
+        } else if (Math.abs(z - 1) < 0.001) {
+          readerStage.scrollLeft = 0;
+          readerStage.scrollTop = 0;
+        }
+        syncZoomButtons();
+      }
+
+      function stepZoom(delta) {
+        const snapped = Math.round((state.zoom + delta) / ZOOM_STEP) * ZOOM_STEP;
+        applyZoom(snapped, true);
+      }
+
+      function resetZoom() {
+        applyZoom(1, false);
+      }
+
       function openReader(chapterId, itemId) {
         const entry = itemIndex.get(itemId);
         if (!entry) return;
@@ -2131,6 +2332,9 @@
         state.drawEnabled = false;
         state.tool = 'pen';
         state.laserPoints = [];
+        state.zoom = 1;
+        state.pinchStartDist = 0;
+        state.touchCount = 0;
 
         setLastOpened(chapterId, itemId);
 
@@ -2139,12 +2343,14 @@
         btnAnnotate.classList.remove('active');
         syncDrawUi();
         renderColorDots();
+        syncZoomButtons();
 
         readerOverlay.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
 
         loadItemFrame(entry.item);
         resizeCanvases();
+        resetZoom();
         redrawStrokes();
         startReadingTimer();
       }
@@ -2184,12 +2390,15 @@
       function closeReader() {
         stopReadingTimer();
         exitFullscreenIfActive();
+        resetZoom();
         state.readerOpen = false;
         state.activeChapterId = null;
         state.activeItemId = null;
         state.isDrawing = false;
         state.activeStroke = null;
         state.laserPoints = [];
+        state.pinchStartDist = 0;
+        state.touchCount = 0;
         readerFrame.src = 'about:blank';
         readerOverlay.classList.add('hidden');
         document.body.style.overflow = '';
@@ -2230,6 +2439,7 @@
       }
 
       // Annotation Engine (5 colors, Pen, Hi, ~2.2s non-saved Laser, Erase, Undo, Clear)
+      // Persisted per item in localStorage under medsutra_canvas_<resourceId>
       function syncDrawUi() {
         btnDrawToggle.classList.toggle('draw-on', state.drawEnabled);
         btnDrawToggle.textContent = state.drawEnabled ? 'DRAW: ON' : 'DRAW';
@@ -2241,24 +2451,33 @@
 
       function getCurrentStrokes() {
         if (!state.activeItemId) return [];
-        const map = getAnnotationsMap();
-        const arr = map[state.activeItemId];
-        return Array.isArray(arr) ? arr : [];
+        try {
+          const raw = localStorage.getItem(canvasKey(state.activeItemId));
+          if (!raw) return [];
+          const arr = JSON.parse(raw);
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
       }
 
       function saveCurrentStrokes(strokes) {
         if (!state.activeItemId) return;
-        const map = getAnnotationsMap();
-        if (strokes.length === 0) delete map[state.activeItemId];
-        else map[state.activeItemId] = strokes;
-        writeJson(ANNOTATIONS_KEY, map);
+        try {
+          const key = canvasKey(state.activeItemId);
+          if (strokes.length === 0) localStorage.removeItem(key);
+          else localStorage.setItem(key, JSON.stringify(strokes));
+        } catch (e) {
+          // silent quota guard
+        }
       }
 
       function resizeCanvases() {
-        const rect = document.getElementById('reader-stage').getBoundingClientRect();
+        const w = Math.max(1, Math.floor(readerStage.clientWidth));
+        const h = Math.max(1, Math.floor(readerStage.clientHeight));
+        state.baseStageW = w;
+        state.baseStageH = h;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = Math.max(1, Math.floor(rect.width));
-        const h = Math.max(1, Math.floor(rect.height));
         for (const cv of [drawCanvas, laserCanvas]) {
           cv.width = Math.floor(w * dpr);
           cv.height = Math.floor(h * dpr);
@@ -2267,6 +2486,7 @@
           const ctx = cv.getContext('2d');
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
+        applyZoom(state.zoom, false);
       }
 
       function drawStroke(ctx, stroke, w, h) {
@@ -2305,8 +2525,8 @@
       }
 
       function redrawStrokes() {
-        const w = drawCanvas.clientWidth;
-        const h = drawCanvas.clientHeight;
+        const w = state.baseStageW || drawCanvas.clientWidth;
+        const h = state.baseStageH || drawCanvas.clientHeight;
         drawCtx.clearRect(0, 0, w, h);
         const strokes = getCurrentStrokes();
         for (const s of strokes) {
@@ -2318,7 +2538,9 @@
       }
 
       function clearLaserCanvas() {
-        laserCtx.clearRect(0, 0, laserCanvas.clientWidth, laserCanvas.clientHeight);
+        const w = state.baseStageW || laserCanvas.clientWidth;
+        const h = state.baseStageH || laserCanvas.clientHeight;
+        laserCtx.clearRect(0, 0, w, h);
       }
 
       function scheduleLaserLoop() {
@@ -2326,8 +2548,8 @@
         const tick = () => {
           const now = Date.now();
           state.laserPoints = state.laserPoints.filter((p) => now - p.t < LASER_TTL_MS);
-          const w = laserCanvas.clientWidth;
-          const h = laserCanvas.clientHeight;
+          const w = state.baseStageW || laserCanvas.clientWidth;
+          const h = state.baseStageH || laserCanvas.clientHeight;
           laserCtx.clearRect(0, 0, w, h);
 
           if (state.laserPoints.length > 1) {
@@ -2378,8 +2600,57 @@
         return [Math.max(0, Math.min(1, x)), Math.max(0, Math.min(1, y))];
       }
 
+      function touchDistance(t1, t2) {
+        const dx = t1.clientX - t2.clientX;
+        const dy = t1.clientY - t2.clientY;
+        return Math.hypot(dx, dy);
+      }
+
+      // Pinch-to-zoom on reader stage wrapper (cancels active single-finger stroke)
+      readerStage.addEventListener('touchstart', (e) => {
+        state.touchCount = e.touches.length;
+        if (e.touches.length === 2) {
+          if (state.isDrawing) {
+            state.isDrawing = false;
+            state.activeStroke = null;
+            redrawStrokes();
+          }
+          state.pinchStartDist = touchDistance(e.touches[0], e.touches[1]);
+          state.pinchStartZoom = state.zoom;
+        }
+      }, { passive: true });
+
+      readerStage.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2 && state.pinchStartDist > 0) {
+          e.preventDefault();
+          const dist = touchDistance(e.touches[0], e.touches[1]);
+          const ratio = dist / state.pinchStartDist;
+          applyZoom(state.pinchStartZoom * ratio, true);
+        }
+      }, { passive: false });
+
+      function endPinch(e) {
+        state.touchCount = e.touches ? e.touches.length : 0;
+        if (state.touchCount < 2) {
+          state.pinchStartDist = 0;
+        }
+      }
+
+      readerStage.addEventListener('touchend', endPinch, { passive: true });
+      readerStage.addEventListener('touchcancel', endPinch, { passive: true });
+
+      // Ctrl/Meta + wheel zoom on reader stage wrapper
+      readerStage.addEventListener('wheel', (e) => {
+        if (!state.readerOpen) return;
+        if (e.ctrlKey || e.metaKey) {
+          e.preventDefault();
+          stepZoom(e.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP);
+        }
+      }, { passive: false });
+
       drawCanvas.addEventListener('pointerdown', (e) => {
         if (!state.annotateOpen || !state.drawEnabled) return;
+        if (e.pointerType === 'touch' && state.touchCount >= 2) return;
         e.preventDefault();
         drawCanvas.setPointerCapture(e.pointerId);
         const [x, y] = getNormPoint(e);
@@ -2399,6 +2670,12 @@
 
       drawCanvas.addEventListener('pointermove', (e) => {
         if (!state.isDrawing) return;
+        if (e.pointerType === 'touch' && state.touchCount >= 2) {
+          state.isDrawing = false;
+          state.activeStroke = null;
+          redrawStrokes();
+          return;
+        }
         e.preventDefault();
         const [x, y] = getNormPoint(e);
         if (state.tool === 'laser') {
@@ -2439,6 +2716,10 @@
       });
 
       readerBackBtn.addEventListener('click', closeReader);
+
+      btnZoomOut.addEventListener('click', () => stepZoom(-ZOOM_STEP));
+      btnZoomIn.addEventListener('click', () => stepZoom(ZOOM_STEP));
+      btnZoomReset.addEventListener('click', resetZoom);
 
       btnAnnotate.addEventListener('click', () => {
         state.annotateOpen = !state.annotateOpen;
@@ -2524,11 +2805,13 @@
           return true;
         }
         if (state.chapterId) {
+          resetZoom();
           state.chapterId = null;
           render();
           return true;
         }
         if (state.tab !== 'home') {
+          resetZoom();
           switchTab('home');
           return true;
         }
