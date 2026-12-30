@@ -9,10 +9,10 @@ on:
   workflow_dispatch:
     inputs:
       web_app_url:
-        description: "GitHub Pages URL override"
+        description: "Live GitHub Pages URL override"
         required: false
         type: string
-        default: "https://drdipanshujaiswal-cloud.github.io/MBBS1/"
+        default: "https://drdipanshujaiswal-cloud.github.io/neet-study-hub/"
 
 permissions:
   contents: read
