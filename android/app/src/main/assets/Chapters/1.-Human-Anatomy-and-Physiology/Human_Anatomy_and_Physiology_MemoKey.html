@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOOK_FLOW — MNEMONIC Master | आधारभूत जीव विज्ञान (पाठ 1)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #0f766e;
+    --primary-hover: #115e59;
+    --accent-soft: #f0fdfa;
+    --mark-bg: #fef3c7;
+    --mark-text: #78350f;
+    --mnem-bg: #fffbeb;
+    --mnem-border: #fcd34d;
+    --book-bg: #dcfce7;
+    --book-text: #166534;
+    --book-border: #86efac;
+    --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 84px;
+  }
+  header.sticky-header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border); padding: 12px 16px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  }
+  .header-inner {
+    max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand-block h1 { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+  .brand-block .sub { font-size: 0.82rem; color: var(--muted); }
+  .control-room { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cr-label {
+    font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--primary); background: var(--accent-soft);
+    padding: 4px 8px; border-radius: 6px;
+  }
+  button, select {
+    font-family: inherit; font-size: 0.84rem; font-weight: 600;
+    border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); padding: 6px 11px;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  button:hover, select:hover { border-color: #cbd5e1; background: #f1f5f9; }
+  button.active-toggle { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+  button.btn-primary { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+  button.btn-primary:hover { background: var(--primary-hover); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .details-panel { max-width: 1120px; margin: 14px auto 0; padding: 0 16px; }
+  .details-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); font-size: 0.9rem;
+  }
+  .details-card.hidden { display: none; }
+  .details-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px; margin-top: 8px;
+  }
+  .stat-pill { background: #f1f5f9; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; }
+  main.container { max-width: 1120px; margin: 16px auto; padding: 0 16px; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+  .flashcard {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .flashcard.is-open { border-color: #5eead4; }
+  .card-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; gap: 8px;
+  }
+  .card-num {
+    font-weight: 700; color: var(--primary); background: var(--accent-soft);
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .cue-box {
+    cursor: pointer; padding: 10px 12px; background: #f8fafc;
+    border: 1px dashed #cbd5e1; border-radius: 10px;
+    font-size: 1.02rem; font-weight: 600; color: var(--text); margin-bottom: 12px;
+  }
+  .cue-box:hover { background: #f1f5f9; border-color: #94a3b8; }
+  mark { background: var(--mark-bg); color: var(--mark-text); padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+  .reveal-area { display: none; margin-bottom: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
+  .flashcard.is-open .reveal-area { display: block; }
+  body.focus-mode .reveal-area { display: none !important; }
+  .section-label {
+    font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--muted); margin-bottom: 4px;
+  }
+  .mnemonic-box {
+    background: var(--mnem-bg); border: 1px solid var(--mnem-border); border-radius: 8px;
+    padding: 10px 12px; font-size: 0.96rem; color: #451a03; margin-bottom: 8px;
+  }
+  .meaning-box {
+    font-size: 0.92rem; color: var(--text); margin-bottom: 12px;
+    background: #f8fafc; padding: 10px 12px; border-radius: 8px; border-left: 3px solid var(--primary);
+  }
+  .book-line-box {
+    background: var(--book-bg); color: var(--book-text); border: 1px solid var(--book-border);
+    border-radius: 10px; padding: 10px 12px; font-size: 0.9rem;
+  }
+  .book-line-title {
+    font-size: 0.74rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.04em; margin-bottom: 4px; color: #14532d;
+  }
+  .ref-line {
+    margin-top: 8px; padding-top: 6px; border-top: 1px dashed #86efac;
+    font-size: 0.8rem; font-weight: 600; color: #15803d;
+  }
+  .card-actions { display: flex; justify-content: flex-end; }
+  .pagination-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border); padding: 10px 16px;
+  }
+  .pagination-inner {
+    max-width: 1120px; margin: 0 auto; display: flex;
+    align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .page-info { font-size: 0.88rem; font-weight: 600; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="sticky-header">
+  <div class="header-inner">
+    <div class="brand-block">
+      <h1>BOOK_FLOW • MNEMONIC Master</h1>
+      <div class="sub">पुस्तक: आधारभूत जीव विज्ञान | पाठ 1: मानव शरीर रचना एवं क्रिया-विज्ञान (संपूर्ण पाठ — 14 स्मृति सूत्र कार्ड)</div>
+    </div>
+    <div class="control-room" role="region" aria-label="Control Room">
+      <span class="cr-label">Control Room</span>
+      <button type="button" id="btnMute" aria-pressed="true">Mute</button>
+      <label style="display:inline-flex;align-items:center;gap:4px;font-size:0.82rem;font-weight:600;color:var(--muted);">
+        Speed
+        <select id="selSpeed" aria-label="Speed">
+          <option value="0.75">0.75x</option>
+          <option value="1.0" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="2.0">2.0x</option>
+          <option value="2.5">2.5x</option>
+          <option value="3.0">3.0x</option>
+        </select>
+      </label>
+      <button type="button" id="btnFocus" aria-pressed="false">Focus Question</button>
+      <button type="button" id="btnDetails" aria-expanded="true">Hide Details</button>
+      <button type="button" id="btnRestart">Restart</button>
+    </div>
+  </div>
+</header>
+<section class="details-panel" id="detailsPanel">
+  <div class="details-card" id="detailsCard">
+    <strong>पाठ कवरेज विवरण (MNEMONIC Track — Master Deck):</strong>
+    <p style="margin-top:4px;color:var(--muted);">इस मास्टर फ़ाइल में पुस्तक आधारभूत जीव विज्ञान के पाठ 1 (पृष्ठ 1–62) के सभी 14 MNEMONIC फ़्लैशकार्ड संकलित हैं।</p>
+    <div class="details-grid">
+      <div class="stat-pill"><strong>ट्रैक:</strong> MNEMONIC Master (सभी बैच एक साथ)</div>
+      <div class="stat-pill"><strong>कार्ड संख्या:</strong> 14 स्मृति सूत्र कार्ड</div>
+      <div class="stat-pill"><strong>पुस्तक:</strong> आधारभूत जीव विज्ञान (पाठ 1)</div>
+    </div>
+  </div>
+</section>
+<main class="container"><div class="card-grid" id="cardGrid"></div></main>
+<nav class="pagination-bar" aria-label="Pagination">
+  <div class="pagination-inner">
+    <button type="button" id="btnPrev">Previous Page</button>
+    <span class="page-info" id="pageInfo">Page 1 of 1</span>
+    <button type="button" id="btnNext">Next Page</button>
+  </div>
+</nav>
+<script>
+const CARDS = [{"id": 1, "section": "1.1 रासायनिक तत्व एवं संरचनात्मक स्तर", "cue": "मानव शरीर के मुख्य <mark>रासायनिक तत्व</mark> व <mark>संगठन क्रम</mark> कैसे याद रखें?", "mnemonic": "स्मृति सूत्र: \"<b>CHONPS</b> से बने <b>परमाणु-अणु</b>, फिर <b>कोशिका → ऊतक → अंग → तंत्र → शरीर</b>।\"", "meaning": "• मुख्य तत्व (6): कार्बन (C), हाइड्रोजन (H), ऑक्सीजन (O), नाइट्रोजन (N), फॉस्फोरस (P), सल्फर (S)।<br>• संगठन क्रम: परमाणु → अणु व यौगिक → कोशिका → ऊतक → अंग → तंत्र → संपूर्ण मानव शरीर।", "book_line": "रासायनिक स्तर पर मानव शरीर विभिन्न जैव-रसायनों का संगठनात्मक एवं क्रियात्मक रूप है, जिसमें कार्बन, हाइड्रोजन, ऑक्सीजन, नाइट्रोजन, फॉस्फोरस एवं सल्फर मुख्य रूप से होते हैं।", "reference": "आधारभूत जीव विज्ञान — पाठ 1: मानव शरीर रचना एवं क्रिया-विज्ञान (प्रारंभिक परिचय, पृष्ठ 1)"}, {"id": 2, "section": "1.1 शरीर विज्ञान एवं क्रिया विज्ञान", "cue": "<mark>शरीर विज्ञान</mark> और <mark>शरीर क्रिया विज्ञान</mark> का फर्क कैसे याद रखें?", "mnemonic": "स्मृति सूत्र: \"<b>आकार-रचना</b> पूछे तो <b>शरीर विज्ञान</b>, <b>काम-प्रक्रिया</b> पूछे तो <b>शरीर क्रिया विज्ञान</b>।\"", "meaning": "• शरीर विज्ञान (Anatomy): अंगों के प्रकार व संरचना का अध्ययन (जैसे हृदय के चार कक्ष व पेशी भित्ति)।<br>• शरीर क्रिया विज्ञान (Physiology): शारीरिक भागों की क्रियाएं व कार्यप्रणाली (जैसे हृदय का संकुचन-शिथिलन से रक्त पंप करना)।", "book_line": "शरीर विज्ञान वह विज्ञान है जो जीव के प्रकार व संरचना के अध्ययन से संबंधित है, जबकि शरीर क्रिया विज्ञान शारीरिक भागों की क्रियाओं का अध्ययन है तथा यह जानना है कि वह क्या क्रियाएं करते हैं व कैसे करते हैं।", "reference": "आधारभूत जीव विज्ञान — पाठ 1: मानव शरीर रचना एवं क्रिया-विज्ञान (खंड 1.1, पृष्ठ 2)"}, {"id": 3, "section": "1.2–1.3 कोशिका व नाभिक के क्रोमोसोम", "cue": "<mark>कोशिका</mark> के मुख्य भाग व <mark>क्रोमोसोम संख्या</mark> कैसे याद रखें?", "mnemonic": "स्मृति सूत्र: \"कोशिका के <b>3 अंग (नाभिक, द्रव्य, झिल्ली)</b>; नाभिक में <b>23 जोड़े = 22 ऑटोसोम + 1 लिंग (X/Y)</b>।\"", "meaning": "• कोशिका के 3 भाग: नाभिक (Nucleus), कोशिका द्रव्य (Cytoplasm), कोशिका झिल्ली (Cell-Membrane)।<br>• कुल 23 युग्म क्रोमोसोम: 22 ऑटोसोम + 1 युग्म लिंग क्रोमोसोम; जीन RNA व DNA से बनते हैं।", "book_line": "मानव कोशिका का निर्माण तीन भागों में होता है, यथा 1) नाभिक (Nucleus) 2) कोशिका द्रव्य (Cytoplasm) 3) कोशिका झिल्ली (Cell-Membrane)। इसमें क्रोमोसोम के 23 युग्म होते हैं जिनमें से 22 ऑटोसोम तथा एक युग्म लिंग क्रोमोसोम (एक्स व वाई) होता है।", "reference": "आधारभूत जीव विज्ञान — पाठ 1: मानव शरीर रचना एवं क्रिया-विज्ञान (खंड 1.2–1.3, पृष्ठ 2-3)"}, {"id": 4, "section": "1.3 ऊतकों के 4 प्रकार व कार्य", "cue": "<mark>चारों ऊतकों</mark> के नाम व मुख्य कार्य कैसे याद रखें?", "mnemonic": "स्मृति सूत्र: \"<b>उ</b>पकला <b>स</b>ंयोजी <b>पे</b>शी <b>त</b>ंत्रिका — <b>आवरण, जोड़, गति, संदेश</b>।\"", "meaning": "• उपकला ऊतक: भीतरी व बाहरी आवरण (चमड़ी, श्लेष्मा झिल्ली)।<br>• संयोजी ऊतक: जोड़ व संयोजन (रक्त, अस्थि, उपास्थि, वसीय ऊतक)।<br>• पेशी ऊतक: संकुचन व गति।<br>• तंत्रिका ऊतक: संदेश संवहन (इकाई: न्यूरोन)।", "book_line": "विभिन्न प्रकार के ऊतक हैं: 1) उपकला ऊतक 2) संयोजी ऊतक 3) पेशी ऊतक 4) तंत्रिका ऊतक। तंत्रिका प्रणाली ऊतक की इकाई को न्यूरोन कहते हैं जो संदेशों के संवहन के लिए उत्तरदायी होता है।", "reference": "आधारभूत जीव विज्ञान — पाठ 1: मानव शरीर रचना एवं क्रिया-विज्ञान (खंड 1.3, पृष्ठ 4-5)"}, {"id": 5, "section": "1.4 पसलियों के प्रकार (12 जोड़ी)", "cue": "<mark>पसलियों</mark> के जुड़ाव (7, 8-10, 11-12) का नियम कैसे याद रखें?", "mnemonic": "स्मृति सूत्र: \"<b>1–7 सीधे उरोस्थि</b>, <b>8–10 सातवीं से</b>, <b>11–12 प्लवन (केवल मेरुदंड से)</b>।\"", "meaning": "• 1 से 7: पर्शुका उपास्थि द्वारा सीधे उरोस्थि (Sternum) से जुड़ी।<br>• 8, 9, 10: उपास्थि से 7वीं पसली से जुड़ी।<br>• 11, 12: प्लवन पसलियाँ (Floating ribs), केवल मेरुदंड से संबद्ध।", "book_line": "ऊपरी 7 पसलियों के अग्र छोर पर्शुका उपास्थि से जुड़े होते हैं तथा यह उन्हें उरोस्थि से जोड़ता है। 8वीं, 9वीं तथा 10वीं पसली 7वीं पसली से जुड़ी होती है। 11वीं व 12वीं पसली प्लवन पसलियां हैं जो केवल मेरुदंड से जुड़ी होती हैं।", "reference": "आधारभूत जीव विज्ञान — पाठ 1: मानव शरीर रचना एवं क्रिया-विज्ञान (खंड 1.4, पृष्ठ 6)"}, {"id": 6, "section": "1.6–1.7 दिशात्मक शब्द व 5 गुहाएं", "cue": "<mark>दिशात्मक शब्दों</mark> व <mark>5 गुहाओं</mark> को सरलता से कैसे याद रखें?", "mnemonic": "स्मृति सूत्र: \"<b>ऊपर-नीचे (ऊर्ध्व/निम्न)</b>, <b>आगे-पीछे (अग्र/पश्च)</b>, <b>मध्य-बाहर (अभिमध्य/पाश्विक)</b>, <b>पास-दूर (समीपस्थ/दूरस्थ)</b>।\"", "meaning": "• दिशात्मक जोड़े: ऊर्ध्व/निम्न, अग्र (उदरदेही)/पश्च (अभिपृष्ठ), अभिमध्य/पाश्विक, समीपस्थ/दूरस्थ।<br>• 5 गुहाएं: ऊर्ध्व (मस्तिष्क), मेरुदंड (मेरुरज्जु), वक्षीय (हृदय, फेफड़े), उदरीय (आमाशय, आंत, गुर्दा, लीवर, पित्ताशय, अग्नाशय, प्लीहा), श्रोणि (मूत्राशय, मलाशय, जनन भाग)।", "book_line": "शरीर में 5 गुहाएं हैं: ऊर्ध्व गुहा (मस्तिष्क), मेरुदंड गुहा (मेरुदण्ड), वक्षीय गुहा (हृदय, फेफड़े), उदरीय गुहा तथा श्रोणि गुहा।", "reference": "आधारभूत जीव विज्ञान — पाठ 1: मानव शरीर रचना एवं क्रिया-विज्ञान (खंड 1.6–1.7, पृष्ठ 9-11)"}, {"id": 7, "section": "1.8 त्वचा की परतें व कार्य", "cue": "<mark>बाह्य त्वचा</mark> व <mark>चर्म</mark> तथा त्वचा के मुख्य कार्य कैसे याद रखें?", "mnemonic": "स्मृति सूत्र: \"<b>बाह्य = उपकला सुरक्षा</b>, <b>चर्म = संयोजी ग्रंथि-नस</b>; <b>पसीना ठंडा करे व संवेदना दे</b>।\"", "meaning": "• बाह्य त्वचा (Epidermis): उपकला से बनी बाहरी परत।<br>• चर्म (Dermis): संयोजी ऊतक से बनी गहरी परत (रक्त वाहिकाएं, तंत्रिकाएं, रोम पुटक, स्वेद व वसा ग्रंथियाँ)।<br>• कार्य: सूक्ष्मजीव अवरोध, स्वेद से उत्सर्जन व वाष्पन से ताप नियमन, स्पर्श/ताप/दाब/पीड़ा संवेद।", "book_line": "त्वचा में बाह्य त्वचा की एक बाहरी परत होती है जो उपकला से बनी होती है। त्वचा की गहरी परत को चर्म कहते हैं। यह संयोजी ऊतक से निर्मित है तथा इसमें रक्त वाहिकाएं, तंत्रिकाएं, रोम पुटक तथा स्वेद व वसा ग्रंथियां स्थित होती हैं।", "reference": "आधारभूत जीव विज्ञान — पाठ 1: मानव शरीर रचना एवं क्रिया-विज्ञान (खंड 1.8 अध्यावरणी तंत्र, पृष्ठ 11-12)"}, {"id": 8, "section": "1.8 कंकाल तंत्र (206 अस्थियाँ व संयोजन)", "cue": "<mark>206 अस्थियाँ</mark>, <mark>जैव/अजैव पदार्थ</mark> और <mark>अस्थि प्रकार</mark> कैसे याद रखें?", "mnemonic": "स्मृति सूत्र: \"<b>206 हड्डी</b>, <b>1/3 जैव (लोच) + 2/3 अजैव (कठोरता)</b>; <b>लंबी-छोटी-वातीय-सपाट-अनियमित-वर्तुलिका</b>।\"", "meaning": "• कुल 206 अस्थियाँ: अक्षीय कंकाल (करोटि, मेरुदंड, उरोस्थि, पसलियाँ) व उपांगीय कंकाल (अंस मेखला, ऊर्ध्व/अधः शाखाएं, श्रोणि)।<br>• जैव पदार्थ (1/3 कोलेजन) → लोच; अजैव पदार्थ (2/3 कैल्शियम फॉस्फेट आदि) → कठोरता।<br>• प्रकार: लंबी (ऊर्विका), छोटी (मणिबंधिका), वातीय (जंभिका), सपाट (स्कैपुला), अनियमित (कशेरुक), वर्तुलिका (जान्विका)।", "book_line": "हमारे शरीर में कुल दो सौ छह (206) अस्थियां हैं। जैव पदार्थ कोलेजिन रेशों से बना होता है जो कुल भार का एक-तिहाई है तथा अजैव पदार्थ मुख्य रूप से कैल्शियम फॉस्फेट से बना कुल भार का दो-तिहाई है।", "reference": "आधारभूत जीव विज्ञान — पाठ 1: मानव शरीर रचना एवं क्रिया-विज्ञान (खंड 1.8 कंकाल तंत्र, पृष्ठ 12-19)"}, {"id": 9, "section": "1.8 पेशी तंत्र (500 पेशियाँ व ग्लाइकोजन)", "cue": "<mark>500 पेशियाँ</mark>, <mark>ऐच्छिक/अनैच्छिक</mark> और <mark>तंत्रिका संगम</mark> कैसे याद रखें?", "mnemonic": "स्मृति सूत्र: \"<b>500 पेशियाँ</b>, <b>ग्लाइकोजन ईंधन</b>, <b>ऐच्छिक (इच्छा) vs अनैच्छिक (हृदय-आंत्र)</b>।\"", "meaning": "• लगभग 500 पेशियाँ; ऊर्जा हेतु ग्लाइकोजन भंडारित करती हैं।<br>• ऐच्छिक पेशियाँ: इच्छा से नियंत्रित (कंकाल पेशियाँ); आकुंचनी (Flexor) सिकुड़े तो प्रसरिणी (Extensor) शिथिल हो।<br>• अनैच्छिक पेशियाँ: इच्छा से नहीं (हृदय व आंत्र); तंत्रिका पेशीय संगम पर मोटर तंत्रिका पेशी में प्रवेश करती है।", "book_line": "हमारे शरीर में लगभग 500 पेशियां हैं। हमारे शरीर में दो प्रकार की पेशियाँ विद्यमान हैं: 1. ऐच्छिक जो इच्छा द्वारा नियंत्रित होती हैं यथा कंकाल पेशियां, 2. अनैच्छिक जो इच्छा द्वारा नियंत्रित नहीं होती हैं। पेशियां ग्लाइकोजिन भण्डारित करती हैं।", "reference": "आधारभूत जीव विज्ञान — पाठ 1: मानव शरीर रचना एवं क्रिया-विज्ञान (खंड 1.8 पेशी तंत्र, पृष्ठ 21-23)"}, {"id": 10, "section": "1.9 श्वसन तंत्र का मार्ग व बाह्य/आंतरिक श्वसन", "cue": "<mark>श्वसन मार्ग</mark>, <mark>फेफड़ों की पालियाँ</mark> और <mark>बाह्य/आंतरिक श्वसन</mark> कैसे याद रखें?", "mnemonic": "स्मृति सूत्र: \"<b>नाक → ग्रसनी → कंठच्छद → कंठ → श्वासनली → श्वसनी → श्वसनिका → परिकोष्ठ → कूपिका</b>; <b>18–20 सांस/मिनट</b>।\"", "meaning": "• दाएं फेफड़े में 3 पालियाँ, बाएं में 2 पालियाँ; पार्श्वक (Pleura) द्रव्य घर्षण घटाता है।<br>• बाह्य श्वसन: कूपिका व रक्त के बीच गैस विनिमय; आंतरिक श्वसन: रक्त व ऊतक कोशिकाओं के बीच गैस विनिमय।", "book_line": "सांस लेने की इस प्रक्रिया को श्वसन तंत्र कहते हैं। दायें फेफड़े में तीन पालियां होती हैं जबकि बायें फेफड़े में दो पालियां होती हैं। प्रत्येक मिनट में हम 18-20 बार श्वास लेते हैं।", "reference": "आधारभूत जीव विज्ञान — पाठ 1: मानव शरीर रचना एवं क्रिया-विज्ञान (खंड 1.9 श्वसन तंत्र, पृष्ठ 23-28)"}, {"id": 11, "section": "1.10 पाचन तंत्र, ग्रंथियाँ व ऊर्जा मान", "cue": "<mark>पाचन एंजाइम</mark>, <mark>यकृत कार्य</mark> और <mark>कैलोरी मान</mark> कैसे याद रखें?", "mnemonic": "स्मृति सूत्र: \"लार में <b>टायालिन</b>, पेट में <b>पेप्सीन</b>, छोटी आंत में <b>विल्ली अवशोषण</b>; <b>कार्बोहाइड्रेट-प्रोटीन 4, वसा 9 kcal/g</b>।\"", "meaning": "• आमाशय में भोजन व पाचक रस का मिश्रण काइम (Chyme) कहलाता है; छोटी आंत (~27 फुट, प्रथम भाग ग्रहणी 10–12 इंच) में विल्ली अवशोषण करती है।<br>• यकृत सबसे बड़ी ग्रंथि है (पित्त, यकृतिन/हेपरिन, विटामिन भंडारण, विष निवारण, प्रतिरक्षी); अग्नाशय अग्न्याशयी रस व इंसुलिन बनाता है।", "book_line": "लार में विद्यमान टायालिन कार्बोहाइड्रेट का प्राथमिक पाचन संभव बनाता है। आमाशयी रस में पेप्सीन प्रोटीन को पेप्टाइड में पाचित करते हैं। एक ग्राम कार्बोहाइड्रेट 4 किलो कैलोरी, एक ग्राम प्रोटीन 4 किलो कैलोरी तथा एक ग्राम वसा 9 किलो कैलोरी ऊर्जा उत्पन्न करता है।", "reference": "आधारभूत जीव विज्ञान — पाठ 1: मानव शरीर रचना एवं क्रिया-विज्ञान (खंड 1.10 पाचन तंत्र, पृष्ठ 29-32)"}, {"id": 12, "section": "1.11 संवहन तंत्र — रक्त, हृदय व परिसंचरण", "cue": "<mark>रक्त घटक</mark>, <mark>रक्त समूह</mark> और <mark>हृदय प्रवाह</mark> कैसे याद रखें?", "mnemonic": "स्मृति सूत्र: \"प्लाज्मा <b>91% जल</b>, <b>RBC 120 दिन</b>, <b>O दाता / AB आदाता</b>, <b>हृदय 70–80/मिनट</b>।\"", "meaning": "• रक्त (~5–6 लीटर): प्लाज्मा (91% जल, 9% सोल्यूट), RBC (~7 माइक्रोन, हीमोग्लोबिन, 4–6 मिलियन/mm³), WBC (5–10 हजार/mm³), प्लेटलेट (थक्का)।<br>• DLC: न्यूट्रोफिल 60–70%, लिम्फोसाइट 25–40%, मोनोसाइट 2–8%, इयोसिनोफिल 2–4%, बेसोफिल 0–10%।<br>• हृदय के 4 कक्ष; दायां आट्रियम → त्रिवलन → दायां निलय → फुफ्फुस धमनी → फेफड़े → फुफ्फुस शिरा → बायां आट्रियम → द्विकर्पद → बायां निलय → मुख्य धमनी।", "book_line": "रक्त के दो भाग होते हैं स्थूल तथा तरल। प्लाज्मा में 91 प्रतिशत पानी तथा 9 प्रतिशत सोल्यूट होते हैं। O रक्त समूह के व्यक्ति को यूनिवर्सल दाता कहते हैं तथा AB रक्त समूह वाले व्यक्ति को सार्वत्रिक आदाता कहते हैं। हृदय के चार कक्ष होते हैं तथा यह प्रति मिनट 70-80 बार स्पंदन करता है।", "reference": "आधारभूत जीव विज्ञान — पाठ 1: मानव शरीर रचना एवं क्रिया-विज्ञान (खंड 1.11 हृदय-संवहन तंत्र, पृष्ठ 33-40)"}, {"id": 13, "section": "1.12–1.13 उत्सर्जन व तंत्रिका तंत्र", "cue": "<mark>वृक्काणु</mark>, <mark>मूत्र मात्रा</mark> और <mark>न्यूरॉन</mark> कैसे याद रखें?", "mnemonic": "स्मृति सूत्र: \"गुर्दे की इकाई <b>वृक्काणु (नेफ्रॉन)</b>, <b>~1.5 लीटर मूत्र/दिन</b>; तंत्रिका इकाई <b>न्यूरॉन (दुमिका + तंत्रिकाक्ष)</b>।\"", "meaning": "• वृक्काणु भाग: केशिका गुच्छा, बोमनीय कैप्सूल, PCT, हैन्ले पाश, DCT, संग्रह नलिका; मूत्रवाहिनी ~25 सेमी; मूत्राशय 200–400 मि.ली. (300–500 मि.ली. पर इच्छा)।<br>• तंत्रिका तंत्र: कायिक (केंद्रीय: मस्तिष्क व मेरुरज्जु; परिधीय) व स्वायत्त (अनुकम्पी व परानुकम्पी); न्यूरॉन में दुमिका व तंत्रिकाक्ष।", "book_line": "गुर्दों की मूल प्रकार्यात्मक इकाई वृक्काणु है। हम रोजाना लगभग डेढ़ लीटर मूत्र विसर्जित करते हैं। तंत्रिका की मूल इकाई तंत्रिका कोशिका या तंत्र कोशिका है जिसकी प्रक्रियाएं दुमिका तथा लंबी प्रक्रिया तंत्रिकाक्ष कहलाती हैं।", "reference": "आधारभूत जीव विज्ञान — पाठ 1: मानव शरीर रचना एवं क्रिया-विज्ञान (खंड 1.12–1.13, पृष्ठ 40-47)"}, {"id": 14, "section": "1.14–1.15 ग्रंथिमय, जनन तंत्र व ज्ञानेन्द्रियां", "cue": "<mark>ग्रंथियों के हार्मोन</mark>, <mark>जनन तंत्र</mark> और <mark>ज्ञानेन्द्रियां</mark> कैसे याद रखें?", "mnemonic": "स्मृति सूत्र: \"पीयूष <b>ADH-ऑक्सीटोसिन</b>, थाइरॉइड <b>थाइरोक्सीन</b>, अग्नाशय <b>इंसुलिन</b>; <b>28 दिन चक्र</b>; नेत्र <b>श्वेत-रंजन-दृष्टिपटल</b>।\"", "meaning": "• बहिःस्रावी (वाहिनियुक्त) vs अंतःस्रावी (वाहिनीरहित, रक्त में हार्मोन): अग्र पीयूष (GH, TSH, FSH, ACTH, LH, प्रोलैक्टीन), पश्च पीयूष (ADH, ऑक्सीटोसिन), थाइरॉइड (थाइरोक्सीन), परावटु, अग्नाशय (इंसुलिन), अधिवृक्क (एड्रीनलीन, कॉर्टिकोएड), अंडाशय (एस्ट्रोजन, प्रोजेस्टरोन), टैस्टीस (टेस्टोस्टरोन)।<br>• गर्भ ~9 माह (40 सप्ताह), रजोधर्म चक्र ~28 दिन (12–47 वर्ष); अध्यंड ~20 इंच, शुक्र प्रवाहिनी ~18 इंच।<br>• नेत्र परतें: श्वेतपटल (कॉर्निया), रंजनपटल, दृष्टिपटल; कान: बाहरी, मध्य (3 अस्थिकाएं), आंतरिक (कर्णावर्त, अर्ध-गोलाकार नाल); स्वाद कलिकाएं, घ्राण तंत्रिका, स्पर्श कणिका, दर्द संवेद।", "book_line": "अंतःस्रावी ग्रंथियां वाहिनी रहित ग्रंथियां हैं जो हॉर्मोन स्रावित करती हैं तथा इन्हें रक्त परिसंचरण में निर्गम करती हैं। उर्वरण के पश्चात गर्भ माता के गर्भाशय में 9 माह या 40 सप्ताहों के लिए विकसित होता है। श्वेतपटल नेत्र का सबसे बाहरी भाग है, मध्यम भाग रंजनपटल है तथा सबसे भीतरी भाग दृष्टिपटल है।", "reference": "आधारभूत जीव विज्ञान — पाठ 1: मानव शरीर रचना एवं क्रिया-विज्ञान (खंड 1.14–1.15, पृष्ठ 47-59)"}];
+const PAGE_SIZE = 6;
+let currentPage = 1, openSet = new Set(), isMuted = true, speechRate = 1.0, focusMode = false, detailsVisible = true, speakTimer = null;
+function stripHtml(html) { const tmp = document.createElement("div"); tmp.innerHTML = html; return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim(); }
+function stopSpeech() { if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; } if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} } }
+function pickVoice() { if (!("speechSynthesis" in window)) return null; const voices = window.speechSynthesis.getVoices() || []; for (const p of ["hi-IN", "hi", "en-IN", "en"]) { const found = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(p.toLowerCase())); if (found) return found; } return voices[0] || null; }
+function speakCard(card) { if (isMuted || !("speechSynthesis" in window)) return; stopSpeech(); const fullText = [stripHtml(card.cue), "Answer: " + stripHtml(card.mnemonic) + ". " + stripHtml(card.meaning), "Book Line: " + stripHtml(card.book_line), "Reference: " + stripHtml(card.reference)].join(". "); speakTimer = setTimeout(() => { try { const utter = new SpeechSynthesisUtterance(fullText); const voice = pickVoice(); if (voice) utter.voice = voice; utter.lang = "hi-IN"; utter.rate = speechRate; utter.onend = () => { speakTimer = null; }; utter.onerror = () => { speakTimer = null; }; window.speechSynthesis.speak(utter); } catch (e) { speakTimer = null; } }, 90); }
+function toggleCard(id) { const card = CARDS.find(c => c.id === id); if (!card) return; if (openSet.has(id)) { openSet.delete(id); stopSpeech(); } else { openSet.add(id); if (!focusMode) speakCard(card); } render(); }
+function render() {
+  const totalPages = Math.max(1, Math.ceil(CARDS.length / PAGE_SIZE));
+  if (currentPage > totalPages) currentPage = totalPages;
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const slice = CARDS.slice(start, start + PAGE_SIZE);
+  const grid = document.getElementById("cardGrid"); grid.innerHTML = "";
+  slice.forEach(card => {
+    const isOpen = openSet.has(card.id);
+    const article = document.createElement("article");
+    article.className = "flashcard" + (isOpen ? " is-open" : "");
+    article.innerHTML = `<div><div class="card-meta"><span class="card-num">#${card.id}</span><span>${card.section}</span></div><div class="cue-box" role="button" tabindex="0" aria-expanded="${isOpen}">${card.cue}</div><div class="reveal-area"><div class="section-label">Answer</div><div class="mnemonic-box">${card.mnemonic}</div><div class="meaning-box">${card.meaning}</div><div class="book-line-box"><div class="book-line-title">Book Line</div><div>${card.book_line}</div><div class="ref-line"><strong>Reference:</strong> ${card.reference}</div></div></div></div><div class="card-actions"><button type="button" class="toggle-btn ${isOpen ? "" : "btn-primary"}">${isOpen ? "Close" : "Open"}</button></div>`;
+    const cueEl = article.querySelector(".cue-box"), btnEl = article.querySelector(".toggle-btn");
+    cueEl.addEventListener("click", () => toggleCard(card.id));
+    cueEl.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleCard(card.id); } });
+    btnEl.addEventListener("click", () => toggleCard(card.id));
+    grid.appendChild(article);
+  });
+  document.getElementById("pageInfo").textContent = `Page ${currentPage} of ${totalPages}`;
+  document.getElementById("btnPrev").disabled = currentPage <= 1;
+  document.getElementById("btnNext").disabled = currentPage >= totalPages;
+}
+document.getElementById("btnMute").addEventListener("click", function() { isMuted = !isMuted; this.textContent = isMuted ? "Mute" : "Unmute"; this.setAttribute("aria-pressed", String(isMuted)); this.classList.toggle("active-toggle", !isMuted); if (isMuted) stopSpeech(); });
+document.getElementById("selSpeed").addEventListener("change", function() { speechRate = parseFloat(this.value) || 1.0; });
+document.getElementById("btnFocus").addEventListener("click", function() { focusMode = !focusMode; document.body.classList.toggle("focus-mode", focusMode); this.setAttribute("aria-pressed", String(focusMode)); this.classList.toggle("active-toggle", focusMode); if (focusMode) stopSpeech(); });
+document.getElementById("btnDetails").addEventListener("click", function() { detailsVisible = !detailsVisible; document.getElementById("detailsCard").classList.toggle("hidden", !detailsVisible); this.textContent = detailsVisible ? "Hide Details" : "Show Details"; this.setAttribute("aria-expanded", String(detailsVisible)); });
+document.getElementById("btnRestart").addEventListener("click", function() { stopSpeech(); currentPage = 1; openSet.clear(); focusMode = false; document.body.classList.remove("focus-mode"); const focusBtn = document.getElementById("btnFocus"); focusBtn.setAttribute("aria-pressed", "false"); focusBtn.classList.remove("active-toggle"); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+document.getElementById("btnPrev").addEventListener("click", function() { if (currentPage > 1) { stopSpeech(); currentPage--; render(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+document.getElementById("btnNext").addEventListener("click", function() { const totalPages = Math.max(1, Math.ceil(CARDS.length / PAGE_SIZE)); if (currentPage < totalPages) { stopSpeech(); currentPage++; render(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+if ("speechSynthesis" in window) { window.speechSynthesis.onvoiceschanged = () => { pickVoice(); }; }
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master: अध्याय 4 — प्राणि जगत (Animal Kingdom) | NCERT Line-by-Line</title>
+<style>
+  :root {
+    --bg: #f4f1ea; --paper: #fffdf9; --ink: #1e242b; --muted: #5a6470; --border: #d5cfc2;
+    --accent: #1b4f72; --pyq-bg: #ffe2e2; --pyq-fg: #b00020; --imp-bg: #fff3b0; --imp-fg: #7a5800;
+    --active-bg: #e3f2fd; --active-border: #1565c0;
+    --mm-red: #c62828; --mm-red-bg: #ffebee; --mm-yel: #b8860b; --mm-yel-bg: #fff8e1; --mm-grn: #2e7d32; --mm-grn-bg: #e8f5e9;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", system-ui, sans-serif; line-height: 1.72; scroll-behavior: smooth; }
+  .toolbar { position: sticky; top: 0; z-index: 1000; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 14px; background: #143650; color: #fff; border-bottom: 3px solid #d4a017; font-size: 13px; }
+  .toolbar-title { font-weight: 700; margin-right: auto; }
+  .tb-btn, .tb-select { border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.12); color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12.5px; cursor: pointer; font-family: inherit; }
+  .tb-btn.active { background: #d4a017; color: #142636; border-color: #f3c84d; font-weight: 700; }
+  .tb-btn.danger { background: #b00020; border-color: #ff6b81; }
+  .tb-select option { color: #111; background: #fff; }
+  .status-pill { font-size: 11.5px; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,0.16); color: #ffecb3; }
+  .page { width: min(920px, 96vw); margin: 22px auto; background: var(--paper); border: 1px solid var(--border); box-shadow: 0 6px 24px rgba(0,0,0,0.08); padding: 28px 34px 26px; }
+  .running-header, .running-footer { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); padding-bottom: 6px; margin-bottom: 16px; border-bottom: 1px solid var(--border); font-weight: 600; }
+  .running-footer { border-bottom: none; border-top: 1px solid var(--border); padding-top: 8px; margin-top: 22px; margin-bottom: 0; }
+  .ch-hero { border-left: 6px solid var(--accent); background: #eef4f8; padding: 14px 18px; margin-bottom: 18px; }
+  .ch-no { font-size: 13px; font-weight: 700; color: var(--accent); }
+  .ch-title { font-size: 28px; font-weight: 800; margin: 2px 0; color: #0f2c42; cursor: pointer; }
+  .ch-sub { font-size: 13px; color: var(--muted); margin: 0; }
+  .topic-head, .subtopic-head { background: #f8f5ec; border-left: 4px solid #b8860b; padding: 6px 11px; margin: 16px 0 8px; font-size: 16px; font-weight: 700; color: #5c4300; cursor: pointer; scroll-margin-top: 80px; }
+  .topic-head { background: #eaf1f6; border-left-color: #1b4f72; color: #0f2c42; font-size: 18px; }
+  .para { position: relative; margin: 8px 0 12px; padding-left: 30px; text-align: justify; }
+  .play-para { position: absolute; left: 0; top: 3px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid #1b4f72; background: #eef4f8; color: #1b4f72; font-size: 11px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+  .play-para.playing { background: #1b4f72; color: #fff; }
+  .line { cursor: pointer; border-radius: 3px; padding: 0 2px; scroll-margin-top: 90px; }
+  .line.speaking, .topic-head.speaking, .subtopic-head.speaking, .mm-node.speaking, .ch-title.speaking { background: var(--active-bg) !important; outline: 2px solid var(--active-border); }
+  .pyq { background: var(--pyq-bg); color: var(--pyq-fg); font-weight: 700; padding: 0 3px; border-radius: 3px; border-bottom: 1.5px solid #e53935; }
+  .imp { background: var(--imp-bg); color: var(--imp-fg); font-weight: 700; padding: 0 3px; border-radius: 3px; border-bottom: 1.5px solid #d4a017; }
+  figure.fig-box { margin: 16px auto; padding: 12px; border: 1px solid var(--border); background: #fff; text-align: center; }
+  figure.fig-box svg { width: 100%; max-width: 780px; height: auto; display: block; margin: 0 auto; }
+  figcaption { font-size: 13px; color: #37474f; margin-top: 8px; font-weight: 600; border-top: 1px dashed #d5cfc2; padding-top: 6px; }
+  .mm-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; margin-bottom: 12px; padding: 8px 10px; background: #f6f4ef; border: 1px solid var(--border); }
+  .leg-dot { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+  .mm-center { text-align: center; padding: 12px 16px; background: #143650; color: #fff; border: 2px solid #d4a017; font-weight: 800; font-size: 17px; cursor: pointer; margin-bottom: 12px; }
+  .mm-dashed-connector { border-top: 2px dashed #607d8b; margin: 10px 0; }
+  .mm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .mm-node { border: 1.8px solid var(--border); padding: 10px 12px; cursor: pointer; font-size: 13px; line-height: 1.55; scroll-margin-top: 90px; }
+  .mm-node.red { background: var(--mm-red-bg); border-color: var(--mm-red); }
+  .mm-node.yel { background: var(--mm-yel-bg); border-color: var(--mm-yel); }
+  .mm-node.grn { background: var(--mm-grn-bg); border-color: var(--mm-grn); }
+  .mm-node h4 { margin: 0 0 4px; font-size: 14px; }
+  table.book-table, table.pyq-stat-table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 13px; }
+  table.book-table th, table.book-table td, table.pyq-stat-table th, table.pyq-stat-table td { border: 1px solid #8d99ae; padding: 6px 8px; vertical-align: top; text-align: left; }
+  table.book-table th, table.pyq-stat-table th { background: #143650; color: #fff; }
+  table.book-table tr:nth-child(even) { background: #f8f6f0; }
+  @media (max-width: 720px) { .page { padding: 18px 14px; } .mm-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="toolbar" id="toolbar">
+  <div class="toolbar-title">📖 Master: अध्याय 4 — प्राणि जगत (100% Offline)</div>
+  <button class="tb-btn active" id="btnVoice">🔊 Voice On</button>
+  <select class="tb-select" id="selSpeed"><option value="0.75">0.75x</option><option value="1" selected>1.0x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="1.75">1.75x</option><option value="2">2.0x</option><option value="2.5">2.5x</option><option value="3">3.0x</option></select>
+  <button class="tb-btn" id="btnReadAll">▶ Read Full Chapter</button>
+  <button class="tb-btn" id="btnOnlyPyq">🔴 Only PYQ</button>
+  <button class="tb-btn active" id="btnAutoScroll">⇅ Auto-Scroll: ON</button>
+  <button class="tb-btn danger" id="btnStop">■ Stop</button>
+  <span class="status-pill" id="statusPill">तैयार (hi-IN)</span>
+</div>
+
+<!-- ===== MERGED FROM Batch_1_Animal_Kingdom.html (5 pages) ===== -->
+<section class="page" id="mindmap-page-1">
+  <div class="running-header">
+    <span>अध्याय 4: प्राणि जगत (Animal Kingdom) — माइंड मैप (पेज 1/2)</span>
+    <span>NEET UG 2027 • Reprint 2026–27</span>
+  </div>
+  <div class="mm-legend">
+    <span><i class="leg-dot" style="background:#c62828"></i><b>लाल</b>: अति उच्च PYQ प्राथमिकता</span>
+    <span><i class="leg-dot" style="background:#d4a017"></i><b>पीला</b>: महत्वपूर्ण (IMP) अवधारणा/अपवाद</span>
+    <span><i class="leg-dot" style="background:#2e7d32"></i><b>हरा</b>: आधारभूत क्रम व परिभाषा</span>
+    <span>• किसी भी बॉक्स पर क्लिक करके <b>hi-IN</b> ऑडियो सुनें</span>
+  </div>
+  <div class="mm-center" data-speak="अध्याय 4 प्राणि जगत। लगभग 10 लाख से अधिक ज्ञात प्रजातियाँ। वार्षिक NEET भार 3 से 4 प्रश्न (12 से 16 अंक)।">
+    प्राणि जगत (Animal Kingdom) — माइंड मैप भाग 1<br>
+    <small style="font-weight:500;">10 लाख+ वर्णित प्रजातियाँ | NEET औसत भार: 3–4 प्रश्न/वर्ष (12–16 अंक)</small>
+  </div>
+  <div class="mm-dashed-connector"></div>
+  <div class="mm-grid">
+    <div class="mm-node grn" data-speak="संगठन के स्तर: कोशिकीय स्तर स्पंज, ऊतक स्तर सीलेंटरेट व टीनोफोर, अंग स्तर प्लेटीहेल्मिंथीज, अंगतंत्र स्तर ऐनेलिड से रज्जुकी तक।">
+      <h4>1. संगठन के स्तर (Levels of Organisation) →</h4>
+      कोशिकीय (स्पंज) → ऊतक (सीलेंटरेट, टीनोफोर) → अंग (प्लेटीहेल्मिंथीज) → अंगतंत्र (ऐनेलिड → रज्जुकी)।<br>
+      <b>पाचन:</b> अपूर्ण (1 द्वार, प्लेटीहेल्मिंथीज) | पूर्ण (2 द्वार)।<br>
+      <b>परिसंचरण:</b> खुला बनाम बंद।
+    </div>
+    <div class="mm-node yel" data-speak="सममिति: असममित स्पंज, अरीय सममिति सीलेंटरेट टीनोफोर और वयस्क एकाइनोडर्म, द्विपार्श्व सममिति ऐनेलिड आर्थोपोड आदि।">
+      <h4>2. शारीरिक सममिति (Symmetry)</h4>
+      असममित (स्पंज) → अरीय (सीलेंटरेट, टीनोफोर, वयस्क एकाइनोडर्म*) → द्विपार्श्व (प्लेटीहेल्मिंथीज → कॉर्डेटा)।<br>
+      <i>*अपवाद: एकाइनोडर्म लार्वा द्विपार्श्व होता है।</i>
+    </div>
+    <div class="mm-node red" data-speak="प्रगुहा या सीलोम: अगुहीय प्लेटीहेल्मिंथीज, कूटगुहिक ऐस्केल्मिंथीज, प्रगुही ऐनेलिड मोलस्क आर्थोपोड एकाइनोडर्म हेमीकॉर्डेट और कॉर्डेट।">
+      <h4>3. प्रगुहा / सीलोम (Coelom) — उच्च PYQ</h4>
+      • अगुहीय (Acoelomate): प्लेटीहेल्मिंथीज<br>
+      • कूटगुहिक (Pseudocoelomate): ऐस्केल्मिंथीज<br>
+      • प्रगुही (Coelomate): ऐनेलिड → कॉर्डेट
+    </div>
+    <div class="mm-node yel" data-speak="भ्रूणीय स्तर, खंडीभवन और पृष्ठरज्जु: द्विकोरिक सीलेंटरेट, त्रिकोरकी प्लेटीहेल्मिंथीज से रज्जुकी। विखंडी खंडीभवन केंचुआ में। पृष्ठरज्जु मीजोडर्म से बनती है।">
+      <h4>4. भ्रूणीय स्तर, खंडीभवन व पृष्ठरज्जु</h4>
+      • द्विकोरिक (एक्टो + एंडो + मीजोग्लोया): सीलेंटरेट<br>
+      • त्रिकोरकी (+ मीजोडर्म): प्लेटीहेल्मिंथीज → रज्जुकी<br>
+      • खंडीभवन: केंचुआ (विखंडावस्था) | पृष्ठरज्जु: मीजोडर्मल शलाका
+    </div>
+  </div>
+  <div class="running-footer"><span>माइंड मैप पेज 1/2</span><span>100% ऑफ़लाइन • बिना बाहरी लिंक</span></div>
+</section>
+
+<section class="page" id="mindmap-page-2">
+  <div class="running-header">
+    <span>अध्याय 4: प्राणि जगत (Animal Kingdom) — माइंड मैप (पेज 2/2)</span>
+    <span>PYQ वार्षिक भार व संघ अवलोकन</span>
+  </div>
+  <div class="mm-grid">
+    <div class="mm-node red" data-speak="मुख्य अरज्जुकी संघ: पोरीफेरा नाल तंत्र व कोएनोसाइट, सीलेंटरेटा नाइडोब्लास्ट व मेटाजेनेसिस, टीनोफोरा 8 कंकत पट्टिका व जीवसंदीप्ति, प्लेटीहेल्मिंथीज ज्वाला कोशिका, ऐस्केल्मिंथीज पेशीय ग्रसनी।">
+      <h4>5. अरज्जुकी संघ (भाग-अ) — उच्च PYQ</h4>
+      पोरीफेरा (कोएनोसाइट, नाल तंत्र) → सीलेंटरेटा (नाइडोब्लास्ट, मेटाजेनेसिस) → टीनोफोरा (8 कंकत पट्टिका, जीवसंदीप्ति) → प्लेटीहेल्मिंथीज (ज्वाला कोशिका) → ऐस्केल्मिंथीज (कूटप्रगुहा, पेशीय ग्रसनी)।
+    </div>
+    <div class="mm-node red" data-speak="मुख्य अरज्जुकी संघ भाग ब: ऐनेलिडा पैरापोडिया व नेफ्रिडिया, आर्थोपोडा सबसे बड़ा संघ काइटिनी बाह्यकंकाल व मैलपिगी नलिका, मोलस्का दूसरा सबसे बड़ा संघ रेडुला, एकाइनोडर्मेटा जल संवहन तंत्र, हेमीकॉर्डेटा स्टोमोकार्ड व शुंड ग्रंथि।">
+      <h4>6. अरज्जुकी संघ (भाग-ब) — उच्च PYQ</h4>
+      ऐनेलिडा (नेफ्रिडिया) → आर्थोपोडा (सबसे बड़ा, काइटिन, मैलपिगी नलिका) → मोलस्का (2रा सबसे बड़ा, रेडुला) → एकाइनोडर्मेटा (जल संवहन तंत्र) → हेमीकॉर्डेटा (स्टोमोकार्ड, शुंड ग्रंथि)।
+    </div>
+    <div class="mm-node red" data-speak="संघ कॉर्डेटा और वर्टीब्रेटा: पृष्ठरज्जु, पृष्ठ खोखली तंत्रिका रज्जु, क्लोम छिद्र, गुदा पश्च पुच्छ। उपसंघ यूरोकॉर्डेटा, सेफैलोकॉर्डेटा और वर्टीब्रेटा।">
+      <h4>7. कॉर्डेटा एवं वर्टीब्रेटा — उच्च PYQ</h4>
+      प्रोटोकॉर्डेटा (यूरो + सेफैलोकॉर्डेटा) → वर्टीब्रेटा (अनैथोस्टोमाटा: साइक्लोस्टोमेटा | नैथोस्टोमेटा: कॉन्ड्रीक्थीज, ऑस्टिक्थीज, एम्फीबिया, सरीसृप, एवीज, स्तनधारी)।
+    </div>
+    <div class="mm-node grn" data-speak="PYQ प्रश्न भार सारांश: वर्गीकरण का आधार लगभग 1 प्रश्न, अरज्जुकी संघ लगभग 1 से 2 प्रश्न, कॉर्डेटा और वर्टीब्रेटा लगभग 1 से 2 प्रश्न।">
+      <h4>PYQ विषय-वार प्रश्न संख्या (NEET विगत 10 वर्ष)</h4>
+      <table class="pyq-stat-table">
+        <tr><th>विषय</th><th>औसत प्रश्न/वर्ष</th><th>प्राथमिकता</th></tr>
+        <tr><td>4.1 वर्गीकरण का आधार</td><td>~1 प्रश्न</td><td>उच्च</td></tr>
+        <tr><td>4.2.1–4.2.10 अरज्जुकी संघ</td><td>1–2 प्रश्न</td><td>अति उच्च</td></tr>
+        <tr><td>4.2.11 कॉर्डेटा एवं वर्ग</td><td>1–2 प्रश्न</td><td>अति उच्च</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="running-footer"><span>माइंड मैप पेज 2/2</span><span>कुल औसत: 3–4 प्रश्न / वर्ष</span></div>
+</section>
+
+<section class="page" id="book-p1">
+  <div class="running-header"><span>जीव विज्ञान — कक्षा 11</span><span>अध्याय 4: प्राणि जगत (पृष्ठ 37–38)</span></div>
+  <div class="ch-hero">
+    <div class="ch-no">11081 CH04 • अध्याय 4</div>
+    <h1 class="ch-title" data-speak="अध्याय 4, प्राणि जगत">प्राणि जगत</h1>
+    <p class="ch-sub">4.1 वर्गीकरण का आधार &nbsp;|&nbsp; 4.2 प्राणियों का वर्गीकरण</p>
+  </div>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">जब आप अपने चारों ओर देखते हैं तो आप प्राणियों को विभिन्न संरचना एवं स्वरूपों में पाते हैं।</span>
+    <span class="line">अब तक लगभग <span class="imp">दस लाख से अधिक प्राणियों</span> का वर्णन किया जा चुका है, अतः वर्गीकरण का महत्व अधिक हो जाता है।</span>
+    <span class="line">इससे नई खोजी गई प्रजातियों को वर्गीकरण में उचित स्थान पर रखने में सहायता मिलती है।</span>
+  </div>
+  <h2 class="topic-head" data-speak="4.1 वर्गीकरण का आधार">4.1 वर्गीकरण का आधार</h2>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">प्राणियों की संरचना एवं आकार में भिन्नता होते हुए भी उनकी कोशिका व्यवस्था, शारीरिक सममिति, प्रगुहा की प्रकृति, पाचन तंत्र, परिसंचरण-तंत्र व जनन तंत्र की रचना में कुछ आधारभूत समानताएं पाई जाती हैं।</span>
+    <span class="line">इन विशेषताओं को वर्गीकरण के आधार के रूप में प्रयुक्त किया गया है।</span>
+    <span class="line">इनमें से कुछ का वर्णन यहाँ किया गया है।</span>
+  </div>
+  <h3 class="subtopic-head" data-speak="4.1.1 संगठन के स्तर">4.1.1 संगठन के स्तर</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">यद्यपि प्राणि जगत के सभी सदस्य <span class="imp">बहुकोशिक</span> हैं, लेकिन सभी एक ही प्रकार की कोशिका के संगठन को प्रदर्शित नहीं करते हैं।</span>
+    <span class="line">उदाहरण के लिए, <span class="pyq">स्पंज</span> में कोशिका बिखरे हुए समूहों में हैं अर्थात् वे <span class="pyq">कोशिकीय स्तर का संगठन</span> दर्शाती हैं।</span>
+    <span class="line">कोशिकाओं के बीच श्रम का कुछ विभाजन होता है।</span>
+    <span class="line"><span class="pyq">सिलेंटरेट</span> में कोशिकाओं की व्यवस्था अधिक होती है, उसमें कोशिकाएं अपना कार्य संगठित होकर ऊतक के रूप में करती हैं।</span>
+    <span class="line">इसलिए इसे <span class="pyq">ऊतक स्तर का संगठन</span> कहा जाता है।</span>
+    <span class="line">इससे उच्च स्तर का संगठन जो <span class="pyq">प्लेटीहेल्मिंथीज</span> के सदस्य तथा अन्य उच्च संघों में पाया जाता है जिसमें ऊतक संगठित होकर अंग का निर्माण करता है और प्रत्येक अंग एक विशेष कार्य करता है।</span>
+    <span class="line">प्राणी में जैसे ऐनेलिड, आर्थोपोड, मोलस्क, एकाइनोडर्म तथा रज्जुकी के अंग मिलकर तंत्र के रूप में शारीरिक कार्य करते हैं।</span>
+    <span class="line">प्रत्येक तंत्र एक विशिष्ट कार्य करता है।</span>
+    <span class="line">इस तरह की संरचना <span class="pyq">अंगतंत्र के स्तर का संगठन</span> कहा जाता है।</span>
+    <span class="line">विभिन्न प्राणि समूहों में अंगतंत्र विभिन्न प्रकार की जटिलताएं प्रदर्शित करते हैं।</span>
+    <span class="line">उदाहरण के लिए पाचन भी अपूर्ण व पूर्ण होता है।</span>
+    <span class="line"><span class="imp">अपूर्ण पाचन तंत्र</span> में एक ही बाह्य द्वार होता है, जो मुख तथा गुदा दोनों का कार्य करता है, जैसे <span class="pyq">प्लेटीहेल्मिंथीज</span>।</span>
+    <span class="line"><span class="imp">पूर्ण पाचन तंत्र</span> में दो बाह्य द्वार होते हैं मुख तथा गुदा।</span>
+    <span class="line">इसी प्रकार परिसंचरण-तंत्र भी दो प्रकार का है खुला तथा बंद।</span>
+  </div>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">(i) <span class="imp">खुले परिसंचरण-तंत्र</span> में रक्त का बहाव हृदय से सीधे बाहर भेजा जाता है तथा कोशिका एवं ऊतक इसमें डूबे रहते हैं।</span>
+    <span class="line">(ii) <span class="imp">बंद परिसंचरण-तंत्र</span> — रक्त का संचार हृदय से भिन्न-भिन्न व्यास की वाहिकाओं के द्वारा होता है (उदाहरण — धमनी, शिरा तथा केशिकाएं)।</span>
+  </div>
+  <div class="running-footer"><span>Batch 1 — अध्याय 4: प्राणि जगत</span><span>NCERT पृष्ठ 37–38</span></div>
+</section>
+
+<section class="page" id="book-p2">
+  <div class="running-header"><span>प्राणि जगत</span><span>पृष्ठ 38</span></div>
+  <h3 class="subtopic-head" data-speak="4.1.2 सममिति">4.1.2 सममिति</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">प्राणी को सममिति के आधार पर भी श्रेणीबद्ध किया जा सकता है।</span>
+    <span class="line"><span class="pyq">स्पंज</span> मुख्यतः <span class="pyq">असममिति</span> होते हैं; अर्थात् किसी भी केंद्रीय अक्ष से गुजरने वाली रेखा इन्हें दो बराबर भागों में विभाजित नहीं करती।</span>
+    <span class="line">जब किसी भी केंद्रीय अक्ष से गुजरने वाली रेखा प्राणि के शरीर को दो समरूप भागों में विभाजित करती है तो इसे <span class="pyq">अरीय सममिति</span> कहते हैं।</span>
+    <span class="line"><span class="pyq">सीलेंटरेट, टीनोफोर तथा एकाइनोडर्म</span> में इसी प्रकार की सममिति होती है (चित्र 4.1 अ)।</span>
+    <span class="line">किंतु <span class="imp">ऐनेलिड, आर्थोपोड</span> आदि में एक ही अक्ष से गुजरने वाली रेखा द्वारा शरीर दो समरूप दाएं व बाएं भाग में बाँटा जा सकता है; इसे <span class="pyq">द्विपार्श्व सममिति</span> कहते हैं (चित्र 4.1 ब)।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.1 अरीय व द्विपार्श्व सममिति">
+      <rect x="0" y="0" width="760" height="230" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(185,112)">
+        <polygon points="-85,-72 85,-72 85,78 -85,78" fill="none" stroke="#607d8b" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <ellipse cx="0" cy="18" rx="22" ry="44" fill="#ef5350" stroke="#8e0000" stroke-width="1.8"/>
+        <path d="M-12,-20 C-45,-55 -70,-28 -55,10" fill="none" stroke="#d32f2f" stroke-width="7" stroke-linecap="round"/>
+        <path d="M12,-20 C45,-55 70,-28 55,10" fill="none" stroke="#d32f2f" stroke-width="7" stroke-linecap="round"/>
+        <path d="M-18,-5 C-62,-12 -74,25 -46,42" fill="none" stroke="#e57373" stroke-width="6" stroke-linecap="round"/>
+        <path d="M18,-5 C62,-12 74,25 46,42" fill="none" stroke="#e57373" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="0" cy="-22" rx="14" ry="7" fill="#b71c1c" stroke="#7f0000" stroke-width="1.5"/>
+        <line x1="0" y1="-88" x2="0" y2="88" stroke="#1565c0" stroke-width="2" stroke-dasharray="5,3"/>
+        <line x1="-92" y1="-5" x2="92" y2="-5" stroke="#1565c0" stroke-width="1.4" stroke-dasharray="4,3"/>
+        <line x1="-70" y1="-68" x2="70" y2="68" stroke="#1565c0" stroke-width="1.4" stroke-dasharray="4,3"/>
+        <text x="0" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#1e242b">(अ) अरीय सममिति (अनेक तल)</text>
+      </g>
+      <line x1="380" y1="20" x2="380" y2="210" stroke="#cfd8dc" stroke-width="1.5"/>
+      <g transform="translate(565,112)">
+        <ellipse cx="0" cy="8" rx="64" ry="42" fill="#b0bec5" stroke="#37474f" stroke-width="2"/>
+        <path d="M-40,-20 C-72,-55 -58,-80 -30,-66 C-42,-58 -36,-42 -26,-36 Z" fill="#90a4ae" stroke="#37474f" stroke-width="1.8"/>
+        <path d="M40,-20 C72,-55 58,-80 30,-66 C42,-58 36,-42 26,-36 Z" fill="#90a4ae" stroke="#37474f" stroke-width="1.8"/>
+        <path d="M-62,6 L-98,14 M-58,24 L-94,42 M-44,40 L-72,62" stroke="#37474f" stroke-width="4" stroke-linecap="round"/>
+        <path d="M62,6 L98,14 M58,24 L94,42 M44,40 L72,62" stroke="#37474f" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="-12" cy="-30" r="3" fill="#000"/><circle cx="12" cy="-30" r="3" fill="#000"/>
+        <line x1="0" y1="-88" x2="0" y2="80" stroke="#c62828" stroke-width="2.2" stroke-dasharray="5,3"/>
+        <text x="-48" y="8" text-anchor="middle" font-size="11" font-weight="700" fill="#263238">बायाँ</text>
+        <text x="48" y="8" text-anchor="middle" font-size="11" font-weight="700" fill="#263238">दायाँ</text>
+        <text x="0" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#1e242b">(ब) द्विपार्श्व सममिति (एक तल)</text>
+      </g>
+    </svg>
+    <figcaption>चित्र 4.1 (अ) अरीय सममिति एवं (ब) द्विपार्श्व सममिति</figcaption>
+  </figure>
+
+  <h3 class="subtopic-head" data-speak="4.1.3 द्विकोरिक तथा त्रिकोरकी संगठन">4.1.3 द्विकोरिक तथा त्रिकोरकी संगठन</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">जिन प्राणियों में कोशिकाएं दो भ्रूणीय स्तरों में व्यवस्थित होती हैं यथा बाह्य <span class="imp">एक्टोडर्म (बाह्य त्वचा)</span> तथा आंतरिक <span class="imp">एंडोडर्म (अंतः त्वचा)</span> वे <span class="pyq">द्विकोरिक</span> कहलाते हैं, जैसे सिलेन्टरेट (चित्र 4.2 अ)।</span>
+    <span class="line">वे प्राणी जिनके विकसित भ्रूण में तृतीय भ्रूणीय स्तर <span class="pyq">मीजोडर्म</span> होता है, <span class="pyq">त्रिकोरकी</span> कहलाते हैं (जैसे प्लेटीहेल्मिंथीज से रज्जुकी तक चित्र 4.2 ब)।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.2 द्विकोरिक और त्रिकोरकी">
+      <rect x="0" y="0" width="760" height="220" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(200,104)">
+        <circle cx="0" cy="0" r="76" fill="#b39ddb" stroke="#4527a0" stroke-width="2"/>
+        <circle cx="0" cy="0" r="54" fill="#ef5350" stroke="#b71c1c" stroke-width="1.5"/>
+        <circle cx="0" cy="0" r="34" fill="#cfd8dc" stroke="#455a64" stroke-width="1.5"/>
+        <circle cx="0" cy="0" r="18" fill="#ffffff" stroke="#455a64" stroke-width="1.2"/>
+        <text x="-118" y="-38" font-size="11.5" font-weight="700" fill="#b71c1c">मीजोग्लोया</text>
+        <line x1="-68" y1="-34" x2="-44" y2="-18" stroke="#333" stroke-width="1.2"/>
+        <text x="86" y="-42" font-size="11.5" font-weight="700" fill="#4527a0">बाह्य त्वचा</text>
+        <line x1="82" y1="-44" x2="64" y2="-32" stroke="#333" stroke-width="1.2"/>
+        <text x="86" y="-12" font-size="11.5" font-weight="700" fill="#37474f">अंतः त्वचा</text>
+        <line x1="82" y1="-14" x2="28" y2="-8" stroke="#333" stroke-width="1.2"/>
+        <text x="0" y="96" text-anchor="middle" font-size="13" font-weight="700">(अ) द्विकोरिक</text>
+      </g>
+      <g transform="translate(560,104)">
+        <circle cx="0" cy="0" r="76" fill="#b39ddb" stroke="#4527a0" stroke-width="2"/>
+        <circle cx="0" cy="0" r="54" fill="#ff7043" stroke="#bf360c" stroke-width="2"/>
+        <circle cx="0" cy="0" r="34" fill="#cfd8dc" stroke="#455a64" stroke-width="1.5"/>
+        <circle cx="0" cy="0" r="18" fill="#ffffff" stroke="#455a64" stroke-width="1.2"/>
+        <text x="86" y="-42" font-size="11.5" font-weight="700" fill="#4527a0">बाह्य त्वचा</text>
+        <line x1="82" y1="-44" x2="64" y2="-32" stroke="#333" stroke-width="1.2"/>
+        <text x="86" y="-12" font-size="11.5" font-weight="700" fill="#bf360c">मीजोडर्म</text>
+        <line x1="82" y1="-14" x2="45" y2="-8" stroke="#333" stroke-width="1.2"/>
+        <text x="86" y="18" font-size="11.5" font-weight="700" fill="#37474f">अंतः त्वचा</text>
+        <line x1="82" y1="16" x2="26" y2="8" stroke="#333" stroke-width="1.2"/>
+        <text x="0" y="96" text-anchor="middle" font-size="13" font-weight="700">(ब) त्रिकोरकी</text>
+      </g>
+    </svg>
+    <figcaption>चित्र 4.2 भ्रूणीय स्तर का प्रदर्शन: (अ) द्विकोरिक (ब) त्रिकोरकी</figcaption>
+  </figure>
+  <div class="running-footer"><span>Batch 1 — अध्याय 4: प्राणि जगत</span><span>NCERT पृष्ठ 38</span></div>
+</section>
+
+<section class="page" id="book-p3">
+  <div class="running-header"><span>प्राणि जगत</span><span>पृष्ठ 39</span></div>
+  <h3 class="subtopic-head" data-speak="4.1.4 प्रगुहा या सीलोम">4.1.4 प्रगुहा (सीलोम)</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">शरीर भित्ति तथा आहार नाल के बीच में गुहा की उपस्थिति अथवा अनुपस्थिति वर्गीकरण का महत्वपूर्ण आधार है।</span>
+    <span class="line"><span class="pyq">मीजोडर्म (मध्य त्वचा) से आच्छादित</span> शरीर गुहा को देहगुहा (<span class="pyq">प्रगुहा</span>) कहते हैं तथा इससे युक्त प्राणी को प्रगुही प्राणी कहते हैं।</span>
+    <span class="line">उदाहरण — ऐनेलिड, मोलस्क, आर्थोपोड, एकाइनोडर्म, हेमीकॉर्डेट तथा कॉर्डेट।</span>
+    <span class="line">कुछ प्राणियों में यह गुहा मीसोडर्म से आच्छादित नहीं होती, बल्कि मध्य त्वचा (मीसोडर्म) बाह्य त्वचा एवं अंतः त्वचा के बीच बिखरी हुई थैली के रूप में पाई जाती है, उन्हें <span class="pyq">कूटगुहिक</span> कहते हैं, जैसे — <span class="pyq">ऐस्केल्मिंथीज</span>।</span>
+    <span class="line">जिन प्राणियों में शरीर गुहा नहीं पाई जाती है उन्हें <span class="pyq">अगुहीय</span> कहते हैं, जैसे — <span class="pyq">प्लेटीहेल्मिंथीज</span> (चित्र 4.3 स)।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.3 प्रगुही कूटगुहिक अगुहीय">
+      <rect x="0" y="0" width="760" height="205" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(130,96)">
+        <circle cx="0" cy="0" r="64" fill="#b39ddb" stroke="#4527a0" stroke-width="2"/>
+        <circle cx="0" cy="0" r="46" fill="#ff7043" stroke="#bf360c" stroke-width="1.5"/>
+        <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#bf360c" stroke-width="1.5"/>
+        <circle cx="0" cy="0" r="22" fill="#cfd8dc" stroke="#455a64" stroke-width="1.5"/>
+        <circle cx="0" cy="0" r="11" fill="#ffffff" stroke="#455a64" stroke-width="1.2"/>
+        <line x1="0" y1="-36" x2="0" y2="-22" stroke="#bf360c" stroke-width="3"/>
+        <line x1="0" y1="22" x2="0" y2="36" stroke="#bf360c" stroke-width="3"/>
+        <text x="0" y="86" text-anchor="middle" font-size="12.5" font-weight="700">(अ) प्रगुहा (प्रगुही)</text>
+      </g>
+      <g transform="translate(380,96)">
+        <circle cx="0" cy="0" r="64" fill="#b39ddb" stroke="#4527a0" stroke-width="2"/>
+        <circle cx="0" cy="0" r="48" fill="#ffffff" stroke="#4527a0" stroke-width="1.2"/>
+        <ellipse cx="0" cy="-35" rx="14" ry="7" fill="#c62828"/><ellipse cx="0" cy="35" rx="14" ry="7" fill="#c62828"/>
+        <ellipse cx="-35" cy="0" rx="7" ry="14" fill="#c62828"/><ellipse cx="35" cy="0" rx="7" ry="14" fill="#c62828"/>
+        <circle cx="0" cy="0" r="22" fill="#cfd8dc" stroke="#455a64" stroke-width="1.5"/>
+        <circle cx="0" cy="0" r="11" fill="#ffffff" stroke="#455a64" stroke-width="1.2"/>
+        <text x="0" y="86" text-anchor="middle" font-size="12.5" font-weight="700">(ब) कूटगुहिक</text>
+      </g>
+      <g transform="translate(630,96)">
+        <circle cx="0" cy="0" r="64" fill="#b39ddb" stroke="#4527a0" stroke-width="2"/>
+        <circle cx="0" cy="0" r="46" fill="#ff7043" stroke="#bf360c" stroke-width="1.5"/>
+        <circle cx="0" cy="0" r="22" fill="#cfd8dc" stroke="#455a64" stroke-width="1.5"/>
+        <circle cx="0" cy="0" r="11" fill="#ffffff" stroke="#455a64" stroke-width="1.2"/>
+        <text x="0" y="86" text-anchor="middle" font-size="12.5" font-weight="700">(स) अगुहीय</text>
+      </g>
+    </svg>
+    <figcaption>चित्र 4.3 (अ) प्रगुही (ब) कूटगुहिक (स) अगुहीय का अनुप्रस्थ रेखाचित्र</figcaption>
+  </figure>
+
+  <h3 class="subtopic-head" data-speak="4.1.5 खंडीभवन या सैगमेंटेशन">4.1.5 खंडीभवन (सैगमेंटेशन)</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">कुछ प्राणियों में शरीर बाह्य तथा आंतरिक दोनों ओर श्रेणीबद्ध खंडों में विभाजित रहता है, जिनमें कुछेक अंगों की क्रमिक पुनरावृत्ति होती है; उस प्रक्रिया को <span class="pyq">खंडीभवन</span> कहते हैं।</span>
+    <span class="line">उदाहरण के लिए <span class="pyq">केंचुए</span> में शरीर का <span class="imp">विखंडी खंडीभवन</span> होता है और यह <span class="imp">विखंडावस्था</span> कहलाती है।</span>
+  </div>
+  <h3 class="subtopic-head" data-speak="4.1.6 पृष्ठरज्जु">4.1.6 पृष्ठरज्जु</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">शलाका रूपी <span class="pyq">पृष्ठरज्जु (नोटोकोर्ड)</span> <span class="pyq">मध्यत्वचा (मीसोडर्म)</span> से उत्पन्न होती है जो भ्रूणीय परिवर्धन विकास के समय पृष्ठ सतह में बनती है।</span>
+    <span class="line">पृष्ठरज्जु युक्त प्राणी को <span class="imp">रज्जुकी (कॉर्डेट)</span> कहते हैं तथा पृष्ठरज्जु रहित प्राणी को <span class="imp">अरज्जुकी (नोनकॉर्डेट)</span> कहते हैं।</span>
+  </div>
+  <h2 class="topic-head" data-speak="4.2 प्राणियों का वर्गीकरण">4.2 प्राणियों का वर्गीकरण</h2>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">प्राणियों का विस्तृत वर्गीकरण उपर्युक्त वर्णित मौलिक लक्षणों के आधार पर किया गया है, जिसका वर्णन इस अध्याय के शेष भाग में किया गया है (चित्र 4.4)।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 780 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.4 प्राणि जगत वर्गीकरण">
+      <rect x="0" y="0" width="780" height="285" fill="#fffdf3" stroke="#d5cfc2"/>
+      <text x="80" y="24" font-size="12" font-weight="800" fill="#143650" text-anchor="middle">प्राणि जगत</text>
+      <text x="220" y="24" font-size="12" font-weight="800" fill="#143650" text-anchor="middle">संगठन के स्तर</text>
+      <text x="360" y="24" font-size="12" font-weight="800" fill="#143650" text-anchor="middle">सममिति</text>
+      <text x="500" y="24" font-size="12" font-weight="800" fill="#143650" text-anchor="middle">प्रगुहा</text>
+      <text x="670" y="24" font-size="12" font-weight="800" fill="#143650" text-anchor="middle">संघ</text>
+      <rect x="20" y="128" width="120" height="44" rx="4" fill="#e3f2fd" stroke="#1565c0"/>
+      <text x="80" y="146" font-size="11.5" font-weight="700" text-anchor="middle">एनीमेलिया</text>
+      <text x="80" y="162" font-size="10.5" text-anchor="middle">(बहुकोशिकी)</text>
+      <path d="M140,150 L165,150 L165,58 L175,58 M165,150 L165,190 L175,190" fill="none" stroke="#37474f" stroke-width="1.5"/>
+      <rect x="175" y="42" width="105" height="32" rx="4" fill="#fff" stroke="#607d8b"/>
+      <text x="227" y="62" font-size="11" text-anchor="middle">कोशिकीय स्तर</text>
+      <line x1="280" y1="58" x2="595" y2="58" stroke="#37474f" stroke-width="1.3"/>
+      <rect x="595" y="44" width="150" height="28" rx="4" fill="#e8f5e9" stroke="#2e7d32"/>
+      <text x="670" y="62" font-size="11" font-weight="700" text-anchor="middle">पोरीफेरा</text>
+      <rect x="175" y="170" width="105" height="40" rx="4" fill="#fff" stroke="#607d8b"/>
+      <text x="227" y="186" font-size="11" text-anchor="middle">ऊतक/अंग/</text>
+      <text x="227" y="201" font-size="11" text-anchor="middle">अंग तंत्र</text>
+      <path d="M280,190 L302,190 L302,96 L315,96 M302,190 L302,202 L315,202" fill="none" stroke="#37474f" stroke-width="1.5"/>
+      <rect x="315" y="82" width="82" height="28" rx="4" fill="#fff8e1" stroke="#b8860b"/>
+      <text x="356" y="100" font-size="11" text-anchor="middle">अरीय</text>
+      <path d="M397,96 L595,96" fill="none" stroke="#37474f" stroke-width="1.3"/>
+      <rect x="595" y="80" width="150" height="38" rx="4" fill="#ffebee" stroke="#c62828"/>
+      <text x="670" y="96" font-size="10.5" font-weight="700" text-anchor="middle">नाइडेरिया / सीलेंटरेटा</text>
+      <text x="670" y="111" font-size="10.5" font-weight="700" text-anchor="middle">टीनोफोरा</text>
+      <rect x="315" y="188" width="82" height="28" rx="4" fill="#fff8e1" stroke="#b8860b"/>
+      <text x="356" y="206" font-size="11" text-anchor="middle">द्विपार्श्व</text>
+      <path d="M397,202 L420,202 L420,142 L435,142 M420,202 L420,180 L435,180 M420,202 L420,232 L435,232" fill="none" stroke="#37474f" stroke-width="1.4"/>
+      <rect x="435" y="128" width="115" height="28" rx="4" fill="#fff" stroke="#607d8b"/>
+      <text x="492" y="146" font-size="10.5" text-anchor="middle">अगुहीय (बिना गुहा)</text>
+      <line x1="550" y1="142" x2="595" y2="142" stroke="#37474f" stroke-width="1.3"/>
+      <rect x="595" y="128" width="150" height="26" rx="4" fill="#ffebee" stroke="#c62828"/>
+      <text x="670" y="145" font-size="10.5" font-weight="700" text-anchor="middle">प्लेटीहेल्मिंथीज</text>
+      <rect x="435" y="166" width="115" height="28" rx="4" fill="#fff" stroke="#607d8b"/>
+      <text x="492" y="184" font-size="10.5" text-anchor="middle">कूटगुहीय</text>
+      <line x1="550" y1="180" x2="595" y2="180" stroke="#37474f" stroke-width="1.3"/>
+      <rect x="595" y="167" width="150" height="26" rx="4" fill="#ffebee" stroke="#c62828"/>
+      <text x="670" y="184" font-size="10.5" font-weight="700" text-anchor="middle">एस्केल्मिंथीज</text>
+      <rect x="435" y="216" width="115" height="32" rx="4" fill="#fff" stroke="#607d8b"/>
+      <text x="492" y="236" font-size="10.5" text-anchor="middle">सत्य गुहा (प्रगुही)</text>
+      <line x1="550" y1="232" x2="595" y2="232" stroke="#37474f" stroke-width="1.3"/>
+      <rect x="595" y="202" width="150" height="62" rx="4" fill="#e8f5e9" stroke="#2e7d32"/>
+      <text x="670" y="218" font-size="10" font-weight="700" text-anchor="middle">ऐनेलिडा • आर्थोपोडा • मोलस्क</text>
+      <text x="670" y="235" font-size="10" font-weight="700" text-anchor="middle">*एकाइनोडर्म • हेमीकॉर्डेटा</text>
+      <text x="670" y="252" font-size="10" font-weight="700" text-anchor="middle">कॉर्डेटा (रज्जुकी)</text>
+      <text x="20" y="276" font-size="9.5" fill="#455a64">* एकाइनोडर्म में जीवन चक्र की अवस्था के अनुसार अरीय या द्विपार्श्व सममिति पायी जाती है।</text>
+    </svg>
+    <figcaption>चित्र 4.4 मौलिक लक्षणों के आधार पर प्राणि जगत का विस्तृत वर्गीकरण</figcaption>
+  </figure>
+  <div class="running-footer"><span>Batch 1 — अध्याय 4: प्राणि जगत</span><span>NCERT पृष्ठ 39–40</span></div>
+</section>
+<!-- ===== MERGED FROM Batch_2_Animal_Kingdom.html (3 pages) ===== -->
+<section class="page" id="book-p4">
+  <div class="running-header"><span>प्राणि जगत</span><span>पृष्ठ 40–41</span></div>
+  <h3 class="subtopic-head" data-speak="4.2.1 संघ पोरीफेरा">4.2.1 संघ पोरीफेरा (Porifera)</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">इस संघ के प्राणियों को सामान्यतः <span class="pyq">स्पंज</span> कहते हैं।</span>
+    <span class="line">ये सामान्यतः <span class="imp">लवणीय</span> एवं <span class="pyq">असममिति</span> होते हैं।</span>
+    <span class="line">ये सब आद्यबहुकोशिक प्राणी हैं (चित्र 4.5), जिनका शरीर संगठन <span class="pyq">कोशिकीय स्तर</span> का है।</span>
+    <span class="line">स्पंजों में <span class="pyq">जल परिवहन तथा नाल-तंत्र</span> पाया जाता है।</span>
+    <span class="line">जल सूक्ष्म रंध्र <span class="pyq">ऑस्टिया</span> द्वारा शरीर की केंद्रीय स्पंज गुहा (<span class="imp">स्पंजोशील</span>) में प्रवेश करता है तथा बड़े रंध्र <span class="pyq">ऑस्कुलम</span> द्वारा बाहर निकलता है।</span>
+    <span class="line">जल परिवहन का यह रास्ता भोजन जमा करने, श्वसन तथा अपशिष्ट पदार्थों को उत्सर्जित करने में सहायक होता है।</span>
+    <span class="line"><span class="pyq">कोएनोसाइट या कॉलर कोशिकाएं</span> स्पंजगुहा तथा नाल-तंत्र को स्तरित करती हैं।</span>
+    <span class="line">कोशिकाओं में पाचन होता है (<span class="imp">अंतराकोशिक</span>)।</span>
+    <span class="line">कंकाल शरीर को आधार प्रदान करता है, जो <span class="pyq">कंटिकाओं</span> तथा <span class="pyq">स्पंजिन तंतुओं</span> का बना होता है।</span>
+    <span class="line">स्पंज प्राणी में नर तथा मादा पृथक् नहीं होते; वे <span class="pyq">उभयलिंगाश्रयी</span> होते हैं।</span>
+    <span class="line">अंडे तथा शुक्राणु दोनों एक ही द्वारा बनाए जाते हैं।</span>
+    <span class="line">उनमें अलैंगिक जनन <span class="imp">विखंडन</span> द्वारा तथा लैंगिक जनन युग्मकों द्वारा होता है।</span>
+    <span class="line">निषेचन <span class="pyq">आंतरिक</span> होता है तथा परिवर्धन <span class="pyq">अप्रत्यक्ष</span> होता है, जिसमें वयस्क से भिन्न आकृति की लार्वा अवस्था पाई जाती है।</span>
+    <span class="line">उदाहरण — <span class="pyq">साइकन (साइफा)</span>, <span class="pyq">स्पांजिला (स्वच्छ जलीय स्पंज)</span> तथा <span class="pyq">यूस्पंजिया (बाथस्पंज)</span>।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.5 पोरीफेरा">
+      <rect x="0" y="0" width="760" height="220" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(135,112)"><path d="M-28,68 C-40,20 -38,-48 -20,-62 C-12,-50 -8,-48 0,-64 C8,-48 12,-50 20,-62 C38,-48 40,20 28,68 Z" fill="#f8bbd0" stroke="#880e4f" stroke-width="2"/><ellipse cx="-20" cy="-62" rx="7" ry="4" fill="#ad1457"/><ellipse cx="0" cy="-64" rx="7" ry="4" fill="#ad1457"/><ellipse cx="20" cy="-62" rx="7" ry="4" fill="#ad1457"/><circle cx="-16" cy="-10" r="2.2" fill="#4a148c"/><circle cx="0" cy="4" r="2.2" fill="#4a148c"/><circle cx="16" cy="-16" r="2.2" fill="#4a148c"/><text x="0" y="92" text-anchor="middle" font-size="12.5" font-weight="700">(अ) साइकन (साइफा)</text></g>
+      <g transform="translate(380,112)"><path d="M-85,48 C-95,-12 -52,-56 0,-56 C52,-56 95,-12 85,48 Z" fill="#ce93d8" stroke="#4a148c" stroke-width="2"/><rect x="-92" y="42" width="184" height="16" rx="4" fill="#bcaaa4" stroke="#4e342e"/><circle cx="-35" cy="-10" r="5" fill="#6a1b9a"/><circle cx="10" cy="-28" r="6" fill="#6a1b9a"/><circle cx="48" cy="-4" r="5" fill="#6a1b9a"/><text x="0" y="92" text-anchor="middle" font-size="12.5" font-weight="700">(ब) यूस्पंजिया</text></g>
+      <g transform="translate(615,112)"><path d="M-90,34 C-60,26 -42,-28 -18,-38 C-4,-20 8,-44 26,-36 C48,-12 68,26 92,36 L86,52 L-86,52 Z" fill="#f48fb1" stroke="#880e4f" stroke-width="2"/><circle cx="-38" cy="10" r="3" fill="#4a148c"/><circle cx="0" cy="-6" r="3" fill="#4a148c"/><circle cx="38" cy="14" r="3" fill="#4a148c"/><text x="0" y="92" text-anchor="middle" font-size="12.5" font-weight="700">(स) स्पांजिला</text></g>
+    </svg>
+    <figcaption>चित्र 4.5 पोरीफेरा के उदाहरण: (अ) साइकन (ब) यूस्पंजिया (स) स्पांजिला</figcaption>
+  </figure>
+
+  <h3 class="subtopic-head" data-speak="4.2.2 संघ सिलेन्ट्रेटा या नाइडेरिया">4.2.2 संघ सिलेन्ट्रेटा (नाइडेरिया)</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">ये जलीय, अधिकांशतः समुद्री, स्थावर अथवा मुक्त तैरने वाले <span class="pyq">अरीय सममिति</span> प्राणी हैं (चित्र 4.6)।</span>
+    <span class="line">नाइडेरिया नाम इनकी दंश कोशिका, <span class="pyq">नाइडोब्लास्ट या निमेटोब्लास्ट</span> से बना है।</span>
+    <span class="line">यह कोशिकाएं स्पर्शकों तथा शरीर में अन्य स्थानों पर पाई जाती हैं।</span>
+    <span class="line">दंशकोरक (नाइडोब्लास्ट) स्थिरक, रक्षा तथा शिकार पकड़ने में सहायक हैं (चित्र 4.7)।</span>
+    <span class="line">नाइडेरिया में <span class="pyq">ऊतक स्तर संगठन</span> होता है और ये <span class="pyq">द्विकोरिक</span> होते हैं।</span>
+    <span class="line">इन प्राणियों में केंद्रीय जठर संवहनी (<span class="imp">गैस्ट्रोवेस्क्यूलर</span>) गुहा पाई जाती है, जो अधोमुख (<span class="imp">हाईपोस्टोम</span>) पर स्थित मुख द्वारा खुलती है।</span>
+    <span class="line">इनमें अंतःकोशिकीय एवं अंतराकोशिकीय दोनों प्रकार का पाचन होता है।</span>
+    <span class="line">इनके कुछ सदस्यों (जैसे <span class="imp">प्रवाल/कोरल</span>) में <span class="pyq">कैल्सियम कार्बोनेट</span> से बना कंकाल पाया जाता है।</span>
+    <span class="line">इनका शरीर दो आकारों <span class="pyq">पॉलिप</span> तथा <span class="pyq">मेडुसा</span> से बनता है।</span>
+    <span class="line"><span class="imp">पॉलिप</span> स्थावर तथा बेलनाकार होता है, जैसे — <span class="imp">हाइड्रा</span>।</span>
+    <span class="line"><span class="imp">मेडुसा</span> छत्री के आकार का तथा मुक्त प्लावी होता है, जैसे — <span class="imp">ओरेलिया या जेली फिश</span>।</span>
+    <span class="line">वे नाइडेरिया जिनमें दोनों पॉलिप तथा मेडुसा रूप पाए जाते हैं, उनमें <span class="pyq">पीढ़ी एकांतरण (मेटाजनेसिस)</span> होता है, जैसे <span class="pyq">ओबेलिया</span> में।</span>
+    <span class="line">पॉलिप अलैंगिक जनन के द्वारा मेडुसा उत्पन्न करता है तथा मेडुसा लैंगिक जनन के द्वारा पॉलिप उत्पन्न करता है।</span>
+    <span class="line">उदाहरण — <span class="pyq">फाइसेलिया (पुर्तगाली युद्ध मानव)</span>, <span class="pyq">एडमसिया (समुद्र ऐनीमोन)</span>, <span class="pyq">पेनेट्युला (समुद्री पिच्छ)</span>, <span class="pyq">गोरगोनिया (समुद्री व्यंजन)</span> तथा <span class="pyq">मेन्डरीना (ब्रेन कोरल)</span>।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.6 व 4.7 सिलेन्ट्रेटा व नाइडोब्लास्ट">
+      <rect x="0" y="0" width="760" height="220" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(155,105)"><path d="M-78,12 C-72,-54 72,-54 78,12 C34,26 -34,26 -78,12 Z" fill="#ef5350" stroke="#8e0000" stroke-width="2"/><path d="M-32,18 C-40,56 -24,78 -36,92 M0,20 C-8,62 12,78 0,95 M32,18 C42,56 26,78 38,92" fill="none" stroke="#ff8a65" stroke-width="6" stroke-linecap="round"/><text x="0" y="110" text-anchor="middle" font-size="12" font-weight="700">(अ) ओरेलिया (मेडुसा)</text></g>
+      <g transform="translate(380,115)"><rect x="-34" y="-36" width="68" height="84" rx="10" fill="#ffccbc" stroke="#bf360c" stroke-width="2"/><path d="M-34,-36 C-62,-74 -20,-88 -12,-46 M-12,-36 C-26,-92 22,-92 12,-36 M34,-36 C62,-74 20,-88 12,-46" fill="none" stroke="#d84315" stroke-width="5" stroke-linecap="round"/><rect x="-56" y="48" width="112" height="14" rx="3" fill="#cfd8dc" stroke="#455a64"/><text x="0" y="96" text-anchor="middle" font-size="12" font-weight="700">(ब) एडमसिया (पॉलिप)</text></g>
+      <g transform="translate(605,112)"><ellipse cx="0" cy="0" rx="46" ry="56" fill="#ffe0b2" stroke="#e65100" stroke-width="2"/><ellipse cx="0" cy="-16" rx="22" ry="26" fill="#fff3e0" stroke="#bf360c" stroke-width="1.5"/><path d="M0,-42 L0,-86" stroke="#c62828" stroke-width="3.2"/><polygon points="-8,-76 0,-90 8,-76" fill="#c62828"/><path d="M-12,-46 C-45,-72 -62,-42 -42,-12 M12,-46 C45,-72 62,-42 42,-12" fill="none" stroke="#bf360c" stroke-width="2.2"/><circle cx="-18" cy="30" r="9" fill="#ef6c00"/><text x="0" y="98" text-anchor="middle" font-size="12" font-weight="700">चित्र 4.7 नाइडोब्लास्ट</text></g>
+    </svg>
+    <figcaption>चित्र 4.6 सिलेन्ट्रेटा के उदाहरण &nbsp;|&nbsp; चित्र 4.7 नाइडोब्लास्ट का आरेखीय दृश्य</figcaption>
+  </figure>
+  <div class="running-footer"><span>Batch 2 — अध्याय 4: प्राणि जगत</span><span>NCERT पृष्ठ 40–41</span></div>
+</section>
+
+<section class="page" id="book-p5">
+  <div class="running-header"><span>प्राणि जगत</span><span>पृष्ठ 42–43</span></div>
+  <h3 class="subtopic-head" data-speak="4.2.3 संघ टीनोफोरा">4.2.3 संघ टीनोफोरा</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">टीनोफोरा (कंकतधर) को सामान्यतः <span class="pyq">समुद्री अखरोट (सी वालनट)</span> या <span class="pyq">कंकाल जैली (कॉम्ब जैली)</span> कहते हैं।</span>
+    <span class="line">ये सभी समुद्रवासी, <span class="imp">अरीय सममिति</span>, <span class="imp">द्विकोरिक</span> जीव होते हैं तथा इनमें <span class="imp">ऊतक श्रेणी</span> का शरीर संगठन होता है।</span>
+    <span class="line">शरीर में <span class="pyq">आठ बाह्य पक्ष्माभी कंकत पट्टिका</span> होती हैं, जो चलन में सहायता करती हैं (चित्र 4.8)।</span>
+    <span class="line">पाचन अंतःकोशिक तथा अंतराकोशिक दोनों प्रकार का होता है।</span>
+    <span class="line"><span class="pyq">जीवसंदीप्ति</span> (प्राणी के द्वारा प्रकाश उत्सर्जन करना) टीनोफोरा की मुख्य विशेषता है।</span>
+    <span class="line">नर एवं मादा अलग नहीं होते हैं।</span>
+    <span class="line">जनन केवल <span class="imp">लैंगिक</span> होता है।</span>
+    <span class="line">निषेचन <span class="pyq">बाह्य</span> होता है तथा अप्रत्यक्ष परिवर्धन होता है, जिसमें लार्वा अवस्था पाई जाती है (उदाहरण — <span class="pyq">प्ल्यूरोब्रेकिआ</span> तथा <span class="pyq">टीनोप्लाना</span>)।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.8 टीनोप्लाना">
+      <rect x="0" y="0" width="760" height="185" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(380,92)"><circle cx="0" cy="-16" r="56" fill="#ffab91" stroke="#bf360c" stroke-width="2"/><path d="M-40,-58 C-16,-20 -16,22 -40,36 M-18,-70 C-4,-20 -4,24 -18,40 M18,-70 C4,-20 4,24 18,40 M40,-58 C16,-20 16,22 40,36" fill="none" stroke="#00897b" stroke-width="5"/><path d="M-46,24 C-110,60 -130,115 -72,135 M46,24 C110,60 130,115 72,135" fill="none" stroke="#4e342e" stroke-width="2.2"/><text x="0" y="84" text-anchor="middle" font-size="12.5" font-weight="700">चित्र 4.8 टीनोप्लाना (प्ल्यूरोब्रेकिआ) — 8 कंकत पट्टिकाएं</text></g>
+    </svg>
+    <figcaption>चित्र 4.8 टीनोप्लाना (प्ल्यूरोब्रेकिआ) का उदाहरण</figcaption>
+  </figure>
+
+  <h3 class="subtopic-head" data-speak="4.2.4 संघ प्लेटीहेल्मिंथीज">4.2.4 संघ प्लेटीहेल्मिंथीज (चपटे कृमि)</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">इस संघ के प्राणी पृष्ठाधर रूप से चपटे होते हैं, इसलिए इन्हें सामान्यतः <span class="pyq">चपटे कृमि</span> कहा जाता है।</span>
+    <span class="line">इस समूह के अधिकांश प्राणी मनुष्य तथा अन्य प्राणियों में <span class="imp">अंतः परजीवी</span> के रूप में पाए जाते हैं।</span>
+    <span class="line">चपटे कृमि <span class="imp">द्विपार्श्व सममिति</span>, <span class="imp">त्रिकोरकी</span> तथा <span class="pyq">अप्रगुही</span> होते हैं।</span>
+    <span class="line">इनमें <span class="imp">अंग स्तर</span> का शरीर संगठन होता है।</span>
+    <span class="line">परजीवी प्राणी में <span class="pyq">अंकुश तथा चूषक</span> पाए जाते हैं (चित्र 4.9)।</span>
+    <span class="line">कुछ चपटे कृमि खाद्य पदार्थ को परपोषी से सीधे अपने शरीर की सतह से अवशोषित करते हैं।</span>
+    <span class="line"><span class="pyq">ज्वाला कोशिकाएं</span> परासरण नियंत्रण तथा उत्सर्जन में सहायता करती हैं।</span>
+    <span class="line">नर-मादा अलग नहीं होते हैं।</span>
+    <span class="line">निषेचन <span class="imp">आंतरिक</span> होता है तथा परिवर्धन में बहुत सी लार्वा अवस्थाएं पाई जाती हैं।</span>
+    <span class="line"><span class="pyq">प्लैनेरिया</span> में <span class="pyq">पुनरुद्भवन</span> की असीम क्षमता होती है।</span>
+    <span class="line">उदाहरण — <span class="pyq">टीनियस (फीताकृमि)</span>, <span class="pyq">फ़ैसियोला (पर्णकृमि)</span>।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.9 प्लेटीहेल्मिंथीज">
+      <rect x="0" y="0" width="760" height="190" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(220,96)"><path d="M-140,-45 C-90,-65 -70,40 -20,10 C30,-20 55,55 110,12 C135,-8 148,25 155,48" fill="none" stroke="#a1887f" stroke-width="12" stroke-dasharray="10,3" stroke-linecap="round"/><circle cx="-142" cy="-45" r="9" fill="#5d4037"/><text x="0" y="80" text-anchor="middle" font-size="12.5" font-weight="700">(अ) फीताकृमि (टीनियस)</text></g>
+      <g transform="translate(565,94)"><path d="M0,-65 C38,-35 45,35 0,68 C-45,35 -38,-35 0,-65 Z" fill="#e6b89c" stroke="#5d4037" stroke-width="2"/><circle cx="0" cy="-22" r="9" fill="#3e2723"/><text x="0" y="84" text-anchor="middle" font-size="12.5" font-weight="700">(ब) पर्णकृमि (फ़ैसियोला)</text></g>
+    </svg>
+    <figcaption>चित्र 4.9 प्लेटीहेल्मिंथीज के उदाहरण: (अ) फीताकृमि (ब) पर्णकृमि</figcaption>
+  </figure>
+
+  <h3 class="subtopic-head" data-speak="4.2.5 संघ ऐस्केल्मिंथीज">4.2.5 संघ ऐस्केल्मिंथीज (गोल कृमि)</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">ऐस्केल्मिंथीज प्राणी अनुप्रस्थ काट में गोलाकार होते हैं, अतः इन्हें <span class="pyq">गोलकृमि</span> कहते हैं।</span>
+    <span class="line">ये मुक्तजीवी, जलीय अथवा स्थलीय तथा पौधे एवं प्राणियों में परजीवी भी होते हैं।</span>
+    <span class="line">ये <span class="imp">द्विपार्श्व सममिति</span>, <span class="imp">त्रिकोरकी</span> तथा <span class="pyq">कूटप्रगुही</span> प्राणी होते हैं।</span>
+    <span class="line">इनका शरीर संगठन <span class="imp">अंगतंत्र स्तर</span> का है।</span>
+    <span class="line">आहार नाल पूर्ण होती है, जिसमें <span class="pyq">सुपरिवर्धित पेशीय ग्रसनी</span> होती है।</span>
+    <span class="line">उत्सर्जन नाल शरीर से अपशिष्ट पदार्थों को उत्सर्जन रंध्र के द्वारा बाहर निकालती है (चित्र 4.10)।</span>
+    <span class="line">नर तथा मादा <span class="pyq">एकलिंगाश्रयी</span> होते हैं; प्रायः <span class="imp">मादा नर से बड़ी</span> होती है।</span>
+    <span class="line">निषेचन आंतरिक होता है तथा परिवर्धन प्रत्यक्ष (शिशु वयस्क के समान ही दिखते हैं) अथवा अप्रत्यक्ष (लार्वा अवस्था द्वारा) होता है।</span>
+    <span class="line">उदाहरण — <span class="pyq">ऐस्केरिस (गोलकृमि)</span>, <span class="pyq">वुचेरेरिया (फाइलेरियाकृमि)</span>, <span class="pyq">ऐनसाइलोस्टोमा (अंकुशकृमि)</span>।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.10 ऐस्केल्मिंथीज">
+      <rect x="0" y="0" width="760" height="190" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(230,95)"><path d="M0,-68 C8,-20 -8,35 2,52 C8,62 -6,72 -14,62 C-20,54 -8,48 -6,56" fill="none" stroke="#e6a15c" stroke-width="11" stroke-linecap="round"/><text x="0" y="85" text-anchor="middle" font-size="12.5" font-weight="700">नर (छोटा, मुड़ी पूंछ)</text></g>
+      <g transform="translate(510,95)"><path d="M-20,-72 C-28,-10 -22,56 12,64 C38,70 46,24 22,-22" fill="none" stroke="#d9822b" stroke-width="15" stroke-linecap="round"/><text x="5" y="85" text-anchor="middle" font-size="12.5" font-weight="700">मादा (लंबी व सीधी पूंछ)</text></g>
+    </svg>
+    <figcaption>चित्र 4.10 ऐस्केल्मिंथीज के उदाहरण: नर तथा मादा गोलकृमि</figcaption>
+  </figure>
+  <div class="running-footer"><span>Batch 2 — अध्याय 4: प्राणि जगत</span><span>NCERT पृष्ठ 42–43</span></div>
+</section>
+
+<section class="page" id="book-p6">
+  <div class="running-header"><span>प्राणि जगत</span><span>पृष्ठ 43</span></div>
+  <h3 class="subtopic-head" data-speak="4.2.6 संघ ऐनेलिडा">4.2.6 संघ ऐनेलिडा</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">ये प्राणी जलीय (लवणीय तथा अलवण जल) अथवा स्थलीय, स्वतंत्र जीव तथा कभी-कभी परजीवी होते हैं।</span>
+    <span class="line">ये <span class="imp">अंगतंत्र स्तर</span> के संगठन को प्रदर्शित करते हैं तथा <span class="imp">द्विपार्श्व सममिति</span> होते हैं।</span>
+    <span class="line">ये <span class="imp">त्रिकोरकी</span>, क्रमिक पुनरावृत्ति, विखंडित खंडित तथा <span class="pyq">गुहीय</span> प्राणी होते हैं।</span>
+    <span class="line">इनकी शरीर सतह स्पष्टतः खंड अथवा विखंडों में बँटी होती है (लैटिन <span class="imp">एनुलस</span> अर्थात् सूक्ष्म वलय), इसलिए इस संघ को ऐनेलिडा कहते हैं (चित्र 4.11)।</span>
+    <span class="line">इन प्राणियों में <span class="pyq">अनुदैर्ध्य तथा वृत्ताकार</span> दोनों प्रकार की पेशियां पाई जाती हैं जो चलन में सहायता करती हैं।</span>
+    <span class="line">जलीय ऐनेलिडा जैसे <span class="pyq">नेरिस</span> में पार्श्वपाद (उपांग) <span class="pyq">पैरापोडिया</span> पाए जाते हैं जो तैरने में सहायता करते हैं।</span>
+    <span class="line">इसमें <span class="pyq">बंद परिसंचरण-तंत्र</span> उपस्थित होता है।</span>
+    <span class="line"><span class="pyq">वृक्कक (नेफ्रिडियम)</span> परासरण नियमन तथा उत्सर्जन में सहायक हैं।</span>
+    <span class="line">तंत्रिका तंत्र में एक जोड़ी गुच्छिकाएं (गैंग्लियोन) होती हैं, जो पार्श्व तंत्रिकाओं द्वारा <span class="imp">दोहरी अधर तंत्रिका रज्जु</span> से जुड़ी होती हैं।</span>
+    <span class="line"><span class="pyq">नेरिस</span> एक जलीय ऐनेलिड है, जिसमें नर तथा मादा अलग होते हैं (<span class="imp">एकलिंगाश्रयी</span>), लेकिन <span class="pyq">केंचुए तथा जोंक</span> में नर तथा मादा पृथक् नहीं होते (<span class="pyq">उभयलिंगाश्रयी</span>)।</span>
+    <span class="line">जनन लैंगिक विधि द्वारा होता है।</span>
+    <span class="line">उदाहरण — <span class="pyq">नेरिस</span>, <span class="pyq">फ़ैरेटिमा (केंचुआ)</span> तथा <span class="pyq">हीरुडिनेरिया (रक्तचूषक जोंक)</span>।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.11 ऐनेलिडा">
+      <rect x="0" y="0" width="760" height="190" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(220,96)"><rect x="-135" y="-14" width="270" height="28" rx="12" fill="#e57373" stroke="#7f0000" stroke-width="2"/><line x1="-100" y1="-14" x2="-100" y2="14" stroke="#7f0000"/><line x1="-65" y1="-14" x2="-65" y2="14" stroke="#7f0000"/><line x1="-30" y1="-14" x2="-30" y2="14" stroke="#7f0000"/><line x1="5" y1="-14" x2="5" y2="14" stroke="#7f0000"/><line x1="40" y1="-14" x2="40" y2="14" stroke="#7f0000"/><line x1="75" y1="-14" x2="75" y2="14" stroke="#7f0000"/><line x1="110" y1="-14" x2="110" y2="14" stroke="#7f0000"/><path d="M-80,-14 L-92,-28 M-45,-14 L-57,-28 M-10,-14 L-22,-28 M25,-14 L13,-28 M60,-14 L48,-28 M-80,14 L-92,28 M-45,14 L-57,28 M-10,14 L-22,28 M25,14 L13,28 M60,14 L48,28" stroke="#b71c1c" stroke-width="2.5"/><text x="0" y="68" text-anchor="middle" font-size="12.5" font-weight="700">(अ) नेरिस (पैरापोडिया सहित)</text></g>
+      <g transform="translate(570,96)"><path d="M-110,0 C-70,-28 70,-28 110,0 C70,28 -70,28 -110,0 Z" fill="#8d6e63" stroke="#3e2723" stroke-width="2"/><line x1="-70" y1="-18" x2="-70" y2="18" stroke="#3e2723"/><line x1="-35" y1="-22" x2="-35" y2="22" stroke="#3e2723"/><line x1="0" y1="-24" x2="0" y2="24" stroke="#3e2723"/><line x1="35" y1="-22" x2="35" y2="22" stroke="#3e2723"/><line x1="70" y1="-18" x2="70" y2="18" stroke="#3e2723"/><text x="0" y="68" text-anchor="middle" font-size="12.5" font-weight="700">(ब) हीरुडिनेरिया (रक्तचूषक जोंक)</text></g>
+    </svg>
+    <figcaption>चित्र 4.11 ऐनेलिडा के उदाहरण: (अ) नेरिस (ब) हीरुडिनेरिया</figcaption>
+  </figure>
+  <div class="running-footer"><span>Batch 2 — अध्याय 4: प्राणि जगत</span><span>NCERT पृष्ठ 43</span></div>
+</section>
+<!-- ===== MERGED FROM Batch_3_Animal_Kingdom.html (4 pages) ===== -->
+<section class="page" id="book-p7">
+  <div class="running-header"><span>प्राणि जगत</span><span>पृष्ठ 43–45</span></div>
+  <h3 class="subtopic-head" data-speak="4.2.7 संघ आर्थोपोडा">4.2.7 आर्थोपोडा</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">आर्थोपोडा प्राणि जगत का <span class="pyq">सबसे बड़ा संघ</span> है, जिसमें कीट भी सम्मिलित हैं।</span>
+    <span class="line">लगभग <span class="pyq">दो तिहाई जाति</span> पृथ्वी पर आर्थोपोडा ही हैं (चित्र 4.12)।</span>
+    <span class="line">इसमें <span class="imp">अंग-तंत्र स्तर</span> का शरीर संगठन होता है तथा ये <span class="imp">द्विपार्श्व सममिति, त्रिकोरकी, विखंडित तथा प्रगुही</span> प्राणी हैं।</span>
+    <span class="line">आर्थोपोड का शरीर <span class="pyq">काइटीनी बाह्यकंकाल</span> से ढका रहता है।</span>
+    <span class="line">शरीर <span class="imp">सिर, वक्ष तथा उदर</span> में विभाजित होता है।</span>
+    <span class="line">(आर्थोस मतलब संधि, पोडा मतलब उपांग) इसमें <span class="pyq">संधियुक्त पाद</span> होते हैं।</span>
+    <span class="line">श्वसन अंग <span class="pyq">क्लोम, पुस्त-क्लोम, पुस्त फुप्फुस अथवा श्वसनिकाओं</span> के द्वारा होता है।</span>
+    <span class="line">परिसंचरण-तंत्र <span class="imp">खुला</span> होता है।</span>
+    <span class="line">संवेदी अंग जैसे <span class="imp">श्रृंगिकाएं, नेत्र (सामान्य तथा संयुक्त), संतुलनपुटी (स्टेटोसिस्ट)</span> उपस्थित होते हैं।</span>
+    <span class="line">उत्सर्जन <span class="pyq">मैलपिगी नलिका</span> के द्वारा होता है।</span>
+    <span class="line">नर-मादा पृथक होते हैं तथा अधिकांशतः <span class="imp">अंडप्रजक</span> होते हैं।</span>
+    <span class="line">परिवर्धन प्रत्यक्ष अथवा लार्वा अवस्था द्वारा (अप्रत्यक्ष) होता है।</span>
+    <span class="line">आर्थिक रूप से महत्वपूर्ण कीट हैं: <span class="pyq">ऐपिस (मधुमक्खी)</span>, <span class="pyq">बॉम्बिक्स (रेशम कीट)</span>, <span class="pyq">लैसिफर (लाख कीट)</span>।</span>
+    <span class="line">रोग वाहक कीट: <span class="pyq">एनाफलीज, क्यूलेक्स तथा एडीज (मच्छर)</span>।</span>
+    <span class="line">यूथपीड़क: <span class="pyq">टिड्डी (लोकस्टा)</span>; तथा जीवित जीवाश्म: <span class="pyq">लिमूलस (राज कर्कट / किंग क्रैब)</span>।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.12 आर्थोपोडा">
+      <rect x="0" y="0" width="760" height="205" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(105,95)"><ellipse cx="0" cy="0" rx="58" ry="20" fill="#81c784" stroke="#2e7d32" stroke-width="2"/><path d="M-45,-12 L-72,-35 M-15,18 L-28,48 M25,16 L58,52 L42,-28" fill="none" stroke="#1b5e20" stroke-width="4" stroke-linecap="round"/><text x="0" y="76" text-anchor="middle" font-size="12" font-weight="700">(अ) टिड्डी</text></g>
+      <g transform="translate(295,95)"><ellipse cx="0" cy="0" rx="8" ry="38" fill="#6d4c41"/><path d="M-8,-14 C-65,-65 -78,5 -8,10 Z" fill="#ffd54f" stroke="#f57f17" stroke-width="2"/><path d="M8,-14 C65,-65 78,5 8,10 Z" fill="#ffd54f" stroke="#f57f17" stroke-width="2"/><path d="M-8,8 C-55,15 -50,55 -8,28 Z" fill="#4fc3f7" stroke="#0277bd" stroke-width="2"/><path d="M8,8 C55,15 50,55 8,28 Z" fill="#4fc3f7" stroke="#0277bd" stroke-width="2"/><text x="0" y="76" text-anchor="middle" font-size="12" font-weight="700">(ब) तितली</text></g>
+      <g transform="translate(485,95)"><rect x="-20" y="-34" width="40" height="58" rx="10" fill="#90a4ae" stroke="#263238" stroke-width="2"/><path d="M-20,-28 L-48,-58 L-34,-68 M20,-28 L48,-58 L34,-68 M0,24 C0,55 34,62 34,38" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round"/><text x="0" y="76" text-anchor="middle" font-size="12" font-weight="700">(स) बिच्छू</text></g>
+      <g transform="translate(658,95)"><path d="M-62,6 C-35,-24 35,-22 68,6 L42,26 L-44,24 Z" fill="#e0a96d" stroke="#5c3a21" stroke-width="2"/><path d="M-62,6 L-94,-4 M-28,22 L-38,44 M0,22 L-8,44 M28,22 L22,44" stroke="#5c3a21" stroke-width="3"/><text x="0" y="76" text-anchor="middle" font-size="12" font-weight="700">(द) झींगा (प्रॉन)</text></g>
+    </svg>
+    <figcaption>चित्र 4.12 आर्थोपोडा के उदाहरण: (अ) टिड्डी (ब) तितली (स) बिच्छू (द) झींगा</figcaption>
+  </figure>
+
+  <h3 class="subtopic-head" data-speak="4.2.8 संघ मोलस्का">4.2.8 संघ मोलस्का (कोमल शरीर वाले प्राणी)</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">मोलस्का <span class="pyq">दूसरा सबसे बड़ा</span> प्राणी संघ है (चित्र 4.13)।</span>
+    <span class="line">ये प्राणी स्थलीय अथवा जलीय (लवणीय एवं अलवणीय) तथा <span class="imp">अंगतंत्र स्तर</span> के संगठन वाले होते हैं।</span>
+    <span class="line">ये <span class="imp">द्विपार्श्व सममिति, त्रिकोरकी तथा प्रगुही</span> प्राणी हैं।</span>
+    <span class="line">शरीर कोमल परंतु कठोर <span class="pyq">कैल्सियम के कवच</span> से ढका रहता है।</span>
+    <span class="line">इसका शरीर <span class="imp">अखंडित</span> है, जिसमें <span class="imp">सिर, पेशीय पाद तथा एक अंतरंग ककुद</span> होता है।</span>
+    <span class="line">त्वचा की नरम तथा स्पंजी परत ककुद के ऊपर <span class="pyq">प्रावार (मेंटल)</span> बनाती है।</span>
+    <span class="line">ककुद तथा प्रावार के बीच के स्थान को <span class="imp">प्रावार गुहा</span> कहते हैं, जिसमें पंख के समान क्लोम पाए जाते हैं, जो श्वसन एवं उत्सर्जन दोनों में सहायक हैं।</span>
+    <span class="line">सिर पर संवेदी स्पर्शक पाए जाते हैं।</span>
+    <span class="line">मुख में भोजन के लिए रेती के समान घिसने का अंग होता है; इसे <span class="pyq">रेतीजिह्वा (रेडुला)</span> कहते हैं।</span>
+    <span class="line">सामान्यतः नर-मादा पृथक् होते हैं तथा अंडप्रजक होते हैं।</span>
+    <span class="line">परिवर्धन सामान्यतः लार्वा के द्वारा होता है।</span>
+    <span class="line">उदाहरण — <span class="pyq">पाइला (सेब घोंघा)</span>, <span class="pyq">पिंकटाडा (मुक्ता शुक्ति)</span>, <span class="pyq">सीपिया (कटलफिश)</span>, <span class="pyq">लोलिगो (स्क्विड)</span>, <span class="pyq">ऑक्टोपस (बेताल मछली)</span>, <span class="pyq">एप्लाइसिया (समुद्री खरगोश)</span>, <span class="pyq">डेन्टेलियम (रद कवचर)</span>, <span class="pyq">कीटोप्लयूरा (काइटन)</span>।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.13 मोलस्का">
+      <rect x="0" y="0" width="760" height="190" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(220,96)"><path d="M-75,35 C-90,-35 -20,-75 45,-40 C85,-18 78,48 15,58 C-35,65 -65,52 -75,35 Z" fill="#e6be8a" stroke="#5d4037" stroke-width="2.2"/><ellipse cx="18" cy="18" rx="34" ry="26" fill="#fff8e1" stroke="#5d4037" stroke-width="1.8"/><text x="0" y="84" text-anchor="middle" font-size="12.5" font-weight="700">(अ) पाइला (सेब घोंघा)</text></g>
+      <g transform="translate(550,96)"><ellipse cx="0" cy="-24" rx="34" ry="42" fill="#d87a4a" stroke="#5d2810" stroke-width="2"/><circle cx="-14" cy="-6" r="5" fill="#fff"/><circle cx="14" cy="-6" r="5" fill="#fff"/><path d="M-28,12 C-55,52 -65,72 -42,80 M-12,14 C-22,62 -28,78 -8,82 M8,14 C18,62 28,78 44,72 M26,12 C62,48 76,68 58,82" fill="none" stroke="#b55b2d" stroke-width="6" stroke-linecap="round"/><text x="0" y="96" text-anchor="middle" font-size="12.5" font-weight="700">(ब) ऑक्टोपस</text></g>
+    </svg>
+    <figcaption>चित्र 4.13 मोलस्का के उदाहरण: (अ) पाइला (ब) ऑक्टोपस</figcaption>
+  </figure>
+  <div class="running-footer"><span>Batch 3 — अध्याय 4: प्राणि जगत</span><span>NCERT पृष्ठ 43–45</span></div>
+</section>
+
+<section class="page" id="book-p8">
+  <div class="running-header"><span>प्राणि जगत</span><span>पृष्ठ 45–46</span></div>
+  <h3 class="subtopic-head" data-speak="4.2.9 संघ एकाइनोडर्मेटा">4.2.9 संघ एकाइनोडर्मेटा (शूलयुक्त प्राणी)</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">इस संघ के प्राणियों में <span class="pyq">कैल्सियम युक्त अंतः कंकाल</span> पाया जाता है; इसलिए इनका नाम एकाइनोडर्मेटा (शूलयुक्त शरीर) है (चित्र 4.14)।</span>
+    <span class="line">सभी <span class="imp">समुद्रवासी</span> हैं तथा <span class="imp">अंग-तंत्र स्तर</span> का संगठन होता है।</span>
+    <span class="line"><span class="pyq">वयस्क एकाइनोडर्म अरीय</span> रूप से सममित होते हैं, जबकि <span class="pyq">लार्वा द्विपार्श्व</span> रूप से सममित होते हैं।</span>
+    <span class="line">ये सब त्रिकोरकी तथा प्रगुही प्राणी होते हैं।</span>
+    <span class="line">पाचन-तंत्र पूर्ण होता है तथा सामान्यतः मुख अधर तल पर एवं मलद्वार पृष्ठ तल पर होता है।</span>
+    <span class="line"><span class="pyq">जल संवहन-तंत्र</span> इस संघ की विशिष्टता है, जो चलन (गमन), भोजन पकड़ने तथा श्वसन में सहायक है।</span>
+    <span class="line">स्पष्ट <span class="imp">उत्सर्जन-तंत्र का अभाव</span> होता है।</span>
+    <span class="line">नर एवं मादा पृथक् होते हैं तथा लैंगिक जनन पाया जाता है।</span>
+    <span class="line">निषेचन सामान्यतः <span class="imp">बाह्य</span> होता है।</span>
+    <span class="line">परिवर्धन अप्रत्यक्ष एवं मुक्त प्लावी लार्वा अवस्था द्वारा होता है।</span>
+    <span class="line">उदाहरण — <span class="pyq">ऐस्टेरियस (तारा मीन)</span>, <span class="pyq">एकाइनस (समुद्री अर्चिन)</span>, <span class="pyq">ऐंटीडोन (समुद्री लिली)</span>, <span class="pyq">कुकुमेरिया (समुद्री ककड़ी)</span> तथा <span class="pyq">ओफीयूरा (भंगुर तारा)</span>।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.14 एकाइनोडर्मेटा">
+      <rect x="0" y="0" width="760" height="190" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(215,94)"><polygon points="0,-68 18,-18 72,-14 30,18 44,72 0,40 -44,72 -30,18 -72,-14 -18,-18" fill="#a1887f" stroke="#3e2723" stroke-width="2"/><text x="0" y="90" text-anchor="middle" font-size="12.5" font-weight="700">(अ) तारामीन</text></g>
+      <g transform="translate(550,94)"><circle cx="0" cy="0" r="18" fill="#8d6e63" stroke="#3e2723" stroke-width="2"/><path d="M0,-18 L0,-76 M17,-5 L72,-22 M11,14 L46,66 M-11,14 L-46,66 M-17,-5 L-72,-22" stroke="#5d4037" stroke-width="5" stroke-linecap="round"/><text x="0" y="90" text-anchor="middle" font-size="12.5" font-weight="700">(ब) भंगुरतारा</text></g>
+    </svg>
+    <figcaption>चित्र 4.14 एकाइनोडर्मेटा के उदाहरण: (अ) तारामीन (ब) भंगुरतारा</figcaption>
+  </figure>
+
+  <h3 class="subtopic-head" data-speak="4.2.10 संघ हेमीकॉर्डेटा">4.2.10 संघ हेमीकॉर्डेटा</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">हेमीकॉर्डेटा को पहले कशेरुकी संघ में एक उपसंघ के रूप में रखा गया था; लेकिन अब इसे <span class="pyq">अरज्जुकियों में एक अलग संघ</span> के रूप में रखा गया है।</span>
+    <span class="line">हेमीकॉर्डेटा के कॉलर क्षेत्र में अल्पविकसित संरचना होती है जिसे <span class="pyq">स्टोमोकार्ड</span> कहते हैं, जो पृष्ठरज्जु के समान संरचना है।</span>
+    <span class="line">इस संघ के प्राणी कृमि के समान तथा समुद्री जीव हैं जिनका संगठन <span class="imp">अंगतंत्र स्तर</span> का होता है।</span>
+    <span class="line">ये सब द्विपार्श्व रूप से सममिति, त्रिकोरकी तथा प्रगुही प्राणी हैं।</span>
+    <span class="line">इनका शरीर बेलनाकार है तथा <span class="pyq">शुंड, कॉलर तथा लंबे वक्ष</span> में विभाजित होता है (चित्र 4.15)।</span>
+    <span class="line">परिसंचरण-तंत्र <span class="imp">बंद</span> प्रकार का होता है।</span>
+    <span class="line">श्वसन क्लोम द्वारा होता है तथा <span class="pyq">शुंड ग्रंथि</span> इसके उत्सर्जी अंग हैं।</span>
+    <span class="line">नर एवं मादा अलग होते हैं।</span>
+    <span class="line">निषेचन बाह्य होता है।</span>
+    <span class="line">परिवर्धन लार्वा (<span class="pyq">टॉनेरिया लार्वा</span>) के द्वारा (अप्रत्यक्ष) होता है।</span>
+    <span class="line">उदाहरण — <span class="pyq">बैलैनोग्लोसस</span> तथा <span class="pyq">सैकोग्लोसस</span>।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.15 बैलैनोग्लोसस">
+      <rect x="0" y="0" width="760" height="165" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(80,82)"><ellipse cx="45" cy="0" rx="45" ry="22" fill="#d7a86e" stroke="#5c3a21" stroke-width="2"/><rect x="90" y="-18" width="46" height="36" rx="6" fill="#c69358" stroke="#5c3a21" stroke-width="2"/><path d="M136,-16 L360,-16 C395,-16 420,24 460,24 C495,24 510,-12 545,-12 L545,12 C505,12 492,42 456,42 C414,42 390,16 355,16 L136,16 Z" fill="#e0b882" stroke="#5c3a21" stroke-width="2"/><text x="45" y="-32" text-anchor="middle" font-size="12" font-weight="700">शुंड</text><text x="113" y="-32" text-anchor="middle" font-size="12" font-weight="700">कॉलर</text><text x="275" y="-32" text-anchor="middle" font-size="12" font-weight="700">वक्ष / धड़</text></g>
+    </svg>
+    <figcaption>चित्र 4.15 बैलैनोग्लोसस (हेमीकॉर्डेटा)</figcaption>
+  </figure>
+  <div class="running-footer"><span>Batch 3 — अध्याय 4: प्राणि जगत</span><span>NCERT पृष्ठ 45–46</span></div>
+</section>
+
+<section class="page" id="book-p9">
+  <div class="running-header"><span>प्राणि जगत</span><span>पृष्ठ 46–47</span></div>
+  <h3 class="subtopic-head" data-speak="4.2.11 संघ कॉर्डेटा या रज्जुकी">4.2.11 संघ — कॉर्डेटा (रज्जुकी)</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">कॉर्डेटा संघ के प्राणियों में तीन मूलभूत लक्षण — <span class="pyq">पृष्ठ रज्जु, पृष्ठ खोखली तंत्रिका-रज्जु तथा युग्मित ग्रसनी क्लोम छिद्र</span> पाए जाते हैं।</span>
+    <span class="line">ये सब द्विपार्श्वतः सममित, त्रिकोरकी तथा प्रगुही प्राणी हैं।</span>
+    <span class="line">इनमें अंग तंत्र स्तर का संगठन पाया जाता है।</span>
+    <span class="line">इसमें <span class="imp">गुदा पश्च पुच्छ</span> तथा <span class="imp">बंद परिसंचरण-तंत्र</span> होता है (चित्र 4.16)।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.16 रज्जुकी की विशिष्टताएं">
+      <rect x="0" y="0" width="760" height="195" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(80,95)"><path d="M0,10 C30,-52 140,-58 560,-20 C605,-14 620,6 600,26 C550,48 160,55 40,36 C12,32 -5,22 0,10 Z" fill="#ffccbc" stroke="#5d4037" stroke-width="2"/><path d="M25,-4 C130,-30 340,-34 555,-14" fill="none" stroke="#263238" stroke-width="10" stroke-linecap="round"/><path d="M25,10 C130,-12 340,-14 555,2" fill="none" stroke="#ff7043" stroke-width="10" stroke-linecap="round"/><path d="M120,22 L120,52 M155,22 L155,52 M190,22 L190,52 M225,22 L225,52 M260,22 L260,52" stroke="#37474f" stroke-width="7" stroke-linecap="round"/><text x="150" y="-44" font-size="12" font-weight="700">मेरुदंड</text><text x="360" y="-32" font-size="12" font-weight="700">पृष्ठरज्जु</text><text x="190" y="74" text-anchor="middle" font-size="12" font-weight="700">क्लोम छिद्र</text><text x="565" y="64" text-anchor="middle" font-size="12" font-weight="700">गुदा-पश्च-पुच्छ</text></g>
+    </svg>
+    <figcaption>चित्र 4.16 रज्जुकी की विशिष्टताएं</figcaption>
+  </figure>
+  <table class="book-table">
+    <thead><tr><th>क्र.</th><th>रज्जुकी (Chordates)</th><th>अरज्जुकी (Non-chordates)</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>पृष्ठ रज्जु उपस्थित होता है।</td><td>पृष्ठ रज्जु अनुपस्थित होता है।</td></tr>
+      <tr><td>2</td><td>केंद्रीय तंत्रिका तंत्र पृष्ठीय, खोखला तथा एकल होता है।</td><td>केंद्रीय तंत्रिका तंत्र अधर तल में, ठोस एवं दोहरा होता है।</td></tr>
+      <tr><td>3</td><td>ग्रसनी में क्लोम छिद्र पाए जाते हैं।</td><td>क्लोम छिद्र अनुपस्थित होते हैं।</td></tr>
+      <tr><td>4</td><td>हृदय अधर भाग में होता है।</td><td>हृदय पृष्ठ भाग में होता है (अगर उपस्थित है)।</td></tr>
+      <tr><td>5</td><td>एक गुदा-पश्च पुच्छ उपस्थित होती है।</td><td>गुदा-पश्चपुच्छ अनुपस्थित होती है।</td></tr>
+    </tbody>
+  </table>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">संघ कॉर्डेटा तीन उपसंघों में विभाजित किया गया है — <span class="pyq">यूरोकॉर्डेटा या ट्यूनिकेटा, सेफैलोकॉर्डेटा तथा वर्टीब्रेटा</span>।</span>
+    <span class="line">उपसंघ यूरोकॉर्डेटा तथा सेफैलोकॉर्डेटा को सामान्यतः <span class="pyq">प्रोटोकॉर्डेटा</span> कहते हैं (चित्र 4.17); ये सभी समुद्री प्राणी हैं।</span>
+    <span class="line"><span class="pyq">यूरोकॉर्डेटा</span> में पृष्ठरज्जु केवल लार्वा की पूंछ में पाई जाती है, जबकि <span class="pyq">सेफैलोकॉर्डेटा</span> में पृष्ठ रज्जु सिर से पूंछ तक फैली रहती है जो जीवन के अंत तक बनी रहती है।</span>
+    <span class="line">उदाहरण — यूरोकॉर्डेटा: <span class="pyq">ऐसिडिया, सैल्पा, डोलिओलम</span>; सेफैलोकॉर्डेटा: <span class="pyq">ब्रैंकियोस्टोमा (ऐम्फीऑक्सस या लैंसलेट)</span>।</span>
+    <span class="line"><span class="imp">कशेरुकी (वर्टीब्रेटा)</span> संघ के प्राणियों में पृष्ठ रज्जु भ्रूणीय अवस्था में पाई जाती है; वयस्क अवस्था में पृष्ठरज्जु अस्थिल अथवा उपास्थिल <span class="pyq">मेरुदंड</span> में परिवर्तित हो जाती है।</span>
+    <span class="line">कशेरुकी रज्जुकी भी हैं, किन्तु <span class="pyq">सभी रज्जुकी कशेरुकी नहीं होते</span>।</span>
+    <span class="line">रज्जुकी के मुख्य लक्षण के अतिरिक्त कशेरुकी में दो, तीन अथवा चार प्रकोष्ठ वाला पेशीय अधर हृदय होता है।</span>
+    <span class="line">वृक्क उत्सर्जन तथा जल संतुलन का कार्य करते हैं तथा पंख (फिन) या पाद के रूप में दो जोड़ी युग्मित उपांग होते हैं।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.17 एसिडिया">
+      <rect x="0" y="0" width="760" height="165" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(380,82)"><path d="M-36,52 C-42,15 -48,-36 -18,-54 C-4,-62 18,-56 32,-32 C46,-8 38,24 32,52 Z" fill="#a1887f" stroke="#4e342e" stroke-width="2"/><circle cx="14" cy="-8" r="8" fill="#3e2723"/><text x="0" y="72" text-anchor="middle" font-size="12.5" font-weight="700">चित्र 4.17 ऐसिडिया (यूरोकॉर्डेटा)</text></g>
+    </svg>
+    <figcaption>चित्र 4.17 ऐसिडिया</figcaption>
+  </figure>
+  <div class="running-footer"><span>Batch 3 — अध्याय 4: प्राणि जगत</span><span>NCERT पृष्ठ 46–47</span></div>
+</section>
+
+<section class="page" id="book-p10">
+  <div class="running-header"><span>प्राणि जगत</span><span>पृष्ठ 47–49</span></div>
+  <h3 class="subtopic-head" data-speak="4.2.11.1 वर्ग साइक्लोस्टोमेटा">4.2.11.1 वर्ग — साइक्लोस्टोमेटा</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">साइक्लोस्टोमेटा वर्ग के सभी प्राणी कुछ मछलियों के <span class="pyq">बाह्य परजीवी</span> होते हैं।</span>
+    <span class="line">इसका शरीर लंबा होता है, जिसमें श्वसन के लिए <span class="pyq">6–15 जोड़ी क्लोम छिद्र</span> होते हैं।</span>
+    <span class="line">साइक्लोस्टोम में बिना जबड़ों का <span class="pyq">चूषक तथा वृत्ताकार मुख</span> होता है (चित्र 4.18)।</span>
+    <span class="line">इसके शरीर में <span class="imp">शल्क तथा युग्मित पंखों का अभाव</span> होता है।</span>
+    <span class="line">कपाल तथा मेरुदंड <span class="imp">उपास्थिल</span> होता है।</span>
+    <span class="line">परिसंचरण-तंत्र बंद प्रकार का है।</span>
+    <span class="line">साइक्लोस्टोम समुद्री होते हैं; किंतु जनन के लिए अलवणीय जल में प्रवास करते हैं।</span>
+    <span class="line">जनन के कुछ दिन के बाद वे मर जाते हैं।</span>
+    <span class="line">इसके लार्वा कायांतरण के बाद समुद्र में लौट जाते हैं।</span>
+    <span class="line">उदाहरण — <span class="pyq">पेट्रोमाइजॉन (लैम्प्रे)</span> तथा <span class="pyq">मिक्सिन (हैग फिश)</span>।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.18 पेट्रोमाइजॉन">
+      <rect x="0" y="0" width="760" height="155" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(80,78)"><path d="M0,0 C30,-22 140,-20 560,-6 L595,-14 L585,12 L555,14 C140,22 30,22 0,0 Z" fill="#90a4ae" stroke="#263238" stroke-width="2"/><circle cx="14" cy="0" r="9" fill="#37474f"/><text x="260" y="-28" text-anchor="middle" font-size="12" font-weight="700">चित्र 4.18 जबड़ा रहित कशेरुकी पेट्रोमाइजॉन</text></g>
+    </svg>
+    <figcaption>चित्र 4.18 जबड़ा रहित कशेरुकी पेट्रोमाइजॉन</figcaption>
+  </figure>
+
+  <h3 class="subtopic-head" data-speak="4.2.11.2 वर्ग कॉन्ड्रीक्थीज">4.2.11.2 वर्ग कॉन्ड्रीक्थीज</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">ये धारारेखीय शरीर के समुद्री प्राणी हैं तथा इसका अंतःकंकाल <span class="pyq">उपास्थिल</span> है (चित्र 4.19)।</span>
+    <span class="line">मुख <span class="pyq">अधर</span> पर स्थित होता है।</span>
+    <span class="line">पृष्ठ रज्जु चिरस्थाई होती है।</span>
+    <span class="line">क्लोम छिद्र अलग-अलग होते हैं तथा <span class="pyq">प्रच्छद (ऑपरकुलम) से ढके नहीं</span> होते।</span>
+    <span class="line">त्वचा दृढ़ एवं सूक्ष्म <span class="pyq">पट्टाभ शल्कयुक्त</span> होती है।</span>
+    <span class="line">दांत रूपांतरित पट्टाभ शल्क हैं जो पीछे की ओर मुड़े होते हैं।</span>
+    <span class="line"><span class="imp">वायु कोष की अनुपस्थिति</span> के कारण ये डूबने से बचने के लिए लगातार तैरते रहते हैं।</span>
+    <span class="line">हृदय <span class="pyq">दो प्रकोष्ठ</span> वाला होता है (एक अलिंद तथा एक निलय)।</span>
+    <span class="line">इनमें से कुछ में विद्युत अंग होते हैं (<span class="pyq">टॉरपीडो</span>) तथा कुछ में विष दंश होते हैं (<span class="pyq">ट्राइगोन</span>)।</span>
+    <span class="line">ये सब <span class="pyq">असमतापी (पोइकिलोथर्मिक)</span> हैं।</span>
+    <span class="line">नर में श्रोणि पंख में <span class="pyq">आलिंगक (क्लेस्पर)</span> पाए जाते हैं।</span>
+    <span class="line">निषेचन आंतरिक होता है तथा अधिकांश <span class="imp">जरायुज</span> होते हैं।</span>
+    <span class="line">उदाहरण — <span class="pyq">स्कॉलियोडोन (कुत्ता मछली)</span>, <span class="pyq">प्रिस्टिस (आरा मछली)</span>, <span class="pyq">कारकेरोडोन (विशाल सफेद शार्क)</span>, <span class="pyq">ट्राइगोन</span>।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.19 कॉन्ड्रीक्थीज">
+      <rect x="0" y="0" width="760" height="155" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(190,62)"><path d="M-120,0 C-40,-24 70,-18 140,-26 L125,0 L140,26 C70,18 -40,24 -120,0 Z" fill="#78909c" stroke="#263238" stroke-width="2"/><text x="0" y="48" text-anchor="middle" font-size="12" font-weight="700">(अ) स्कॉलियोडोन</text></g>
+      <g transform="translate(560,62)"><line x1="-155" y1="0" x2="-75" y2="0" stroke="#5d4037" stroke-width="8"/><path d="M-75,0 C-15,-34 55,-26 115,-14 L105,0 L115,14 C55,26 -15,34 -75,0 Z" fill="#d7ccc8" stroke="#4e342e" stroke-width="2"/><text x="0" y="48" text-anchor="middle" font-size="12" font-weight="700">(ब) प्रिस्टिस (आरा मछली)</text></g>
+    </svg>
+    <figcaption>चित्र 4.19 कॉन्ड्रीक्थीज मछलियों के उदाहरण</figcaption>
+  </figure>
+
+  <h3 class="subtopic-head" data-speak="4.2.11.3 वर्ग ऑस्टिक्थीज">4.2.11.3 वर्ग ऑस्टिक्थीज</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">इस वर्ग की मछलियां लवणीय तथा अलवणीय दोनों प्रकार के जल में पाई जाती हैं।</span>
+    <span class="line">इनका अंतःकंकाल <span class="pyq">अस्थिल</span> होता है (चित्र 4.20)।</span>
+    <span class="line">मुख अधिकांशतः <span class="imp">अग्र सिरे</span> के अंत में होता है।</span>
+    <span class="line">इनमें चार जोड़ी क्लोम छिद्र दोनों ओर <span class="pyq">प्रच्छद (ऑपरकुलम)</span> से ढके रहते हैं।</span>
+    <span class="line">त्वचा साइक्लोइड, टीनोइड शल्क से ढकी रहती है।</span>
+    <span class="line">इनमें <span class="pyq">वायु कोष</span> उपस्थित होता है, जो उत्पलावन में सहायक है।</span>
+    <span class="line">हृदय दो प्रकोष्ठ का होता है; ये सभी असमतापी होते हैं।</span>
+    <span class="line">ये अधिकांशतः <span class="imp">अंडज</span> होते हैं; निषेचन प्रायः बाह्य तथा परिवर्धन प्रत्यक्ष होता है।</span>
+    <span class="line">उदाहरण — समुद्री: <span class="pyq">एक्सोसिटस (उड़न मछली)</span>, <span class="pyq">हिप्पोकैम्पस (समुद्री घोड़ा)</span>; अलवणीय: <span class="pyq">लेबिओ (रोहु)</span>, <span class="pyq">कतला</span>, <span class="pyq">क्लैरियस (मांगुर)</span>; एक्वेरियम: <span class="pyq">बेटा (फाइटिंग फिश)</span>, <span class="pyq">प्टेरोफिलम (एंजल मछली)</span>।</span>
+  </div>
+
+  <h3 class="subtopic-head" data-speak="4.2.11.4 वर्ग एम्फीबिया">4.2.11.4 वर्ग एम्फीबिया (उभयचर)</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">उभयचर जल तथा स्थल दोनों में रह सकते हैं (चित्र 4.21)।</span>
+    <span class="line">इनकी त्वचा <span class="pyq">नम (शल्क रहित)</span> होती है, नेत्र पलक वाले होते हैं।</span>
+    <span class="line">बाह्य कर्ण की जगह <span class="imp">कर्णपटल</span> पाया जाता है।</span>
+    <span class="line">आहार नाल, मूत्राशय तथा जनन पथ एक कोष्ठ में खुलते हैं जिसे <span class="pyq">अवस्कर (क्लोएका)</span> कहते हैं।</span>
+    <span class="line">हृदय <span class="pyq">तीन प्रकोष्ठ</span> का बना होता है (दो अलिंद तथा एक निलय); ये असमतापी हैं।</span>
+    <span class="line">उदाहरण — <span class="pyq">बूफो (टोड)</span>, <span class="pyq">राना टिग्रीना (मेंढक)</span>, <span class="pyq">हायला (वृक्ष मेंढक)</span>, <span class="pyq">सैलामैंड्रा (सैलामेंडर)</span>, <span class="pyq">इक्थियोफिस (पादरहित उभयचर)</span>।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.20 व 4.21 ऑस्टिक्थीज व एम्फीबिया">
+      <rect x="0" y="0" width="760" height="155" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(185,76)"><path d="M-12,-42 C12,-48 22,-22 4,-6 C20,8 22,38 -6,48 C-16,32 -4,14 -12,-42 Z" fill="#a1887f" stroke="#3e2723" stroke-width="2"/><text x="0" y="66" text-anchor="middle" font-size="12" font-weight="700">4.20 हिप्पोकैम्पस</text></g>
+      <g transform="translate(530,76)"><ellipse cx="0" cy="12" rx="68" ry="34" fill="#66bb6a" stroke="#1b5e20" stroke-width="2"/><circle cx="38" cy="-8" r="7" fill="#fff176" stroke="#1b5e20"/><path d="M-52,26 L-82,46 M42,26 L68,48" stroke="#1b5e20" stroke-width="6" stroke-linecap="round"/><text x="0" y="66" text-anchor="middle" font-size="12" font-weight="700">4.21 राना टिग्रीना (मेंढक)</text></g>
+    </svg>
+    <figcaption>चित्र 4.20 हिप्पोकैम्पस &nbsp;|&nbsp; चित्र 4.21 मेंढक</figcaption>
+  </figure>
+  <div class="running-footer"><span>Batch 3 — अध्याय 4: प्राणि जगत</span><span>NCERT पृष्ठ 47–49</span></div>
+</section>
+<!-- ===== MERGED FROM Batch_4_Animal_Kingdom.html (2 pages) ===== -->
+<section class="page" id="book-p11">
+  <div class="running-header"><span>प्राणि जगत</span><span>पृष्ठ 49–51</span></div>
+  <h3 class="subtopic-head" data-speak="4.2.11.5 वर्ग सरीसृप">4.2.11.5 वर्ग सरीसृप</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">सरीसृप नाम प्राणियों के रेंगने या सरकने के द्वारा गमन के कारण है (लैटिन शब्द रेपेरे अथवा रेपटम — रेंगना या सरकना)।</span>
+    <span class="line">ये सब अधिकांशतः स्थलीय प्राणी हैं, जिनका शरीर <span class="pyq">शुष्क शल्क युक्त त्वचा</span> से ढका रहता है।</span>
+    <span class="line">इसमें <span class="imp">किरेटिन</span> द्वारा निर्मित बाह्य त्वचीय शल्क या प्रशल्क पाए जाते हैं (चित्र 4.22)।</span>
+    <span class="line">इनमें बाह्य कर्ण छिद्र नहीं पाए जाते हैं; <span class="imp">कर्णपटल</span> बाह्य कान का प्रतिनिधित्व करता है।</span>
+    <span class="line">दो जोड़ी पाद उपस्थित हो सकते हैं।</span>
+    <span class="line">हृदय सामान्यतः <span class="pyq">तीन प्रकोष्ठ</span> का होता है, लेकिन <span class="pyq">मगरमच्छ में चार प्रकोष्ठ</span> का होता है।</span>
+    <span class="line">सरीसृप <span class="imp">असमतापी</span> होते हैं।</span>
+    <span class="line">सर्प तथा छिपकली अपनी शल्क को त्वचीय केंचुल के रूप में छोड़ते हैं।</span>
+    <span class="line">लिंग अलग-अलग होते हैं; निषेचन आंतरिक होता है।</span>
+    <span class="line">ये सब <span class="imp">अंडज</span> हैं तथा परिवर्धन प्रत्यक्ष होता है।</span>
+    <span class="line">उदाहरण — <span class="pyq">किलोन (टर्टल)</span>, <span class="pyq">टेस्ट्यूडो (टोरटॉइज)</span>, <span class="pyq">केमलियॉन (वृक्ष छिपकली)</span>, <span class="pyq">केलोटस (बगीचे की छिपकली)</span>, <span class="pyq">ऐलीगेटर</span>, <span class="pyq">क्रोकोडाइलस (घड़ियाल)</span>, <span class="pyq">हैमीडेक्टायलस (घरेलू छिपकली)</span>।</span>
+    <span class="line">जहरीले सर्प — <span class="pyq">नाजा (कोबरा)</span>, <span class="pyq">बंगैरस (क्रेत)</span>, <span class="pyq">वाइपर (वाइपरा)</span>।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.22 सरीसृप">
+      <rect x="0" y="0" width="760" height="155" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(100,72)"><ellipse cx="0" cy="0" rx="45" ry="22" fill="#66bb6a" stroke="#1b5e20" stroke-width="2"/><path d="M-38,10 C-65,38 -52,55 -30,45" fill="none" stroke="#2e7d32" stroke-width="6" stroke-linecap="round"/><text x="0" y="54" text-anchor="middle" font-size="11.5" font-weight="700">(अ) वृक्ष छिपकली</text></g>
+      <g transform="translate(290,72)"><path d="M-75,0 C-20,-22 50,-16 95,4 L75,18 C25,14 -35,18 -75,0 Z" fill="#558b2f" stroke="#1b5e20" stroke-width="2"/><text x="0" y="54" text-anchor="middle" font-size="11.5" font-weight="700">(ब) घड़ियाल</text></g>
+      <g transform="translate(480,72)"><ellipse cx="0" cy="0" rx="48" ry="34" fill="#43a047" stroke="#1b5e20" stroke-width="2"/><text x="0" y="54" text-anchor="middle" font-size="11.5" font-weight="700">(स) कछुआ (किलोन)</text></g>
+      <g transform="translate(655,72)"><path d="M-40,28 C-55,-20 20,-42 40,-18 C55,2 -20,18 28,38" fill="none" stroke="#263238" stroke-width="8" stroke-linecap="round"/><text x="0" y="54" text-anchor="middle" font-size="11.5" font-weight="700">(द) नाग (साँप)</text></g>
+    </svg>
+    <figcaption>चित्र 4.22 सरीसृप के उदाहरण</figcaption>
+  </figure>
+
+  <h3 class="subtopic-head" data-speak="4.2.11.6 वर्ग एवीज या पक्षी">4.2.11.6 वर्ग एवीज (पक्षी)</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">एवीज का मुख्य लक्षण शरीर के ऊपर <span class="pyq">पंखों की उपस्थिति</span> तथा उड़ने की क्षमता है (कुछ नहीं उड़ने वाले पक्षी जैसे <span class="pyq">ऑस्ट्रिच / शुतुरमुर्ग</span> को छोड़कर)।</span>
+    <span class="line">इनमें <span class="imp">चोंच</span> पाई जाती है (चित्र 4.23); अग्रपाद रूपांतरित होकर पंख बनाते हैं।</span>
+    <span class="line">पश्चपाद में सामान्यतः शल्क होते हैं जो चलने, तैरने तथा पेड़ों की शाखाओं को पकड़ने में सहायता करते हैं।</span>
+    <span class="line">त्वचा शुष्क होती है; पूंछ में <span class="pyq">तेल ग्रंथि (यूरोपायजियल)</span> को छोड़कर कोई और त्वचा ग्रंथि नहीं पाई जाती।</span>
+    <span class="line">अंतःकंकाल की लंबी अस्थियाँ <span class="pyq">खोखली (न्यूमैटिक)</span> होती हैं तथा वायुकोष युक्त होती हैं।</span>
+    <span class="line">इनके पाचन पथ में सहायक संरचना <span class="pyq">क्रॉप तथा पेषणी (गिज़ार्ड)</span> होती हैं।</span>
+    <span class="line">हृदय पूर्ण <span class="pyq">चार प्रकोष्ठ</span> का बना होता है; यह <span class="pyq">समतापी (होमियोथर्मस)</span> होते हैं।</span>
+    <span class="line">श्वसन फुप्फुस के द्वारा होता है; वायु कोष फुप्फुस से जुड़कर सहायक श्वसन अंग का निर्माण करता है।</span>
+    <span class="line">उदाहरण — <span class="pyq">कॉर्वस (कौआ)</span>, <span class="pyq">कोलुम्बा (कपोत)</span>, <span class="pyq">सिटिकुला (तोता)</span>, <span class="pyq">स्ट्रथियो (ऑस्ट्रिच)</span>, <span class="pyq">पैवो (मोर)</span>, <span class="pyq">ऐप्टेनोडाइटीज (पेंग्विन)</span>, <span class="pyq">नियोफ्रॉन (गिद्ध)</span>।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.23 पक्षी">
+      <rect x="0" y="0" width="760" height="155" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(105,74)"><ellipse cx="0" cy="4" rx="34" ry="44" fill="#455a64"/><circle cx="14" cy="-34" r="16" fill="#eceff1" stroke="#263238"/><polygon points="28,-38 48,-32 28,-26" fill="#ffb300"/><text x="0" y="64" text-anchor="middle" font-size="11.5" font-weight="700">(अ) चील</text></g>
+      <g transform="translate(290,74)"><ellipse cx="0" cy="8" rx="32" ry="26" fill="#cfd8dc" stroke="#455a64"/><path d="M18,-6 L26,-52 L44,-50" fill="none" stroke="#455a64" stroke-width="6"/><line x1="-10" y1="32" x2="-16" y2="54" stroke="#37474f" stroke-width="4"/><line x1="10" y1="32" x2="16" y2="54" stroke="#37474f" stroke-width="4"/><text x="0" y="64" text-anchor="middle" font-size="11.5" font-weight="700">(ब) शुतुरमुर्ग</text></g>
+      <g transform="translate(480,74)"><ellipse cx="0" cy="4" rx="26" ry="42" fill="#43a047"/><polygon points="16,-36 38,-30 16,-24" fill="#e53935"/><text x="0" y="64" text-anchor="middle" font-size="11.5" font-weight="700">(स) तोता</text></g>
+      <g transform="translate(655,74)"><path d="M-45,38 L0,-16 L18,38 Z" fill="#00897b"/><circle cx="0" cy="-28" r="13" fill="#1565c0"/><text x="0" y="64" text-anchor="middle" font-size="11.5" font-weight="700">(द) मोर</text></g>
+    </svg>
+    <figcaption>चित्र 4.23 कुछ पक्षी</figcaption>
+  </figure>
+
+  <h3 class="subtopic-head" data-speak="4.2.11.7 वर्ग स्तनधारी">4.2.11.7 वर्ग स्तनधारी</h3>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">इस वर्ग के प्राणी सभी प्रकार के वातावरण में पाए जाते हैं जैसे ध्रुवीय ठंडे भाग, रेगिस्तान, जंगल, घास के मैदान तथा अंधेरी गुफाओं में।</span>
+    <span class="line">स्तनधारियों का सबसे मुख्य लक्षण दूध उत्पन्न करने वाली ग्रंथि (<span class="pyq">स्तन ग्रंथि</span>) है जिनसे बच्चे पोषण प्राप्त करते हैं।</span>
+    <span class="line">इनमें दो जोड़ी पाद होते हैं, जो चलने-दौड़ने, वृक्ष पर चढ़ने, बिल में रहने, तैरने अथवा उड़ने के लिए अनुकूलित होते हैं (चित्र 4.24)।</span>
+    <span class="line">इनकी त्वचा पर <span class="pyq">रोम (बाल)</span> पाए जाते हैं तथा <span class="pyq">बाह्य कर्णपल्लव (पिन्ना)</span> पाए जाते हैं।</span>
+    <span class="line">जबड़े में विभिन्न प्रकार के दाँत, जो मसूड़ों की गर्तिका में लगे होते हैं (<span class="imp">गर्तदंती व विषमदंती</span>)।</span>
+    <span class="line">हृदय <span class="imp">चार प्रकोष्ठ</span> का होता है; श्वसन की क्रिया <span class="pyq">पेशीय डायफ्राम</span> के द्वारा होती है।</span>
+    <span class="line">लिंग अलग होते हैं तथा निषेचन आंतरिक होता है; कुछ को छोड़कर सभी स्तनधारी <span class="imp">जरायुज</span> हैं तथा परिवर्धन प्रत्यक्ष होता है।</span>
+    <span class="line">उदाहरण — अंडज: <span class="pyq">ऑर्निथोरिंकस (प्लैटीपस या डकबिल)</span>; जरायुज: <span class="pyq">मैक्रोपस (कंगारू)</span>, <span class="pyq">टैरोपस (फ्लाइंग फॉक्स)</span>, <span class="pyq">कैमेलस (ऊँट)</span>, <span class="pyq">मकाका (बंदर)</span>, <span class="pyq">रैटस (चूहा)</span>, <span class="pyq">केनिस (कुत्ता)</span>, <span class="pyq">फेलिस (बिल्ली)</span>, <span class="pyq">एलीफस (हाथी)</span>, <span class="pyq">इक्वस (घोड़ा)</span>, <span class="pyq">डेल्फिनस (सामान्य डॉल्फिन)</span>, <span class="pyq">बैलेनॉप्टेरा (ब्लू व्हेल)</span>, <span class="pyq">पैंथरा टाइग्रिस (बाघ)</span>, <span class="pyq">पैंथरा लियो (शेर)</span>।</span>
+  </div>
+  <figure class="fig-box">
+    <svg viewBox="0 0 760 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चित्र 4.24 स्तनधारी">
+      <rect x="0" y="0" width="760" height="155" fill="#fffdf9" stroke="#d5cfc2"/>
+      <g transform="translate(105,74)"><ellipse cx="0" cy="8" rx="48" ry="22" fill="#8d6e63"/><rect x="36" y="-2" width="28" height="14" rx="5" fill="#6d4c41"/><text x="0" y="62" text-anchor="middle" font-size="11.5" font-weight="700">(अ) डकबिल प्लैटीपस</text></g>
+      <g transform="translate(290,74)"><ellipse cx="0" cy="8" rx="24" ry="38" fill="#c69358"/><path d="M-20,38 C-50,55 -68,42 -58,28" fill="none" stroke="#8d6e63" stroke-width="6"/><text x="0" y="62" text-anchor="middle" font-size="11.5" font-weight="700">(ब) कंगारू</text></g>
+      <g transform="translate(480,74)"><path d="M-85,10 C-40,-38 40,-38 85,10 C35,4 -35,4 -85,10 Z" fill="#455a64"/><text x="0" y="62" text-anchor="middle" font-size="11.5" font-weight="700">(स) चमगादड़</text></g>
+      <g transform="translate(655,74)"><path d="M-75,8 C-30,-28 45,-24 85,6 C50,28 -30,26 -75,8 Z" fill="#64b5f6" stroke="#1565c0"/><text x="0" y="62" text-anchor="middle" font-size="11.5" font-weight="700">(द) ब्लू व्हेल</text></g>
+    </svg>
+    <figcaption>चित्र 4.24 कुछ स्तनधारी</figcaption>
+  </figure>
+  <div class="running-footer"><span>Batch 4 — अध्याय 4: प्राणि जगत</span><span>NCERT पृष्ठ 49–51</span></div>
+</section>
+
+<section class="page" id="book-p12">
+  <div class="running-header"><span>प्राणि जगत</span><span>सारणी 4.2 व सारांश (पृष्ठ 51–53)</span></div>
+  <h3 class="subtopic-head" data-speak="सारणी 4.2 प्राणि जगत के विभिन्न संघों के प्रमुख लक्षण">सारणी 4.2 प्राणि-जगत के विभिन्न संघों के प्रमुख लक्षण</h3>
+  <table class="book-table">
+    <thead><tr><th>संघ</th><th>संगठन स्तर</th><th>सममिति</th><th>गुहा</th><th>खंडीभवन</th><th>पाचन तंत्र</th><th>परिसंचरण</th><th>श्वसन</th><th>विशेष लक्षण</th></tr></thead>
+    <tbody>
+      <tr><td>पोरीफेरा</td><td>कोशिकीय</td><td>अनेक प्रकार/असममित</td><td>अनुपस्थित</td><td>अनुपस्थित</td><td>अनुपस्थित</td><td>अनुपस्थित</td><td>अनुपस्थित</td><td>शरीर में छिद्र तथा नाल तंत्र</td></tr>
+      <tr><td>सिलेन्ट्रेटा / नाइडेरिया</td><td>ऊतक</td><td>अरीय</td><td>अनुपस्थित</td><td>अनुपस्थित</td><td>अपूर्ण</td><td>अनुपस्थित</td><td>अनुपस्थित</td><td>निडोब्लास्ट (दंश) कोशिका</td></tr>
+      <tr><td>टीनोफोरा</td><td>ऊतक</td><td>अरीय</td><td>अनुपस्थित</td><td>अनुपस्थित</td><td>अपूर्ण</td><td>अनुपस्थित</td><td>अनुपस्थित</td><td>कंकत पट्टिकाएं (चलन हेतु)</td></tr>
+      <tr><td>प्लेटीहेल्मिंथीज</td><td>अंग व अंगतंत्र</td><td>द्विपार्श्व</td><td>अनुपस्थित</td><td>अनुपस्थित</td><td>अपूर्ण</td><td>अनुपस्थित</td><td>अनुपस्थित</td><td>चपटा शरीर, चूषक</td></tr>
+      <tr><td>ऐस्केल्मिंथीज</td><td>अंगतंत्र</td><td>द्विपार्श्व</td><td>कूट प्रगुही</td><td>अनुपस्थित</td><td>पूर्ण</td><td>अनुपस्थित</td><td>अनुपस्थित</td><td>प्रायः कृमिरूप, लंबे</td></tr>
+      <tr><td>ऐनेलिडा</td><td>अंगतंत्र</td><td>द्विपार्श्व</td><td>प्रगुही</td><td>उपस्थित</td><td>पूर्ण</td><td>उपस्थित</td><td>अनुपस्थित</td><td>शरीर वलयों की तरह खंडित</td></tr>
+      <tr><td>आर्थोपोडा</td><td>अंगतंत्र</td><td>द्विपार्श्व</td><td>प्रगुही</td><td>उपस्थित</td><td>पूर्ण</td><td>उपस्थित</td><td>उपस्थित</td><td>काइटीनी बाह्य कंकाल, संधिपाद</td></tr>
+      <tr><td>मोलस्का</td><td>अंगतंत्र</td><td>द्विपार्श्व</td><td>प्रगुही</td><td>अनुपस्थित</td><td>पूर्ण</td><td>उपस्थित</td><td>उपस्थित</td><td>कवच प्रायः उपस्थित, रेडुला</td></tr>
+      <tr><td>एकाइनोडर्मेटा</td><td>अंगतंत्र</td><td>अरीय (वयस्क)</td><td>प्रगुही</td><td>अनुपस्थित</td><td>पूर्ण</td><td>उपस्थित</td><td>उपस्थित</td><td>जल संवहन तंत्र</td></tr>
+      <tr><td>हेमीकॉर्डेटा</td><td>अंगतंत्र</td><td>द्विपार्श्व</td><td>प्रगुही</td><td>अनुपस्थित</td><td>पूर्ण</td><td>उपस्थित</td><td>उपस्थित</td><td>कृमि के समान, शुंड, कॉलर, धड़</td></tr>
+      <tr><td>कॉर्डेटा (रज्जुकी)</td><td>अंगतंत्र</td><td>द्विपार्श्व</td><td>प्रगुही</td><td>उपस्थित</td><td>पूर्ण</td><td>उपस्थित</td><td>उपस्थित</td><td>पृष्ठरज्जु, खोखली तंत्रिका रज्जु, क्लोम छिद्र</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="topic-head" data-speak="सारांश">सारांश</h2>
+  <div class="para">
+    <button class="play-para" title="पूरा पैराग्राफ़ सुनें">▶</button>
+    <span class="line">मूलभूत लक्षण जैसे संगठन के स्तर, सममिति, कोशिका संगठन, गुहा, खंडीभवन, पृष्ठरज्जु आदि प्राणि जगत के वर्गीकरण के आधार हैं।</span>
+    <span class="line">इन लक्षणों के अलावा कई ऐसे भी लक्षण हैं जो संघ या वर्ग के विशिष्ट लक्षण होते हैं।</span>
+    <span class="line">पोरीफेरा, जिसमें बहुकोशकीय प्राणी होते हैं, का <span class="pyq">कोशिकीय स्तर</span> का संगठन तथा कशाभी कीपकोशिका (<span class="pyq">कोएनोसाइट</span>) मुख्य लक्षण है।</span>
+    <span class="line">सीलेंटरेटा में स्पर्शक एवं दंशकोरक (<span class="pyq">निडोब्लास्ट</span>) पाए जाते हैं; ये सामान्यतया जलीय, स्थिर या स्वतंत्र तैरने वाले होते हैं।</span>
+    <span class="line">टीनोफोर लवणीय तथा <span class="pyq">कंकत पट्टिका</span> वाले जीव होते हैं।</span>
+    <span class="line">प्लेटीहेल्मिंथीज (चपटे कृमि) प्राणियों का शरीर चपटा तथा द्विपार्श्व सममिति वाला होता है; परजीवी में स्पष्ट चूषक और अंकुश होते हैं।</span>
+    <span class="line">ऐस्केल्मिंथीज <span class="pyq">कूटप्रगुही</span> वाले गोलाकृति प्राणी होते हैं।</span>
+    <span class="line">ऐनेलिड प्राणी विखंडतः खंडित होते हैं, जिनमें प्रगुहा होती है।</span>
+    <span class="line">आर्थोपोडा प्राणि जगत का सबसे बड़ा समूह है जिसमें <span class="pyq">संधियुक्त पाद</span> होते हैं।</span>
+    <span class="line">मोलस्का का कोमल शरीर कैल्सियमी कवच से ढका होता है।</span>
+    <span class="line">एकाइनोडर्म की त्वचा कांटेदार होती है तथा मुख्य लक्षण <span class="pyq">जल संवहन तंत्र</span> है।</span>
+    <span class="line">हेमीकॉर्डेटा कृमि की तरह लवणीय प्राणी हैं जिनका शरीर शुंड, कॉलर एवं वक्ष में विभाजित होता है।</span>
+    <span class="line">संघ कॉर्डेटा के प्राणियों में <span class="pyq">पृष्ठरज्जु</span>, पृष्ठीय खोखली तंत्रिका-रज्जु तथा क्लोम छिद्र होते हैं।</span>
+    <span class="line">कुछ कशेरुकी में जबड़े का अभाव (अग्नेथा — <span class="pyq">साइक्लोस्टोमेटा</span>) तथा अन्य में जबड़े (<span class="imp">नैथोस्टोमेटा</span>) मिलते हैं।</span>
+    <span class="line">नैथोस्टोमेटा को <span class="imp">पिसीज</span> तथा <span class="imp">टेट्रापोडा</span> में विभाजित किया गया है।</span>
+    <span class="line">कॉन्ड्रीक्थीज तथा ऑस्टिक्थीज पिसीज के अंतर्गत हैं; उभयचर, सरीसृप, पक्षीवर्ग तथा स्तनधारी टेट्रापोडा के अंतर्गत हैं।</span>
+    <span class="line">मछलियाँ, उभयचर तथा सरीसृप <span class="pyq">असमतापी</span> हैं; पक्षी व स्तनधारी <span class="pyq">समतापी</span> हैं।</span>
+    <span class="line">स्तनधारियों के विशिष्ट लक्षणों में <span class="pyq">स्तन ग्रंथि</span> एवं त्वचा पर बाल प्रमुख हैं; ये सामान्यतया जरायुज होते हैं।</span>
+  </div>
+  <div class="running-footer"><span>Batch 4 — अध्याय 4: प्राणि जगत</span><span>NCERT पृष्ठ 51–53</span></div>
+</section>
+
+<script>
+(() => {
+  const synth = window.speechSynthesis;
+  let voiceOn = true, autoScroll = true, manualPauseUntil = 0, queue = [], qIndex = 0, activeEl = null, activeBtn = null;
+  const btnVoice = document.getElementById('btnVoice'), selSpeed = document.getElementById('selSpeed'),
+        btnReadAll = document.getElementById('btnReadAll'), btnOnlyPyq = document.getElementById('btnOnlyPyq'),
+        btnAutoScroll = document.getElementById('btnAutoScroll'), btnStop = document.getElementById('btnStop'),
+        statusPill = document.getElementById('statusPill');
+  const markManualScroll = () => { manualPauseUntil = Date.now() + 4000; };
+  ['wheel','touchmove','mousedown'].forEach(ev => window.addEventListener(ev, markManualScroll, {passive:true}));
+  function clearActive() { if (activeEl) activeEl.classList.remove('speaking'); if (activeBtn) { activeBtn.classList.remove('playing'); activeBtn.textContent = '▶'; } activeEl = null; activeBtn = null; }
+  function stopAll() { queue = []; qIndex = 0; if (synth) synth.cancel(); clearActive(); statusPill.textContent = 'रुका हुआ'; }
+  function speakText(text, el, btn, onDone) {
+    if (synth) synth.cancel(); clearActive(); activeEl = el; activeBtn = btn || null;
+    if (el) { el.classList.add('speaking'); if (autoScroll && Date.now() >= manualPauseUntil) el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    if (btn) { btn.classList.add('playing'); btn.textContent = '⏸'; }
+    if (!voiceOn || !synth) { statusPill.textContent = voiceOn ? 'TTS उपलब्ध नहीं' : 'Muted'; if (onDone) setTimeout(onDone, 350); return; }
+    const utt = new SpeechSynthesisUtterance(text.replace(/\s+/g, ' ').trim()); utt.lang = 'hi-IN'; utt.rate = parseFloat(selSpeed.value) || 1;
+    statusPill.textContent = `पढ़ रहा है (${utt.rate}x)`; utt.onend = () => onDone ? onDone() : (clearActive(), statusPill.textContent = 'पूर्ण'); utt.onerror = () => { clearActive(); statusPill.textContent = 'तैयार'; }; synth.speak(utt);
+  }
+  function runQueue() { if (qIndex >= queue.length) { clearActive(); statusPill.textContent = 'पूर्ण'; return; } const item = queue[qIndex++]; speakText(item.text, item.el, item.btn, runQueue); }
+  btnVoice.onclick = () => { voiceOn = !voiceOn; btnVoice.textContent = voiceOn ? '🔊 Voice On' : '🔇 Muted'; btnVoice.classList.toggle('active', voiceOn); if (!voiceOn && synth) synth.cancel(); };
+  btnAutoScroll.onclick = () => { autoScroll = !autoScroll; btnAutoScroll.textContent = autoScroll ? '⇅ Auto-Scroll: ON' : '⇅ Auto-Scroll: OFF'; btnAutoScroll.classList.toggle('active', autoScroll); };
+  btnStop.onclick = stopAll;
+  document.querySelectorAll('.line').forEach(el => el.addEventListener('click', () => { queue = []; speakText(el.textContent, el); }));
+  document.querySelectorAll('.topic-head, .subtopic-head, .ch-title, .mm-node, .mm-center').forEach(el => el.addEventListener('click', () => { queue = []; speakText(el.dataset.speak || el.textContent, el); }));
+  document.querySelectorAll('.play-para').forEach(btn => btn.addEventListener('click', e => { e.stopPropagation(); if (btn.classList.contains('playing')) { stopAll(); return; } const lines = Array.from(btn.parentElement.querySelectorAll('.line')); queue = lines.map(l => ({text:l.textContent, el:l, btn})); qIndex = 0; runQueue(); }));
+  btnReadAll.onclick = () => { queue = Array.from(document.querySelectorAll('.line')).map(l => ({text:l.textContent, el:l})); qIndex = 0; runQueue(); };
+  btnOnlyPyq.onclick = () => { queue = Array.from(document.querySelectorAll('.line')).filter(l => l.querySelector('.pyq')).map(l => ({text:l.textContent, el:l})); qIndex = 0; runQueue(); };
+})();
+</script>
+</body>
+</html>

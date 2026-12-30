@@ -1,20 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MedSutra Core</string>
-    <string name="app_tagline">Live Online-Only Study Wrapper</string>
-    <string name="web_app_url">https://drdipanshujaiswal-cloud.github.io/neet-study-hub/</string>
-    <string name="choose_file">Choose file</string>
+    <string name="app_tagline">Offline-Bundled Study Core</string>
+    <string name="choose_file">Choose local file</string>
     <string name="no_file_picker">No file picker app found on this device.</string>
     <string name="no_app_for_link">No app found to open this link.</string>
-    <string name="offline_title">Live Connection Required</string>
-    <string name="offline_message">Unable to reach MedSutra live server. This app runs strictly online with no cached or bundled offline pages.</string>
-    <string name="error_http_template">Live server returned HTTP %1$d. Please check your connection or retry.</string>
-    <string name="error_generic_template">Connection error (%1$s). Please verify internet access and retry.</string>
-    <string name="retry_label">Retry</string>
-    <string name="clear_cache_retry_label">Clear Cache &amp; Retry</string>
-    <string name="pdf_download_blocked">PDF saving is disabled in online-only mode.</string>
-    <string name="non_html_download_blocked">Only explicit .html module downloads are allowed.</string>
-    <string name="html_saved_template">Saved %1$s to Downloads</string>
-    <string name="html_save_failed">Could not save .html file.</string>
-    <string name="cache_cleared">Cache, history, and cookies cleared.</string>
+    <string name="pdf_open_failed">Could not open local PDF.</string>
+    <string name="pdf_back">Back</string>
 </resources>

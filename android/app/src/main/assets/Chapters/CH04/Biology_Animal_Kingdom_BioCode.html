@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biology_Animal_Kingdom — Master Deck (Q1–Q430) | NEET UG 2027</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --border: #cbd5e1;
+    --accent: #0f766e;
+    --accent-dark: #115e59;
+    --text: #0f172a;
+    --muted: #475569;
+    --amber-bg: #fef3c7;
+    --amber-border: #d97706;
+    --amber-text: #78350f;
+    --green-bg: #ecfdf5;
+    --green-border: #059669;
+    --green-text: #064e3b;
+    --pyq-bg: #fee2e2;
+    --pyq-text: #991b1b;
+    --yield-bg: #e0f2fe;
+    --yield-text: #075985;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 16px;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, 'Noto Sans Devanagari', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .control-room {
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+    max-width: 960px;
+    margin: 0 auto 18px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent);
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    padding: 16px 20px;
+  }
+  .cr-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .cr-title h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+  .cr-subtitle {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  #detailsBar {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-size: 0.86rem;
+    color: var(--accent-dark);
+  }
+  .cr-controls {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 0.86rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: #e2e8f0; }
+  .btn-accent {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+    border-radius: 8px;
+    padding: 7px 18px;
+  }
+  .btn-accent:hover { background: var(--accent-dark); }
+  select.speed-select, select.filter-select {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 0.86rem;
+  }
+  .hidden { display: none !important; }
+  .container {
+    max-width: 960px;
+    margin: 0 auto 40px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .card.focused {
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 0 4px #ccfbf1;
+  }
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .q-num {
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .q-topic {
+    font-size: 0.82rem;
+    color: #334155;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .badge-pyq {
+    background: var(--pyq-bg);
+    color: var(--pyq-text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .badge-yield {
+    background: var(--yield-bg);
+    color: var(--yield-text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .q-text {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: #0f172a;
+    cursor: pointer;
+    margin: 8px 0 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #e2e8f0;
+  }
+  .blank {
+    display: inline-block;
+    background: var(--amber-bg);
+    color: var(--amber-text);
+    padding: 2px 12px;
+    margin: 0 4px;
+    border-radius: 6px;
+    border-bottom: 2px solid var(--amber-border);
+    font-weight: 700;
+  }
+  .svg-box {
+    margin: 12px 0;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .svg-box svg { max-width: 100%; height: auto; }
+  .card-actions {
+    margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .reveal-panel {
+    margin-top: 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ans-line {
+    background: #fef9c3;
+    background: linear-gradient(90deg, #fef3c7 0%, #fefce8 100%);
+    border: 1px solid #fde68a;
+    border-left: 5px solid var(--amber-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #78350f;
+  }
+  .ncert-box {
+    background: var(--green-bg);
+    border: 1px solid #a7f3d0;
+    border-left: 5px solid var(--green-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--green-text);
+  }
+  .ncert-line {
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+  }
+  .ref-line {
+    font-size: 0.82rem;
+    color: #047857;
+    font-weight: 600;
+  }
+  .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 14px 18px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .page-info {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="control-room" id="controlRoom">
+  <div class="cr-top">
+    <div class="cr-title">
+      <h1>Control Room • अध्याय 4: प्राणि जगत (Master Deck)</h1>
+      <p class="cr-subtitle">NEET UG 2027 • Hindi NCERT (Reprint 2026–27) • Chapter Lock: Biology_Animal_Kingdom • Merged Batches 1–6</p>
+    </div>
+    <button class="btn" id="toggleCrBtn" onclick="toggleControlRoom()">Show Control Room</button>
+  </div>
+  <div id="crBody" class="hidden">
+    <div id="detailsBar">
+      <strong>सिलेबस फ़िल्टर बैनर (Syllabus Filter Banner):</strong> NTA Rationalised Hindi NCERT (Reprint 2026–27) एवं NMC सिलेबस के अनुसार <strong>अध्याय 4: प्राणि जगत</strong> पूर्णतः सिलेबस में शामिल है। इस मास्टर डेक में सभी 6 बैचों के प्रश्न सम्मिलित हैं (0 Excluded / 0 Out-of-Syllabus)। अन्य अध्यायों का कोई तथ्य मिश्रित नहीं है।
+    </div>
+    <div class="cr-controls">
+      <button class="btn" id="muteBtn" onclick="toggleMute()">Unmute</button>
+      <label style="font-size:0.85rem;font-weight:600;">Speed:
+        <select class="speed-select" id="speedSelect" onchange="changeSpeed()">
+          <option value="0.75">0.75x</option>
+          <option value="1.0" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="2.0">2.0x</option>
+          <option value="2.5">2.5x</option>
+          <option value="3.0">3.0x</option>
+        </select>
+      </label>
+      <label style="font-size:0.85rem;font-weight:600;">Filter:
+        <select class="filter-select" id="filterSelect" onchange="applyFilter()">
+          <option value="all" selected>All Questions</option>
+          <option value="pyq">PYQ Only</option>
+          <option value="yield">2027 High-Yield Only</option>
+        </select>
+      </label>
+      <button class="btn" onclick="restartAll()">Restart</button>
+      <button class="btn" onclick="focusNext()">Focus Question</button>
+      <button class="btn" onclick="prevPage()">Previous Page</button>
+      <button class="btn btn-accent" onclick="nextPage()">Next Page</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div id="cardsContainer"></div>
+  <div class="pagination">
+    <button class="btn" id="prevBtnBottom" onclick="prevPage()">Previous Page</button>
+    <div class="page-info" id="pageInfo">Page 1 of 1</div>
+    <button class="btn btn-accent" id="nextBtnBottom" onclick="nextPage()">Next Page</button>
+  </div>
+</div>
+
+<script>
+const ALL_ITEMS = [
+  {n:1, t:"वर्गीकरण का आधार", b:"", q:"एनिमेलिया के सभी सदस्य बहुकोशिकीय होते हैं। (सही/गलत)", a:"सही", nl:"जंतु जगत (Animalia) के सभी सदस्य बहुकोशिकीय (multicellular) होते हैं।", r:"Biohack Q1 • NCERT Class 11 Ch 4"},
+  {n:2, t:"वर्गीकरण का आधार", b:"", q:"संगठन का कोशिकीय स्तर _____ में मौजूद है।", a:"स्पंज (पोरिफेरा / Porifera)", nl:"स्पंजों में कोशिकाएँ ढीले समूह में रहती हैं, अर्थात् इनमें कोशिकीय स्तर का संगठन पाया जाता है।", r:"Biohack Q2 • NCERT Class 11 Ch 4"},
+  {n:3, t:"वर्गीकरण का आधार", b:"", q:"पोरिफेरा में कोशिकाओं के बीच श्रम का विभाजन होता है। (सही/गलत)", a:"सही", nl:"पोरिफेरा की कोशिकाओं में कुछ सीमा तक श्रम का विभाजन (division of labour) होता है।", r:"Biohack Q3 • NCERT Class 11 Ch 4"},
+  {n:4, t:"वर्गीकरण का आधार", b:"", q:"निडेरिया (Cnidaria) में संगठन का स्तर क्या है?", a:"ऊतक स्तर (Tissue level)", nl:"सीलेंट्रेटा/निडेरिया में कोशिकाओं की व्यवस्था अधिक जटिल होती है और वे ऊतक स्तर का संगठन दर्शाते हैं।", r:"Biohack Q4 • NCERT Class 11 Ch 4"},
+  {n:5, t:"वर्गीकरण का आधार", b:"", q:"अंग तंत्र स्तर का संगठन _____ में है।", a:"एस्केहेल्मिन्थीस से कॉर्डेटा तक (नोट: Biohack में प्लैटीहेल्मिन्थीस दिया है, पर NCERT के अनुसार प्लैटीहेल्मिन्थीस में अंग स्तर और उच्च संघों में अंग तंत्र स्तर होता है)", nl:"प्लैटीहेल्मिन्थीस में अंग स्तर तथा एनेलिड, आर्थोपोड, मोलस्क, एकाइनोडर्म एवं कॉर्डेट में अंग-तंत्र स्तर का संगठन पाया जाता है।", r:"Biohack Q5 • NCERT Class 11 Ch 4"},
+  {n:6, t:"वर्गीकरण का आधार", b:"", q:"निमेटोड (एस्केहेल्मिन्थीस) के संगठन का स्तर क्या है?", a:"अंग तंत्र स्तर (Organ-system level)", nl:"गोलकृमि (Aschelminthes/Nematodes) में अंग-तंत्र स्तर का संगठन पाया जाता है।", r:"Biohack Q6 • NCERT Class 11 Ch 4"},
+  {n:7, t:"वर्गीकरण का आधार", b:"", q:"निमेटोड और क्या कहलाते हैं? (2)", a:"राउंडवॉर्म (गोलकृमि), एस्केहेल्मिन्थीस", nl:"अनुप्रस्थ काट में गोलाकार होने के कारण एस्केहेल्मिन्थीस को गोलकृमि (roundworm) कहा जाता है।", r:"Biohack Q7 • NCERT Class 11 Ch 4"},
+  {n:8, t:"वर्गीकरण का आधार", b:"", q:"प्लैटीहेल्मिन्थीस में पाचन तंत्र होता है। (सही/गलत)", a:"सही (अपूर्ण पाचन तंत्र)", nl:"प्लैटीहेल्मिन्थीस में अपूर्ण (incomplete) पाचन तंत्र होता है।", r:"Biohack Q8 • NCERT Class 11 Ch 4"},
+  {n:9, t:"वर्गीकरण का आधार", b:"", q:"प्लैटीहेल्मिन्थीस के पाचन तंत्र में केवल एक ही बाह्य द्वार होता है। (सही/गलत)", a:"सही", nl:"इनके पाचन तंत्र में केवल एक ही द्वार होता है जो मुख एवं गुदा दोनों का कार्य करता है।", r:"Biohack Q9 • NCERT Class 11 Ch 4"},
+  {n:10, t:"वर्गीकरण का आधार", b:"", q:"इनका पाचन तंत्र अधूरा (अपूर्ण) क्यों कहा जाता है?", a:"क्योंकि इसमें केवल एक ही बाह्य द्वार होता है जो मुख और गुदा दोनों का कार्य करता है।", nl:"एक ही द्वार मुख व गुदा दोनों का काम करने के कारण इसे अपूर्ण पाचन तंत्र कहते हैं।", r:"Biohack Q10 • NCERT Class 11 Ch 4"},
+  {n:11, t:"वर्गीकरण का आधार", b:"", q:"ओपन टाइप सर्कुलेटरी सिस्टम (खुला परिसंचरण तंत्र) क्या है?", a:"रक्त हृदय से बाहर पंप किया जाता है और कोशिका एवं ऊतक सीधे इसमें डूबे रहते हैं।", nl:"खुले परिसंचरण तंत्र में रक्त का बहाव सीधे हृदय से बाहर कोशिकाओं व ऊतकों को स्नान कराता है।", r:"Biohack Q11 • NCERT Class 11 Ch 4"},
+  {n:12, t:"वर्गीकरण का आधार", b:"", q:"क्लोज्ड टाइप सर्कुलेटरी सिस्टम (बंद परिसंचरण तंत्र) क्या है?", a:"रक्त का संचरण हृदय से भिन्न-भिन्न व्यास की वाहिकाओं (धमनी, शिरा, केशिका) के द्वारा होता है।", nl:"बंद परिसंचरण तंत्र में रक्त हृदय से भिन्न व्यास की रक्त वाहिकाओं द्वारा परिचालित होता है।", r:"Biohack Q12 • NCERT Class 11 Ch 4"},
+  {n:13, t:"सममिति (DigaQ-1)", b:"yield", q:"DigaQ-1 में सममिति के प्रकार A और B को पहचानें।", svg:`<svg width="260" height="100" viewBox="0 0 260 100"><circle cx="65" cy="50" r="35" fill="#e0f2fe" stroke="#0f766e" stroke-width="2"/><line x1="65" y1="10" x2="65" y2="90" stroke="#0f172a" stroke-dasharray="4"/><line x1="25" y1="50" x2="105" y2="50" stroke="#0f172a" stroke-dasharray="4"/><line x1="38" y1="23" x2="92" y2="77" stroke="#0f172a" stroke-dasharray="4"/><text x="61" y="98" font-size="12" font-weight="bold">A</text><ellipse cx="195" cy="50" rx="38" ry="26" fill="#fef3c7" stroke="#0f766e" stroke-width="2"/><line x1="195" y1="12" x2="195" y2="88" stroke="#0f172a" stroke-width="2"/><text x="191" y="98" font-size="12" font-weight="bold">B</text></svg>`, a:"A — अरीय सममिति (Radial symmetry), B — द्विपार्श्व सममिति (Bilateral symmetry)", nl:"केंद्रीय अक्ष से गुजरने वाली कोई भी रेखा दो बराबर भाग करे तो अरीय; केवल एक रेखा करे तो द्विपार्श्व।", r:"Biohack Q13 / DigaQ-1 • NCERT Fig 4.1"},
+  {n:14, t:"सममिति", b:"", q:"असममिति (Asymmetry) को परिभाषित कीजिए।", a:"किसी भी केन्द्रीय अक्ष से गुजरने वाली रेखा जीव को दो बराबर भागों में विभाजित नहीं करती है।", nl:"स्पंज मुख्यतः असममित (asymmetrical) होते हैं।", r:"Biohack Q14 • NCERT Class 11 Ch 4"},
+  {n:15, t:"सममिति", b:"", q:"अरीय सममिति (Radial symmetry) को परिभाषित कीजिए।", a:"शरीर के केंद्रीय अक्ष से गुजरने वाला कोई भी तल जीव को दो समान हिस्सों में विभाजित करता है।", nl:"सीलेंट्रेट, टीनोफोर और वयस्क एकाइनोडर्म में अरीय सममिति होती है।", r:"Biohack Q15 • NCERT Class 11 Ch 4"},
+  {n:16, t:"सममिति", b:"", q:"अरीय सममिति के साथ संघों (phyla) का उदाहरण बताइए। (3)", a:"सीलेंटरेटा, टीनोफोरा, एकाइनोडर्मेटा (वयस्क)", nl:"तीन प्रमुख संघों में अरीय सममिति पाई जाती है: सीलेंटरेटा, टीनोफोरा और एकाइनोडर्मेटा।", r:"Biohack Q16 • NCERT Class 11 Ch 4"},
+  {n:17, t:"भ्रूणीय स्तर (DigaQ-2)", b:"yield", q:"DigaQ-2 में भ्रूणीय स्तर दर्शाए गए हैं; X और Y को पहचानें तथा A, B, C और D को नामांकित करें।", svg:`<svg width="280" height="120" viewBox="0 0 280 120"><circle cx="70" cy="55" r="42" fill="#cbd5e1" stroke="#0f766e" stroke-width="2"/><circle cx="70" cy="55" r="28" fill="#e2e8f0" stroke="#475569" stroke-dasharray="3"/><circle cx="70" cy="55" r="14" fill="#fff" stroke="#0f172a"/><text x="66" y="112" font-size="12" font-weight="bold">X</text><text x="18" y="25" font-size="11" font-weight="bold">B</text><text x="45" y="42" font-size="11" font-weight="bold">A</text><text x="88" y="59" font-size="11" font-weight="bold">C</text><circle cx="210" cy="55" r="42" fill="#cbd5e1" stroke="#0f766e" stroke-width="2"/><circle cx="210" cy="55" r="28" fill="#fca5a5" stroke="#991b1b" stroke-width="2"/><circle cx="210" cy="55" r="14" fill="#fff" stroke="#0f172a"/><text x="206" y="112" font-size="12" font-weight="bold">Y</text><text x="158" y="25" font-size="11" font-weight="bold">B</text><text x="190" y="38" font-size="11" font-weight="bold">D</text><text x="228" y="59" font-size="11" font-weight="bold">C</text></svg>`, a:"X — द्विकोरिक (Diploblastic), Y — त्रिकोरिक (Triploblastic); A — मीसोग्लिया (Mesoglea), B — एक्टोडर्म (बाह्यत्वचा), C — एंडोडर्म (अंतस्त्वचा), D — मीसोडर्म (मध्यत्वचा)", nl:"द्विकोरिक प्राणियों में बाह्यत्वचा व अंतस्त्वचा के बीच अविभेदित मीसोग्लिया होता है; त्रिकोरिक में मध्यत्वचा (mesoderm) होती है।", r:"Biohack Q17 / DigaQ-2 • NCERT Fig 4.2"},
+  {n:18, t:"भ्रूणीय स्तर", b:"", q:"डिप्लोब्लास्टिक (द्विकोरिक) के उदाहरण बताइए। (2)", a:"सीलेंटरेटा (Coelenterates), टीनोफोरा (Ctenophora)", nl:"सीलेंटरेट और टीनोफोर द्विकोरिक प्राणी हैं।", r:"Biohack Q18 • NCERT Class 11 Ch 4"},
+  {n:19, t:"भ्रूणीय स्तर", b:"", q:"मेसोग्लिया _____ में मौजूद है।", a:"सीलेंटरेटा और टीनोफोरा", nl:"बाह्यत्वचा एवं अंतस्त्वचा के बीच एक अविभेदित परत मेसोग्लिया पाई जाती है।", r:"Biohack Q19 • NCERT Class 11 Ch 4"},
+  {n:20, t:"प्रगुहा (DigaQ-3)", b:"yield", q:"सीलोम की उपस्थिति और अनुपस्थिति के आधार पर DigaQ-3 में A और B की पहचान करें तथा X को नामांकित करें।", svg:`<svg width="280" height="110" viewBox="0 0 280 110"><circle cx="70" cy="50" r="38" fill="#cbd5e1" stroke="#0f766e" stroke-width="2"/><circle cx="70" cy="50" r="24" fill="#fff" stroke="#ef4444" stroke-width="5"/><circle cx="70" cy="50" r="10" fill="#e2e8f0" stroke="#0f172a"/><text x="66" y="102" font-size="12" font-weight="bold">A</text><text x="72" y="39" font-size="10" font-weight="bold">X</text><circle cx="210" cy="50" r="38" fill="#cbd5e1" stroke="#0f766e" stroke-width="2"/><circle cx="210" cy="50" r="24" fill="#fca5a5" stroke="#991b1b" stroke-width="2"/><circle cx="210" cy="50" r="10" fill="#e2e8f0" stroke="#0f172a"/><text x="206" y="102" font-size="12" font-weight="bold">B</text></svg>`, a:"A — प्रगुहीय (Coelomate), B — अगुहीय (Acoelomate); X — प्रगुहा (Coelom)", nl:"मीसोडर्म द्वारा आच्छादित शरीर गुहा को प्रगुहा (coelom) कहते हैं।", r:"Biohack Q20 / DigaQ-3 • NCERT Fig 4.3"},
+  {n:21, t:"प्रगुहा (Coelom)", b:"", q:"सीलोम (प्रगुहा) को परिभाषित कीजिए।", a:"मीसोडर्म द्वारा आच्छादित शरीर गुहा को प्रगुहा (coelom) कहा जाता है।", nl:"शरीर भित्ति तथा आहार नाल के बीच गुहा जो मीसोडर्म से आस्तरित हो, प्रगुहा कहलाती है।", r:"Biohack Q21 • NCERT Class 11 Ch 4"},
+  {n:22, t:"प्रगुहा (DigaQ-3C)", b:"yield", q:"DigaQ-3C में स्यूडोसीलोम (कूटगुहा) X है या Y है?", svg:`<svg width="140" height="110" viewBox="0 0 140 110"><circle cx="70" cy="50" r="38" fill="#cbd5e1" stroke="#0f766e" stroke-width="2"/><circle cx="70" cy="50" r="24" fill="#fff" stroke="#0f766e" stroke-width="1"/><ellipse cx="70" cy="30" rx="8" ry="4" fill="#ef4444"/><ellipse cx="70" cy="70" rx="8" ry="4" fill="#ef4444"/><ellipse cx="48" cy="50" rx="4" ry="8" fill="#ef4444"/><ellipse cx="92" cy="50" rx="4" ry="8" fill="#ef4444"/><circle cx="70" cy="50" r="10" fill="#e2e8f0" stroke="#0f172a"/><text x="53" y="39" font-size="10" font-weight="bold">X</text><text x="89" y="54" font-size="10" font-weight="bold">Y</text></svg>`, a:"X (बिखरी हुई थैलियों के बाहर का स्थान)", nl:"कूटगुहिक में मध्यत्वचा बाह्यत्वचा एवं अंतस्त्वचा के बीच बिखरी हुई थैलियों (Y) के रूप में रहती है।", r:"Biohack Q22 / DigaQ-3C • NCERT Fig 4.3"},
+  {n:23, t:"प्रगुहा", b:"", q:"स्यूडोसीलोम (कूटगुहिक) संघ का उदाहरण बताइए। (1)", a:"एस्केहेल्मिन्थीस (निमेटोडा / गोलकृमि)", nl:"एस्केहेल्मिन्थीस कूटगुहिक (pseudocoelomate) प्राणी हैं।", r:"Biohack Q23 • NCERT Class 11 Ch 4"},
+  {n:24, t:"प्रगुहा", b:"", q:"सीलेंट्रेट (Coelenterates) अगुहिक (acoelomates) होते हैं। (सही/गलत)", a:"सही", nl:"प्लैटीहेल्मिन्थीस (तथा निम्न संघ) में शरीर गुहा नहीं होती, इसलिए ये अगुहिक हैं।", r:"Biohack Q24 • NCERT Class 11 Ch 4"},
+  {n:25, t:"नोटोकॉर्ड", b:"", q:"नोटोकॉर्ड एक्टो / मेसो / एंडोडर्म से प्राप्त होता है।", a:"मेसोडर्म (Mesoderm)", nl:"पृष्ठरज्जू (notochord) मध्यत्वचा (mesoderm) से उत्पन्न दण्डाकार संरचना है।", r:"Biohack Q25 • NCERT Class 11 Ch 4"},
+  {n:26, t:"विखंडन", b:"", q:"मेटामेरिक विभाजन (विखंडी खंडीभवन) किसमें देखा जाता है? (1)", a:"केंचुआ (एनेलिडा; साथ ही आर्थोपोडा और कॉर्डेटा)", nl:"केंचुए में बाहरी एवं आंतरिक दोनों खंड समान होते हैं जिसे विखंडावस्था कहते हैं।", r:"Biohack Q26 • NCERT Class 11 Ch 4"},
+  {n:27, t:"नोटोकॉर्ड", b:"", q:"नोटोकॉर्ड हमेशा पृष्ठीय (dorsal) रूप से बनता है। (सही/गलत)", a:"सही", nl:"नोटोकॉर्ड भ्रूणीय विकास के दौरान पृष्ठ सतह (dorsal side) पर बनती है।", r:"Biohack Q27 • NCERT Class 11 Ch 4"},
+  {n:28, t:"आवास", b:"yield", q:"विशेष रूप से समुद्री (exclusively marine) संघ कौन से हैं? (3)", a:"टीनोफोरा, एकाइनोडर्मेटा, हेमीकॉर्डेटा", nl:"टीनोफोरा, एकाइनोडर्मेटा और हेमीकॉर्डेटा पूर्णतः समुद्री होते हैं।", r:"Biohack Q28 • NCERT Class 11 Ch 4"},
+  {n:29, t:"संघ", b:"", q:"एनिमेलिया जगत का सबसे बड़ा संघ कौन सा है?", a:"आर्थोपोडा (Arthropoda)", nl:"पृथ्वी पर नामित सभी जातियों में से दो-तिहाई से अधिक आर्थोपोडा हैं।", r:"Biohack Q29 • NCERT Class 11 Ch 4"},
+  {n:30, t:"पोरिफेरा (DigaQ-4)", b:"", q:"DigaQ-4 में दिखाए गए जीवों A, B और C की पहचान करें।", svg:`<svg width="280" height="90" viewBox="0 0 280 90"><rect x="25" y="15" width="35" height="55" rx="14" fill="#cbd5e1" stroke="#0f766e" stroke-width="2"/><text x="38" y="84" font-size="12" font-weight="bold">A</text><ellipse cx="140" cy="48" rx="36" ry="24" fill="#f9a8d4" stroke="#0f766e" stroke-width="2"/><text x="136" y="84" font-size="12" font-weight="bold">B</text><path d="M220,70 L230,20 M230,70 L245,25 M210,70 L205,30" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/><text x="225" y="84" font-size="12" font-weight="bold">C</text></svg>`, a:"A — साइकॉन (Sycon), B — यूस्पोंजिया (Euspongia), C — स्पोंजिला (Spongilla)", nl:"पोरिफेरा के प्रमुख उदाहरण: साइकॉन, यूस्पोंजिया (बाथ स्पंज) एवं स्पोंजिला (स्वच्छ जलीय स्पंज)।", r:"Biohack Q30 / DigaQ-4 • NCERT Fig 4.5"},
+  {n:31, t:"पोरिफेरा", b:"pyq", q:"ये प्रायः लवणीय / स्वच्छ जलीय होते हैं।", a:"लवणीय (Marine)", nl:"पोरिफेरा के सदस्य सामान्यतः लवणीय (समुद्री) होते हैं।", r:"Biohack Q31 (NEET) • NCERT Class 11 Ch 4"},
+  {n:32, t:"पोरिफेरा", b:"pyq", q:"स्पंज में पानी से पोषक तत्व प्राप्त करने के लिए एक विशेष प्रणाली होती है, जिसे _____ कहा जाता है।", a:"जल परिवहन या नाल तंत्र (Water transport or canal system)", nl:"स्पंजों में जल परिवहन तथा नाल तंत्र पाया जाता है।", r:"Biohack Q32 (NEET 2021) • NCERT Class 11 Ch 4"},
+  {n:33, t:"पोरिफेरा", b:"", q:"पोरिफेरा की केंद्रीय गुहा में पानी _____ के माध्यम से प्रवेश करता है, और _____ के माध्यम से बाहर निकलता है।", a:"ऑस्टिया (Ostia) और ऑस्कुलम (Osculum)", nl:"जल सूक्ष्म रंध्रों (ऑस्टिया) से प्रवेश कर स्पंजगुहा में जाता है तथा बड़े रंध्र (ऑस्कुलम) से बाहर निकलता है।", r:"Biohack Q33 • NCERT Class 11 Ch 4"},
+  {n:34, t:"पोरिफेरा", b:"pyq", q:"कॉलर सेल को किस रूप में जाना जाता है?", a:"कोएनोसाइट्स (Choanocytes / कीप कोशिकाएँ)", nl:"कोएनोसाइट या कॉलर कोशिकाएँ स्पंजगुहा तथा नाल तंत्र को स्तरित करती हैं।", r:"Biohack Q34 (NEET) • NCERT Class 11 Ch 4"},
+  {n:35, t:"पोरिफेरा", b:"pyq", q:"स्पंज की केंद्रीय गुहा को क्या कहा जाता है?", a:"स्पोंजोसिल (Spongocoel / स्पंजगुहा)", nl:"स्पंज की केंद्रीय गुहा को स्पंजगुहा कहते हैं।", r:"Biohack Q35 (NEET) • NCERT Class 11 Ch 4"},
+  {n:36, t:"पोरिफेरा", b:"", q:"_____ स्पोंजोसिल और नाल तंत्र को स्तरित करता है।", a:"कोएनोसाइट्स या कॉलर सेल", nl:"कॉलर कोशिकाएँ स्पंजगुहा और नालों को आस्तरित करती हैं।", r:"Biohack Q36 • NCERT Class 11 Ch 4"},
+  {n:37, t:"पोरिफेरा", b:"", q:"पाचन इंटरसेल्यूलर (अंतराकोशिक) / इंट्रासेल्युलर (अन्तःकोशिकीय) होता है।", a:"इंट्रासेल्युलर (अन्तःकोशिकीय / Intracellular)", nl:"स्पंजों में पाचन कोशिकाओं के भीतर (अंतःकोशिकीय) होता है।", r:"Biohack Q37 • NCERT Class 11 Ch 4"},
+  {n:38, t:"पोरिफेरा", b:"", q:"कंकाल _____ और _____ से बना है।", a:"कंटिकाओं (Spicules) और स्पोंजिन तंतुओं (Spongin fibres)", nl:"स्पंज का शरीर कंटिकाओं अथवा स्पोंजिन तंतुओं के कंकाल द्वारा सहारा प्राप्त करता है।", r:"Biohack Q38 • NCERT Class 11 Ch 4"},
+  {n:39, t:"पोरिफेरा", b:"", q:"ये एकलिंगी / उभयलिंगाश्रयी होते हैं।", a:"उभयलिंगाश्रयी (Hermaphrodite / द्विलिंगी)", nl:"स्पंज में नर तथा मादा पृथक नहीं होते (उभयलिंगी)।", r:"Biohack Q39 • NCERT Class 11 Ch 4"},
+  {n:40, t:"पोरिफेरा", b:"", q:"उभयलिंगाश्रयी का मतलब क्या है?", a:"अंडे और शुक्राणु एक ही जीव (स्पंज) में बनते हैं।", nl:"जब अंडे व शुक्राणु एक ही प्राणी द्वारा बनाए जाते हैं तो उसे उभयलिंगी कहते हैं।", r:"Biohack Q40 • NCERT Class 11 Ch 4"},
+  {n:41, t:"पोरिफेरा", b:"", q:"लैंगिक प्रजनन उपस्थित / अनुपस्थित होता है।", a:"उपस्थित", nl:"स्पंज अलैंगिक (विखंडन) तथा लैंगिक (युग्मक निर्माण) दोनों प्रकार से जनन करते हैं।", r:"Biohack Q41 • NCERT Class 11 Ch 4"},
+  {n:42, t:"पोरिफेरा", b:"", q:"अलैंगिक जनन कैसे होता है?", a:"विखंडन (Fragmentation) द्वारा", nl:"स्पंज में अलैंगिक जनन विखंडन द्वारा होता है।", r:"Biohack Q42 • NCERT Class 11 Ch 4"},
+  {n:43, t:"पोरिफेरा", b:"", q:"निषेचन आंतरिक / बाह्य होता है।", a:"आंतरिक (Internal)", nl:"स्पंजों में निषेचन आंतरिक होता है।", r:"Biohack Q43 • NCERT Class 11 Ch 4"},
+  {n:44, t:"पोरिफेरा", b:"pyq", q:"परिवर्धन प्रत्यक्ष / अप्रत्यक्ष होता है।", a:"अप्रत्यक्ष (Indirect)", nl:"इनमें अप्रत्यक्ष परिवर्धन होता है जिसमें लार्वा अवस्था वयस्क से भिन्न होती है।", r:"Biohack Q44 (NEET) • NCERT Class 11 Ch 4"},
+  {n:45, t:"पोरिफेरा", b:"", q:"लार्वा अवस्था वयस्क से रूपात्मक रूप से भिन्न होती है। (सही/गलत)", a:"सही", nl:"अप्रत्यक्ष परिवर्धन में डिंभक (लार्वा) आकारिकी में वयस्क से भिन्न होता है।", r:"Biohack Q45 • NCERT Class 11 Ch 4"},
+  {n:46, t:"पोरिफेरा", b:"", q:"पोरिफेरा के उदाहरण बताइये। (3)", a:"साइकॉन (Sycon), स्पोंजिला (Spongilla), यूस्पोंजिया (Euspongia)", nl:"साइकॉन (साइफा), स्पोंजिला (स्वच्छ जलीय स्पंज) एवं यूस्पोंजिया (बाथ स्पंज)।", r:"Biohack Q46 • NCERT Class 11 Ch 4"},
+  {n:47, t:"पोरिफेरा", b:"", q:"साइकॉन का अन्य नाम क्या है?", a:"साइफा (Scypha)", nl:"साइकॉन को साइफा के नाम से भी जाना जाता है।", r:"Biohack Q47 • NCERT Class 11 Ch 4"},
+  {n:48, t:"पोरिफेरा", b:"yield", q:"स्वच्छ जलीय स्पंज _____ को छोड़कर सभी स्पंज समुद्री हैं।", a:"स्पोंजिला (Spongilla)", nl:"स्पोंजिला स्वच्छ जलीय स्पंज है, अधिकांश अन्य स्पंज समुद्री होते हैं।", r:"Biohack Q48 • NCERT Class 11 Ch 4"},
+  {n:49, t:"पोरिफेरा", b:"", q:"बाथ स्पंज का अन्य नाम क्या है?", a:"यूस्पोंजिया (Euspongia)", nl:"यूस्पोंजिया को सामान्यतः बाथ स्पंज कहते हैं।", r:"Biohack Q49 • NCERT Class 11 Ch 4"},
+  {n:50, t:"सीलेंटरेटा (DigaQ-5)", b:"", q:"DigaQ-5 में दिखाए गए जीवों A और B तथा शरीर रूप C और D की पहचान करें।", svg:`<svg width="260" height="90" viewBox="0 0 260 90"><path d="M25,45 Q55,5 85,45" fill="#e0f2fe" stroke="#0f766e" stroke-width="2"/><text x="51" y="75" font-size="12" font-weight="bold">A/C</text><rect x="170" y="25" width="32" height="36" fill="#fef3c7" stroke="#0f766e" stroke-width="2"/><line x1="172" y1="25" x2="164" y2="10" stroke="#0f766e" stroke-width="2"/><line x1="186" y1="25" x2="186" y2="8" stroke="#0f766e" stroke-width="2"/><line x1="200" y1="25" x2="208" y2="10" stroke="#0f766e" stroke-width="2"/><text x="176" y="78" font-size="12" font-weight="bold">B/D</text></svg>`, a:"A — ऑरेलिया (Aurelia), B — एडमसिया (Adamsia); C — मेड्यूसा (Medusa), D — पॉलिप (Polyp)", nl:"सीलेंटरेटा के दो शारीरिक रूप: छतरी आकार का मुक्त प्लावी मेड्यूसा व बेलनाकार स्थावर पॉलिप।", r:"Biohack Q50 / DigaQ-5 • NCERT Fig 4.6"},
+  {n:51, t:"सीलेंटरेटा", b:"", q:"ये अधिकांशतः समुद्री / मीठे पानी में रहते हैं।", a:"समुद्री (Marine)", nl:"ये जलीय, अधिकांशतः समुद्री, स्थावर अथवा मुक्त तैरने वाले होते हैं।", r:"Biohack Q51 • NCERT Class 11 Ch 4"},
+  {n:52, t:"सीलेंटरेटा", b:"", q:"निडोब्लास्ट (Cnidoblast) और निडोसाइट (Cnidocyte) एक ही चीज़ हैं। (सही/गलत)", a:"सही", nl:"निडेरिया नाम दंशकोशिका (निडोब्लास्ट/निडोसाइट) से लिया गया है।", r:"Biohack Q52 • NCERT Class 11 Ch 4"},
+  {n:53, t:"सीलेंटरेटा", b:"", q:"निडेरिया नाम _____ से लिया गया है।", a:"निडोब्लास्ट / दंशकोशिका (Cnidoblast)", nl:"इनमें दंशकोशिकाएँ पाई जाती हैं, इसी कारण इन्हें निडेरिया कहते हैं।", r:"Biohack Q53 • NCERT Class 11 Ch 4"},
+  {n:54, t:"सीलेंटरेटा", b:"", q:"Cnidocytes में स्टिंगिंग कैप्सूल होता है जिसे _____ कहा जाता है।", a:"निमेटोसिस्ट (Nematocyst)", nl:"निडोसाइट में दंश पुटिका (नematocyst) पाई जाती है।", r:"Biohack Q54 • NCERT Class 11 Ch 4"},
+  {n:55, t:"सीलेंटरेटा", b:"", q:"Cnidoblasts कहाँ पाया जाता है? (2)", a:"स्पर्शकों (Tentacles) और शरीर पर", nl:"निडोब्लास्ट स्पर्शकों तथा शरीर पर उपस्थित होती हैं।", r:"Biohack Q55 • NCERT Class 11 Ch 4"},
+  {n:56, t:"सीलेंटरेटा", b:"pyq", q:"Cnidoblasts किसके लिए प्रयोग किया जाता है? (3)", a:"स्थिरक (Anchorage), रक्षा (Defense), शिकार को पकड़ना (Capture of prey)", nl:"दंशकोशिकाएँ स्थिरक, रक्षा तथा शिकार पकड़ने में प्रयुक्त होती हैं।", r:"Biohack Q56 (NEET) • NCERT Class 11 Ch 4"},
+  {n:57, t:"सीलेंटरेटा", b:"", q:"मुख _____ पर स्थित होता है।", a:"हाइपोस्टोम (Hypostome / अधोमुख)", nl:"केंद्रीय जठर-संवहनी गुहा का एकल द्वार (मुख) अधोमुख (hypostome) पर स्थित होता है।", r:"Biohack Q57 • NCERT Class 11 Ch 4"},
+  {n:58, t:"सीलेंटरेटा", b:"", q:"इनमें पाचन बाह्यकोशिकीय तथा अन्तःकोशिकीय दोनों होता है। (सही/गलत)", a:"सही", nl:"सीलेंट्रेटा में पाचन बाह्यकोशिकीय एवं अंतःकोशिकीय दोनों प्रकार का होता है।", r:"Biohack Q58 • NCERT Class 11 Ch 4"},
+  {n:59, t:"सीलेंटरेटा", b:"yield", q:"कैल्शियम कार्बोनेट से बना कंकाल किस निडेरिया में पाया जाता है?", a:"कोरल (प्रवाल / Corals)", nl:"कुछ निडेरिया जैसे प्रवाल (कोरल) का कंकाल कैल्शियम कार्बोनेट से बना होता है।", r:"Biohack Q59 • NCERT Class 11 Ch 4"},
+  {n:60, t:"सीलेंटरेटा (DigaQ-6)", b:"", q:"DigaQ-6 में दिखाई गई संरचना को पहचानें।", svg:`<svg width="100" height="80" viewBox="0 0 100 80"><ellipse cx="50" cy="45" rx="22" ry="26" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/><path d="M50,19 L50,5 M42,25 C65,25 35,45 58,45" stroke="#991b1b" fill="none" stroke-width="2"/><text x="45" y="78" font-size="11" font-weight="bold">X</text></svg>`, a:"निडोब्लास्ट / दंशकोशिका (Cnidoblast)", nl:"NCERT आकृति 4.7 दंशकोशिका (Cnidoblast) दर्शाती है।", r:"Biohack Q60 / DigaQ-6 • NCERT Fig 4.7"},
+  {n:61, t:"सीलेंटरेटा", b:"", q:"निडेरिया के दो शारीरिक रूप क्या हैं?", a:"पॉलिप (Polyp) और मेड्यूसा (Medusa)", nl:"निडेरिया में दो मूल शारीरिक रूप पॉलिप और मेड्यूसा होते हैं।", r:"Biohack Q61 • NCERT Class 11 Ch 4"},
+  {n:62, t:"सीलेंटरेटा", b:"", q:"पॉलिप मुक्त प्लावी / स्थावर और बेलनाकार / छत्री के आकार का होता है।", a:"स्थावर (Sessile) और बेलनाकार (Cylindrical)", nl:"पॉलिप स्थावर एवं बेलनाकार होता है जैसे हाइड्रा और एडमसिया।", r:"Biohack Q62 • NCERT Class 11 Ch 4"},
+  {n:63, t:"सीलेंटरेटा", b:"", q:"पॉलिप के उदाहरण दीजिए। (2)", a:"हाइड्रा (Hydra), एडमसिया (Adamsia / समुद्री एनीमोन)", nl:"हाइड्रा और एडमसिया पॉलिप रूप के उदाहरण हैं।", r:"Biohack Q63 • NCERT Class 11 Ch 4"},
+  {n:64, t:"सीलेंटरेटा", b:"", q:"मेड्यूसा मुक्त प्लावी / स्थावर और बेलनाकार / छत्री के आकार का होता है।", a:"मुक्त प्लावी (Free-swimming) और छत्री के आकार (Umbrella-shaped)", nl:"मेड्यूसा छत्री के आकार का तथा मुक्त प्लावी होता है।", r:"Biohack Q64 • NCERT Class 11 Ch 4"},
+  {n:65, t:"सीलेंटरेटा", b:"", q:"मेड्यूसा का उदाहरण बताइए। (1)", a:"ऑरेलिया (Aurelia / जेलिफ़िश)", nl:"ऑरेलिया (जेलिफ़िश) मेड्यूसा रूप का उदाहरण है।", r:"Biohack Q65 • NCERT Class 11 Ch 4"},
+  {n:66, t:"सीलेंटरेटा", b:"", q:"ऑरेलिया को क्या कहा जाता है?", a:"जेलिफ़िश (Jellyfish)", nl:"ऑरेलिया का सामान्य नाम जेलिफ़िश है।", r:"Biohack Q66 • NCERT Class 11 Ch 4"},
+  {n:67, t:"सीलेंटरेटा", b:"pyq", q:"'पीढ़ी एकान्तरण', जिसे _____ भी कहा जाता है, किसमें पाया जाता है? (1)", a:"मेटाजेनेसिस (Metagenesis), ओबेलिया (Obelia) में", nl:"ओबेलिया में दोनों रूप (पॉलिप और मेड्यूसा) पाए जाते हैं और इनमें पीढ़ी एकान्तरण (मेटाजेनेसिस) होता है।", r:"Biohack Q67 (NEET 2021) • NCERT Class 11 Ch 4"},
+  {n:68, t:"सीलेंटरेटा", b:"pyq", q:"सभी सीलेंट्रेट्स के नाम उनके सामान्य नाम के साथ बताइए। (5)", a:"फाइसेलिया (पुर्तगाली युद्ध मानव), एडमसिया (समुद्री एनीमोन), पेनेट्युला (समुद्री पिच्छ), गोरगोनिया (समुद्री व्यजन), मिएंड्रीना (ब्रेन कोरल)", nl:"फाइसेलिया, एडमसिया, पेनेट्युला, गोरगोनिया और मिएंड्रीना प्रमुख उदाहरण हैं।", r:"Biohack Q68 (NEET 2021) • NCERT Class 11 Ch 4"},
+  {n:69, t:"सीलेंटरेटा", b:"yield", q:"मेड्यूसा _____ जनन के द्वारा पॉलिप उत्पन्न करता है, तथा पॉलिप _____ जनन के द्वारा मेड्यूसा उत्पन्न करता है।", a:"लैंगिक (Sexual) और अलैंगिक (Asexual)", nl:"पॉलिप अलैंगिक जनन द्वारा मेड्यूसा और मेड्यूसा लैंगिक जनन द्वारा पॉलिप बनाते हैं।", r:"Biohack Q69 • NCERT Class 11 Ch 4"},
+  {n:70, t:"टीनोफोरा (DigaQ-7)", b:"", q:"DigaQ-7 में दिखाए गए जीव की पहचान करें।", svg:`<svg width="120" height="90" viewBox="0 0 120 90"><circle cx="60" cy="45" r="28" fill="#fef3c7" stroke="#0f766e" stroke-width="2"/><path d="M40,22 Q60,45 40,68 M50,18 Q60,45 50,72 M70,18 Q60,45 70,72 M80,22 Q60,45 80,68" stroke="#0f766e" fill="none" stroke-dasharray="2,2"/><text x="55" y="86" font-size="11" font-weight="bold">X</text></svg>`, a:"प्ल्यूरोब्रेकिया (Pleurobrachia)", nl:"NCERT आकृति 4.8 प्ल्यूरोब्रेकिया (टीनोफोरा) का उदाहरण है।", r:"Biohack Q70 / DigaQ-7 • NCERT Fig 4.8"},
+  {n:71, t:"टीनोफोरा", b:"", q:"इन्हें प्रायः क्या कहा जाता है? (2)", a:"समुद्री अखरोट (Sea walnuts) या कॉम्ब जेली / कंकतधर (Comb jellies)", nl:"टीनोफोरा को सामान्यतः समुद्री अखरोट या कंकतधर कहते हैं।", r:"Biohack Q71 • NCERT Class 11 Ch 4"},
+  {n:72, t:"टीनोफोरा", b:"", q:"इनमें आवास और संगठन का स्तर बताइए।", a:"विशेष रूप से समुद्री (Exclusively marine) एवं ऊतक स्तर का संगठन (Tissue level)", nl:"टीनोफोर पूर्णतः समुद्री, अरीय सममित, द्विकोरिक व ऊतक स्तर के संगठन वाले जीव हैं।", r:"Biohack Q72 • NCERT Class 11 Ch 4"},
+  {n:73, t:"टीनोफोरा", b:"pyq", q:"इनके पास _____ होता है, जो चलन में मदद करता है।", a:"8 पक्ष्माभी कंकत पट्टिकाएँ (8 ciliated comb plates)", nl:"इनके शरीर में आठ बाह्य पक्ष्माभी कंकत पट्टिकाएँ चलन में सहायता करती हैं।", r:"Biohack Q73 (NEET 2021) • NCERT Class 11 Ch 4"},
+  {n:74, t:"टीनोफोरा", b:"", q:"कॉम्ब प्लेट्स सिलिएटेड (पक्ष्माभी) / फ्लैजिलेटेड (कशाभी) होती हैं।", a:"सिलिएटेड (पक्ष्माभी / Ciliated)", nl:"कंकत पट्टिकाएँ पक्ष्माभी (ciliated) होती हैं।", r:"Biohack Q74 • NCERT Class 11 Ch 4"},
+  {n:75, t:"टीनोफोरा", b:"", q:"कॉम्ब प्लेट्स की संख्या कितनी होती है?", a:"8 (आठ)", nl:"शरीर पर आठ बाह्य कंकत पट्टिकाएँ होती हैं।", r:"Biohack Q75 • NCERT Class 11 Ch 4"},
+  {n:76, t:"टीनोफोरा", b:"yield", q:"_____ टीनोफोर्स (ctenophores) की मुख्य विशेषता है।", a:"जीवसंदीप्ति / बायोल्यूमिनेसेंस (Bioluminescence)", nl:"जीवसंदीप्ति (प्राणी के द्वारा प्रकाश उत्सर्जन करना) टीनोफोरा की मुख्य विशेषता है।", r:"Biohack Q76 • NCERT Class 11 Ch 4"},
+  {n:77, t:"टीनोफोरा", b:"", q:"पाचन अन्तःकोशिकीय (intracellular) / बाह्यकोशिकीय (extracellular) या दोनों होता है।", a:"दोनों (बाह्यकोशिकीय तथा अंतःकोशिकीय)", nl:"इनमें पाचन बाह्यकोशिकीय एवं अंतःकोशिकीय दोनों प्रकार का होता है।", r:"Biohack Q77 • NCERT Class 11 Ch 4"},
+  {n:78, t:"टीनोफोरा", b:"", q:"लिंग अलग नहीं होते हैं। (सही/गलत)", a:"सही (उभयलिंगी)", nl:"टीनोफोरा में नर एवं मादा अलग नहीं होते हैं।", r:"Biohack Q78 • NCERT Class 11 Ch 4"},
+  {n:79, t:"टीनोफोरा", b:"yield", q:"जनन लैंगिक / अलैंगिक / दोनों प्रकार से होता है।", a:"केवल लैंगिक (Only sexual)", nl:"टीनोफोरा में जनन केवल लैंगिक होता है।", r:"Biohack Q79 • NCERT Class 11 Ch 4"},
+  {n:80, t:"टीनोफोरा", b:"", q:"निषेचन आंतरिक / बाह्य होता है।", a:"बाह्य (External)", nl:"टीनोफोरा में निषेचन बाह्य होता है।", r:"Biohack Q80 • NCERT Class 11 Ch 4"},
+  {n:81, t:"टीनोफोरा", b:"", q:"परिवर्धन प्रत्यक्ष / अप्रत्यक्ष होता है।", a:"अप्रत्यक्ष (Indirect)", nl:"इसमें अप्रत्यक्ष परिवर्धन होता है।", r:"Biohack Q81 • NCERT Class 11 Ch 4"},
+  {n:82, t:"टीनोफोरा", b:"", q:"जीवित जीवों का प्रकाश उत्सर्जित करने का गुण क्या कहलाता है?", a:"बायोल्यूमिनेसेंस / जीवसंदीप्ति (Bioluminescence)", nl:"जीवित प्राणियों द्वारा प्रकाश उत्सर्जित करने के गुण को जीवसंदीप्ति कहते हैं।", r:"Biohack Q82 • NCERT Class 11 Ch 4"},
+  {n:83, t:"टीनोफोरा", b:"pyq", q:"टीनोफोर के उदाहरण बताइए। (2)", a:"प्ल्यूरोब्रेकिया (Pleurobrachia), टीनोप्लाना (Ctenoplana)", nl:"टीनोफोरा के प्रमुख उदाहरण: प्ल्यूरोब्रेकिया और टीनोप्लाना।", r:"Biohack Q83 (NEET) • NCERT Class 11 Ch 4"},
+  {n:84, t:"प्लैटीहेल्मिन्थीस (DigaQ-8)", b:"", q:"DigaQ-8 में दिखाए गए जीवों A और B की पहचान करें।", svg:`<svg width="260" height="90" viewBox="0 0 260 90"><path d="M25,20 C45,10 35,45 55,35 C75,25 65,60 85,50 C105,40 95,70 110,65" fill="none" stroke="#d97706" stroke-width="6" stroke-linecap="round"/><text x="62" y="84" font-size="12" font-weight="bold">A</text><ellipse cx="195" cy="45" rx="28" ry="18" fill="#cbd5e1" stroke="#0f766e" stroke-width="2"/><text x="191" y="84" font-size="12" font-weight="bold">B</text></svg>`, a:"A — टेपवर्म / फीता कृमि (Taenia), B — लीवर फ्लूक / पर्ण कृमि (Fasciola)", nl:"प्लैटीहेल्मिन्थीस के उदाहरण: टीनिया (फीता कृमि) एवं फैसिओला (पर्ण कृमि)।", r:"Biohack Q84 / DigaQ-8 • NCERT Fig 4.9"},
+  {n:85, t:"प्लैटीहेल्मिन्थीस", b:"", q:"इनका शरीर केवल ऊपरी सतह से सपाट होता है, निचली सतह से नहीं। (सही/गलत)", a:"गलत (पृष्ठाधर रूप से चपटा — ऊपरी और निचली दोनों सतह से सपाट)", nl:"ये पृष्ठाधर (dorsoventrally) रूप से चपटे होते हैं, इसलिए इन्हें चपटे कृमि कहते हैं।", r:"Biohack Q85 • NCERT Class 11 Ch 4"},
+  {n:86, t:"प्लैटीहेल्मिन्थीस", b:"", q:"ये ज्यादातर इंडोपैरासाइट (अन्तः परजीवी) / एक्टोपैरासाइट (बाह्य परजीवी) होते हैं।", a:"इंडोपैरासाइट (अन्तः परजीवी / Endoparasites)", nl:"ये अधिकांशतः मनुष्य सहित अन्य प्राणियों में अंतःपरजीवी के रूप में पाए जाते हैं।", r:"Biohack Q86 • NCERT Class 11 Ch 4"},
+  {n:87, t:"प्लैटीहेल्मिन्थीस", b:"", q:"परजीवी रूपों में विशेष संरचनाएं क्या हैं? (2)", a:"अंकुश (Hooks) और चूषक (Suckers)", nl:"परजीवी चपटे कृमियों में अंकुश और चूषक पाए जाते हैं।", r:"Biohack Q87 • NCERT Class 11 Ch 4"},
+  {n:88, t:"प्लैटीहेल्मिन्थीस", b:"", q:"ये शरीर की सतह से सीधे परपोषी कोशिका से पोषक तत्वों को अवशोषित करते हैं। (सही/गलत)", a:"सही", nl:"कुछ चपटे कृमि खाद्य पदार्थ को परपोषी से सीधे अपने शरीर की सतह से अवशोषित करते हैं।", r:"Biohack Q88 • NCERT Class 11 Ch 4"},
+  {n:89, t:"प्लैटीहेल्मिन्थीस", b:"pyq", q:"_____ परासरण नियंत्रण और उत्सर्जन में मदद करता है।", a:"ज्वाला कोशिकाएं (Flame cells)", nl:"इनमें विशिष्ट ज्वाला कोशिकाएं परासरण नियंत्रण तथा उत्सर्जन में सहायता करती हैं।", r:"Biohack Q89 (NEET) • NCERT Class 11 Ch 4"},
+  {n:90, t:"प्लैटीहेल्मिन्थीस", b:"", q:"लिंग अलग होते हैं। (सही/गलत)", a:"गलत (लिंग अलग नहीं होते / उभयलिंगी)", nl:"इनमें नर तथा मादा अलग-अलग नहीं होते।", r:"Biohack Q90 • NCERT Class 11 Ch 4"},
+  {n:91, t:"प्लैटीहेल्मिन्थीस", b:"", q:"निषेचन आंतरिक / बाह्य होता है।", a:"आंतरिक (Internal)", nl:"चपटे कृमियों में निषेचन आंतरिक होता है।", r:"Biohack Q91 • NCERT Class 11 Ch 4"},
+  {n:92, t:"प्लैटीहेल्मिन्थीस", b:"", q:"परिवर्धन प्रत्यक्ष / अप्रत्यक्ष होता है।", a:"अप्रत्यक्ष (Indirect — बहुत सी लार्वा अवस्थाएँ)", nl:"परिवर्धन में बहुत सी लार्वा अवस्थाएँ पाई जाती हैं (अप्रत्यक्ष)।", r:"Biohack Q92 • NCERT Class 11 Ch 4"},
+  {n:93, t:"प्लैटीहेल्मिन्थीस", b:"pyq", q:"_____ में उच्च पुनर्जनन क्षमता होती है।", a:"प्लेनेरिया (Planaria)", nl:"प्लेनेरिया जैसे कुछ सदस्यों में पुनरुद्भवन (regeneration) की उच्च क्षमता होती है।", r:"Biohack Q93 (NEET 2019) • NCERT Class 11 Ch 4"},
+  {n:94, t:"प्लैटीहेल्मिन्थीस", b:"pyq", q:"प्लैटीहेल्मिन्थीस के उदाहरण बताइए। (2)", a:"टीनिया (Taenia), फैसिओला (Fasciola)", nl:"उदाहरण: टीनिया (फीता कृमि), फैसिओला (पर्ण कृमि)।", r:"Biohack Q94 (NEET 2019 Odisha) • NCERT Class 11 Ch 4"},
+  {n:95, t:"प्लैटीहेल्मिन्थीस", b:"pyq", q:"टीनिया और फैसिओला का सामान्य नाम क्या है?", a:"टीनिया — टेपवर्म (फीता कृमि), फैसिओला — लीवर फ्लूक (पर्ण कृमि)", nl:"टीनिया को फीता कृमि तथा फैसिओला को पर्ण कृमि कहते हैं।", r:"Biohack Q95 (NEET 2019 Odisha) • NCERT Class 11 Ch 4"},
+  {n:96, t:"एस्केहेल्मिन्थीस (DigaQ-9)", b:"", q:"DigaQ-9 में दिखाए गए राउंडवॉर्म के लिंगों A और B की पहचान करें।", svg:`<svg width="240" height="90" viewBox="0 0 240 90"><path d="M40,75 L40,25 C40,15 55,15 55,25" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/><text x="42" y="88" font-size="12" font-weight="bold">A</text><line x1="170" y1="15" x2="170" y2="75" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/><text x="166" y="88" font-size="12" font-weight="bold">B</text></svg>`, a:"A — नर (Male — छोटा व पूंछ मुड़ी हुई), B — मादा (Female — नर से लंबी)", nl:"एस्केहेल्मिन्थीस में प्रायः मादा नर से लंबी होती है।", r:"Biohack Q96 / DigaQ-9 • NCERT Fig 4.10"},
+  {n:97, t:"एस्केहेल्मिन्थीस", b:"", q:"निमेटोडा का नाम राउंडवॉर्म (गोलकृमि) क्यों रखा गया है?", a:"क्योंकि अनुप्रस्थ काट (cross-section) में ये गोलाकार दिखाई देते हैं।", nl:"एस्केहेल्मिन्थीस अनुप्रस्थ काट में गोलाकार होते हैं, इसलिए इन्हें गोलकृमि कहते हैं।", r:"Biohack Q97 • NCERT Class 11 Ch 4"},
+  {n:98, t:"एस्केहेल्मिन्थीस", b:"", q:"राउंडवॉर्म कहाँ पाए जाते हैं? (4)", a:"मुक्तजीवी, जलीय, स्थलीय, परजीवी (पौधों व जंतुओं में)", nl:"ये मुक्तजीवी, जलीय अथवा स्थलीय तथा पौधे एवं प्राणियों में परजीवी होते हैं।", r:"Biohack Q98 • NCERT Class 11 Ch 4"},
+  {n:99, t:"एस्केहेल्मिन्थीस", b:"", q:"आहार नाल पूर्ण होती है, जिसमें परिवर्द्धित _____ होती है।", a:"पेशीय ग्रसनी (Muscular pharynx)", nl:"आहारनाल पूर्ण होती है, जिसमें सुपरिवर्धित पेशीय ग्रसनी होती है।", r:"Biohack Q99 • NCERT Class 11 Ch 4"},
+  {n:100, t:"एस्केहेल्मिन्थीस", b:"", q:"_____ शरीर से अपशिष्ट पदार्थों को _____ के द्वारा बाहर निकालती है।", a:"उत्सर्जन नाल (Excretory tube), उत्सर्जन रंध्र (Excretory pore)", nl:"उत्सर्जन नाल शरीर गुहा से अपशिष्ट पदार्थों को उत्सर्जन रंध्र के द्वारा बाहर निकालती है।", r:"Biohack Q100 • NCERT Class 11 Ch 4"},
+  {n:101, t:"एस्केहेल्मिन्थीस", b:"yield", q:"कथन — मादा नर की तुलना में बड़ी होती हैं। कारण — वे एकलिंगी होते हैं। दोनों कथन एवं कारण सही/गलत हैं और कारण कथन की व्याख्या करता है/नहीं करता है।", a:"दोनों सही हैं, लेकिन कारण कथन की व्याख्या नहीं करता है।", nl:"ये एकलिंगाश्रयी होते हैं तथा प्रायः मादा नर से बड़ी होती है।", r:"Biohack Q101 • NCERT Class 11 Ch 4"},
+  {n:102, t:"एस्केहेल्मिन्थीस", b:"", q:"_____ को फाइलेरिया कृमि कहा जाता है और _____ को हुकवर्म (अंकुशकृमि) कहा जाता है।", a:"वुचेरेरिया (Wuchereria), एनसाइक्लोस्टोमा (Ancylostoma)", nl:"वुचेरेरिया को फाइलेरिया कृमि तथा एनसाइक्लोस्टोमा को अंकुशकृमि कहते हैं।", r:"Biohack Q102 • NCERT Class 11 Ch 4"},
+  {n:103, t:"एस्केहेल्मिन्थीस", b:"pyq", q:"सामान्य नामों के साथ इनके उदाहरण बताइए। (3)", a:"एस्केरिस (गोल कृमि), वुचेरेरिया (फाइलेरिया कृमि), एनसाइक्लोस्टोमा (अंकुशकृमि)", nl:"एस्केहेल्मिन्थीस के प्रमुख उदाहरण: एस्केरिस, वुचेरेरिया और एनसाइक्लोस्टोमा।", r:"Biohack Q103 (NEET 2021) • NCERT Class 11 Ch 4"},
+  {n:104, t:"एस्केहेल्मिन्थीस", b:"", q:"निषेचन आंतरिक / बाह्य होता है।", a:"आंतरिक (Internal)", nl:"निषेचन आंतरिक होता है।", r:"Biohack Q104 • NCERT Class 11 Ch 4"},
+  {n:105, t:"एस्केहेल्मिन्थीस", b:"", q:"परिवर्धन प्रत्यक्ष / अप्रत्यक्ष / दोनों होता है।", a:"दोनों (प्रत्यक्ष या अप्रत्यक्ष हो सकते हैं)", nl:"परिवर्धन प्रत्यक्ष (जिसमें नवजात वयस्क के समान हो) अथवा अप्रत्यक्ष होता है।", r:"Biohack Q105 • NCERT Class 11 Ch 4"},
+  {n:106, t:"एनेलिडा (DigaQ-10)", b:"", q:"DigaQ-10 में दिखाए गए जीवों A और B की पहचान करें।", svg:`<svg width="260" height="80" viewBox="0 0 260 80"><line x1="20" y1="40" x2="105" y2="40" stroke="#0f766e" stroke-width="8" stroke-dasharray="6,3"/><text x="58" y="70" font-size="12" font-weight="bold">A</text><path d="M160,55 Q195,20 230,55" fill="none" stroke="#475569" stroke-width="10" stroke-linecap="round"/><text x="191" y="70" font-size="12" font-weight="bold">B</text></svg>`, a:"A — नेरीस (Nereis), B — हिरुडिनेरिया (Hirudinaria / रक्त चूषक जोंक)", nl:"एनेलिडा के प्रमुख उदाहरण: नेरीस, फेरेटिमा (केंचुआ) और हिरुडिनेरिया (जोंक)।", r:"Biohack Q106 / DigaQ-10 • NCERT Fig 4.11"},
+  {n:107, t:"एनेलिडा", b:"", q:"'एनुलस' (Annulus) का अर्थ _____ है।", a:"सूक्ष्म वलय (Little ring)", nl:"लैटिन शब्द एनुलस का अर्थ सूक्ष्म वलय होता है।", r:"Biohack Q107 • NCERT Class 11 Ch 4"},
+  {n:108, t:"एनेलिडा", b:"pyq", q:"ये _____ खंडित होते हैं।", a:"विखंडित / मेटामेरिकली (Metamerically segmented)", nl:"इनकी शरीर सतह स्पष्ट रूप से खंडों या विखंडों में बंटी होती है।", r:"Biohack Q108 (NEET 2021) • NCERT Class 11 Ch 4"},
+  {n:109, t:"एनेलिडा", b:"", q:"इनके पास _____ और _____ मांसपेशियां होती हैं जो चलन में मदद करती हैं।", a:"अनुदैर्ध्य (Longitudinal) और वृत्ताकार (Circular)", nl:"इनमें अनुदैर्ध्य एवं वृत्ताकार दोनों प्रकार की पेशियाँ पाई जाती हैं।", r:"Biohack Q109 • NCERT Class 11 Ch 4"},
+  {n:110, t:"एनेलिडा", b:"", q:"नेरीस का आवास जलीय / स्थलीय है।", a:"जलीय (Aquatic)", nl:"नेरीस जलीय एनेलिड है।", r:"Biohack Q110 • NCERT Class 11 Ch 4"},
+  {n:111, t:"एनेलिडा", b:"pyq", q:"नेरीस के पास _____ है जो तैरने में मदद करता है।", a:"पार्श्व उपांग / पार्श्वपाद (Parapodia)", nl:"जलीय एनेलिड जैसे नेरीस में पार्श्वपाद (पैरापोडिया) होते हैं जो तैरने में सहायता करते हैं।", r:"Biohack Q111 (NEET) • NCERT Class 11 Ch 4"},
+  {n:112, t:"एनेलिडा", b:"", q:"नेरीस एकलिंगाश्रयी / उभयलिंगाश्रयी होता है।", a:"एकलिंगाश्रयी (Dioecious)", nl:"नेरीस एकलिंगाश्रयी है।", r:"Biohack Q112 • NCERT Class 11 Ch 4"},
+  {n:113, t:"एनेलिडा", b:"", q:"केंचुआ और जोंक एकलिंगाश्रयी / उभयलिंगाश्रयी होते हैं।", a:"उभयलिंगाश्रयी (Monoecious)", nl:"केंचुआ तथा जोंक उभयलिंगाश्रयी होते हैं।", r:"Biohack Q113 • NCERT Class 11 Ch 4"},
+  {n:114, t:"एनेलिडा", b:"pyq", q:"खुला / बंद परिसंचरण तंत्र पाया जाता है।", a:"बंद (Closed)", nl:"एनेलिडा में बंद परिसंचरण तंत्र उपस्थित होता है।", r:"Biohack Q114 (NEET) • NCERT Class 11 Ch 4"},
+  {n:115, t:"एनेलिडा", b:"", q:"_____ परासरण और उत्सर्जन में मदद करता है।", a:"नेफ्रिडिया / वृक्कक (Nephridia)", nl:"वृक्कक (नेफ्रिडिया) परासरण नियंत्रण तथा उत्सर्जन में सहायक होते हैं।", r:"Biohack Q115 • NCERT Class 11 Ch 4"},
+  {n:116, t:"एनेलिडा", b:"yield", q:"दोहरी पृष्ठीय तंत्रिका रज्जु मौजूद होती है। (सही/गलत)", a:"गलत (यह दोहरी अधर / ventral तंत्रिका रज्जु होती है)", nl:"तंत्रिका तंत्र में जोड़ीदार गुच्छिकाएँ होती हैं जो पार्श्व तंत्रिकाओं द्वारा दोहरी अधर तंत्रिका रज्जु से जुड़ी होती हैं।", r:"Biohack Q116 • NCERT Class 11 Ch 4"},
+  {n:117, t:"एनेलिडा", b:"", q:"रक्त चूसक जोंक कौन सा है?", a:"हिरुडिनेरिया (Hirudinaria)", nl:"हिरुडिनेरिया को रक्त चूषक जोंक कहा जाता है।", r:"Biohack Q117 • NCERT Class 11 Ch 4"},
+  {n:118, t:"एनेलिडा", b:"", q:"केंचुआ का वैज्ञानिक नाम क्या है?", a:"फेरेटिमा (Pheretima)", nl:"NCERT के अनुसार केंचुए का वैज्ञानिक नाम फेरेटिमा है।", r:"Biohack Q118 • NCERT Class 11 Ch 4"},
+  {n:119, t:"एनेलिडा", b:"pyq", q:"इनके सामान्य नामों के साथ उदाहरण दीजिये। (3)", a:"नेरीस (Nereis), फेरेटिमा (केंचुआ), हिरुडिनेरिया (रक्त चूषक जोंक)", nl:"उदाहरण: नेरीस, फेरेटिमा (केंचुआ) तथा हिरुडिनेरिया (रक्त चूषक जोंक)।", r:"Biohack Q119 (NEET) • NCERT Class 11 Ch 4"},
+  {n:120, t:"आर्थोपोडा (DigaQ-11)", b:"", q:"DigaQ-11 में दिखाए गए जीवों A, B, C और D की पहचान करें।", svg:`<svg width="280" height="75" viewBox="0 0 280 75"><rect x="18" y="25" width="38" height="16" rx="6" fill="#86efac" stroke="#0f766e"/><text x="33" y="64" font-size="11" font-weight="bold">A</text><ellipse cx="105" cy="33" rx="18" ry="12" fill="#fde047" stroke="#0f766e"/><text x="101" y="64" font-size="11" font-weight="bold">B</text><circle cx="175" cy="33" r="14" fill="#fca5a5" stroke="#991b1b"/><text x="171" y="64" font-size="11" font-weight="bold">C</text><path d="M225,35 Q245,15 265,35" fill="none" stroke="#0f766e" stroke-width="5"/><text x="240" y="64" font-size="11" font-weight="bold">D</text></svg>`, a:"A — टिड्डी (Locust), B — तितली (Butterfly), C — बिच्छू (Scorpion), D — झींगा (Prawn)", nl:"NCERT आकृति 4.12 आर्थोपोडा के उदाहरणों (टिड्डी, तितली, बिच्छू, झींगा) को दर्शाती है।", r:"Biohack Q120 / DigaQ-11 • NCERT Fig 4.12"},
+  {n:121, t:"आर्थोपोडा", b:"", q:"सभी नामित प्रजातियों का _____ अंश आर्थोपोड हैं।", a:"2/3 से अधिक (दो-तिहाई से अधिक)", nl:"पृथ्वी पर नामित सभी जातियों में से दो-तिहाई से अधिक आर्थोपोडा ही हैं।", r:"Biohack Q121 • NCERT Class 11 Ch 4"},
+  {n:122, t:"आर्थोपोडा", b:"pyq", q:"आर्थोपोड्स का शरीर किसके द्वारा ढका रहता है?", a:"काइटिनी बाह्य कंकाल (Chitinous exoskeleton)", nl:"इनका शरीर काइटिनी बाह्य कंकाल से ढका रहता है।", r:"Biohack Q122 (NEET 2016, 2022) • NCERT Class 11 Ch 4"},
+  {n:123, t:"आर्थोपोडा", b:"pyq", q:"'आर्थोस' और 'पोडा' का शाब्दिक अर्थ _____ और _____ है, इसलिए इनके पास _____ होता है।", a:"संधि (Jointed), उपांग (Appendages), संधियुक्त पाद", nl:"आर्थोस अर्थात् संधि एवं पोडा अर्थात् उपांग — इसलिए इनमें संधियुक्त पाद पाए जाते हैं।", r:"Biohack Q123 (NEET 2016, 2022) • NCERT Class 11 Ch 4"},
+  {n:124, t:"आर्थोपोडा", b:"pyq", q:"शरीर में 3 भाग होते हैं। उनके नाम बताइए।", a:"सिर (Head), वक्ष (Thorax) तथा उदर (Abdomen)", nl:"शरीर सिर, वक्ष और उदर में विभाजित होता है।", r:"Biohack Q124 (NEET) • NCERT Class 11 Ch 4"},
+  {n:125, t:"आर्थोपोडा", b:"pyq", q:"आर्थोपोड्स के श्वसन अंग क्या हैं? (4)", a:"क्लोम (Gills), पुस्त क्लोम (Book gills), पुस्त फुफ्फुस (Book lungs), श्वसनिका तंत्र (Tracheal system)", nl:"श्वसन क्लोम, पुस्त क्लोम, पुस्त फुफ्फुस या श्वसनिका तंत्र के द्वारा होता है।", r:"Biohack Q125 (NEET 2020) • NCERT Class 11 Ch 4"},
+  {n:126, t:"आर्थोपोडा", b:"", q:"परिसंचरण तंत्र खुला / बंद होता है।", a:"खुला (Open)", nl:"इनमें खुला परिसंचरण तंत्र होता है।", r:"Biohack Q126 • NCERT Class 11 Ch 4"},
+  {n:127, t:"आर्थोपोडा", b:"pyq", q:"आर्थोपोड्स के संवेदी अंग क्या हैं? (3)", a:"श्रृंगिकाएँ (Antennae), नेत्र (Eyes — सामान्य व संयुक्त), संतुलनपुटी (Statocysts)", nl:"संवेदी अंग जैसे श्रृंगिकाएँ, नेत्र तथा संतुलन अंग (स्टैटोसिस्ट) उपस्थित होते हैं।", r:"Biohack Q127 (NEET) • NCERT Class 11 Ch 4"},
+  {n:128, t:"आर्थोपोडा", b:"", q:"स्टैटोसिस्ट (Statocyst) क्या करता है?", a:"संतुलन अंग (Balance organ) का कार्य करता है।", nl:"संतुलनपुटी शरीर के संतुलन में सहायता करती है।", r:"Biohack Q128 • NCERT Class 11 Ch 4"},
+  {n:129, t:"आर्थोपोडा", b:"", q:"उत्सर्जन मुख्यतः किसके द्वारा होता है?", a:"मैलपीगी नलिकाएँ (Malpighian tubules)", nl:"उत्सर्जन मैलपीगी नलिका द्वारा होता है।", r:"Biohack Q129 • NCERT Class 11 Ch 4"},
+  {n:130, t:"आर्थोपोडा", b:"", q:"अधिकांशतः अंडप्रजक / जीवप्रजक होते हैं।", a:"अंडप्रजक (Oviparous)", nl:"ये अधिकांशतः अंडप्रजक होते हैं।", r:"Biohack Q130 • NCERT Class 11 Ch 4"},
+  {n:131, t:"आर्थोपोडा", b:"", q:"ये एकलिंगाश्रयी / उभयलिंगाश्रयी होते हैं।", a:"एकलिंगाश्रयी (Dioecious)", nl:"ये अधिकांशतः एकलिंगाश्रयी होते हैं।", r:"Biohack Q131 • NCERT Class 11 Ch 4"},
+  {n:132, t:"आर्थोपोडा", b:"", q:"निषेचन आमतौर पर आंतरिक / बाहरी होता है।", a:"आंतरिक (Internal)", nl:"इनमें निषेचन सामान्यतः आंतरिक होता है।", r:"Biohack Q132 • NCERT Class 11 Ch 4"},
+  {n:133, t:"आर्थोपोडा", b:"", q:"परिवर्धन प्रत्यक्ष / अप्रत्यक्ष / दोनों होता है।", a:"दोनों (प्रत्यक्ष या अप्रत्यक्ष हो सकते हैं)", nl:"परिवर्धन प्रत्यक्ष अथवा अप्रत्यक्ष होता है।", r:"Biohack Q133 • NCERT Class 11 Ch 4"},
+  {n:134, t:"आर्थोपोडा", b:"", q:"_____ को किंग क्रैब के नाम से जाना जाता है।", a:"लिम्युलस (Limulus)", nl:"लिम्युलस (किंग क्रैब) को जीवित जीवाश्म भी कहते हैं।", r:"Biohack Q134 • NCERT Class 11 Ch 4"},
+  {n:135, t:"आर्थोपोडा", b:"pyq", q:"लैसिफर, बॉम्बिक्स और एपिस का सामान्य नाम क्या हैं?", a:"लैसिफर — लाख कीट, बॉम्बिक्स — रेशम कीट, एपिस — मधुमक्खी", nl:"आर्थिक रूप से महत्वपूर्ण कीट: एपिस (मधुमक्खी), बॉम्बिक्स (रेशम कीट), लैसिफर (लाख कीट)।", r:"Biohack Q135 (NEET) • NCERT Class 11 Ch 4"},
+  {n:136, t:"आर्थोपोडा", b:"pyq", q:"लैसिफर आर्थिक रूप से महत्वपूर्ण कीट है। (सही/गलत)", a:"सही", nl:"लैसिफर (लाख कीट) आर्थिक रूप से महत्वपूर्ण कीट है।", r:"Biohack Q136 (NEET) • NCERT Class 11 Ch 4"},
+  {n:137, t:"आर्थोपोडा", b:"pyq", q:"वेक्टर (रोग वाहक कीट) बताइए। (3)", a:"एनोफ़िलीज (Anopheles), क्यूलेक्स (Culex), एडीज (Aedes) मच्छर", nl:"रोग वाहक कीट: एनोफ़िलीज, क्यूलेक्स एवं एडीज।", r:"Biohack Q137 (NEET 2021) • NCERT Class 11 Ch 4"},
+  {n:138, t:"आर्थोपोडा", b:"pyq", q:"यूथपीड़क कीट (Gregarious pest) बताइये। (1)", a:"टिड्डी / लोकस्टा (Locusta)", nl:"लोकस्टा (टिड्डी) एक यूथपीड़क कीट है।", r:"Biohack Q138 (NEET 2021) • NCERT Class 11 Ch 4"},
+  {n:139, t:"आर्थोपोडा", b:"pyq", q:"जीवित जीवाश्म (Living fossil) कीट/आर्थोपोड बताइए। (1)", a:"लिम्युलस (Limulus / किंग क्रैब)", nl:"लिम्युलस को जीवित जीवाश्म कहा जाता है।", r:"Biohack Q139 (NEET 2021) • NCERT Class 11 Ch 4"},
+  {n:140, t:"मोलस्का", b:"", q:"पहला सबसे बड़ा संघ _____ है और दूसरा सबसे बड़ा संघ _____ है।", a:"आर्थोपोडा, मोलस्का", nl:"मोलस्का प्राणियों का दूसरा सबसे बड़ा संघ है।", r:"Biohack Q140 • NCERT Class 11 Ch 4"},
+  {n:141, t:"मोलस्का (DigaQ-12)", b:"", q:"DigaQ-12 में दिखाए गए जीवों A और B की पहचान करें।", svg:`<svg width="240" height="80" viewBox="0 0 240 80"><circle cx="60" cy="40" r="24" fill="#fde68a" stroke="#0f766e" stroke-width="2"/><text x="56" y="76" font-size="12" font-weight="bold">A</text><circle cx="180" cy="30" r="14" fill="#fca5a5" stroke="#991b1b" stroke-width="2"/><path d="M170,40 L155,60 M177,42 L172,62 M184,42 L188,62 M191,40 L205,60" stroke="#991b1b" stroke-width="3"/><text x="176" y="76" font-size="12" font-weight="bold">B</text></svg>`, a:"A — पाइला (Pila / सेब घोंघा), B — ऑक्टोपस (Octopus / बेताल मछली)", nl:"NCERT आकृति 4.13 मोलस्का के उदाहरण (पाइला व ऑक्टोपस) दर्शाती है।", r:"Biohack Q141 / DigaQ-12 • NCERT Fig 4.13"},
+  {n:142, t:"मोलस्का", b:"", q:"ये स्थलीय हो सकते हैं। (सही/गलत)", a:"सही (स्थलीय अथवा जलीय दोनों)", nl:"मोलस्का स्थलीय अथवा जलीय (लवणीय तथा अलवणीय जल) दोनों हो सकते हैं।", r:"Biohack Q142 • NCERT Class 11 Ch 4"},
+  {n:143, t:"मोलस्का", b:"", q:"इनका शरीर _____ से ढका होता है।", a:"कैल्शियम के कवच (Calcareous shell)", nl:"मोलस्का का शरीर कैल्शियमयुक्त कवच से ढका होता है।", r:"Biohack Q143 • NCERT Class 11 Ch 4"},
+  {n:144, t:"मोलस्का", b:"", q:"शरीर _____ में विभाजित होता है।", a:"सिर (Head), पेशीय पाद (Muscular foot) और अंतरंग कुकुद (Visceral hump)", nl:"शरीर अखंडित होता है, जिसमें स्पष्ट सिर, पेशीय पाद तथा अंतरंग ककुद पाया जाता है।", r:"Biohack Q144 • NCERT Class 11 Ch 4"},
+  {n:145, t:"मोलस्का", b:"pyq", q:"शरीर खंडित / अखंडित होता है।", a:"अखंडित (Unsegmented)", nl:"मोलस्का का शरीर अखंडित होता है।", r:"Biohack Q145 (NEET) • NCERT Class 11 Ch 4"},
+  {n:146, t:"मोलस्का", b:"", q:"त्वचा की नरम / कठोर और स्पंजी परत _____ बनाती है जो _____ के ऊपर होता है।", a:"नरम, प्रावार / मेंटल (Mantle), अंतरंग ककुद (Visceral hump)", nl:"त्वचा की कोमल एवं स्पंजी परत ककुद के ऊपर प्रावार (मेंटल) बनाती है।", r:"Biohack Q146 • NCERT Class 11 Ch 4"},
+  {n:147, t:"मोलस्का", b:"pyq", q:"_____ और _____ के बीच के स्थान को प्रावार गुहा कहा जाता है जिसमें पंख के समान _____ पाए जाते हैं।", a:"ककुद और प्रावार (Mantle), क्लोम (Gills)", nl:"ककुद और प्रावार के बीच के स्थान को प्रावार गुहा कहते हैं जिसमें पंख के समान क्लोम पाए जाते हैं।", r:"Biohack Q147 (NEET 2019) • NCERT Class 11 Ch 4"},
+  {n:148, t:"मोलस्का", b:"", q:"क्लोम (gills) के क्या कार्य हैं? (2)", a:"श्वसन और उत्सर्जन में सहायक", nl:"प्रावार गुहा के क्लोम श्वसन एवं उत्सर्जन दोनों में सहायता करते हैं।", r:"Biohack Q148 • NCERT Class 11 Ch 4"},
+  {n:149, t:"मोलस्का", b:"", q:"सिर पर संवेदी स्पर्शक पाए जाते हैं। (सही/गलत)", a:"सही", nl:"इनके अग्र सिर भाग पर संवेदी स्पर्शक पाए जाते हैं।", r:"Biohack Q149 • NCERT Class 11 Ch 4"},
+  {n:150, t:"मोलस्का", b:"pyq", q:"भोजन के लिए मुख में एक _____ के समान घिसने का अंग होता है जिसे _____ कहा जाता है।", a:"रेती (File-like), रेतिजिह्वा / रेडुला (Radula)", nl:"मुख में भोजन के लिए रेती के समान घिसने का अंग होता है जिसे रेतिजिह्वा (रेडुला) कहते हैं।", r:"Biohack Q150 (NEET 2020) • NCERT Class 11 Ch 4"},
+  {n:151, t:"मोलस्का", b:"", q:"ये सामान्यतः एकलिंगाश्रयी / उभयलिंगाश्रयी और अंडप्रजक / जीवप्रजक होते हैं।", a:"एकलिंगाश्रयी (Dioecious) और अंडप्रजक (Oviparous) — (नोट: Biohack उत्तर में उभयलिंगाश्रयी छपा है, पर NCERT के अनुसार मोलस्का सामान्यतः एकलिंगी होते हैं)", nl:"ये सामान्यतः एकलिंगाश्रयी तथा अंडप्रजक होते हैं एवं इनमें अप्रत्यक्ष परिवर्धन होता है।", r:"Biohack Q151 • NCERT Class 11 Ch 4"},
+  {n:152, t:"मोलस्का", b:"", q:"_____ को रद कवचर (Tusk shell) कहा जाता है और _____ को समुद्री खरगोश (Sea-hare) कहा जाता है।", a:"डेंटेलियम (Dentalium), एप्लाइसिया (Aplysia)", nl:"डेंटेलियम (रद कवच) एवं एप्लाइसिया (समुद्री खरगोश)।", r:"Biohack Q152 • NCERT Class 11 Ch 4"},
+  {n:153, t:"मोलस्का", b:"", q:"पाइला और पिंकटाडा का सामान्य नाम क्या हैं?", a:"पाइला — सेब घोंघा (Apple snail), पिंकटाडा — मुक्ता शुक्ति (Pearl oyster)", nl:"पाइला (सेब घोंघा), पिंकटाडा (मुक्ता शुक्ति)।", r:"Biohack Q153 • NCERT Class 11 Ch 4"},
+  {n:154, t:"मोलस्का", b:"", q:"सीपिया (Sepia) _____ है और लोलिगो (Loligo) _____ है।", a:"सीपिया — कटलफिश (Cuttlefish), लोलिगो — स्क्विड (Squid)", nl:"सीपिया (कटलफिश), लोलिगो (स्क्विड)।", r:"Biohack Q154 • NCERT Class 11 Ch 4"},
+  {n:155, t:"मोलस्का", b:"", q:"_____ को बेताल मछली (Devil fish) कहा जाता है और _____ को काइटन (Chiton) कहा जाता है।", a:"ऑक्टोपस (Octopus), कीटोप्ल्यूरा (Chaetopleura)", nl:"ऑक्टोपस (बेताल मछली) और कीटोप्ल्यूरा (काइटन)।", r:"Biohack Q155 • NCERT Class 11 Ch 4"},
+  {n:156, t:"मोलस्का", b:"pyq", q:"इनके सामान्य नामों के साथ उदाहरण बताइए। (8)", a:"पाइला (सेब घोंघा), पिंकटाडा (मुक्ता शुक्ति), सीपिया (कटलफिश), लोलिगो (स्क्विड), ऑक्टोपस (बेताल मछली), एप्लाइसिया (समुद्री खरगोश), डेंटेलियम (रद कवच), कीटोप्ल्यूरा (काइटन)", nl:"मोलस्का के आठों प्रमुख NCERT उदाहरण।", r:"Biohack Q156 (NEET 2019, 2021) • NCERT Class 11 Ch 4"},
+  {n:157, t:"एकाइनोडर्मेटा (DigaQ-13)", b:"", q:"DigaQ-13 में दिखाए गए जीवों A और B की पहचान करें।", svg:`<svg width="240" height="80" viewBox="0 0 240 80"><polygon points="60,12 68,32 90,34 73,48 78,68 60,57 42,68 47,48 30,34 52,32" fill="#d8b4fe" stroke="#0f766e" stroke-width="2"/><text x="56" y="79" font-size="11" font-weight="bold">A</text><circle cx="180" cy="40" r="8" fill="#fca5a5" stroke="#991b1b"/><path d="M180,32 L180,10 M187,36 L208,26 M186,45 L202,65 M174,45 L158,65 M173,36 L152,26" stroke="#991b1b" stroke-width="3"/><text x="176" y="79" font-size="11" font-weight="bold">B</text></svg>`, a:"A — एस्टेरियस (Asterias / तारामीन), B — ऑफियूरा (Ophiura / भंगुरतारा)", nl:"NCERT आकृति 4.14 एकाइनोडर्मेटा के उदाहरण (एस्टेरियस व ऑफियूरा) दर्शाती है।", r:"Biohack Q157 / DigaQ-13 • NCERT Fig 4.14"},
+  {n:158, t:"एकाइनोडर्मेटा", b:"", q:"इनके एंडोस्केलेटन / एक्सोस्केलेटन में इनकी विशेषता होती है।", a:"एंडोस्केलेटन (अंतःकंकाल / Endoskeleton)", nl:"इन प्राणियों में कैल्शियमयुक्त अस्थिकाओं का अंतःकंकाल पाया जाता है।", r:"Biohack Q158 • NCERT Class 11 Ch 4"},
+  {n:159, t:"एकाइनोडर्मेटा", b:"", q:"इनका एंडोस्केलेटन किसका बना होता है?", a:"कैल्शियमयुक्त अस्थिकाओं (Calcareous ossicles) का", nl:"कैल्शियमयुक्त अस्थिकाओं के अंतःकंकाल के कारण इनका नाम एकाइनोडर्मेटा (शूलयुक्त शरीर) पड़ा।", r:"Biohack Q159 • NCERT Class 11 Ch 4"},
+  {n:160, t:"एकाइनोडर्मेटा", b:"pyq", q:"'एकाइनोडर्मेटा' नाम का अर्थ क्या है?", a:"शूलयुक्त शरीर (Spiny bodied)", nl:"एकाइनोडर्मेटा का अर्थ शूलयुक्त शरीर वाले प्राणी होता है।", r:"Biohack Q160 (NEET) • NCERT Class 11 Ch 4"},
+  {n:161, t:"एकाइनोडर्मेटा", b:"", q:"एस्टेरियस एकमात्र स्वच्छ जलीय एकाइनोडर्मेटा है। (सही/गलत)", a:"गलत (सभी एकाइनोडर्मेटा पूर्णतः समुद्री होते हैं)", nl:"सभी एकाइनोडर्म अंग-तंत्र स्तर संगठन वाले समुद्री जीव हैं।", r:"Biohack Q161 • NCERT Class 11 Ch 4"},
+  {n:162, t:"एकाइनोडर्मेटा", b:"pyq", q:"वयस्क एकाइनोडर्म अरीय / द्विपार्श्व सममित होते हैं जबकि लार्वा अरीय / द्विपार्श्व सममित होते हैं।", a:"वयस्क — अरीय (Radial), लार्वा — द्विपार्श्व (Bilateral)", nl:"वयस्क एकाइनोडर्म अरीय सममित होते हैं, जबकि लार्वा द्विपार्श्व रूप से सममित होते हैं।", r:"Biohack Q162 (NEET 2020) • NCERT Class 11 Ch 4"},
+  {n:163, t:"एकाइनोडर्मेटा", b:"yield", q:"मुख निचली (अधर) / ऊपरी (पृष्ठीय) तल पर होता है तथा मल द्वार निचली (अधर) / ऊपरी (पृष्ठीय) तल पर होता है।", a:"मुख — निचली (अधर / ventral) तल; गुदाद्वार — ऊपरी (पृष्ठीय / dorsal) तल", nl:"पाचन तंत्र पूर्ण होता है, मुख अधर तल पर तथा गुदा पृष्ठ तल पर स्थित होती है।", r:"Biohack Q163 • NCERT Class 11 Ch 4"},
+  {n:164, t:"एकाइनोडर्मेटा", b:"yield", q:"इनकी सबसे विशिष्ट विशेषता जल परिवहन तंत्र (water transport system) है। (सही/गलत)", a:"गलत (जल संवहन तंत्र / Water vascular system — जल परिवहन तंत्र पोरिफेरा में होता है)", nl:"एकाइनोडर्म की सबसे विशिष्ट विशेषता जल संवहन तंत्र (water vascular system) है।", r:"Biohack Q164 • NCERT Class 11 Ch 4"},
+  {n:165, t:"एकाइनोडर्मेटा", b:"pyq", q:"एकाइनोडर्मेटा की सबसे विशिष्ट विशेषता _____ है और इसके कार्य बताइए। (3–4)", a:"जल संवहन तंत्र (Water vascular system); कार्य: चलन (locomotion), भोजन पकड़ने (capture & transport of food), और श्वसन (respiration) में सहायक", nl:"जल संवहन तंत्र चलन, भोजन पकड़ने तथा परिवहन एवं श्वसन में सहायक है।", r:"Biohack Q165 (NEET 2021) • NCERT Class 11 Ch 4"},
+  {n:166, t:"एकाइनोडर्मेटा", b:"", q:"उत्सर्जन तंत्र उपस्थित / अनुपस्थित है।", a:"अनुपस्थित (Absent)", nl:"इनमें सुस्पष्ट उत्सर्जन तंत्र का अभाव होता है।", r:"Biohack Q166 • NCERT Class 11 Ch 4"},
+  {n:167, t:"एकाइनोडर्मेटा", b:"", q:"लिंग अलग होते हैं। (सही/गलत)", a:"सही (एकलिंगाश्रयी)", nl:"नर एवं मादा अलग होते हैं।", r:"Biohack Q167 • NCERT Class 11 Ch 4"},
+  {n:168, t:"एकाइनोडर्मेटा", b:"", q:"प्रजनन लैंगिक होता है। (सही/गलत)", a:"सही", nl:"इनमें लैंगिक जनन होता है।", r:"Biohack Q168 • NCERT Class 11 Ch 4"},
+  {n:169, t:"एकाइनोडर्मेटा", b:"pyq", q:"निषेचन आंतरिक / बाह्य होता है।", a:"बाह्य (External)", nl:"निषेचन सामान्यतः बाह्य होता है।", r:"Biohack Q169 (NEET) • NCERT Class 11 Ch 4"},
+  {n:170, t:"एकाइनोडर्मेटा", b:"", q:"परिवर्धन प्रत्यक्ष / अप्रत्यक्ष है।", a:"अप्रत्यक्ष (Indirect)", nl:"परिवर्धन मुक्त प्लावी लार्वा के द्वारा अप्रत्यक्ष होता है।", r:"Biohack Q170 • NCERT Class 11 Ch 4"},
+  {n:171, t:"एकाइनोडर्मेटा", b:"", q:"लार्वा अवस्था मुक्त प्लावी नहीं है। (सही/गलत)", a:"गलत (लार्वा मुक्त प्लावी / free-swimming होता है)", nl:"इनका लार्वा मुक्त प्लावी होता है।", r:"Biohack Q171 • NCERT Class 11 Ch 4"},
+  {n:172, t:"एकाइनोडर्मेटा", b:"pyq", q:"एस्टेरियस और एकाइनस का सामान्य नाम क्या हैं?", a:"एस्टेरियस — तारामीन (Starfish), एकाइनस — समुद्री अर्चिन (Sea urchin)", nl:"एस्टेरियस (तारा मछली) एवं एकाइनस (समुद्री अर्चिन)।", r:"Biohack Q172 (NEET) • NCERT Class 11 Ch 4"},
+  {n:173, t:"एकाइनोडर्मेटा", b:"pyq", q:"_____ को समुद्री लिली कहा जाता है और _____ को समुद्री कर्कटी (Sea cucumber) कहा जाता है।", a:"एंटीडॉन (Antedon), कुकुमेरिया (Cucumaria)", nl:"एंटीडॉन (समुद्री लिली), कुकुमेरिया (समुद्री कर्कटी)।", r:"Biohack Q173 (NEET) • NCERT Class 11 Ch 4"},
+  {n:174, t:"एकाइनोडर्मेटा", b:"pyq", q:"_____ को भंगुर तारा (Brittle star) कहा जाता है।", a:"ऑफियूरा (Ophiura)", nl:"ऑफियूरा को भंगुर तारा कहते हैं।", r:"Biohack Q174 (NEET) • NCERT Class 11 Ch 4"},
+  {n:175, t:"एकाइनोडर्मेटा", b:"pyq", q:"इसके उदाहरण बताइए। (5)", a:"एस्टेरियस (तारामीन), एकाइनस (समुद्री अर्चिन), एंटीडॉन (समुद्री लिली), कुकुमेरिया (समुद्री कर्कटी), ऑफियूरा (भंगुर तारा)", nl:"एकाइनोडर्मेटा के पाँचों प्रमुख उदाहरण।", r:"Biohack Q175 (NEET 2019) • NCERT Class 11 Ch 4"},
+  {n:176, t:"हेमीकॉर्डेटा (DigaQ-14)", b:"", q:"DigaQ-14 में दिखाए गए जीव की पहचान करें तथा A, B और C को नामांकित करें।", svg:`<svg width="240" height="80" viewBox="0 0 240 80"><ellipse cx="55" cy="40" rx="22" ry="12" fill="#fde68a" stroke="#0f766e" stroke-width="2"/><rect x="78" y="30" width="22" height="20" fill="#fca5a5" stroke="#0f766e" stroke-width="2"/><rect x="102" y="32" width="110" height="16" rx="6" fill="#cbd5e1" stroke="#0f766e" stroke-width="2"/><text x="50" y="72" font-size="11" font-weight="bold">A</text><text x="84" y="72" font-size="11" font-weight="bold">B</text><text x="150" y="72" font-size="11" font-weight="bold">C</text></svg>`, a:"बैलेनोग्लोसस (Balanoglossus): A — शुंड/सूंड (Proboscis), B — कॉलर (Collar), C — वक्ष/ट्रंक (Trunk)", nl:"NCERT आकृति 4.15 बैलेनोग्लोसस दर्शाती है।", r:"Biohack Q176 / DigaQ-14 • NCERT Fig 4.15"},
+  {n:177, t:"हेमीकॉर्डेटा", b:"yield", q:"हेमीकॉर्डेटा के _____ क्षेत्र में अल्पविकसित संरचना होती है जिसे _____ कहते हैं।", a:"कॉलर (Collar), स्टोमोकॉर्ड (Stomochord)", nl:"कॉलर क्षेत्र में अल्पविकसित संरचना स्टोमोकॉर्ड होती है जो पृष्ठरज्जु के समान होती है।", r:"Biohack Q177 • NCERT Class 11 Ch 4"},
+  {n:178, t:"हेमीकॉर्डेटा", b:"", q:"स्टोमोकॉर्ड नोटोकॉर्ड (पृष्ठरज्जु) के समान है। (सही/गलत)", a:"सही", nl:"स्टोमोकॉर्ड एक ऐसी संरचना है जो पृष्ठरज्जू (नोटोकॉर्ड) के समान होती है।", r:"Biohack Q178 • NCERT Class 11 Ch 4"},
+  {n:179, t:"हेमीकॉर्डेटा", b:"", q:"शरीर किसमें विभाजित होता है? (3)", a:"शुंड/सूंड (Proboscis), कॉलर (Collar), वक्ष/ट्रंक (Trunk)", nl:"इनका बेलनाकार शरीर अग्र भाग में शुंड, कॉलर और लंबे वक्ष में विभाजित होता है।", r:"Biohack Q179 • NCERT Class 11 Ch 4"},
+  {n:180, t:"हेमीकॉर्डेटा", b:"", q:"परिसंचरण तंत्र खुला / बंद होता है।", a:"खुला (Open)", nl:"हेमीकॉर्डेटा में परिसंचरण तंत्र खुले प्रकार का होता है।", r:"Biohack Q180 • NCERT Class 11 Ch 4"},
+  {n:181, t:"हेमीकॉर्डेटा", b:"yield", q:"उत्सर्जी अंग क्या है?", a:"शुंड ग्रंथि (Proboscis gland)", nl:"शुंड ग्रंथि उत्सर्जन अंग का कार्य करती है।", r:"Biohack Q181 • NCERT Class 11 Ch 4"},
+  {n:182, t:"हेमीकॉर्डेटा", b:"", q:"श्वसन अंग क्या है?", a:"क्लोम (Gills)", nl:"श्वसन क्लोम के द्वारा होता है।", r:"Biohack Q182 • NCERT Class 11 Ch 4"},
+  {n:183, t:"हेमीकॉर्डेटा", b:"", q:"हेमीकॉर्डेट्स के उदाहरण बताइए। (2)", a:"बैलेनोग्लोसस (Balanoglossus), सैकोग्लोसस (Saccoglossus)", nl:"उदाहरण: बैलेनोग्लोसस और सैकोग्लोसस।", r:"Biohack Q183 • NCERT Class 11 Ch 4"},
+  {n:184, t:"हेमीकॉर्डेटा", b:"", q:"लिंग अलग होते हैं। (सही/गलत)", a:"सही", nl:"लिंग अलग होते हैं तथा निषेचन बाह्य होता है।", r:"Biohack Q184 • NCERT Class 11 Ch 4"},
+  {n:185, t:"हेमीकॉर्डेटा", b:"", q:"परिवर्धन प्रत्यक्ष / अप्रत्यक्ष होता है।", a:"अप्रत्यक्ष (Indirect)", nl:"परिवर्धन अप्रत्यक्ष होता है।", r:"Biohack Q185 • NCERT Class 11 Ch 4"},
+  {n:186, t:"हेमीकॉर्डेटा", b:"pyq", q:"इनके उदाहरण दीजिये। (2)", a:"बैलेनोग्लोसस और सैकोग्लोसस", nl:"हेमीकॉर्डेटा के दो मुख्य उदाहरण।", r:"Biohack Q186 (NEET) • NCERT Class 11 Ch 4"},
+  {n:187, t:"नॉन-कॉर्डेट्स", b:"", q:"उन संघों के नाम लिखिए जो अंडप्रजक होते हैं (non-chordates में)। (2)", a:"आर्थोपोडा और मोलस्का", nl:"आर्थोपोडा और मोलस्का सामान्यतः अंडप्रजक (oviparous) होते हैं।", r:"Biohack Q187 • NCERT Class 11 Ch 4"},
+  {n:188, t:"कॉर्डेटा (DigaQ-15)", b:"yield", q:"DigaQ-15 में दिखाए गए कॉर्डेटा के भागों A, B, C और D को पहचानें।", svg:`<svg width="280" height="90" viewBox="0 0 280 90"><path d="M20,40 Q100,10 250,40 Q180,65 20,55 Z" fill="#fef3c7" stroke="#0f766e" stroke-width="2"/><line x1="40" y1="28" x2="210" y2="33" stroke="#0f172a" stroke-width="4"/><line x1="40" y1="36" x2="205" y2="39" stroke="#ef4444" stroke-width="4"/><rect x="60" y="44" width="6" height="12" fill="#475569"/><rect x="75" y="44" width="6" height="12" fill="#475569"/><rect x="90" y="44" width="6" height="12" fill="#475569"/><text x="115" y="18" font-size="11" font-weight="bold">A</text><text x="145" y="29" font-size="11" font-weight="bold">B</text><text x="72" y="75" font-size="11" font-weight="bold">C</text><text x="235" y="65" font-size="11" font-weight="bold">D</text></svg>`, a:"A — तंत्रिका रज्जु (Nerve cord), B — पृष्ठरज्जु (Notochord), C — क्लोम छिद्र (Gill slits), D — गुदा-पश्च पुच्छ (Post-anal tail)", nl:"NCERT आकृति 4.16 कॉर्डेटा के चार मूल लक्षणों को दर्शाती है।", r:"Biohack Q188 / DigaQ-15 • NCERT Fig 4.16"},
+  {n:189, t:"कॉर्डेटा", b:"pyq", q:"कॉर्डेट्स को किन चीज़ों से परिभाषित किया जाता है? (6)", a:"नोटोकॉर्ड; पृष्ठीय खोखली एकल तंत्रिका रज्जु; युग्मित ग्रसनी क्लोम छिद्र; गुदा-पश्च पुच्छ; अधर हृदय; बंद परिसंचरण तंत्र", nl:"रज्जुकी (कॉर्डेटा) संघ के प्राणियों के मुख्य लक्षण।", r:"Biohack Q189 (NEET 2017) • NCERT Class 11 Ch 4"},
+  {n:190, t:"कॉर्डेटा", b:"", q:"वर्टीब्रेटा के कितने वर्ग (classes) होते हैं?", a:"7 (Cyclostomata, Chondrichthyes, Osteichthyes, Amphibia, Reptilia, Aves, Mammalia)", nl:"उपसंघ वर्टीब्रेटा में कुल 7 प्रमुख वर्ग हैं।", r:"Biohack Q190 • NCERT Class 11 Ch 4"},
+  {n:191, t:"कॉर्डेटा", b:"pyq", q:"कॉर्डेट्स के 3 उपसंघों (subphyla) का नाम बताइए।", a:"यूरोकॉर्डेटा (ट्यूनिकेटा), सिफैलोकॉर्डेटा, वर्टीब्रेटा", nl:"कॉर्डेटा को तीन उपसंघों में बांटा गया है।", r:"Biohack Q191 (NEET 2020) • NCERT Class 11 Ch 4"},
+  {n:192, t:"कॉर्डेटा", b:"pyq", q:"नॉन-कॉर्डेट नर्व कॉर्ड एकल / दोहरा है जबकि कॉर्डेट की नर्व कॉर्ड एकल / दोहरा है।", a:"नॉन-कॉर्डेट — दोहरा (Double, अधर, ठोस); कॉर्डेट — एकल (Single, पृष्ठीय, खोखला)", nl:"कॉर्डेट्स में केंद्रीय तंत्रिका तंत्र पृष्ठीय, खोखला तथा एकल होता है।", r:"Biohack Q192 (NEET) • NCERT Table 4.1"},
+  {n:193, t:"यूरोकॉर्डेटा (DigaQ-16)", b:"", q:"DigaQ-16 में दिखाए गए जीव की पहचान करें।", svg:`<svg width="100" height="90" viewBox="0 0 100 90"><path d="M35,70 C20,40 30,15 50,15 C70,15 80,40 65,70 Z" fill="#cbd5e1" stroke="#0f766e" stroke-width="2"/><text x="45" y="85" font-size="11" font-weight="bold">X</text></svg>`, a:"एसिडिया (Ascidia)", nl:"NCERT आकृति 4.17 एसिडिया (यूरोकॉर्डेटा) को दर्शाती है।", r:"Biohack Q193 / DigaQ-16 • NCERT Fig 4.17"},
+  {n:194, t:"यूरोकॉर्डेटा", b:"", q:"यूरोकॉर्डेटा को _____ भी कहा जाता है।", a:"ट्यूनिकेटा (Tunicata)", nl:"उपसंघ यूरोकॉर्डेटा को ट्यूनिकेटा भी कहते हैं।", r:"Biohack Q194 • NCERT Class 11 Ch 4"},
+  {n:195, t:"प्रोटोकॉर्डेटा", b:"", q:"प्रोटोकॉर्डेटा में क्या शामिल हैं? (2)", a:"यूरोकॉर्डेटा और सिफैलोकॉर्डेटा", nl:"यूरोकॉर्डेटा एवं सिफैलोकॉर्डेटा को प्रायः प्रोटोकॉर्डेटा कहते हैं।", r:"Biohack Q195 • NCERT Class 11 Ch 4"},
+  {n:196, t:"प्रोटोकॉर्डेटा", b:"pyq", q:"प्रोटोकॉर्डेट विशेष रूप से समुद्री होते हैं। (सही/गलत)", a:"सही", nl:"प्रोटोकॉर्डेट पूर्णतः समुद्री होते हैं।", r:"Biohack Q196 (NEET) • NCERT Class 11 Ch 4"},
+  {n:197, t:"यूरोकॉर्डेटा", b:"pyq", q:"यूरोकॉर्डेटा में, नोटोकॉर्ड केवल _____ में मौजूद होता है।", a:"लार्वा की पूंछ (Larval tail)", nl:"यूरोकॉर्डेटा में पृष्ठरज्जू केवल लार्वा की पूंछ में ही पाई जाती है।", r:"Biohack Q197 (NEET 2020) • NCERT Class 11 Ch 4"},
+  {n:198, t:"सिफैलोकॉर्डेटा", b:"yield", q:"सिफैलोकॉर्डेटा में, नोटोकॉर्ड जीवन भर केवल पूंछ में मौजूद रहता है। (सही/गलत)", a:"गलत (सिर से पूंछ तक जीवन भर मौजूद रहता है)", nl:"सिफैलोकॉर्डेटा में पृष्ठरज्जू सिर से पूंछ तक फैली रहती है और जीवन के अंत तक बनी रहती है।", r:"Biohack Q198 • NCERT Class 11 Ch 4"},
+  {n:199, t:"यूरोकॉर्डेटा", b:"", q:"यूरोकॉर्डेट्स के उदाहरण बताइए। (3)", a:"एसिडिया (Ascidia), सैल्पा (Salpa), डोलिओलम (Doliolum)", nl:"उदाहरण: एसिडिया, सैल्पा, डोलिओलम (SAD)।", r:"Biohack Q199 • NCERT Class 11 Ch 4"},
+  {n:200, t:"सिफैलोकॉर्डेटा", b:"", q:"सबसे प्रसिद्ध सिफैलोकॉर्डेट के सभी 3 नाम लिखिए।", a:"ब्रैंकियोस्टोमा (Branchiostoma), एम्फीऑक्सस (Amphioxus), लैंसलेट (Lancelet)", nl:"ब्रैंकियोस्टोमा को एम्फीऑक्सस अथवा लैंसलेट भी कहते हैं।", r:"Biohack Q200 • NCERT Class 11 Ch 4"},
+  {n:201, t:"वर्टीब्रेटा", b:"", q:"उपसंघ वर्टीब्रेटा के सदस्यों के पास _____ के दौरान नोटोकॉर्ड पाया जाता है।", a:"भ्रूणीय अवस्था (Embryonic period)", nl:"कशेरुकी रज्जुकी (वर्टीब्रेटा) में पृष्ठरज्जू भ्रूणीय अवस्था में पाई जाती है।", r:"Biohack Q201 • NCERT Class 11 Ch 4"},
+  {n:202, t:"वर्टीब्रेटा", b:"", q:"नोटोकॉर्ड अस्थि / उपास्थि / दोनों में परिवर्तित हो जाती है।", a:"दोनों (उपास्थिल अथवा अस्थिल मेरुदंड में)", nl:"वयस्क अवस्था में नोटोकॉर्ड उपास्थिल या अस्थिल मेरुदंड में परिवर्तित हो जाती है।", r:"Biohack Q202 • NCERT Class 11 Ch 4"},
+  {n:203, t:"वर्टीब्रेटा", b:"yield", q:"सभी कॉर्डेट कशेरुकी (वर्टिब्रेट) होते हैं लेकिन सभी कशेरुकी कॉर्डेट नहीं होते हैं। (सही/गलत)", a:"गलत (सभी कशेरुकी रज्जुकी हैं, किंतु सभी रज्जुकी कशेरुकी नहीं हैं)", nl:"अतः सभी कशेरुकी कॉर्डेट हैं, किंतु सभी कॉर्डेट कशेरुकी नहीं होते।", r:"Biohack Q203 • NCERT Class 11 Ch 4"},
+  {n:204, t:"वर्टीब्रेटा", b:"", q:"सभी कशेरुकियों में गुर्दे (kidneys) होते हैं। (सही/गलत)", a:"सही", nl:"इनमें उत्सर्जन तथा जल संतुलन के लिए वृक्क (किडनी) होते हैं।", r:"Biohack Q204 • NCERT Class 11 Ch 4"},
+  {n:205, t:"वर्टीब्रेटा", b:"", q:"उपसंघ वर्टीब्रेटा के विभाजन (divisions) लिखिए।", a:"एग्रेथा (जबड़े रहित — Cyclostomata) तथा ग्नेथोस्टोमाटा (जबड़े युक्त — Pisces & Tetrapoda)", nl:"वर्टीब्रेटा दो प्रभागों में विभाजित है: Agnatha और Gnathostomata।", r:"Biohack Q205 • NCERT Class 11 Ch 4"},
+  {n:206, t:"साइक्लोस्टोमेटा (DigaQ-17)", b:"", q:"DigaQ-17 में दिखाए गए जीव की पहचान करें।", svg:`<svg width="240" height="60" viewBox="0 0 240 60"><path d="M25,30 C70,15 160,45 220,30" fill="none" stroke="#475569" stroke-width="10" stroke-linecap="round"/><circle cx="25" cy="30" r="6" fill="#ef4444"/><text x="115" y="56" font-size="11" font-weight="bold">X</text></svg>`, a:"पेट्रोमाइजॉन (Petromyzon / लैम्प्रे)", nl:"NCERT आकृति 4.18 पेट्रोमाइजॉन (लैम्प्रे) को दर्शाती है।", r:"Biohack Q206 / DigaQ-17 • NCERT Fig 4.18"},
+  {n:207, t:"साइक्लोस्टोमेटा", b:"pyq", q:"साइक्लोस्टोमेटा वर्ग के सभी प्राणी मछली पर एक्टो (बाह्य) / एंडो (अन्तः) परजीवी हैं।", a:"एक्टो / बाह्य परजीवी (Ectoparasites)", nl:"साइक्लोस्टोमेटा वर्ग के सभी जीवित प्राणी कुछ मछलियों पर बाह्य परजीवी होते हैं।", r:"Biohack Q207 (NEET 2013) • NCERT Class 11 Ch 4"},
+  {n:208, t:"साइक्लोस्टोमेटा", b:"pyq", q:"इनमें बिना जबड़ों के चूषक मुख होता है। (सही/गलत)", a:"सही", nl:"इनका मुख बिना जबड़ों का चूषक एवं वृत्ताकार होता है।", r:"Biohack Q208 (NEET) • NCERT Class 11 Ch 4"},
+  {n:209, t:"साइक्लोस्टोमेटा", b:"", q:"इनमें श्वसन के लिए _____ जोड़ी क्लोम छिद्र होते हैं।", a:"6–15 जोड़ी", nl:"इनके लंबे शरीर में श्वसन के लिए 6–15 जोड़ी क्लोम छिद्र होते हैं।", r:"Biohack Q209 • NCERT Class 11 Ch 4"},
+  {n:210, t:"साइक्लोस्टोमेटा", b:"pyq", q:"शरीर में _____ तथा _____ का अभाव है और मुंह _____ आकार का होता है।", a:"शल्क (Scales), युग्मित पंख (Paired fins), वृत्ताकार (Circular)", nl:"शरीर में शल्क एवं युग्मित पंखों का अभाव होता है।", r:"Biohack Q210 (NEET) • NCERT Class 11 Ch 4"},
+  {n:211, t:"साइक्लोस्टोमेटा", b:"", q:"कपाल एग्रेथा/अनैथोस्टोमा में मौजूद होता है। (सही/गलत)", a:"सही", nl:"कपाल एवं मेरुदंड उपास्थिल होता है।", r:"Biohack Q211 • NCERT Class 11 Ch 4"},
+  {n:212, t:"साइक्लोस्टोमेटा", b:"", q:"परिसंचरण तंत्र बंद प्रकार का होता है। (सही/गलत)", a:"सही", nl:"परिसंचरण तंत्र बंद प्रकार का होता है।", r:"Biohack Q212 • NCERT Class 11 Ch 4"},
+  {n:213, t:"साइक्लोस्टोमेटा", b:"", q:"कपाल और मेरुदंड अस्थिल / उपास्थिल होता है।", a:"उपास्थिल (Cartilaginous)", nl:"कपाल तथा कशेरुक दंड उपास्थिमय होते हैं।", r:"Biohack Q213 • NCERT Class 11 Ch 4"},
+  {n:214, t:"साइक्लोस्टोमेटा", b:"pyq", q:"समुद्र में लौटने से पहले साइक्लोस्टोमेटा का लार्वा _____ से गुजरता है।", a:"कायांतरण (Metamorphosis)", nl:"जनन के पश्चात् लार्वा कायांतरण के बाद समुद्र में लौट जाता है।", r:"Biohack Q214 (NEET) • NCERT Class 11 Ch 4"},
+  {n:215, t:"साइक्लोस्टोमेटा", b:"pyq", q:"साइक्लोस्टोमेट समुद्री / स्वच्छ जलीय होते हैं, लेकिन जनन के लिए लवणीय / अलवणीय जल में प्रवास करते हैं।", a:"समुद्री (Marine), अलवणीय जल (Freshwater)", nl:"यद्यपि ये समुद्री होते हैं, किंतु जनन के लिए अलवणीय जल में प्रवास करते हैं।", r:"Biohack Q215 (NEET) • NCERT Class 11 Ch 4"},
+  {n:216, t:"साइक्लोस्टोमेटा", b:"", q:"समुद्री / स्वच्छ जल में साइक्लोस्टोम मर जाते हैं।", a:"स्वच्छ जल / अलवणीय जल (Freshwater — जनन के कुछ दिन बाद)", nl:"अलवणीय जल में जनन के कुछ ही दिनों के भीतर ये मर जाते हैं।", r:"Biohack Q216 • NCERT Class 11 Ch 4"},
+  {n:217, t:"साइक्लोस्टोमेटा", b:"pyq", q:"साइक्लोस्टोम के उदाहरण सामान्य नाम के साथ बताइए। (2)", a:"पेट्रोमाइजॉन (लैम्प्रे / Lamprey) और मिक्सीन (हैगफिश / Hagfish)", nl:"उदाहरण: पेट्रोमाइजॉन (लैम्प्रे) और मिक्सीन (हैगफिश)।", r:"Biohack Q217 (NEET 2015) • NCERT Class 11 Ch 4"},
+  {n:218, t:"कॉन्ड्रिक्थीज (DigaQ-18)", b:"", q:"DigaQ-18 में दिखाए गए जीवों A और B की पहचान करें।", svg:`<svg width="260" height="80" viewBox="0 0 260 80"><path d="M15,40 Q55,20 110,40 Q60,55 15,40 Z" fill="#86efac" stroke="#0f766e" stroke-width="2"/><text x="58" y="72" font-size="11" font-weight="bold">A</text><line x1="145" y1="40" x2="185" y2="40" stroke="#d97706" stroke-width="5"/><ellipse cx="215" cy="40" rx="28" ry="12" fill="#fde047" stroke="#0f766e" stroke-width="2"/><text x="195" y="72" font-size="11" font-weight="bold">B</text></svg>`, a:"A — स्कोलियोडोन (Scoliodon / डॉगफिश), B — प्रिस्टिस (Pristis / आरा मछली)", nl:"NCERT आकृति 4.19 कॉन्ड्रिक्थीज (उपास्थिल मछलियाँ) के उदाहरण।", r:"Biohack Q218 / DigaQ-18 • NCERT Fig 4.19"},
+  {n:219, t:"कॉन्ड्रिक्थीज", b:"", q:"कॉन्ड्रिक्थीज (Chondrichthyes) समुद्री / स्वच्छ जलीय / दोनों होते हैं।", a:"समुद्री (Marine)", nl:"ये धारारेखित शरीर वाले समुद्री प्राणी हैं जिनका अंतःकंकाल उपास्थिल है।", r:"Biohack Q219 • NCERT Class 11 Ch 4"},
+  {n:220, t:"कॉन्ड्रिक्थीज", b:"pyq", q:"मुख उदर (अधर) / पृष्ठ पर स्थित होता है।", a:"अधर (Ventral)", nl:"कॉन्ड्रिक्थीज में मुख अधर भाग में स्थित होता है।", r:"Biohack Q220 (NEET) • NCERT Class 11 Ch 4"},
+  {n:221, t:"कॉन्ड्रिक्थीज", b:"pyq", q:"नोटोकॉर्ड जीवन भर बना रहता है। (सही/गलत)", a:"सही", nl:"इनमें पृष्ठरज्जु (नोटोकॉर्ड) जीवन भर बना रहता है।", r:"Biohack Q221 (NEET) • NCERT Class 11 Ch 4"},
+  {n:222, t:"कॉन्ड्रिक्थीज", b:"pyq", q:"प्रच्छद (ऑपरकुलम) उपस्थित / अनुपस्थित है।", a:"अनुपस्थित (Absent)", nl:"क्लोम छिद्र अलग-अलग होते हैं तथा प्रच्छद से ढके नहीं होते।", r:"Biohack Q222 (NEET) • NCERT Class 11 Ch 4"},
+  {n:223, t:"कॉन्ड्रिक्थीज", b:"", q:"क्लोम छिद्र (गिल स्लिट) अलग-अलग होते हैं। (सही/गलत)", a:"सही", nl:"इनमें क्लोम छिद्र अलग-अलग और प्रच्छदरहित होते हैं।", r:"Biohack Q223 • NCERT Class 11 Ch 4"},
+  {n:224, t:"कॉन्ड्रिक्थीज", b:"pyq", q:"त्वचा _____ शल्क युक्त होती है।", a:"पट्टाभ (Placoid)", nl:"त्वचा दृढ़ एवं सूक्ष्म पट्टाभ (प्लेकॉइड) शल्कों से ढकी होती है।", r:"Biohack Q224 (NEET) • NCERT Class 11 Ch 4"},
+  {n:225, t:"कॉन्ड्रिक्थीज", b:"", q:"दांत _____ के रूप में रूपांतरित होते हैं और आगे / पीछे की ओर मुड़े होते हैं।", a:"पट्टाभ शल्क (Placoid scales), पीछे की ओर (Backwardly directed)", nl:"दांत पट्टाभ शल्क के रूपांतरित रूप हैं जो पीछे की ओर मुड़े होते हैं।", r:"Biohack Q225 • NCERT Class 11 Ch 4"},
+  {n:226, t:"कॉन्ड्रिक्थीज", b:"", q:"इनके जबड़े बहुत शक्तिशाली होते हैं, ये शिकारी होते हैं। (सही/गलत)", a:"सही", nl:"इनके जबड़े बहुत शक्तिशाली होते हैं तथा ये शिकारी (predaceous) हैं।", r:"Biohack Q226 • NCERT Class 11 Ch 4"},
+  {n:227, t:"कॉन्ड्रिक्थीज", b:"yield", q:"_____ की अनुपस्थिति के कारण ये डूबने से बचने के लिए लगातार तैरते रहते हैं।", a:"वायु कोष (Air bladder)", nl:"वायु-कोश की अनुपस्थिति के कारण इन्हें डूबने से बचने के लिए लगातार तैरना पड़ता है।", r:"Biohack Q227 • NCERT Class 11 Ch 4"},
+  {n:228, t:"कॉन्ड्रिक्थीज", b:"pyq", q:"विद्युत अंग _____ में मौजूद है।", a:"टॉरपीडो (Torpedo)", nl:"कुछ सदस्यों में विद्युत अंग होते हैं जैसे टॉरपीडो।", r:"Biohack Q228 (AIPMT 2014) • NCERT Class 11 Ch 4"},
+  {n:229, t:"कॉन्ड्रिक्थीज", b:"pyq", q:"_____ में विष दंश (poison sting) मौजूद होता है।", a:"ट्राइगॉन (Trygon)", nl:"कुछ सदस्यों में विष दंश होता है जैसे ट्राइगॉन।", r:"Biohack Q229 (NEET 2020) • NCERT Class 11 Ch 4"},
+  {n:230, t:"कॉन्ड्रिक्थीज", b:"pyq", q:"ये पोइकिलोथर्मस (असमतापी / शीत रुधिरी) होते हैं। (सही/गलत)", a:"सही", nl:"ये समतापी (होमियोथर्मस) नहीं होते हैं, इनमें शरीर का ताप नियमित करने की क्षमता नहीं होती।", r:"Biohack Q230 (NEET) • NCERT Class 11 Ch 4"},
+  {n:231, t:"कॉन्ड्रिक्थीज", b:"", q:"नर में _____ में आलिंगक (क्लेस्पर / Claspers) पाए जाते हैं।", a:"श्रोणि पंख (Pelvic fins)", nl:"नर के श्रोणि पंखों पर आलिंगक (क्लेस्पर) पाए जाते हैं।", r:"Biohack Q231 • NCERT Class 11 Ch 4"},
+  {n:232, t:"कॉन्ड्रिक्थीज", b:"", q:"इनमें आंतरिक / बाह्य निषेचन होता है।", a:"आंतरिक (Internal)", nl:"निषेचन आंतरिक होता है।", r:"Biohack Q232 • NCERT Class 11 Ch 4"},
+  {n:233, t:"कॉन्ड्रिक्थीज", b:"", q:"ये जरायुज / अंडप्रजक होते हैं।", a:"अधिकांशतः जरायुज (Viviparous)", nl:"इनमें से अधिकांश जरायुज होते हैं।", r:"Biohack Q233 • NCERT Class 11 Ch 4"},
+  {n:234, t:"कॉन्ड्रिक्थीज", b:"", q:"_____ को डॉगफिश कहा जाता है और _____ को सॉ फिश (आरा मछली) कहा जाता है।", a:"स्कोलियोडोन (Scoliodon), प्रिस्टिस (Pristis)", nl:"स्कोलियोडोन (डॉगफिश), प्रिस्टिस (आरा मछली)।", r:"Biohack Q234 • NCERT Class 11 Ch 4"},
+  {n:235, t:"कॉन्ड्रिक्थीज", b:"", q:"कारकेरोडोन (Carcharodon) और ट्राइगोन (Trygon) का सामान्य नाम क्या हैं?", a:"कारकेरोडोन — ग्रेट व्हाइट शार्क, ट्राइगोन — स्टिंग रे (शंकुश)", nl:"कारकेरोडोन (ग्रेट व्हाइट शार्क) और ट्राइगोन (स्टिंग रे)।", r:"Biohack Q235 • NCERT Class 11 Ch 4"},
+  {n:236, t:"कॉन्ड्रिक्थीज", b:"pyq", q:"इसके उदाहरण दीजिये। (4)", a:"स्कोलियोडोन (डॉगफिश), प्रिस्टिस (आरा मछली), कारकेरोडोन (ग्रेट व्हाइट शार्क), ट्राइगोन (स्टिंग रे)", nl:"कॉन्ड्रिक्थीज के चार प्रमुख NCERT उदाहरण।", r:"Biohack Q236 (NEET) • NCERT Class 11 Ch 4"},
+  {n:237, t:"ऑस्टिकथीज (DigaQ-19)", b:"", q:"DigaQ-19 में दिखाए गए जीवों A और B की पहचान करें।", svg:`<svg width="240" height="80" viewBox="0 0 240 80"><path d="M50,20 Q65,45 50,70" fill="none" stroke="#d97706" stroke-width="8" stroke-linecap="round"/><text x="46" y="79" font-size="11" font-weight="bold">A</text><ellipse cx="170" cy="40" rx="42" ry="18" fill="#93c5fd" stroke="#0f766e" stroke-width="2"/><text x="166" y="72" font-size="11" font-weight="bold">B</text></svg>`, a:"A — हिप्पोकैम्पस (Hippocampus / समुद्री घोड़ा), B — कतला (Catla)", nl:"NCERT आकृति 4.20 ऑस्टिकथीज (अस्थिल मछलियाँ) के उदाहरण।", r:"Biohack Q237 / DigaQ-19 • NCERT Fig 4.20"},
+  {n:238, t:"ऑस्टिकथीज", b:"", q:"ये लवणीय / अलवणीय / दोनों होते हैं।", a:"दोनों (लवणीय तथा अलवणीय जल)", nl:"इनमें लवणीय तथा अलवणीय जल दोनों प्रकार की मछलियाँ आती हैं।", r:"Biohack Q238 • NCERT Class 11 Ch 4"},
+  {n:239, t:"ऑस्टिकथीज", b:"", q:"ऑस्टिकथीज और कॉन्ड्रिक्थीज दोनों का शरीर धारारेखित (streamlined) होता है। (सही/गलत)", a:"सही", nl:"दोनों का अंतःकंकाल भिन्न होने के बावजूद शरीर धारारेखित होता है।", r:"Biohack Q239 • NCERT Class 11 Ch 4"},
+  {n:240, t:"ऑस्टिकथीज", b:"", q:"मुख अधर / टर्मिनल (अग्र सिरे) होता है।", a:"टर्मिनल (अग्र सिरे के अंत में)", nl:"ऑस्टिकथीज में मुख सामान्यतः अग्र सिरे (टर्मिनल) पर होता है।", r:"Biohack Q240 • NCERT Class 11 Ch 4"},
+  {n:241, t:"ऑस्टिकथीज", b:"pyq", q:"इनमें क्लोम छिद्र के _____ जोड़े होते हैं जो दोनों ओर से _____ द्वारा ढके होते हैं।", a:"चार (4), प्रच्छद / ऑपरकुलम (Operculum)", nl:"इनमें गलफड़ों के चार जोड़े होते हैं जो दोनों ओर से प्रच्छद से ढके होते हैं।", r:"Biohack Q241 (NEET 2020) • NCERT Class 11 Ch 4"},
+  {n:242, t:"ऑस्टिकथीज", b:"", q:"त्वचा में _____ शल्क होते हैं।", a:"साइक्लॉयड (Cycloid) या टीनॉयड (Ctenoid)", nl:"त्वचा साइक्लॉयड अथवा टीनॉयड शल्कों से ढकी होती है।", r:"Biohack Q242 • NCERT Class 11 Ch 4"},
+  {n:243, t:"ऑस्टिकथीज", b:"pyq", q:"वायु कोष उपस्थित / अनुपस्थित होता है।", a:"उपस्थित (Present)", nl:"इनमें वायु-कोश उपस्थित होता है जो उत्प्लावकता में सहायक है।", r:"Biohack Q243 (NEET 2020) • NCERT Class 11 Ch 4"},
+  {n:244, t:"ऑस्टिकथीज", b:"", q:"ऑस्टिकथीज और कॉन्ड्रिक्थीज दोनों ठंडे खून वाले (पोइकिलोथर्मस) हैं। (सही/गलत)", a:"सही", nl:"दोनों वर्ग असमतापी (poikilothermous) हैं।", r:"Biohack Q244 • NCERT Class 11 Ch 4"},
+  {n:245, t:"ऑस्टिकथीज", b:"pyq", q:"_____ को रोहू कहा जाता है और _____ को एंजेल फिश कहा जाता है।", a:"लेबियो (Labeo), टेरोफाइलम (Pterophyllum)", nl:"लेबियो (रोहू), टेरोफाइलम (एंजेल फिश)।", r:"Biohack Q245 (NEET) • NCERT Class 11 Ch 4"},
+  {n:246, t:"ऑस्टिकथीज", b:"pyq", q:"एक्सोसिटस (Exocoetus) और बेटा (Betta) का सामान्य नाम क्या हैं?", a:"एक्सोसिटस — उड़न मछली (Flying fish), बेटा — फाइटिंग फिश (Fighting fish)", nl:"एक्सोसिटस (उड़न मछली) और बेटा (फाइटिंग फिश)।", r:"Biohack Q246 (NEET) • NCERT Class 11 Ch 4"},
+  {n:247, t:"ऑस्टिकथीज", b:"pyq", q:"समुद्री मछली का उदाहरण सामान्य नाम के साथ बताइए। (2)", a:"एक्सोसिटस (उड़न मछली), हिप्पोकैम्पस (समुद्री घोड़ा)", nl:"समुद्री अस्थिल मछलियाँ: एक्सोसिटस व हिप्पोकैम्पस।", r:"Biohack Q247 (NEET) • NCERT Class 11 Ch 4"},
+  {n:248, t:"ऑस्टिकथीज", b:"pyq", q:"अलवणीय मछली का उदाहरण सामान्य नाम के साथ बताइए। (3)", a:"लेबियो (रोहू), क्लेरियस (मांगुर), कतला (कतला)", nl:"अलवणीय जल की मछलियाँ: लेबियो, कतला, क्लेरियस।", r:"Biohack Q248 (NEET) • NCERT Class 11 Ch 4"},
+  {n:249, t:"ऑस्टिकथीज", b:"pyq", q:"एक्वेरियम मछली का उदाहरण सामान्य नाम के साथ बताइए। (2)", a:"बेटा (फाइटिंग फिश), टेरोफाइलम (एंजेल फिश)", nl:"एक्वेरियम मछलियाँ: बेटा व टेरोफाइलम।", r:"Biohack Q249 (NEET) • NCERT Class 11 Ch 4"},
+  {n:250, t:"उभयचर (DigaQ-20)", b:"", q:"DigaQ-20 में दिखाए गए जीवों A और B की पहचान करें।", svg:`<svg width="240" height="80" viewBox="0 0 240 80"><ellipse cx="65" cy="40" rx="35" ry="12" fill="#d97706" stroke="#0f766e" stroke-width="2"/><text x="61" y="70" font-size="11" font-weight="bold">A</text><ellipse cx="175" cy="42" rx="30" ry="20" fill="#86efac" stroke="#0f766e" stroke-width="2"/><text x="171" y="72" font-size="11" font-weight="bold">B</text></svg>`, a:"A — सैलामेंडर (Salamandra), B — मेंढक / राना (Rana)", nl:"NCERT आकृति 4.21 उभयचरों के उदाहरण (सैलामेंडर व राना) दर्शाती है।", r:"Biohack Q250 / DigaQ-20 • NCERT Fig 4.21"},
+  {n:251, t:"उभयचर", b:"yield", q:"कथन — मेंढक को उभयचर कहा जाता है। कारण — मेंढक के 2 जोड़ी पैर होते हैं।", a:"दोनों सत्य हैं, लेकिन कारण सही स्पष्टीकरण नहीं है (जलीय व स्थलीय दोनों आवासों में रहने के कारण उभयचर कहते हैं)।", nl:"उभयचर जल तथा स्थल दोनों आवासों में रह सकते हैं।", r:"Biohack Q251 • NCERT Class 11 Ch 4"},
+  {n:252, t:"उभयचर", b:"", q:"शरीर _____ में विभाजित होता है और कभी-कभी _____ उपस्थित हो सकता है।", a:"सिर और धड़ (Head and trunk), पूंछ (Tail)", nl:"शरीर सिर तथा धड़ में विभाजित होता है; कुछ में पूंछ उपस्थित हो सकती है।", r:"Biohack Q252 • NCERT Class 11 Ch 4"},
+  {n:253, t:"उभयचर", b:"", q:"उभयचरों के पास शल्क होते हैं। (सही/गलत)", a:"गलत (त्वचा शल्करहित व नम होती है)", nl:"उभयचरों की त्वचा नम तथा शल्करहित होती है।", r:"Biohack Q253 • NCERT Class 11 Ch 4"},
+  {n:254, t:"उभयचर", b:"", q:"उभयचर के आँखों में पलकें होती हैं। (सही/गलत)", a:"सही", nl:"आँखों में पलकें उपस्थित होती हैं।", r:"Biohack Q254 • NCERT Class 11 Ch 4"},
+  {n:255, t:"उभयचर", b:"pyq", q:"_____ कान का प्रतिनिधित्व करता है।", a:"कर्णपटह / टिंपैनम (Tympanum)", nl:"कर्णपटह (टिंपैनम) कान का प्रतिनिधित्व करता है।", r:"Biohack Q255 (NEET) • NCERT Class 11 Ch 4"},
+  {n:256, t:"उभयचर", b:"", q:"_____ , _____ और _____ क्लोअका (अवस्कर) नामक एक कोष्ठ में खुलते हैं।", a:"आहार नाल, जनन पथ, मूत्राशय", nl:"आहार नाल, जनन पथ तथा मूत्राशय एक कोष्ठ (अवस्कर) में खुलते हैं।", r:"Biohack Q256 • NCERT Class 11 Ch 4"},
+  {n:257, t:"उभयचर", b:"", q:"श्वसन किसके द्वारा होता है? (3)", a:"क्लोम (Gills), फेफड़े (Lungs), त्वचा (Skin)", nl:"श्वसन क्लोम, फेफड़ों तथा त्वचा के माध्यम से होता है।", r:"Biohack Q257 • NCERT Class 11 Ch 4"},
+  {n:258, t:"उभयचर", b:"yield", q:"हृदय में 1 ऑरिकल (अलिंद) और 2 वेंट्रिकल (निलय) होते हैं। (सही/गलत)", a:"गलत (हृदय त्रिकक्षीय: 2 अलिंद और 1 निलय होते हैं)", nl:"हृदय तीन कोष्ठों का (दो अलिंद तथा एक निलय) बना होता है।", r:"Biohack Q258 • NCERT Class 11 Ch 4"},
+  {n:259, t:"उभयचर", b:"", q:"_____ को टोड कहा जाता है और _____ एक पाद रहित उभयचर है।", a:"ब्यूफो (Bufo), इकथियोफिस (Ichthyophis)", nl:"ब्यूफो (टोड) और इकथियोफिस (पाद रहित उभयचर)।", r:"Biohack Q259 • NCERT Class 11 Ch 4"},
+  {n:260, t:"उभयचर", b:"", q:"राना और हाइला का सामान्य नाम क्या हैं?", a:"राना — मेंढक (Frog), हाइला — वृक्ष मेंढक (Tree frog)", nl:"राना (मेंढक), हाइला (वृक्ष मेंढक)।", r:"Biohack Q260 • NCERT Class 11 Ch 4"},
+  {n:261, t:"उभयचर", b:"pyq", q:"इसके सामान्य नामों के साथ उदाहरण बताइए। (5)", a:"ब्यूफो (टोड), राना (मेंढक), हाइला (वृक्ष मेंढक), सैलामेंड्रा (सैलामेंडर), इकथियोफिस (पाद रहित उभयचर)", nl:"उभयचर के पाँचों प्रमुख NCERT उदाहरण।", r:"Biohack Q261 (NEET) • NCERT Class 11 Ch 4"},
+  {n:262, t:"रेप्टिलिया (DigaQ-21)", b:"", q:"DigaQ-21 में दिखाए गए जीवों A, B, C और D की पहचान करें।", svg:`<svg width="260" height="75" viewBox="0 0 260 75"><ellipse cx="35" cy="38" rx="18" ry="10" fill="#86efac" stroke="#0f766e"/><text x="31" y="66" font-size="11" font-weight="bold">A</text><rect x="85" y="28" width="44" height="16" rx="6" fill="#a3e635" stroke="#0f766e"/><text x="103" y="66" font-size="11" font-weight="bold">B</text><circle cx="170" cy="38" r="16" fill="#fde68a" stroke="#0f766e"/><text x="166" y="66" font-size="11" font-weight="bold">C</text><path d="M210,38 Q230,22 250,42" fill="none" stroke="#0f766e" stroke-width="5"/><text x="226" y="66" font-size="11" font-weight="bold">D</text></svg>`, a:"A — कैमेलियॉन (Chameleon / वृक्ष छिपकली), B — क्रोकोडिलस (Crocodilus / मगरमच्छ), C — कीलोन (Chelone / कछुआ), D — नाजा (Naja / कोबरा)", nl:"NCERT आकृति 4.22 सरीसृपों के प्रमुख उदाहरण दर्शाती है।", r:"Biohack Q262 / DigaQ-21 • NCERT Fig 4.22"},
+  {n:263, t:"रेप्टिलिया", b:"", q:"इनका नाम सरीसृप (Reptilia) क्यों रखा गया है?", a:"क्योंकि ये रेंगते या सरकते हुए गमन करते हैं (लैटिन: रेपेरे/रेप्टम = रेंगना या सरकना)।", nl:"सरीसृप वर्ग का नाम उनके रेंगने अथवा सरकने वाले गमन से संबंधित है।", r:"Biohack Q263 • NCERT Class 11 Ch 4"},
+  {n:264, t:"रेप्टिलिया", b:"", q:"सभी सरीसृप स्थलीय हैं। (सही/गलत)", a:"गलत (अधिकांश स्थलीय हैं, कुछ जलीय भी होते हैं जैसे मगरमच्छ/कछुआ)", nl:"ये मुख्यतः स्थलीय प्राणी हैं।", r:"Biohack Q264 • NCERT Class 11 Ch 4"},
+  {n:265, t:"रेप्टिलिया", b:"pyq", q:"इनका शरीर शुष्क / नम और _____ त्वचा से ढका होता है जिसमें _____ या _____ पाए जाते हैं।", a:"शुष्क, श्रृंगित (Cornified), बाह्यत्वचीय शल्क (Epidermal scales) या प्रशल्क (Scutes)", nl:"इनका शरीर शुष्क एवं श्रृंगित त्वचा, बाह्यत्वचीय शल्क या प्रशल्क द्वारा ढका रहता है।", r:"Biohack Q265 (NEET) • NCERT Class 11 Ch 4"},
+  {n:266, t:"रेप्टिलिया", b:"", q:"सरीसृप के बाह्य कर्ण होते हैं। (सही/गलत)", a:"गलत (बाह्य कर्ण छिद्र अनुपस्थित होते हैं)", nl:"इनमें बाह्य कर्ण छिद्र नहीं पाए जाते हैं।", r:"Biohack Q266 • NCERT Class 11 Ch 4"},
+  {n:267, t:"रेप्टिलिया", b:"", q:"_____ कान का प्रतिनिधित्व करते हैं।", a:"कर्णपटह / टिंपैनम (Tympanum)", nl:"कर्णपटह कान का प्रतिनिधित्व करता है।", r:"Biohack Q267 • NCERT Class 11 Ch 4"},
+  {n:268, t:"रेप्टिलिया", b:"", q:"त्वचीय केंचुल के रूप में कौन से 2 जीव अपने शल्क को छोड़ते हैं?", a:"सांप (Snakes) और छिपकलियाँ (Lizards)", nl:"सांप तथा छिपकलियाँ अपने शल्कों को त्वचीय केंचुल के रूप में छोड़ते हैं।", r:"Biohack Q268 • NCERT Class 11 Ch 4"},
+  {n:269, t:"रेप्टिलिया", b:"pyq", q:"कीलोन और कैमेलियॉन का सामान्य नाम क्या हैं?", a:"कीलोन — टर्टल (कछुआ), कैमेलियॉन — वृक्ष छिपकली (Tree lizard)", nl:"कीलोन (टर्टल) और कैमेलियॉन (वृक्ष छिपकली)।", r:"Biohack Q269 (NEET) • NCERT Class 11 Ch 4"},
+  {n:270, t:"रेप्टिलिया", b:"pyq", q:"_____ को घरेलू छिपकली कहा जाता है और _____ को उद्यान छिपकली (Garden lizard) कहा जाता है।", a:"हेमिडैक्टाइलस (Hemidactylus), कैलोट्स (Calotes)", nl:"कैलोट्स (उद्यान छिपकली) और हेमिडैक्टाइलस (घरेलू छिपकली)।", r:"Biohack Q270 (NEET) • NCERT Class 11 Ch 4"},
+  {n:271, t:"रेप्टिलिया", b:"pyq", q:"_____ को कोबरा कहा जाता है और _____ को क्रेत कहा जाता है।", a:"नाजा (Naja), बंगारस (Bungarus)", nl:"नाजा (कोबरा) और बंगारस (क्रेत)।", r:"Biohack Q271 (NEET) • NCERT Class 11 Ch 4"},
+  {n:272, t:"रेप्टिलिया", b:"pyq", q:"3 जहरीले सांपों के नाम बताएं।", a:"नाजा (कोबरा), बंगारस (क्रेत), वाइपेरा (वाइपर)", nl:"विषैले सर्प: नाजा, बंगारस, वाइपेरा।", r:"Biohack Q272 (NEET) • NCERT Class 11 Ch 4"},
+  {n:273, t:"रेप्टिलिया", b:"pyq", q:"इनके सामान्य नामों के साथ उदाहरण बताइए। (10)", a:"कीलोन (टर्टल), टेस्टूडो (टॉर्टाइज़), कैमेलियॉन (वृक्ष छिपकली), कैलोट्स (उद्यान छिपकली), क्रोकोडिलस (मगरमच्छ), एलिगेटर (एलीगेटर), हेमिडैक्टाइलस (घरेलू छिपकली), नाजा (कोबरा), बंगारस (क्रेत), वाइपेरा (वाइपर)", nl:"रेप्टिलिया के सभी 10 NCERT उदाहरण।", r:"Biohack Q273 (NEET) • NCERT Class 11 Ch 4"},
+  {n:274, t:"रेप्टिलिया", b:"pyq", q:"हृदय सामान्यतः _____ कक्षीय होता है, लेकिन मगरमच्छों में _____ कक्षीय होता है।", a:"3 (त्रिकक्षीय), 4 (चतुर्कक्षीय)", nl:"हृदय सामान्यतः त्रिकक्षीय होता है, परंतु मगरमच्छों में यह चतुर्कक्षीय होता है।", r:"Biohack Q274 (NEET-II 2016) • NCERT Class 11 Ch 4"},
+  {n:275, t:"एवीज (DigaQ-22)", b:"", q:"DigaQ-22 में दिखाए गए जीवों A, B, C और D की पहचान करें।", svg:`<svg width="260" height="75" viewBox="0 0 260 75"><circle cx="35" cy="35" r="14" fill="#fde68a" stroke="#0f766e"/><text x="31" y="66" font-size="11" font-weight="bold">A</text><ellipse cx="100" cy="40" rx="22" ry="15" fill="#d97706" stroke="#0f766e"/><text x="96" y="66" font-size="11" font-weight="bold">B</text><circle cx="165" cy="35" r="13" fill="#86efac" stroke="#0f766e"/><text x="161" y="66" font-size="11" font-weight="bold">C</text><path d="M210,55 Q230,15 245,55" fill="#34d399" stroke="#0f766e"/><text x="224" y="66" font-size="11" font-weight="bold">D</text></svg>`, a:"A — निओफ्रॉन (Neophron / गिद्ध), B — स्ट्रूथियो (Struthio / शुतुरमुर्ग), C — सिटैकुला (Psittacula / तोता), D — पावो (Pavo / मोर)", nl:"NCERT आकृति 4.23 एवीज (पक्षी) के उदाहरण दर्शाती है।", r:"Biohack Q275 / DigaQ-22 • NCERT Fig 4.23"},
+  {n:276, t:"एवीज", b:"pyq", q:"_____ की उपस्थिति एवीज का मुख्य लक्षण है।", a:"पंख (Feathers)", nl:"पंखों की उपस्थिति एवीज का मुख्य लक्षण है।", r:"Biohack Q276 (NEET) • NCERT Class 11 Ch 4"},
+  {n:277, t:"एवीज", b:"pyq", q:"अग्र पाद (Forelimbs) रूपांतरित होकर क्या बनाते हैं?", a:"पंख (Wings)", nl:"अग्रपाद रूपांतरित होकर पंख बनाते हैं।", r:"Biohack Q277 (NEET) • NCERT Class 11 Ch 4"},
+  {n:278, t:"एवीज", b:"", q:"उड़ान रहित पक्षी कौन सी है? (1)", a:"स्ट्रूथियो (Struthio / शुतुरमुर्ग)", nl:"शुतुरमुर्ग (Struthio) उड़ान रहित पक्षी है।", r:"Biohack Q278 • NCERT Class 11 Ch 4"},
+  {n:279, t:"एवीज", b:"pyq", q:"पश्च पादों में सामान्यतः _____ होते हैं।", a:"शल्क (Scales)", nl:"पश्च पाद में सामान्यतः शल्क होते हैं।", r:"Biohack Q279 (NEET) • NCERT Class 11 Ch 4"},
+  {n:280, t:"एवीज", b:"", q:"पश्च पाद किस लिए रूपांतरित होते हैं? (3)", a:"चलने (walking), तैरने (swimming) या वृक्षों की शाखाओं को पकड़ने (clasping) के लिए", nl:"पश्च पाद चलने, तैरने अथवा वृक्षों की शाखाओं को पकड़ने के लिए रूपांतरित होते हैं।", r:"Biohack Q280 • NCERT Class 11 Ch 4"},
+  {n:281, t:"एवीज", b:"pyq", q:"पाचन तंत्र में अतिरिक्त कक्ष _____ और _____ होते हैं।", a:"अन्नपुट / क्रॉप (Crop) तथा पेषणी / गिज़ार्ड (Gizzard)", nl:"पाचन मार्ग में अतिरिक्त कोष्ठ जैसे अन्नपुट और पेषणी होते हैं।", r:"Biohack Q281 (NEET 2018, 2022) • NCERT Class 11 Ch 4"},
+  {n:282, t:"एवीज", b:"", q:"_____ ग्रंथि को छोड़कर जो _____ में होता है, त्वचा शुष्क होती है।", a:"तेल / प्रीइन ग्रंथि (Oil/preen gland), पूंछ के आधार (base of tail)", nl:"पूंछ के आधार पर तेल ग्रंथि को छोड़कर त्वचा ग्रंथिविहीन और शुष्क होती है।", r:"Biohack Q282 • NCERT Class 11 Ch 4"},
+  {n:283, t:"एवीज", b:"pyq", q:"अंतःकंकाल की लंबी अस्थियाँ खोखली होती हैं। (सही/गलत)", a:"सही", nl:"लंबी अस्थियाँ वायु गुहाओं के कारण खोखली होती हैं।", r:"Biohack Q283 (NEET) • NCERT Class 11 Ch 4"},
+  {n:284, t:"एवीज", b:"pyq", q:"लंबी हड्डियों में _____ होता है जो उत्प्लावकता/उड़ान में सहायक है।", a:"वायु कोष / वायु गुहाएँ (Air cavities)", nl:"न्यूमैटिक (वायुयुक्त) अस्थियाँ पक्षियों को हल्का रखती हैं।", r:"Biohack Q284 (NEET 2021) • NCERT Class 11 Ch 4"},
+  {n:285, t:"एवीज", b:"pyq", q:"हृदय _____ कोष्ठक वाला होता है और पोइकिलोथर्म / होमियोथर्म हैं।", a:"4 (चतुष्कोष्ठीय), होमियोथर्म (समतापी / Warm-blooded)", nl:"हृदय चतुष्कोष्ठीय होता है तथा ये समतापी प्राणी हैं।", r:"Biohack Q285 (NEET) • NCERT Class 11 Ch 4"},
+  {n:286, t:"एवीज", b:"", q:"श्वसन फेफड़ों से होता है। (सही/गलत)", a:"सही", nl:"श्वसन फेफड़ों के द्वारा होता है।", r:"Biohack Q286 • NCERT Class 11 Ch 4"},
+  {n:287, t:"एवीज", b:"pyq", q:"_____ फेफड़ों से जुड़कर सहायक श्वसन अंग का निर्माण करता है।", a:"वायु कोष (Air sacs)", nl:"फेफड़ों से जुड़े वायु कोष श्वसन में सहायक होते हैं।", r:"Biohack Q287 (NEET) • NCERT Class 11 Ch 4"},
+  {n:288, t:"एवीज", b:"pyq", q:"कबूतर को _____ कहा जाता है और तोते को _____ कहा जाता है।", a:"कोलंबा (Columba), सिटैकुला (Psittacula)", nl:"कोलंबा (कबूतर), सिटैकुला (तोता)।", r:"Biohack Q288 (NEET) • NCERT Class 11 Ch 4"},
+  {n:289, t:"एवीज", b:"pyq", q:"स्ट्रूथियो और एप्टेनोडाइटीज का सामान्य नाम क्या हैं?", a:"स्ट्रूथियो — शुतुरमुर्ग (Ostrich), एप्टेनोडाइटीज — पेंगुइन (Penguin)", nl:"स्ट्रूथियो (शुतुरमुर्ग), एप्टेनोडाइटीज (पेंगुइन)।", r:"Biohack Q289 (NEET) • NCERT Class 11 Ch 4"},
+  {n:290, t:"एवीज", b:"pyq", q:"गिद्ध और मोर का वैज्ञानिक नाम बताइए।", a:"गिद्ध — निओफ्रॉन (Neophron), मोर — पावो (Pavo)", nl:"निओफ्रॉन (गिद्ध), पावो (मोर)।", r:"Biohack Q290 (NEET) • NCERT Class 11 Ch 4"},
+  {n:291, t:"एवीज", b:"pyq", q:"इसके उदाहरण बताइए। (7)", a:"कॉर्वस (कौआ), कोलंबा (कबूतर), सिटैकुला (तोता), स्ट्रूथियो (शुतुरमुर्ग), पावो (मोर), एप्टेनोडाइटीज (पेंगुइन), निओफ्रॉन (गिद्ध)", nl:"एवीज के सभी 7 NCERT उदाहरण।", r:"Biohack Q291 (NEET 2021, 2022) • NCERT Class 11 Ch 4"},
+  {n:292, t:"स्तनधारी (DigaQ-23)", b:"", q:"DigaQ-23 में दिखाए गए जीवों A, B, C और D की पहचान करें।", svg:`<svg width="260" height="75" viewBox="0 0 260 75"><ellipse cx="35" cy="40" rx="18" ry="12" fill="#d97706" stroke="#0f766e"/><text x="31" y="68" font-size="11" font-weight="bold">A</text><ellipse cx="100" cy="40" rx="16" ry="18" fill="#fca5a5" stroke="#0f766e"/><text x="96" y="68" font-size="11" font-weight="bold">B</text><path d="M145,40 Q170,15 195,40" fill="#475569" stroke="#0f172a"/><text x="166" y="68" font-size="11" font-weight="bold">C</text><ellipse cx="230" cy="40" rx="22" ry="10" fill="#93c5fd" stroke="#0f766e"/><text x="226" y="68" font-size="11" font-weight="bold">D</text></svg>`, a:"A — ऑर्निथोरिन्चस (Ornithorhynchus / प्लैटिपस), B — मैक्रोपस (Macropus / कंगारू), C — टेरोपस (Pteropus / फ्लाइंग फॉक्स), D — बैलेनोप्टेरा (Balaenoptera / ब्लू व्हेल)", nl:"NCERT आकृति 4.24 स्तनधारियों के उदाहरण दर्शाती है।", r:"Biohack Q292 / DigaQ-23 • NCERT Fig 4.24"},
+  {n:293, t:"स्तनधारी", b:"pyq", q:"इनमें बाह्य कान या _____ मौजूद होते हैं।", a:"कर्णपल्लव / पिन्ना (Pinnae)", nl:"स्तनधारियों में बाह्य कर्ण अथवा कर्णपल्लव उपस्थित होते हैं।", r:"Biohack Q293 (NEET) • NCERT Class 11 Ch 4"},
+  {n:294, t:"स्तनधारी", b:"pyq", q:"कुछ स्तनधारियों के दांत एक जैसे होते हैं। (सही/गलत)", a:"गलत (मुख गुहा में विभिन्न प्रकार के दांत — हेटरोडॉन्ट होते हैं)", nl:"मुख गुहा में विभिन्न प्रकार के दाँत पाए जाते हैं।", r:"Biohack Q294 (NEET) • NCERT Class 11 Ch 4"},
+  {n:295, t:"स्तनधारी", b:"pyq", q:"अंडप्रजक स्तनधारी कौन है? (1)", a:"ऑर्निथोरिन्चस (Ornithorhynchus / प्लैटिपस)", nl:"ऑर्निथोरिन्चस (प्लैटिपस) एक अंडप्रजक स्तनधारी अपवाद है।", r:"Biohack Q295 (NEET-II 2016) • NCERT Class 11 Ch 4"},
+  {n:296, t:"स्तनधारी", b:"pyq", q:"स्तनधारी का सबसे मुख्य लक्षण क्या है?", a:"दुग्ध उत्पादक ग्रंथियों (स्तन ग्रंथियों / Mammary glands) की उपस्थिति", nl:"इनकी सबसे विशिष्ट विशेषता दुग्ध उत्पादक ग्रंथियों (स्तन ग्रंथियाँ) की उपस्थिति है।", r:"Biohack Q296 (NEET) • NCERT Class 11 Ch 4"},
+  {n:297, t:"स्तनधारी", b:"pyq", q:"इनकी त्वचा पर _____ पाए जाते हैं।", a:"रोम / बाल (Hair)", nl:"स्तनधारियों की त्वचा में बालों की उपस्थिति एक विशिष्ट विशेषता है।", r:"Biohack Q297 (NEET) • NCERT Class 11 Ch 4"},
+  {n:298, t:"स्तनधारी", b:"pyq", q:"प्लैटिपस और कंगारू का वैज्ञानिक नाम बताइए।", a:"प्लैटिपस — ऑर्निथोरिन्चस (Ornithorhynchus), कंगारू — मैक्रोपस (Macropus)", nl:"ऑर्निथोरिन्चस (प्लैटिपस), मैक्रोपस (कंगारू)।", r:"Biohack Q298 (NEET) • NCERT Class 11 Ch 4"},
+  {n:299, t:"स्तनधारी", b:"pyq", q:"टेरोपस और मकाका का सामान्य नाम क्या हैं?", a:"टेरोपस — फ्लाइंग फॉक्स (चमगादड़), मकाका — बंदर (Monkey)", nl:"टेरोपस (फ्लाइंग फॉक्स), मकाका (बंदर)।", r:"Biohack Q299 (NEET) • NCERT Class 11 Ch 4"},
+  {n:300, t:"स्तनधारी", b:"pyq", q:"हाथी और घोड़े का वैज्ञानिक नाम बताइए।", a:"हाथी — एलीफस (Elephas), घोड़ा — इक्वस (Equus)", nl:"एलीफस (हाथी), इक्वस (घोड़ा)।", r:"Biohack Q300 (NEET) • NCERT Class 11 Ch 4"},
+  {n:301, t:"स्तनधारी", b:"pyq", q:"ब्लूव्हेल और चूहा का वैज्ञानिक नाम क्या है?", a:"ब्लूव्हेल — बैलेनोप्टेरा (Balaenoptera), चूहा — रैटस (Rattus)", nl:"उदाहरण: बैलेनोप्टेरा (ब्लू व्हेल), रैटस (चूहा)।", r:"Biohack Q301 (NEET) • NCERT Class 11 Ch 4"},
+  {n:302, t:"स्तनधारी", b:"pyq", q:"सामान्य नामों के साथ स्तनधारियों के उदाहरण बताएं। (14)", a:"अंडप्रजक — ऑर्निथोरिन्चस (प्लैटिपस); जरायुज — मैक्रोपस (कंगारू), टेरोपस (फ्लाइंग फॉक्स), कैमलस (ऊंट), मकाका (बंदर), रैटस (चूहा), कैनिस (कुत्ता), फेलिस (बिल्ली), एलीफस (हाथी), इक्वूस (घोड़ा), डेल्फिनस (सामान्य डॉल्फिन), बैलेनोप्टेरा (ब्लू व्हेल), पैंथेरा टाइग्रिस (बाघ), पैंथेरा लियो (शेर)।", nl:"स्तनधारी (Mammalia) के सभी 14 NCERT उदाहरण।", r:"Biohack Q302 (NEET) • NCERT Class 11 Ch 4"},
+  {n:303, t:"फ़ाइला की तुलना", b:"", q:"विभाजन (Segmentation) किन 3 संघों में मौजूद है?", a:"एनेलिडा, आर्थोपोडा, कॉर्डेटा", nl:"वास्तविक विखंडी खंडीभवन एनेलिडा, आर्थोपोडा और कॉर्डेटा में देखा जाता है।", r:"Biohack Q303 • NCERT Class 11 Ch 4"},
+  {n:304, t:"फ़ाइला की तुलना", b:"", q:"पहला पूर्ण पाचन तंत्र किस फ़ाइला में मिला?", a:"एस्केहेल्मिन्थीस (Aschelminthes)", nl:"गोलकृमियों (एस्केहेल्मिन्थीस) में सर्वप्रथम पूर्ण आहारनाल पाई जाती है।", r:"Biohack Q304 • NCERT Class 11 Ch 4"},
+  {n:305, t:"फ़ाइला की तुलना", b:"", q:"किस फाइलम में सर्वप्रथम परिसंचरण तंत्र देखा गया?", a:"एनेलिडा (Annelida)", nl:"एनेलिडा में सर्वप्रथम बंद परिसंचरण तंत्र देखा गया।", r:"Biohack Q305 • NCERT Class 11 Ch 4"},
+  {n:306, t:"फ़ाइला की तुलना", b:"", q:"श्वसन तंत्र सबसे पहले किस फाइलम में देखा जाता है?", a:"आर्थोपोडा (Arthropoda) — (ट्रिक: 'DA-CA-RA': पाचन=Aschelminthes, परिसंचरण=Annelida, श्वसन=Arthropoda)", nl:"आर्थोपोडा में क्लोम, पुस्त क्लोम, पुस्त फुफ्फुस या श्वसनिका तंत्र होते हैं।", r:"Biohack Q306 • NCERT Class 11 Ch 4"},
+  {n:307, t:"फ़ाइला की तुलना", b:"pyq", q:"सभी फ़ाइला के संगठन का स्तर लिखें।", a:"पोरिफेरा: कोशिकीय; सीलेंटरेटा व टीनोफोरा: ऊतक; प्लैटीहेल्मिन्थीस: अंग व अंग-तंत्र; एस्केहेल्मिन्थीस से कॉर्डेटा: अंग-तंत्र", nl:"तालिका 4.2: संगठन के स्तर की तुलना।", r:"Biohack Q307 (NEET 2021) • NCERT Table 4.2"},
+  {n:308, t:"फ़ाइला की तुलना", b:"", q:"सभी फ़ाइला की सममिति (Symmetry) लिखिए।", a:"पोरिफेरा: विभिन्न/असममित; सीलेंटरेटा, टीनोफोरा, एकाइनोडर्मेटा (वयस्क): अरीय; प्लैटीहेल्मिन्थीस से कॉर्डेटा (एकाइनोडर्म लार्वा सहित): द्विपार्श्व", nl:"तालिका 4.2: सममिति की तुलना।", r:"Biohack Q308 • NCERT Table 4.2"},
+  {n:309, t:"फ़ाइला की तुलना", b:"pyq", q:"सभी फ़ाइला का सीलोम (प्रगुहा) स्तर लिखिए।", a:"पोरिफेरा से प्लैटीहेल्मिन्थीस: अगुहिक (अनुपस्थित); एस्केहेल्मिन्थीस: कूटप्रगुहिक; एनेलिडा से कॉर्डेटा: प्रगुहिक (Coelomate)", nl:"तालिका 4.2: प्रगुहा स्तर की तुलना।", r:"Biohack Q309 (NEET 2021) • NCERT Table 4.2"},
+  {n:310, t:"फ़ाइला की तुलना", b:"pyq", q:"सभी फ़ाइला की निषेचन विधि लिखिए।", a:"आंतरिक: पोरिफेरा, प्लैटीहेल्मिन्थीस, एस्केहेल्मिन्थीस, आर्थोपोडा; बाह्य: टीनोफोरा, एनेलिडा, एकाइनोडर्मेटा, हेमीकॉर्डेटा; दोनों: सीलेंटरेटा, मोलस्का, कॉर्डेटा", nl:"सभी संघों में निषेचन विधि की तुलना।", r:"Biohack Q310 (NEET) • NCERT Class 11 Ch 4"},
+  {n:311, t:"फ़ाइला की तुलना", b:"pyq", q:"सभी फ़ाइला की परिवर्धन विधि लिखिए।", a:"अप्रत्यक्ष: पोरिफेरा, सीलेंटरेटा, टीनोफोरा, प्लैटीहेल्मिन्थीस, एनेलिडा, मोलस्का, एकाइनोडर्मेटा, हेमीकॉर्डेटा; दोनों (प्रत्यक्ष/अप्रत्यक्ष): एस्केहेल्मिन्थीस, आर्थोपोडा, कॉर्डेटा", nl:"सभी संघों में परिवर्धन विधि की तुलना।", r:"Biohack Q311 (NEET) • NCERT Class 11 Ch 4"},
+  {n:312, t:"फ़ाइला की तुलना", b:"", q:"बताएं कि किस फ़ाइला में लिंग अलग हैं और किसमें नहीं हैं।", a:"अलग नहीं (उभयलिंगी): पोरिफेरा, सीलेंटरेटा, टीनोफोरा, प्लैटीहेल्मिन्थीस; अलग (एकलिंगी): एस्केहेल्मिन्थीस, अधिकांश आर्थोपोडा, अधिकांश मोलस्का, एकाइनोडर्मेटा, हेमीकॉर्डेटा, कॉर्डेटा; दोनों: एनेलिडा", nl:"सभी संघों में लिंग विभाजन की स्थिति।", r:"Biohack Q312 • NCERT Class 11 Ch 4"},
+  {n:313, t:"फ़ाइला की तुलना", b:"", q:"प्रत्येक संघ का मुख्य निवास स्थान (Habitat) बताएं।", a:"पोरिफेरा: सामान्यतः समुद्री; सीलेंटरेटा: अधिकतर समुद्री; टीनोफोरा, एकाइनोडर्मेटा, हेमीकॉर्डेटा: विशेष रूप से समुद्री; प्लैटीहेल्मिन्थीस: अधिकतर अंतःपरजीवी; एस्केहेल्मिन्थीस, आर्थोपोडा, कॉर्डेटा: सर्वव्यापी; एनेलिडा: जलीय/स्थलीय; मोलस्का: जलीय व स्थलीय", nl:"सभी 11 प्रमुख संघों के आवास।", r:"Biohack Q313 • NCERT Class 11 Ch 4"},
+  {n:314, t:"क्लास (वर्ग) की तुलना", b:"", q:"वर्टीब्रेटा के सभी वर्गों की निषेचन विधियों की तुलना करें।", a:"बाह्य: Cyclostomata, Osteichthyes, Amphibia; आंतरिक: Chondrichthyes, Reptilia, Aves, Mammalia", nl:"कशेरुकियों के सातों वर्गों में निषेचन।", r:"Biohack Q314 • NCERT Class 11 Ch 4"},
+  {n:315, t:"क्लास (वर्ग) की तुलना", b:"pyq", q:"वर्टीब्रेटा के सभी वर्गों की अण्डज / जरायुज की तुलना करें।", a:"अण्डज (Oviparous): Cyclostomata, Osteichthyes, Amphibia, Reptilia, Aves; जरायुज (Viviparous): Chondrichthyes, Mammalia (प्लैटिपस अपवाद)", nl:"कशेरुकियों के सभी वर्गों में प्रजनन प्रकार।", r:"Biohack Q315 (NEET) • NCERT Class 11 Ch 4"},
+  {n:316, t:"क्लास (वर्ग) की तुलना", b:"", q:"वर्टीब्रेटा के सभी वर्गों के परिवर्धन के तरीकों की तुलना करें।", a:"अप्रत्यक्ष: Cyclostomata, Amphibia; प्रत्यक्ष: Chondrichthyes, Osteichthyes, Reptilia, Aves, Mammalia", nl:"कशेरुकियों के सभी वर्गों में परिवर्धन विधि।", r:"Biohack Q316 • NCERT Class 11 Ch 4"},
+  {n:317, t:"क्लास (वर्ग) की तुलना", b:"yield", q:"Vertebrata के सभी वर्गों में असमतापी (Poikilothermous) / समतापी (Homoiothermous) की तुलना करें।", a:"असमतापी: Cyclostomata, Chondrichthyes, Osteichthyes, Amphibia, Reptilia; समतापी: Aves, Mammalia", nl:"केवल पक्षी (Aves) और स्तनधारी (Mammalia) समतापी होते हैं।", r:"Biohack Q317 • NCERT Class 11 Ch 4"},
+  {n:318, t:"NCERT Punch — वर्गीकरण का आधार", b:"", q:"वर्गीकरण नई वर्णित जातियों को एक सुव्यवस्थित स्थान प्रदान करने में सहायता करता है। (सही/गलत)", a:"सत्य", nl:"वर्गीकरण नई वर्णित जातियों को उचित स्थान प्रदान करने में सहायक है।", r:"NCERT Punch Q1 • NCERT Class 11 Ch 4"},
+  {n:319, t:"NCERT Punch — वर्गीकरण का आधार", b:"", q:"स्पंजों में कोशिकाएँ ढीले कोशिका-समूहों के रूप में व्यवस्थित होती हैं, अर्थात् इनमें कोशिकीय स्तर का संगठन पाया जाता है। (सही/गलत)", a:"सत्य", nl:"स्पंजों में कोशिकीय स्तर का संगठन पाया जाता है।", r:"NCERT Punch Q2 • NCERT Class 11 Ch 4"},
+  {n:320, t:"NCERT Punch — वर्गीकरण का आधार", b:"", q:"सीलेंटरेट्स में कोशिकाओं की व्यवस्था स्पंजों की तुलना में कम जटिल होती है। (सही/गलत)", a:"असत्य (अधिक जटिल होती है)", nl:"सीलेंट्रेटा में कोशिकाओं की व्यवस्था स्पंज की तुलना में अधिक जटिल होती है।", r:"NCERT Punch Q3 • NCERT Class 11 Ch 4"},
+  {n:321, t:"NCERT Punch — वर्गीकरण का आधार", b:"", q:"प्राणियों के विभिन्न समूहों में अंग-तंत्र समान प्रकार की जटिलता का प्रतिरूप प्रदर्शित करते हैं। (सही/गलत)", a:"असत्य (विभिन्न प्रकार की जटिलताओं के प्रतिरूप प्रदर्शित करते हैं)", nl:"जंतुओं के विभिन्न समूहों में अंग तंत्र विभिन्न प्रकार की जटिलताओं के प्रतिरूप प्रदर्शित करते हैं।", r:"NCERT Punch Q4 • NCERT Class 11 Ch 4"},
+  {n:322, t:"NCERT Punch — वर्गीकरण का आधार", b:"", q:"बहिर्वचा और अंतर्वचा के बीच एक विभेदित परत, मीसोग्लिया, उपस्थित होती है। (सही/गलत)", a:"असत्य (एक अविभेदित परत होती है)", nl:"बाह्यत्वचा और अंतस्त्वचा के बीच एक अविभेदित परत मीसोग्लिया उपस्थित होती है।", r:"NCERT Punch Q5 • NCERT Class 11 Ch 4"},
+  {n:323, t:"NCERT Punch — वर्गीकरण का आधार", b:"", q:"पृष्ठरज्जु मध्यत्वचा से उत्पन्न एक दण्डाकार संरचना है, जो कुछ प्राणियों में भ्रूणीय विकास के दौरान अधर सतह पर बनती है। (सही/गलत)", a:"असत्य (पृष्ठ / dorsal भाग में बनती है)", nl:"पृष्ठरज्जु मध्यत्वचा से व्युत्पन्न शलाका जैसी संरचना है जो पृष्ठ भाग में बनती है।", r:"NCERT Punch Q6 • NCERT Class 11 Ch 4"},
+  {n:324, t:"NCERT Punch — पोरिफेरा", b:"", q:"पोरिफेरा संघ के सदस्यों को सामान्यतः _____ कहा जाता है।", a:"स्पंज (Sponges)", nl:"पोरिफेरा संघ के सदस्यों को सामान्यतः स्पंज कहते हैं।", r:"NCERT Punch Q7 • NCERT Class 11 Ch 4"},
+  {n:325, t:"NCERT Punch — पोरिफेरा", b:"", q:"स्पंज सामान्यतः समुद्री होते हैं तथा सभी असममित प्राणी होते हैं। (सही/गलत)", a:"असत्य (अधिकांशतः असममित होते हैं, सभी नहीं)", nl:"स्पंज सामान्यतः लवणीय और अधिकांशतः असममित जंतु होते हैं।", r:"NCERT Punch Q8 • NCERT Class 11 Ch 4"},
+  {n:326, t:"NCERT Punch — पोरिफेरा", b:"", q:"कॉलर कोशिकाओं को _____ भी कहा जाता है।", a:"कीप कोशिकाएँ / कोएनोसाइट (Choanocytes)", nl:"कोएनोसाइट को कॉलर कोशिकाएँ भी कहते हैं।", r:"NCERT Punch Q9 • NCERT Class 11 Ch 4"},
+  {n:327, t:"NCERT Punch — पोरिफेरा", b:"", q:"स्पंजों में कॉलर कोशिकाएँ ऑस्कुलम तथा नलिकाओं की आंतरिक परत बनाती हैं। (सही/गलत)", a:"असत्य (स्पंजगुहा और नालों को आस्तरित करती हैं)", nl:"कॉलर कोशिकाएँ स्पंजगुहा और नालों को आस्तरित करती हैं।", r:"NCERT Punch Q10 • NCERT Class 11 Ch 4"},
+  {n:328, t:"NCERT Punch — पोरिफेरा", b:"", q:"स्पंजों में अलैंगिक प्रजनन _____ द्वारा तथा लैंगिक प्रजनन _____ द्वारा होता है।", a:"विखंडन (Fragmentation), युग्मकों का निर्माण (Formation of gametes)", nl:"अलैंगिक जनन विखंडन द्वारा तथा लैंगिक जनन युग्मकों के निर्माण द्वारा होता है।", r:"NCERT Punch Q11 • NCERT Class 11 Ch 4"},
+  {n:329, t:"NCERT Punch — पोरिफेरा", b:"yield", q:"स्पंजों में निषेचन बाह्य होता है तथा विकास अप्रत्यक्ष होता है। (सही/गलत)", a:"असत्य (निषेचन आंतरिक होता है)", nl:"स्पंजों में निषेचन आंतरिक होता है तथा विकास अप्रत्यक्ष होता है।", r:"NCERT Punch Q12 • NCERT Class 11 Ch 4"},
+  {n:330, t:"NCERT Punch — सीलेंटरेटा", b:"", q:"सीलेंटरेट्स को _____ के नाम से भी जाना जाता है।", a:"निडेरिया (Cnidaria)", nl:"सीलेंटरेट्स को निडेरिया नाम से भी जाना जाता है।", r:"NCERT Punch Q13 • NCERT Class 11 Ch 4"},
+  {n:331, t:"NCERT Punch — सीलेंटरेटा", b:"", q:"निडेरियनों में पाई जाने वाली डंक कोशिका (स्टिंगिंग कैप्सूल) को _____ कहा जाता है।", a:"दंशकोशिका (Cnidoblast / Nematocyst)", nl:"दंशकोशिका में दंश पुटिका पाई जाती है।", r:"NCERT Punch Q14 • NCERT Class 11 Ch 4"},
+  {n:332, t:"NCERT Punch — सीलेंटरेटा", b:"", q:"निडेरियनों में पार्श्व रूप से स्थित मुख जठर गुहा पाई जाती है, जिसमें केवल एक ही छिद्र होता है। (सही/गलत)", a:"असत्य (केंद्रीय जठर-संवहनी गुहा होती है)", nl:"इनमें केंद्रीय जठर-संवहनी गुहा होती है जिसका एकल द्वार अधोमुख पर होता है।", r:"NCERT Punch Q15 • NCERT Class 11 Ch 4"},
+  {n:333, t:"NCERT Punch — सीलेंटरेटा", b:"", q:"निडेरियनों में शरीर के दो मूल रूप पाए जाते हैं, जिन्हें _____ तथा _____ कहा जाता है।", a:"पॉलिप, मेड्यूसा", nl:"पॉलिप और मेड्यूसा निडेरिया के दो शारीरिक रूप हैं।", r:"NCERT Punch Q16 • NCERT Class 11 Ch 4"},
+  {n:334, t:"NCERT Punch — सीलेंटरेटा", b:"", q:"निडेरियनों में पॉलीप एक स्थिर एवं बेलनाकार रूप होता है, जैसे हाइड्रा, ऑरेलिया आदि। (सही/गलत)", a:"असत्य (हाइड्रा, एडमसिया पॉलिप हैं; ऑरेलिया मेड्यूसा है)", nl:"पॉलिप का उदाहरण हाइड्रा और एडमसिया हैं।", r:"NCERT Punch Q17 • NCERT Class 11 Ch 4"},
+  {n:335, t:"NCERT Punch — सीलेंटरेटा", b:"yield", q:"ओबेलिया में पॉलीप लैंगिक रूप से मेड्यूसा का निर्माण करते हैं तथा मेड्यूसा अलैंगिक रूप से पॉलीप का निर्माण करते हैं। (सही/गलत)", a:"असत्य (पॉलिप अलैंगिक से मेड्यूसा और मेड्यूसा लैंगिक से पॉलिप बनाते हैं)", nl:"ओबेलिया में पीढ़ी एकान्तरण पाया जाता है।", r:"NCERT Punch Q18 • NCERT Class 11 Ch 4"},
+  {n:336, t:"NCERT Punch — टीनोफोरा", b:"", q:"टीनोफोरा को सामान्यतः _____ या _____ कहा जाता है।", a:"समुद्री अखरोट (Sea walnuts), कंकतधर (Comb jellies)", nl:"टीनोफोरा को समुद्री अखरोट या कंकतधर कहते हैं।", r:"NCERT Punch Q19 • NCERT Class 11 Ch 4"},
+  {n:337, t:"NCERT Punch — टीनोफोरा", b:"", q:"टीनोफोरा पूर्णतः समुद्री, द्विपार्श्व सममित द्विस्तरीय प्राणी होते हैं। (सही/गलत)", a:"असत्य (अरीय / Radial सममित होते हैं)", nl:"टीनोफोर पूर्णतः समुद्री, अरीय सममित और द्विकोरिक जीव हैं।", r:"NCERT Punch Q20 • NCERT Class 11 Ch 4"},
+  {n:338, t:"NCERT Punch — टीनोफोरा", b:"", q:"टीनोफोरा के शरीर पर कशाभयुक्त कंघी प्लेटों की दस बाह्य पंक्तियाँ पाई जाती हैं। (सही/गलत)", a:"असत्य (आठ पक्ष्माभी कंकत पट्टिकाएँ होती हैं)", nl:"शरीर में आठ बाह्य पक्ष्माभी कंकत पट्टिकाएँ होती हैं।", r:"NCERT Punch Q21 • NCERT Class 11 Ch 4"},
+  {n:339, t:"NCERT Punch — टीनोफोरा", b:"", q:"टीनोफोरा में पाचन केवल बाह्यकोशिकीय होता है। (सही/गलत)", a:"असत्य (बाह्य और अंतःकोशिकीय दोनों प्रकार का होता है)", nl:"टीनोफोर में पाचन बाह्य व अंतःकोशिकीय दोनों होता है।", r:"NCERT Punch Q22 • NCERT Class 11 Ch 4"},
+  {n:340, t:"NCERT Punch — टीनोफोरा", b:"", q:"टीनोफोरा में जैवदीप्ति स्पष्ट रूप से पाई जाती है। (सही/गलत)", a:"सत्य", nl:"जीवसंदीप्ति टीनोफोरा की मुख्य विशेषता है।", r:"NCERT Punch Q23 • NCERT Class 11 Ch 4"},
+  {n:341, t:"NCERT Punch — टीनोफोरा", b:"", q:"टीनोफोरा में निषेचन आंतरिक होता है तथा विकास अप्रत्यक्ष होता है। (सही/गलत)", a:"असत्य (निषेचन बाह्य होता है)", nl:"टीनोफोर में निषेचन बाह्य तथा परिवर्धन अप्रत्यक्ष होता है।", r:"NCERT Punch Q24 • NCERT Class 11 Ch 4"},
+  {n:342, t:"NCERT Punch — प्लैटीहेल्मिन्थीस", b:"", q:"प्लैटीहेल्मिन्थीस में शरीर पृष्ठ-उदर दिशा में चपटा होता है, इसलिए इन्हें _____ भी कहा जाता है।", a:"चपटे कृमि (Flatworms)", nl:"पृष्ठाधर रूप से चपटे होने के कारण इन्हें चपटे कृमि कहते हैं।", r:"NCERT Punch Q25 • NCERT Class 11 Ch 4"},
+  {n:343, t:"NCERT Punch — प्लैटीहेल्मिन्थीस", b:"", q:"प्लैटीहेल्मिन्थीस प्रायः बाह्य परजीवी होते हैं। (सही/गलत)", a:"असत्य (अधिकांशतः अंतःपरजीवी होते हैं)", nl:"ये अधिकांशतः अंतःपरजीवी होते हैं।", r:"NCERT Punch Q26 • NCERT Class 11 Ch 4"},
+  {n:344, t:"NCERT Punch — प्लैटीहेल्मिन्थीस", b:"", q:"चपटे कृमि द्विपार्श्व सममित, त्रिस्तरीय तथा प्रगुहायुक्त प्राणी होते हैं। (सही/गलत)", a:"असत्य (अप्रगुही / Acoelomate होते हैं)", nl:"ये द्विपार्श्व सममित, त्रिकोरिक व अप्रगुही प्राणी हैं।", r:"NCERT Punch Q27 • NCERT Class 11 Ch 4"},
+  {n:345, t:"NCERT Punch — प्लैटीहेल्मिन्थीस", b:"", q:"प्लैटीहेल्मिन्थीस में परजीवी रूपों में हुक तथा सकर उपस्थित होते हैं। (सही/गलत)", a:"सत्य", nl:"परजीवी रूपों में अंकुश व चूषक होते हैं।", r:"NCERT Punch Q28 • NCERT Class 11 Ch 4"},
+  {n:346, t:"NCERT Punch — प्लैटीहेल्मिन्थीस", b:"", q:"प्लैटीहेल्मिन्थीस में प्रोटोनैफ्रिडिया कहलाने वाली विशिष्ट कोशिकाएँ परासरण नियमन तथा उत्सर्जन में सहायक होती हैं। (सही/गलत)", a:"असत्य (NCERT भाषा में ज्वाला कोशिकाएँ / Flame cells कहा जाता है)", nl:"ज्वाला कोशिकाएँ परासरण नियंत्रण व उत्सर्जन में सहायक हैं।", r:"NCERT Punch Q29 • NCERT Class 11 Ch 4"},
+  {n:347, t:"NCERT Punch — प्लैटीहेल्मिन्थीस", b:"", q:"प्लैटीहेल्मिन्थीस के कुछ सदस्य, जैसे _____ में उच्च पुनरुद्भवन क्षमता पाई जाती है।", a:"प्लेनेरिया (Planaria)", nl:"प्लेनेरिया में पुनरुद्भवन की उच्च क्षमता होती है।", r:"NCERT Punch Q30 • NCERT Class 11 Ch 4"},
+  {n:348, t:"NCERT Punch — एस्केहेल्मिन्थीस", b:"", q:"एस्केहेल्मिन्थीस का शरीर अनुप्रस्थ काट में _____ दिखाई देता है।", a:"गोलाकार (Circular)", nl:"अनुप्रस्थ काट में गोलाकार होने के कारण इन्हें गोलकृमि कहते हैं।", r:"NCERT Punch Q31 • NCERT Class 11 Ch 4"},
+  {n:349, t:"NCERT Punch — एस्केहेल्मिन्थीस", b:"", q:"गोलकृमियों में _____ स्तर का शरीर संगठन पाया जाता है।", a:"अंग-तंत्र (Organ-system)", nl:"गोलकृमियों में अंग-तंत्र स्तर का शरीर संगठन होता है।", r:"NCERT Punch Q32 • NCERT Class 11 Ch 4"},
+  {n:350, t:"NCERT Punch — एस्केहेल्मिन्थीस", b:"", q:"एस्केहेल्मिन्थीस द्विपार्श्व सममित, त्रिस्तरीय तथा अप्रगुहायुक्त प्राणी होते हैं। (सही/गलत)", a:"असत्य (कूटप्रगुही / Pseudocoelomate होते हैं)", nl:"एस्केहेल्मिन्थीस कूटप्रगुही प्राणी होते हैं।", r:"NCERT Punch Q33 • NCERT Class 11 Ch 4"},
+  {n:351, t:"NCERT Punch — एस्केहेल्मिन्थीस", b:"", q:"एस्केहेल्मिन्थीस में एक उत्सर्जी नलिका, उत्सर्जी रंध्र के माध्यम से शरीर गुहा से अपशिष्ट पदार्थों को बाहर निकालती है। (सही/गलत)", a:"सत्य", nl:"उत्सर्जी नाल अपशिष्ट पदार्थों को उत्सर्जन रंध्र द्वारा बाहर निकालती है।", r:"NCERT Punch Q34 • NCERT Class 11 Ch 4"},
+  {n:352, t:"NCERT Punch — एस्केहेल्मिन्थीस", b:"", q:"एस्केहेल्मिन्थीस में प्रायः नर मादा की तुलना में अधिक लंबे होते हैं। (सही/गलत)", a:"असत्य (मादा नर से लंबी होती है)", nl:"इनमें प्रायः मादा नर से लंबी होती है।", r:"NCERT Punch Q35 • NCERT Class 11 Ch 4"},
+  {n:353, t:"NCERT Punch — एस्केहेल्मिन्थीस", b:"", q:"एस्केरिस को _____ के नाम से भी जाना जाता है।", a:"गोलकृमि (Roundworm)", nl:"एस्केरिस का सामान्य नाम गोलकृमि है।", r:"NCERT Punch Q36 • NCERT Class 11 Ch 4"},
+  {n:354, t:"NCERT Punch — एनेलिडा", b:"", q:"एनेलिडा में _____ स्तर का शरीर संगठन तथा _____ सममिति पाई जाती है।", a:"अंग-तंत्र, द्विपार्श्व (Bilateral)", nl:"एनेलिड अंग-तंत्र स्तर के संगठन व द्विपार्श्व सममित प्राणी हैं।", r:"NCERT Punch Q37 • NCERT Class 11 Ch 4"},
+  {n:355, t:"NCERT Punch — एनेलिडा", b:"", q:"एनेलिडा त्रिस्तरीय, खंडित तथा कूटगुहा युक्त प्राणी होते हैं। (सही/गलत)", a:"असत्य (प्रगुही / Coelomate होते हैं)", nl:"एनेलिड त्रिकोरिकी, विखंडित और प्रगुही प्राणी होते हैं।", r:"NCERT Punch Q38 • NCERT Class 11 Ch 4"},
+  {n:356, t:"NCERT Punch — एनेलिडा", b:"", q:"एनेलिडा में पार्श्वीय तथा वलयाकार पेशियाँ पाई जाती हैं, जो गमन में सहायक होती हैं। (सही/गलत)", a:"असत्य (अनुदैर्ध्य / Longitudinal और वृत्ताकार / Circular पेशियाँ होती हैं)", nl:"अनुदैर्ध्य एवं वृत्ताकार पेशियाँ गमन में सहायक हैं।", r:"NCERT Punch Q39 • NCERT Class 11 Ch 4"},
+  {n:357, t:"NCERT Punch — एनेलिडा", b:"", q:"नेरीस में पार्श्वीय उपांग पाए जाते हैं, जिन्हें _____ कहा जाता है।", a:"पार्श्वपाद / पैरापोडिया (Parapodia)", nl:"नेरीस में पैरापोडिया तैरने में सहायता करते हैं।", r:"NCERT Punch Q40 • NCERT Class 11 Ch 4"},
+  {n:358, t:"NCERT Punch — एनेलिडा", b:"", q:"एनेलिडा में तंत्रिका तंत्र युग्मित गैंग्लिया से बना होता है, जो अधर तंत्रिकाओं द्वारा द्विगुणित पृष्ठीय तंत्रिका रज्जु से जुड़े होते हैं। (सही/गलत)", a:"असत्य (पार्श्व तंत्रिकाओं द्वारा दोहरी अधर तंत्रिका रज्जु से जुड़ा होता है)", nl:"तंत्रिका तंत्र दोहरी अधर तंत्रिका रज्जु से जुड़ा होता है।", r:"NCERT Punch Q41 • NCERT Class 11 Ch 4"},
+  {n:359, t:"NCERT Punch — एनेलिडा", b:"", q:"नेरीस एक जलीय रूप, उभयलिंगी होता है, परंतु केंचुए एवं जोंक द्विलिंगी होते हैं। (सही/गलत)", a:"असत्य (नेरीस एकलिंगी है, जबकि केंचुए व जोंक उभयलिंगी होते हैं)", nl:"नेरीस एकलिंगी है किंतु केंचुए और जोंक उभयलिंगी हैं।", r:"NCERT Punch Q42 • NCERT Class 11 Ch 4"},
+  {n:360, t:"NCERT Punch — आर्थोपोडा", b:"", q:"पृथ्वी पर नामित सभी जातियों में से एक-तिहाई से अधिक आर्थोपोडा के सदस्य हैं। (सही/गलत)", a:"असत्य (दो-तिहाई से अधिक)", nl:"पृथ्वी पर सभी नामित प्रजातियों में से दो-तिहाई से अधिक आर्थोपोड हैं।", r:"NCERT Punch Q43 • NCERT Class 11 Ch 4"},
+  {n:361, t:"NCERT Punch — आर्थोपोडा", b:"", q:"स्टैटोसिस्ट को _____ के नाम से भी जाना जाता है।", a:"संतुलन अंग (Balance organ / संतुलनपुटी)", nl:"स्टैटोसिस्ट संतुलन अंग का कार्य करते हैं।", r:"NCERT Punch Q44 • NCERT Class 11 Ch 4"},
+  {n:362, t:"NCERT Punch — आर्थोपोडा", b:"", q:"आर्थोपोडा में उत्सर्जन _____ के माध्यम से होता है।", a:"मैलपीगी नलिकाएँ (Malpighian tubules)", nl:"उत्सर्जन मैलपीगी नलिकाओं द्वारा होता है।", r:"NCERT Punch Q45 • NCERT Class 11 Ch 4"},
+  {n:363, t:"NCERT Punch — आर्थोपोडा", b:"", q:"आर्थोपोडा प्रायः जरायुज होते हैं। (सही/गलत)", a:"असत्य (अधिकांशतः अंडप्रजक होते हैं)", nl:"आर्थोपोड अधिकांशतः अंडप्रजक होते हैं।", r:"NCERT Punch Q46 • NCERT Class 11 Ch 4"},
+  {n:364, t:"NCERT Punch — आर्थोपोडा", b:"", q:"_____ को जीवित जीवाश्म कहा जाता है।", a:"लिम्युलस (Limulus / किंग क्रैब)", nl:"लिम्युलस को जीवित जीवाश्म कहा जाता है।", r:"NCERT Punch Q47 • NCERT Class 11 Ch 4"},
+  {n:365, t:"NCERT Punch — मोलस्का", b:"", q:"मोलस्का प्राणियों का तीसरा सबसे बड़ा संघ है। (सही/गलत)", a:"असत्य (दूसरा सबसे बड़ा प्राणी संघ है)", nl:"मोलस्का दूसरा सबसे बड़ा प्राणी संघ है।", r:"NCERT Punch Q48 • NCERT Class 11 Ch 4"},
+  {n:366, t:"NCERT Punch — मोलस्का", b:"", q:"मोलस्का द्विपार्श्व सममित, त्रिस्तरीय तथा अप्रगुहायुक्त प्राणी होते हैं। (सही/गलत)", a:"असत्य (प्रगुही / Coelomate प्राणी होते हैं)", nl:"मोलस्क प्रगुही प्राणी होते हैं।", r:"NCERT Punch Q49 • NCERT Class 11 Ch 4"},
+  {n:367, t:"NCERT Punch — मोलस्का", b:"", q:"मोलस्का का शरीर कैल्शियमयुक्त खोल से ढका होता है तथा यह खंडित होता है। (सही/गलत)", a:"असत्य (अखंडित / unsegmented होता है)", nl:"मोलस्क का शरीर अखंडित होता है।", r:"NCERT Punch Q50 • NCERT Class 11 Ch 4"},
+  {n:368, t:"NCERT Punch — मोलस्का", b:"", q:"मोलस्का में त्वचा की एक कोमल एवं कैल्शियमयुक्त परत होती है, जो ककुद के ऊपर मेंटल बनाती है। (सही/गलत)", a:"असत्य (कोमल और स्पंजी परत होती है)", nl:"त्वचा की कोमल और स्पंजी परत ककुद के ऊपर प्रावार (मेंटल) बनाती है।", r:"NCERT Punch Q51 • NCERT Class 11 Ch 4"},
+  {n:369, t:"NCERT Punch — मोलस्का", b:"", q:"मोलस्का में अग्र सिर भाग में संवेदनशील स्पर्शक पाए जाते हैं। (सही/गलत)", a:"सत्य", nl:"अग्र सिर भाग पर संवेदी स्पर्शक पाए जाते हैं।", r:"NCERT Punch Q52 • NCERT Class 11 Ch 4"},
+  {n:370, t:"NCERT Punch — मोलस्का", b:"", q:"मोलस्का सामान्यतः द्विलिंगी तथा अंडज होते हैं और इनमें प्रत्यक्ष विकास होता है। (सही/गलत)", a:"असत्य (सामान्यतः एकलिंगी व अप्रत्यक्ष परिवर्धन वाले अंडप्रजक होते हैं)", nl:"मोलस्क सामान्यतः एकलिंगी और अप्रत्यक्ष परिवर्धन वाले अंडप्रजक होते हैं।", r:"NCERT Punch Q53 • NCERT Class 11 Ch 4"},
+  {n:371, t:"NCERT Punch — एकाइनोडर्मेटा", b:"", q:"एकाइनोडर्मेटा में कैल्शियमयुक्त अस्थिकाओं का बाह्य कंकाल पाया जाता है। (सही/गलत)", a:"असत्य (अंतःकंकाल / Endoskeleton होता है)", nl:"एकाइनोडर्म में कैल्शियमयुक्त अस्थिकाओं का अंतःकंकाल होता है।", r:"NCERT Punch Q54 • NCERT Class 11 Ch 4"},
+  {n:372, t:"NCERT Punch — एकाइनोडर्मेटा", b:"", q:"कुछ एकाइनोडर्मेटा समुद्री होते हैं। (सही/गलत)", a:"असत्य (सभी एकाइनोडर्म समुद्री होते हैं)", nl:"सभी एकाइनोडर्म अंग-तंत्र स्तर संगठन वाले समुद्री जीव हैं।", r:"NCERT Punch Q55 • NCERT Class 11 Ch 4"},
+  {n:373, t:"NCERT Punch — एकाइनोडर्मेटा", b:"", q:"वयस्क एकाइनोडर्मेटा द्विपार्श्व सममित होते हैं, जबकि इनके लार्वा त्रिज्यीय सममित होते हैं। (सही/गलत)", a:"असत्य (वयस्क अरीय व लार्वा द्विपार्श्व सममित होते हैं)", nl:"वयस्क अरीय रूप से सममित होते हैं लेकिन लार्वा द्विपार्श्व रूप से सममित होते हैं।", r:"NCERT Punch Q56 • NCERT Class 11 Ch 4"},
+  {n:374, t:"NCERT Punch — एकाइनोडर्मेटा", b:"", q:"एकाइनोडर्मेटा का मुख निचली (पृष्ठीय) सतह पर तथा गुदा ऊपरी (अधर) सतह पर स्थित होता है। (सही/गलत)", a:"असत्य (मुख निचले/अधर भाग में तथा गुदा ऊपरी/पृष्ठ भाग में होती है)", nl:"मुख अधर तल पर और गुदा पृष्ठ तल पर स्थित होती है।", r:"NCERT Punch Q57 • NCERT Class 11 Ch 4"},
+  {n:375, t:"NCERT Punch — एकाइनोडर्मेटा", b:"", q:"एकाइनोडर्मेटा की सबसे विशिष्ट विशेषता _____ की उपस्थिति है।", a:"जल संवहन तंत्र (Water vascular system)", nl:"जल संवहन तंत्र एकाइनोडर्मेटा की सबसे विशिष्ट विशेषता है।", r:"NCERT Punch Q58 • NCERT Class 11 Ch 4"},
+  {n:376, t:"NCERT Punch — एकाइनोडर्मेटा", b:"", q:"एकाइनोडर्मेटा में सुविकसित उत्सर्जन तंत्र पाया जाता है। (सही/गलत)", a:"असत्य (उत्सर्जन तंत्र अनुपस्थित होता है)", nl:"एकाइनोडर्मेटा में उत्सर्जन तंत्र अनुपस्थित होता है।", r:"NCERT Punch Q59 • NCERT Class 11 Ch 4"},
+  {n:377, t:"NCERT Punch — हेमीकॉर्डेटा", b:"", q:"स्टोमोकोर्ड एक ऐसी संरचना है जो _____ के समान होती है।", a:"पृष्ठरज्जु (Notochord)", nl:"स्टोमोकोर्ड एक ऐसी संरचना है जो पृष्ठरज्जू के समान होती है।", r:"NCERT Punch Q60 • NCERT Class 11 Ch 4"},
+  {n:378, t:"NCERT Punch — हेमीकॉर्डेटा", b:"", q:"हेमीकॉर्डेटा में कॉलर क्षेत्र में पाई जाने वाली अविकसित संरचना को _____ कहा जाता है।", a:"स्टोमोकोर्ड (Stomochord)", nl:"कॉलर क्षेत्र में पाई जाने वाली अविकसित संरचना को स्टोमोकोर्ड कहते हैं।", r:"NCERT Punch Q61 • NCERT Class 11 Ch 4"},
+  {n:379, t:"NCERT Punch — हेमीकॉर्डेटा", b:"", q:"हेमीकॉर्डेटा का शरीर बेलनाकार होता है तथा यह अग्र भाग में प्रोबोसिस, उसके बाद कॉलर तथा एक लंबे ट्रंक से मिलकर बना होता है। (सही/गलत)", a:"सत्य", nl:"हेमीकॉर्डेटा का शरीर बेलनाकार होता है तथा शुंड, कॉलर व ट्रंक में विभाजित रहता है।", r:"NCERT Punch Q62 • NCERT Class 11 Ch 4"},
+  {n:380, t:"NCERT Punch — हेमीकॉर्डेटा", b:"", q:"हेमीकॉर्डेटा में परिसंचरण तंत्र बंद प्रकार का होता है। (सही/गलत)", a:"असत्य (खुले प्रकार का होता है)", nl:"हेमीकॉर्डेटा में परिसंचरण तंत्र खुले प्रकार का होता है।", r:"NCERT Punch Q63 • NCERT Class 11 Ch 4"},
+  {n:381, t:"NCERT Punch — हेमीकॉर्डेटा", b:"", q:"हेमीकॉर्डेटा में श्वसन _____ के माध्यम से होता है।", a:"क्लोम (Gills)", nl:"हेमीकॉर्डेटा में श्वसन क्लोम के माध्यम से होता है।", r:"NCERT Punch Q64 • NCERT Class 11 Ch 4"},
+  {n:382, t:"NCERT Punch — हेमीकॉर्डेटा", b:"", q:"हेमीकॉर्डेटा में उत्सर्जन अंग _____ होता है।", a:"शुंड ग्रंथि (Proboscis gland)", nl:"हेमीकॉर्डेटा में उत्सर्जन अंग शुंड ग्रंथि होता है।", r:"NCERT Punch Q65 • NCERT Class 11 Ch 4"},
+  {n:383, t:"NCERT Punch — कॉर्डेटा", b:"", q:"कॉर्डेटा में पश्च-गुदा पुच्छ तथा खुला परिसंचरण तंत्र पाया जाता है। (सही/गलत)", a:"असत्य (बंद परिसंचरण तंत्र पाया जाता है)", nl:"कॉर्डेट में एक गुदा-पश्च पूंछ और बंद परिसंचरण तंत्र होता है।", r:"NCERT Punch Q66 • NCERT Class 11 Ch 4"},
+  {n:384, t:"NCERT Punch — यूरोकॉर्डेटा", b:"", q:"यूरोकॉर्डेटा को _____ के नाम से भी जाना जाता है।", a:"ट्यूनिकेटा (Tunicata)", nl:"यूरोकॉर्डेटा को ट्यूनिकेटा के नाम से भी जाना जाता है।", r:"NCERT Punch Q67 • NCERT Class 11 Ch 4"},
+  {n:385, t:"NCERT Punch — प्रोटोकॉर्डेटा", b:"", q:"प्रोटोकॉर्डेटा अलवणीय जल के प्राणी होते हैं। (सही/गलत)", a:"असत्य (पूर्णतः समुद्री होते हैं)", nl:"प्रोटोकॉर्डेट पूर्णतः समुद्री होते हैं।", r:"NCERT Punch Q68 • NCERT Class 11 Ch 4"},
+  {n:386, t:"NCERT Punch — सिफैलोकॉर्डेटा", b:"yield", q:"यूरोकॉर्डेटा में पृष्ठरज्जु सिर से पूँछ क्षेत्र तक विस्तृत होता है तथा पूरे जीवनकाल तक बना रहता है। (सही/गलत)", a:"असत्य (यह कथन सिफैलोकॉर्डेटा के लिए सत्य है; यूरोकॉर्डेटा में केवल लार्वा की पूंछ में होती है)", nl:"सिफैलोकॉर्डेटा में पृष्ठरज्जु सिर से पूँछ तक फैली रहती है और जीवन भर बनी रहती है।", r:"NCERT Punch Q69 • NCERT Class 11 Ch 4"},
+  {n:387, t:"NCERT Punch — सिफैलोकॉर्डेटा", b:"", q:"ब्रैंकियोस्टोमा को _____ अथवा _____ कहा जाता है।", a:"एम्फीऑक्सस (Amphioxus), लैंसलेट (Lancelet)", nl:"ब्रैंकियोस्टोमा को एम्फीऑक्सस या लैंसलेट कहते हैं।", r:"NCERT Punch Q70 • NCERT Class 11 Ch 4"},
+  {n:388, t:"NCERT Punch — वर्टीब्रेटा", b:"", q:"उपसंघ वर्टीब्रेटा के सदस्यों में वयस्क अवस्था में पृष्ठरज्जु उपस्थित होता है। (सही/गलत)", a:"असत्य (भ्रूणीय अवस्था में पाई जाती है, वयस्क में मेरुदंड में बदलती है)", nl:"उपसंघ वर्टीब्रेटा के सदस्यों में भ्रूणीय अवस्था के दौरान पृष्ठरज्जु पाई जाती है।", r:"NCERT Punch Q71 • NCERT Class 11 Ch 4"},
+  {n:389, t:"NCERT Punch — साइक्लोस्टोमेटा", b:"", q:"साइक्लोस्टोमेटा वर्ग के सभी जीवित सदस्य कुछ मछलियों पर अंतः परजीवी होते हैं। (सही/गलत)", a:"असत्य (बाह्य परजीवी / Ectoparasites होते हैं)", nl:"साइक्लोस्टोमेटा वर्ग के सभी जीवित सदस्य मछलियों पर बाह्य परजीवी होते हैं।", r:"NCERT Punch Q72 • NCERT Class 11 Ch 4"},
+  {n:390, t:"NCERT Punch — साइक्लोस्टोमेटा", b:"", q:"साइक्लोस्टोम्स में जबड़ों सहित चूषणीय तथा वृत्ताकार मुख पाया जाता है। (सही/गलत)", a:"असत्य (बिना जबड़ों के चूषक व वृत्ताकार मुख होता है)", nl:"साइक्लोस्टोम में बिना जबड़ों के चूसक और वृत्ताकार मुख होता है।", r:"NCERT Punch Q73 • NCERT Class 11 Ch 4"},
+  {n:391, t:"NCERT Punch — साइक्लोस्टोमेटा", b:"", q:"साइक्लोस्टोम्स में कपाल तथा कशेरुक स्तंभ रेशेदार होते हैं। (सही/गलत)", a:"असत्य (उपास्थिमय / Cartilaginous होते हैं)", nl:"साइक्लोस्टोम में कपाल और कशेरुक दंड उपास्थिमय होते हैं।", r:"NCERT Punch Q74 • NCERT Class 11 Ch 4"},
+  {n:392, t:"NCERT Punch — साइक्लोस्टोमेटा", b:"", q:"साइक्लोस्टोम्स अलवणीय जल में पाए जाते हैं, परंतु अंडोत्सर्जन के लिए समुद्री जल में प्रवास करते हैं। (सही/गलत)", a:"असत्य (समुद्री होते हैं, जनन के लिए अलवणीय जल में प्रवास करते हैं)", nl:"साइक्लोस्टोम समुद्री होते हैं लेकिन जनन के लिए अलवण जल में प्रवास करते हैं।", r:"NCERT Punch Q75 • NCERT Class 11 Ch 4"},
+  {n:393, t:"NCERT Punch — साइक्लोस्टोमेटा", b:"", q:"अंडोत्सर्जन के कुछ महीनों के भीतर साइक्लोस्टोम्स मर जाते हैं। (सही/गलत)", a:"सत्य (जनन के कुछ ही दिनों/महीनों के भीतर मर जाते हैं)", nl:"जनन के बाद कुछ ही दिनों के भीतर साइक्लोस्टोम मर जाते हैं।", r:"NCERT Punch Q76 • NCERT Class 11 Ch 4"},
+  {n:394, t:"NCERT Punch — साइक्लोस्टोमेटा", b:"", q:"पेट्रोमाइजोन को _____ के नाम से भी जाना जाता है।", a:"लैम्प्रे (Lamprey)", nl:"पेट्रोमाइजोन को लैम्प्रे के नाम से जाना जाता है।", r:"NCERT Punch Q77 • NCERT Class 11 Ch 4"},
+  {n:395, t:"NCERT Punch — कॉन्ड्रिक्थीज", b:"", q:"कॉन्ड्रिक्थीज में मुख पृष्ठीय स्थिति में होता है। (सही/गलत)", a:"असत्य (अधर / ventral भाग में स्थित होता है)", nl:"कॉन्ड्रिक्थीज में मुख अधर भाग में स्थित होता है।", r:"NCERT Punch Q78 • NCERT Class 11 Ch 4"},
+  {n:396, t:"NCERT Punch — कॉन्ड्रिक्थीज", b:"", q:"कॉन्ड्रिक्थीज में पृष्ठरज्जु पूरे जीवनकाल तक बना रहता है। (सही/गलत)", a:"सत्य", nl:"कॉन्ड्रिक्थीज में पृष्ठरज्जु पूरे जीवनकाल तक बना रहता है।", r:"NCERT Punch Q79 • NCERT Class 11 Ch 4"},
+  {n:397, t:"NCERT Punch — कॉन्ड्रिक्थीज", b:"", q:"कॉन्ड्रिक्थीज में गलफड़ा छिद्र पृथक-पृथक होते हैं तथा उन पर ऑपर्कुलम पाया जाता है। (सही/गलत)", a:"असत्य (ऑपर्कुलम / प्रच्छद के बिना होते हैं)", nl:"कॉन्ड्रिक्थीज में क्लोम छिद्र अलग-अलग होते हैं और प्रच्छद के बिना होते हैं।", r:"NCERT Punch Q80 • NCERT Class 11 Ch 4"},
+  {n:398, t:"NCERT Punch — कॉन्ड्रिक्थीज", b:"yield", q:"वायु कोष की उपस्थिति के कारण कॉन्ड्रिक्थीज को डूबने से बचने के लिए निरंतर तैरना पड़ता है। (सही/गलत)", a:"असत्य (वायु कोष की अनुपस्थिति के कारण)", nl:"वायु-कोश की अनुपस्थिति के कारण कॉन्ड्रिक्थीज को डूबने से बचने के लिए लगातार तैरना पड़ता है।", r:"NCERT Punch Q81 • NCERT Class 11 Ch 4"},
+  {n:399, t:"NCERT Punch — कॉन्ड्रिक्थीज", b:"", q:"कॉन्ड्रिक्थीज के कुछ सदस्यों में विद्युत अंग पाए जाते हैं, जैसे _____।", a:"टॉरपीडो (Torpedo)", nl:"टॉरपीडो में विद्युत अंग पाए जाते हैं।", r:"NCERT Punch Q82 • NCERT Class 11 Ch 4"},
+  {n:400, t:"NCERT Punch — कॉन्ड्रिक्थीज", b:"", q:"कॉन्ड्रिक्थीज में मादाओं के श्रोणि पंखों पर क्लैस्पर पाए जाते हैं। (सही/गलत)", a:"असत्य (नर के श्रोणि पंखों पर पाए जाते हैं)", nl:"कॉन्ड्रिक्थीज के नर में श्रोणि पंखों पर आलिंगक (क्लेस्पर) होते हैं।", r:"NCERT Punch Q83 • NCERT Class 11 Ch 4"},
+  {n:401, t:"NCERT Punch — ऑस्टिकथीज", b:"", q:"ऑस्टिकथीज में समुद्री तथा अलवणीय जल की मछलियाँ सम्मिलित होती हैं, जिनमें अस्थियुक्त बाह्य कंकाल पाया जाता है। (सही/गलत)", a:"असत्य (अस्थिल अंतःकंकाल होता है)", nl:"ऑस्टिकथीज में लवणीय तथा अलवणीय दोनों मछलियाँ आती हैं जिनका अंतःकंकाल अस्थिल होता है।", r:"NCERT Punch Q84 • NCERT Class 11 Ch 4"},
+  {n:402, t:"NCERT Punch — ऑस्टिकथीज", b:"", q:"ऑस्टिकथीज का शरीर धाराप्रवाह होता है। (सही/गलत)", a:"सत्य", nl:"ऑस्टिकथीज का शरीर धाराप्रवाह (धारारेखित) होता है।", r:"NCERT Punch Q85 • NCERT Class 11 Ch 4"},
+  {n:403, t:"NCERT Punch — ऑस्टिकथीज", b:"", q:"ऑस्टिकथीज में गलफड़ों के चार जोड़े होते हैं, जो प्रत्येक ओर ऑपर्कुलम से ढके होते हैं। (सही/गलत)", a:"सत्य", nl:"ऑस्टिकथीज में गलफड़ों के चार जोड़े होते हैं जो ऑपर्कुलम से ढके होते हैं।", r:"NCERT Punch Q86 • NCERT Class 11 Ch 4"},
+  {n:404, t:"NCERT Punch — ऑस्टिकथीज", b:"", q:"ऑस्टिकथीज में त्वचा साइक्लॉयड अथवा क्टीनॉयड शल्कों से ढकी होती है। (सही/गलत)", a:"सत्य", nl:"त्वचा साइक्लॉयड अथवा क्टीनॉयड शल्कों से ढकी होती है।", r:"NCERT Punch Q87 • NCERT Class 11 Ch 4"},
+  {n:405, t:"NCERT Punch — ऑस्टिकथीज", b:"", q:"ऑस्टिकथीज में हृदय _____ कक्षीय होता है।", a:"दो (2 — एक अलिंद व एक निलय)", nl:"ऑस्टिकथीज में हृदय द्विकक्षीय होता है।", r:"NCERT Punch Q88 • NCERT Class 11 Ch 4"},
+  {n:406, t:"NCERT Punch — ऑस्टिकथीज", b:"", q:"ऑस्टिकथीज प्रायः अंडज होते हैं तथा इनमें विकास अप्रत्यक्ष होता है। (सही/गलत)", a:"असत्य (परिवर्धन प्रत्यक्ष / direct होता है)", nl:"ऑस्टिकथीज अधिकांशतः अंडज होते हैं और परिवर्धन प्रत्यक्ष होता है।", r:"NCERT Punch Q89 • NCERT Class 11 Ch 4"},
+  {n:407, t:"NCERT Punch — उभयचर", b:"", q:"_____ एक पादरहित उभयचर है।", a:"इकथियोफिस (Ichthyophis)", nl:"इकथियोफिस एक पादविहीन उभयचर है।", r:"NCERT Punch Q90 • NCERT Class 11 Ch 4"},
+  {n:408, t:"NCERT Punch — उभयचर", b:"", q:"सभी उभयचरों में दो जोड़ी पाद होते हैं। (सही/गलत)", a:"असत्य (इकथियोफिस अपवाद है)", nl:"अधिकांश उभयचरों में दो जोड़ी पाद होते हैं, कुछ अपवादों को छोड़कर।", r:"NCERT Punch Q91 • NCERT Class 11 Ch 4"},
+  {n:409, t:"NCERT Punch — उभयचर", b:"", q:"उभयचरों में कर्णपटह कान का प्रतिनिधित्व करता है। (सही/गलत)", a:"सत्य", nl:"उभयचरों में कर्णपटह कान का प्रतिनिधित्व करता है।", r:"NCERT Punch Q92 • NCERT Class 11 Ch 4"},
+  {n:410, t:"NCERT Punch — उभयचर", b:"", q:"उभयचरों में श्वसन गलफड़ों, फेफड़ों तथा त्वचा के माध्यम से होता है। (सही/गलत)", a:"सत्य", nl:"उभयचरों में श्वसन गलफड़ों, फेफड़ों तथा त्वचा द्वारा होता है।", r:"NCERT Punch Q93 • NCERT Class 11 Ch 4"},
+  {n:411, t:"NCERT Punch — उभयचर", b:"", q:"उभयचरों में हृदय त्रिकक्षीय (एक अलिंद एवं दो निलय) होता है। (सही/गलत)", a:"असत्य (दो अलिंद एवं एक निलय होता है)", nl:"उभयचरों में हृदय तीन कोष्ठकों का (दो अलिंद तथा एक निलय) बना होता है।", r:"NCERT Punch Q94 • NCERT Class 11 Ch 4"},
+  {n:412, t:"NCERT Punch — उभयचर", b:"", q:"उभयचरों में निषेचन आंतरिक होता है। (सही/गलत)", a:"असत्य (निषेचन बाह्य / external होता है)", nl:"उभयचरों में निषेचन बाह्य होता है।", r:"NCERT Punch Q95 • NCERT Class 11 Ch 4"},
+  {n:413, t:"NCERT Punch — रेप्टिलिया", b:"", q:"सरीसृप वर्ग का नाम उनके रेंगने अथवा सरकने वाले गमन से संबंधित है। (सही/गलत)", a:"सत्य", nl:"सरीसृप वर्ग का नाम उनके रेंगने अथवा सरकने वाले गमन से संबंधित है।", r:"NCERT Punch Q96 • NCERT Class 11 Ch 4"},
+  {n:414, t:"NCERT Punch — रेप्टिलिया", b:"", q:"सरीसृपों का शरीर शुष्क एवं कशाभित त्वचा से ढका होता है, जिस पर अंतःत्वचीय शल्क अथवा स्क्यूट्स पाए जाते हैं। (सही/गलत)", a:"असत्य (शुष्क एवं श्रृंगित त्वचा, बाह्यत्वचीय शल्क या प्रशल्क होते हैं)", nl:"सरीसृपों का शरीर शुष्क एवं श्रृंगित त्वचा, बाह्यत्वचीय शल्क या प्रशल्क द्वारा ढका रहता है।", r:"NCERT Punch Q97 • NCERT Class 11 Ch 4"},
+  {n:415, t:"NCERT Punch — रेप्टिलिया", b:"", q:"सरीसृपों में बाह्य कर्ण छिद्र पाए जाते हैं। (सही/गलत)", a:"असत्य (बाह्य कर्ण छिद्र नहीं पाए जाते)", nl:"सरीसृपों में बाह्य कर्ण छिद्र नहीं पाए जाते हैं।", r:"NCERT Punch Q98 • NCERT Class 11 Ch 4"},
+  {n:416, t:"NCERT Punch — रेप्टिलिया", b:"", q:"सरीसृपों में हृदय सामान्यतः त्रिकक्षीय होता है, परंतु _____ में यह चतुर्कक्षीय होता है।", a:"मगरमच्छ (Crocodiles)", nl:"सरीसृपों में हृदय सामान्यतः त्रिकक्षीय होता है, परंतु मगरमच्छों में चतुर्कक्षीय होता है।", r:"NCERT Punch Q99 • NCERT Class 11 Ch 4"},
+  {n:417, t:"NCERT Punch — रेप्टिलिया", b:"", q:"कीलोनी तथा टेस्टूडो को सामान्यतः कछुआ तथा कछुआ (टर्टल) कहा जाता है। (सही/गलत)", a:"असत्य (टर्टल तथा टॉर्टाइज़ कहा जाता है)", nl:"कीलोन और टेस्टूडो को सामान्यतः टर्टल और टॉर्टाइज़ कहा जाता है।", r:"NCERT Punch Q100 • NCERT Class 11 Ch 4"},
+  {n:418, t:"NCERT Punch — रेप्टिलिया", b:"", q:"वाइपेरा को क्रेट के नाम से जाना जाता है। (सही/गलत)", a:"असत्य (वाइपर के रूप में जाना जाता है)", nl:"वाइपेरा को वाइपर के रूप में जाना जाता है।", r:"NCERT Punch Q101 • NCERT Class 11 Ch 4"},
+  {n:419, t:"NCERT Punch — एवीज", b:"", q:"पक्षियों के पश्च पाद पंखों में रूपांतरित होते हैं। (सही/गलत)", a:"असत्य (अग्रपाद रूपांतरित होकर पंख बनते हैं)", nl:"पक्षियों के अग्रपाद रूपांतरित होकर पंख बनते हैं।", r:"NCERT Punch Q102 • NCERT Class 11 Ch 4"},
+  {n:420, t:"NCERT Punch — एवीज", b:"", q:"पक्षियों के अग्र पाद सामान्यतः शल्कों से ढके होते हैं। (सही/गलत)", a:"असत्य (पश्च पाद में सामान्यतः शल्क होते हैं)", nl:"पक्षियों के पश्च पाद में सामान्यतः शल्क होते हैं।", r:"NCERT Punch Q103 • NCERT Class 11 Ch 4"},
+  {n:421, t:"NCERT Punch — एवीज", b:"", q:"पक्षियों के पश्च पाद चलने, तैरने अथवा वृक्षों की शाखाओं को पकड़ने के लिए रूपांतरित होते हैं। (सही/गलत)", a:"सत्य", nl:"पक्षियों के पश्च पाद चलने, तैरने अथवा वृक्षों की शाखाओं को पकड़ने के लिए रूपांतरित होते हैं।", r:"NCERT Punch Q104 • NCERT Class 11 Ch 4"},
+  {n:422, t:"NCERT Punch — एवीज", b:"", q:"पक्षियों की त्वचा शुष्क होती है तथा पूँछ के सिरे पर स्थित तेल ग्रंथि के अतिरिक्त अन्य कोई ग्रंथि नहीं पाई जाती। (सही/गलत)", a:"सत्य", nl:"पूँछ के आधार पर तेल ग्रंथि को छोड़कर पक्षियों की त्वचा ग्रंथिविहीन और शुष्क होती है।", r:"NCERT Punch Q105 • NCERT Class 11 Ch 4"},
+  {n:423, t:"NCERT Punch — एवीज", b:"", q:"पक्षियों का अंतः कंकाल पूर्णतः अस्थिकृत होता है तथा लंबी अस्थियाँ वायु गुहाओं के कारण खोखली होती हैं। (सही/गलत)", a:"सत्य", nl:"पक्षियों का अंतःकंकाल पूर्णतः अस्थिकृत होता है तथा लंबी अस्थियाँ वायु गुहाओं के कारण खोखली होती हैं।", r:"NCERT Punch Q106 • NCERT Class 11 Ch 4"},
+  {n:424, t:"NCERT Punch — एवीज", b:"", q:"पक्षियों के श्वसन तंत्र में अतिरिक्त कक्ष, अन्नकोष तथा गिजार्ड पाए जाते हैं। (सही/गलत)", a:"असत्य (पाचन मार्ग में अतिरिक्त कोष्ठ अन्नपुट व पेषणी होते हैं)", nl:"पक्षियों के पाचन मार्ग में अतिरिक्त कोष्ठ, जैसे अन्नपुट और पेषणी होते हैं।", r:"NCERT Punch Q107 • NCERT Class 11 Ch 4"},
+  {n:425, t:"NCERT Punch — स्तनधारी", b:"", q:"स्तनधारी विभिन्न प्रकार के आवासों में पाए जाते हैं — ध्रुवीय हिम प्रदेश, मरुस्थल, पर्वत, वन, घास के मैदान तथा अंधेरी गुफाएँ। (सही/गलत)", a:"सत्य", nl:"स्तनधारी विभिन्न आवासों में पाए जाते हैं।", r:"NCERT Punch Q108 • NCERT Class 11 Ch 4"},
+  {n:426, t:"NCERT Punch — स्तनधारी", b:"", q:"स्तनधारियों में कोई भी उड़ने या जल में रहने के लिए अनुकूलित नहीं हुआ है। (सही/गलत)", a:"असत्य (चमगादड़ व व्हेल अनुकूलित हैं)", nl:"कुछ स्तनधारी उड़ने या पानी में रहने के लिए अनुकूलित हो गए हैं, जैसे चमगादड़ और व्हेल।", r:"NCERT Punch Q109 • NCERT Class 11 Ch 4"},
+  {n:427, t:"NCERT Punch — स्तनधारी", b:"", q:"स्तनधारियों की त्वचा में बालों की उपस्थिति एक विशिष्ट विशेषता है। (सही/गलत)", a:"सत्य", nl:"स्तनधारियों की त्वचा में बालों की उपस्थिति एक विशिष्ट विशेषता है।", r:"NCERT Punch Q110 • NCERT Class 11 Ch 4"},
+  {n:428, t:"NCERT Punch — स्तनधारी", b:"", q:"स्तनधारियों में बाह्य कर्ण अथवा पिन्ना उपस्थित होते हैं। (सही/गलत)", a:"सत्य", nl:"स्तनधारियों में बाह्य कर्ण या कर्णपल्लव उपस्थित होते हैं।", r:"NCERT Punch Q111 • NCERT Class 11 Ch 4"},
+  {n:429, t:"NCERT Punch — स्तनधारी", b:"", q:"स्तनधारियों में हृदय _____ कक्षीय होता है।", a:"चार (4)", nl:"स्तनधारियों में हृदय चतुष्कोष्ठीय होता है।", r:"NCERT Punch Q112 • NCERT Class 11 Ch 4"},
+  {n:430, t:"NCERT Punch — स्तनधारी", b:"pyq", q:"स्तनधारी बिना किसी अपवाद के जरायुज होते हैं तथा इनमें विकास प्रत्यक्ष होता है। (सही/गलत)", a:"असत्य (प्लैटिपस अपवाद है; विकास प्रत्यक्ष होता है)", nl:"कुछ अपवादों (जैसे प्लैटिपस) को छोड़कर स्तनधारी सजीवप्रजक होते हैं और विकास प्रत्यक्ष होता है।", r:"NCERT Punch Q113 • NCERT Class 11 Ch 4"}
+];
+
+let ACTIVE_ITEMS = ALL_ITEMS.slice();
+const PER_PAGE = 40;
+let currentPage = 1;
+let isMuted = true;
+let speechSpeed = 1.0;
+let focusedIdx = 0;
+
+function getTotalPages() {
+  return Math.max(1, Math.ceil(ACTIVE_ITEMS.length / PER_PAGE));
+}
+
+function renderPage() {
+  const totalPages = getTotalPages();
+  if (currentPage > totalPages) currentPage = totalPages;
+  const start = (currentPage - 1) * PER_PAGE;
+  const end = Math.min(start + PER_PAGE, ACTIVE_ITEMS.length);
+  const container = document.getElementById('cardsContainer');
+  container.innerHTML = '';
+
+  for (let i = start; i < end; i++) {
+    const item = ACTIVE_ITEMS[i];
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.id = 'card-' + item.n;
+
+    let badgeHtml = '';
+    if (item.b === 'pyq') badgeHtml = '<span class="badge-pyq">PYQ • NEET • पहले आया हो</span>';
+    else if (item.b === 'yield') badgeHtml = '<span class="badge-yield">2027 • आगे आना हो</span>';
+
+    const qDisplay = item.q.replace(/_____/g, '<span class="blank">_____</span>');
+    const svgHtml = item.svg ? `<div class="svg-box">${item.svg}</div>` : '';
+
+    card.innerHTML = `
+      <div class="card-header">
+        <span class="q-num">Q.${item.n}</span>
+        <span class="q-topic">${item.t}</span>
+        ${badgeHtml}
+      </div>
+      <div class="q-text" onclick="toggleReveal(${item.n})">${qDisplay}</div>
+      ${svgHtml}
+      <div class="reveal-panel hidden" id="reveal-${item.n}" onclick="toggleReveal(${item.n})">
+        <div class="ans-line">Answer: ${item.a}</div>
+        <div class="ncert-box">
+          <div class="ncert-line"><strong>NCERT Line:</strong> ${item.nl}</div>
+          <div class="ref-line">Reference: ${item.r}</div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-accent" id="btn-open-${item.n}" onclick="toggleReveal(${item.n})">Open</button>
+      </div>
+    `;
+    container.appendChild(card);
+  }
+
+  const rangeLabel = ACTIVE_ITEMS.length ? `Items ${ACTIVE_ITEMS[start].n}–${ACTIVE_ITEMS[end-1].n} (${ACTIVE_ITEMS.length} total)` : 'No items';
+  document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages} (${rangeLabel})`;
+  document.getElementById('prevBtnBottom').disabled = (currentPage === 1);
+  document.getElementById('nextBtnBottom').disabled = (currentPage === totalPages);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function applyFilter() {
+  const mode = document.getElementById('filterSelect').value;
+  if (mode === 'pyq') ACTIVE_ITEMS = ALL_ITEMS.filter(x => x.b === 'pyq');
+  else if (mode === 'yield') ACTIVE_ITEMS = ALL_ITEMS.filter(x => x.b === 'yield');
+  else ACTIVE_ITEMS = ALL_ITEMS.slice();
+  currentPage = 1;
+  focusedIdx = 0;
+  renderPage();
+}
+
+function toggleReveal(n) {
+  const panel = document.getElementById('reveal-' + n);
+  const btn = document.getElementById('btn-open-' + n);
+  const isHidden = panel.classList.contains('hidden');
+  panel.classList.toggle('hidden');
+  btn.textContent = isHidden ? 'Close' : 'Open';
+  if (isHidden && !isMuted) {
+    const item = ALL_ITEMS.find(x => x.n === n);
+    if (item) speakHindi(`प्रश्न ${n}: ${item.q.replace(/_____/g,'खाली स्थान')}। उत्तर: ${item.a}`);
+  }
+}
+
+function speakHindi(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'hi-IN';
+  u.rate = speechSpeed;
+  window.speechSynthesis.speak(u);
+}
+
+function toggleMute() {
+  isMuted = !isMuted;
+  document.getElementById('muteBtn').textContent = isMuted ? 'Unmute' : 'Mute';
+  if (isMuted && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+function changeSpeed() {
+  speechSpeed = parseFloat(document.getElementById('speedSelect').value);
+}
+
+function toggleControlRoom() {
+  const body = document.getElementById('crBody');
+  const btn = document.getElementById('toggleCrBtn');
+  body.classList.toggle('hidden');
+  btn.textContent = body.classList.contains('hidden') ? 'Show Control Room' : 'Hide Control Room';
+}
+
+function prevPage() { if (currentPage > 1) { currentPage--; focusedIdx = 0; renderPage(); } }
+function nextPage() { if (currentPage < getTotalPages()) { currentPage++; focusedIdx = 0; renderPage(); } }
+function restartAll() { document.getElementById('filterSelect').value = 'all'; ACTIVE_ITEMS = ALL_ITEMS.slice(); currentPage = 1; focusedIdx = 0; renderPage(); }
+
+function focusNext() {
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(c => c.classList.remove('focused'));
+  if (cards.length === 0) return;
+  const c = cards[focusedIdx % cards.length];
+  c.classList.add('focused');
+  c.scrollIntoView({behavior: 'smooth', block: 'center'});
+  focusedIdx++;
+}
+
+renderPage();
+</script>
+</body>
+</html>

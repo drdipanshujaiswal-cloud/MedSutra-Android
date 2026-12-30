@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>प्राणी जगत — Master Deck (Batch 1 + 2) (NEET UG 2027 CBT_FLOW)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --accent: #1e3a8a;
+    --accent-soft: #dbeafe;
+    --ok-bg: #dcfce7;
+    --ok-fg: #166534;
+    --bad-bg: #fee2e2;
+    --bad-fg: #991b1b;
+    --hl-bg: #fef3c7;
+    --hl-fg: #78350f;
+    --y2027: #b45309;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .top-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+  }
+  .top-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .title-grp { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .title-grp h1 { font-size: 1.05rem; margin: 0; color: var(--accent); }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  button, select {
+    font-family: inherit;
+    font-size: 0.86rem;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.active { background: #0f766e; color: #fff; border-color: #0f766e; }
+  button.danger { background: #b91c1c; color: #fff; border-color: #b91c1c; }
+  .filter-note {
+    max-width: 920px;
+    margin: 10px auto 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #eff6ff;
+    border-left: 4px solid var(--accent);
+    font-size: 0.86rem;
+    color: #1e293b;
+  }
+  .hidden { display: none !important; }
+  .container { max-width: 920px; margin: 20px auto; padding: 0 16px 40px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.05);
+  }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .badge-2027 {
+    background: #fef3c7;
+    color: var(--y2027);
+    border: 1px solid var(--y2027);
+  }
+  .q-text { font-size: 1.15rem; font-weight: 600; margin: 0 0 16px; }
+  .hl { background: var(--hl-bg); color: var(--hl-fg); padding: 0 4px; border-radius: 4px; font-weight: 700; }
+  .opts { display: grid; gap: 10px; }
+  .opt {
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-size: 1rem;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .opt.selected { border-color: var(--accent); background: #eff6ff; }
+  .opt.correct { border-color: var(--ok-fg); background: var(--ok-bg); color: var(--ok-fg); font-weight: 700; }
+  .opt.wrong { border-color: var(--bad-fg); background: var(--bad-bg); color: var(--bad-fg); font-weight: 700; }
+  .feedback { margin-top: 16px; display: grid; gap: 10px; }
+  .ans-box {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    border-left: 4px solid var(--accent);
+  }
+  .ncert-box {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--ok-bg);
+    color: var(--ok-fg);
+    border: 1px solid #86efac;
+  }
+  .ref-line { font-size: 0.85rem; margin-top: 6px; opacity: 0.9; }
+  .nav-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 18px;
+  }
+  .tts-status { font-size: 0.82rem; color: var(--muted); }
+  .summary-box {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1.5px solid var(--accent);
+  }
+</style>
+</head>
+<body>
+<div class="top-wrap">
+  <div class="top-row" id="controlRoom">
+    <div class="title-grp">
+      <h1>प्राणी जगत — Master Deck (Batch 1 + 2)</h1>
+      <span class="badge">Control Room</span>
+      <span class="badge" id="timerBadge">Time: 40:00</span>
+    </div>
+    <div class="controls">
+      <button id="modeRev" class="active" onclick="setMode('Revision')">Revision</button>
+      <button id="modeTest" onclick="setMode('Test')">Test</button>
+      <button id="submitBtn" class="danger hidden" onclick="submitTest()">Submit Test</button>
+      <button id="muteBtn" aria-pressed="true" onclick="toggleMute()">Unmute</button>
+      <label for="speedSel" class="tts-status">Speed</label>
+      <select id="speedSel" onchange="updateSpeed()">
+        <option value="0.75">0.75x</option>
+        <option value="1" selected>1.0x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2.0x</option>
+        <option value="3">3.0x</option>
+      </select>
+      <button onclick="restartSet()">Restart</button>
+      <button onclick="focusQuestion()">Focus Question</button>
+      <button id="toggleBarBtn" onclick="toggleControlBar()">Hide</button>
+    </div>
+  </div>
+  <div class="filter-note" id="filterNote">
+    <strong>पाठ्यक्रम फ़िल्टर नोट:</strong> यह सेट NEET UG 2027 (NMC/NCERT 2026-27) के अनुसार केवल वैध <em>प्राणी जगत</em> PYQs पर आधारित है। अप्रासंगिक/अध्याय-बाह्य आइटम (जैसे औतिकी लेमिना प्रोप्रिया) तथा दोहराव/अमान्य प्रविष्टियाँ फ़िल्टर की गई हैं।
+  </div>
+</div>
+
+<div class="container">
+  <div class="card" id="qCard">
+    <div class="meta">
+      <span class="badge" id="qNumBadge">Q1 / 40</span>
+      <span class="badge" id="qPyqBadge">PYQ • 1988</span>
+      <span class="badge badge-2027 hidden" id="q2027Badge">2027</span>
+      <span class="tts-status" id="ttsStatus">TTS: Ready</span>
+    </div>
+    <p class="q-text" id="qText"></p>
+    <div class="opts" id="optsWrap"></div>
+    <div class="feedback hidden" id="feedbackWrap">
+      <div class="ans-box" id="ansBox"></div>
+      <div class="ncert-box" id="ncertBox"></div>
+    </div>
+    <div class="nav-row">
+      <button id="prevBtn" onclick="prevQ()">Previous Page</button>
+      <div>
+        <label for="jumpSel" class="tts-status">Go to</label>
+        <select id="jumpSel" onchange="jumpTo(this.value)"></select>
+      </div>
+      <button id="nextBtn" class="primary" onclick="nextQ()">Next Page</button>
+    </div>
+  </div>
+  <div class="summary-box hidden" id="summaryBox"></div>
+</div>
+
+<script>
+const QUESTIONS = [{"id": 1, "num": "Q1", "year": "1988", "tag": "PYQ • 1988", "highYield2027": false, "q": "पानी की सतह पर तैरने वाले प्राणी/जीव कहलाते हैं-", "options": ["प्लवक", "वेलापवर्ती (पेलेजिक)", "बेन्थोस", "नेरिटिक"], "ans": 0, "changed": false, "reason": "", "ncert": "जल की सतह पर निष्क्रिय रूप से तैरने वाले जीवधारी प्लवक (Plankton) कहलाते हैं।", "ref": "प्राणी जगत — पारिस्थितिक/आवास परिचय (PYQ 1988)"}, {"id": 2, "num": "Q2", "year": "1988", "tag": "PYQ • 1988", "highYield2027": false, "q": "आर्गन नाल कोरल होता है-", "options": ["ट्यूब्विपोरा", "एस्ट्रीया", "हेलीपोरा", "फन्जिया"], "ans": 0, "changed": false, "reason": "", "ncert": "ट्यूब्विपोरा (ऑर्गन-पाइप कोरल) संघ निडेरिया/सीलेन्ट्रेटा का एक प्रमुख उदाहरण है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (निडेरिया)"}, {"id": 3, "num": "Q3", "year": "1988", "tag": "PYQ • 1988", "highYield2027": false, "q": "रेशम के कीट से रेशम का धागा निम्न अवस्था के दौरान प्राप्त किया जाता है-", "options": ["प्यूपल अवस्था", "लारवा अवस्था", "निम्फ अवस्था", "वयस्क अवस्था"], "ans": 0, "changed": false, "reason": "", "ncert": "आर्थिक रूप से महत्वपूर्ण कीट बॉम्बिक्स मोराई (रेशम कीट) में कोकून/प्यूपल अवस्था से रेशम प्राप्त होता है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (आर्थ्रोपोडा)"}, {"id": 4, "num": "Q4", "year": "1988", "tag": "PYQ • 1988", "highYield2027": false, "q": "काष्ठ भेदक मोलस्क/शिपवार्म है-", "options": ["काइटन", "टेरेडो", "लाइमेक्स", "पटेला"], "ans": 1, "changed": false, "reason": "", "ncert": "टेरेडो (शिपवार्म) संघ मोलस्का का सदस्य है जो काष्ठ में छिद्र करता है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (मोलस्का)"}, {"id": 5, "num": "Q5", "year": "1988", "tag": "PYQ • 1988", "highYield2027": false, "q": "चूषक मछली (रिमोरा) व शार्क के बीच सहयोग कहलाता है-", "options": ["सहभोजिता", "सहजीविता", "परभक्षिता", "परजीविता"], "ans": 0, "changed": false, "reason": "", "ncert": "सहभोजिता में एक जाति को लाभ होता है और दूसरी जाति न तो लाभान्वित होती है और न ही प्रभावित।", "ref": "प्राणी जगत — सहजीवन/पारिस्थितिक संबंध (PYQ 1988)"}, {"id": 6, "num": "Q6", "year": "1988", "tag": "PYQ • 1988", "highYield2027": true, "q": "निम्न में कौन वास्तविक जल स्थल चर प्राणी नहीं है-", "options": ["सेलामेन्डर", "टोड", "कछुआ", "मेंढक"], "ans": 2, "changed": false, "reason": "", "ncert": "कछुआ (टेस्टुडो) वर्ग सरीसृप (रेप्टीलिया) का सदस्य है, जबकि सेलामेन्डर, टोड व मेंढक उभयचर हैं।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (एम्फीबिया vs रेप्टीलिया)"}, {"id": 7, "num": "Q7", "year": "1988", "tag": "PYQ • 1988", "highYield2027": false, "q": "फायर बेलीड टोड है-", "options": ["एम्फीयुमा", "डिस्कोग्लोसस", "नेक्टुरस", "सेलामेन्ड्रा"], "ans": 1, "changed": false, "reason": "", "ncert": "उभयचर वर्ग में पूंछरहित/लघु-पुच्छीय रूपों में फायर-बेलीड टोड (बॉम्बिनेटर/डिस्कोग्लोसस) आता है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (एम्फीबिया)"}, {"id": 8, "num": "Q8", "year": "1988", "tag": "PYQ • 1988", "highYield2027": false, "q": "नेक्टुरस है-", "options": ["हेल बेन्डर", "कांगोईल", "जलीय कुत्ता", "अन्धाकृमि"], "ans": 2, "changed": false, "reason": "", "ncert": "नेक्टुरस को सामान्यतः मड पपी या जलीय कुत्ता कहा जाता है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (एम्फीबिया)"}, {"id": 9, "num": "Q9", "year": "1988", "tag": "PYQ • 1988", "highYield2027": false, "q": "टाइफ्लोप्स है-", "options": ["समुद्री सर्प", "ग्लास सर्प", "अंधसर्प", "घास सर्प (ग्रास सर्प)"], "ans": 2, "changed": false, "reason": "", "ncert": "टाइफ्लोप्स एक विषहीन अंधसर्प (ब्लाइंड स्नेक) है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (रेप्टीलिया)"}, {"id": 10, "num": "Q10", "year": "1988", "tag": "PYQ • 1988", "highYield2027": false, "q": "दोनों नर व मादा कबूतर दुग्ध का स्रावण करते हैं-", "options": ["लसिका ग्रन्थियों से", "उन्नत स्वेद ग्रंथियों से", "क्राप से", "गिजार्ड से"], "ans": 2, "changed": false, "reason": "", "ncert": "पक्षियों की आहार नाल में अतिरिक्त संरचनाएं क्राप और गिजार्ड होती हैं; कबूतर में क्राप से पिजन मिल्क बनता है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (एवीज़)"}, {"id": 11, "num": "Q11", "year": "1988", "tag": "PYQ • 1988", "highYield2027": false, "q": "किंग फिशर के पाद रूपान्तरित हो जाते हैं-", "options": ["पानी में चलने के लिए", "शिकार के लिए", "दौड़ने के लिए", "पकड़ने के लिए"], "ans": 0, "changed": false, "reason": "", "ncert": "पक्षियों में अग्रपाद पंखों में रूपांतरित होते हैं और पश्चपाद चलने, तैरने या पकड़ने के लिए अनुकूलित होते हैं।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (एवीज़)"}, {"id": 12, "num": "Q12", "year": "1988", "tag": "PYQ • 1988", "highYield2027": false, "q": "पक्षियों की कशेरुकाएं होती हैं-", "options": ["असीलस (अगर्ती)", "हेटरोसीलस (विषम गर्ती)", "एम्फीसिलस (उभय गर्ती)", "प्रोसीलस (पूर्व गर्ती)"], "ans": 1, "changed": false, "reason": "", "ncert": "पक्षियों में कशेरुकाएं विषमगर्ती (हेटरोसीलस) प्रकार की होती हैं।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (एवीज़)"}, {"id": 13, "num": "Q13", "year": "1988", "tag": "PYQ • 1988", "highYield2027": true, "q": "निम्न को छोड़कर सभी स्तनियों में रोम पाये जाते हैं-", "options": ["रोडेन्शिया", "काइरोपटेरा", "प्राईमेटा", "सिटेसी"], "ans": 3, "changed": false, "reason": "", "ncert": "स्तनधारियों की त्वचा पर रोम पाए जाते हैं, यद्यपि जलीय सिटेसी (व्हेल/डॉल्फिन) में ये अत्यधिक कम/लुप्त होते हैं।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (मैमेलिया)"}, {"id": 14, "num": "Q14", "year": "1989", "tag": "PYQ • 1989", "highYield2027": true, "q": "वह मछली जो मच्छरों के नियंत्रण के लिए जैविक रूप में प्रयोग की जा सकती है/लार्वासिडल मछली है-", "options": ["ईल", "कार्प", "केटफिश", "गेम्बुसिया"], "ans": 3, "changed": false, "reason": "", "ncert": "गेम्बुसिया मच्छरों के लार्वा का भक्षण करती है, इसलिए जैविक नियंत्रण में उपयोगी है।", "ref": "प्राणी जगत — ऑस्टिक्थीज/व्यावहारिक उपयोग (PYQ 1989)"}, {"id": 15, "num": "Q15", "year": "1989", "tag": "PYQ • 1989", "highYield2027": true, "q": "जैलीफिश निम्न वर्ग से संबंधित है-", "options": ["हाइड्रोजोआ", "स्काईफोजोआ", "एन्थोजोआ", "इनमें से कोई नहीं"], "ans": 1, "changed": false, "reason": "", "ncert": "ऑरेलिया (जेलीफिश) संघ निडेरिया/सीलेन्ट्रेटा का सदस्य है (वर्ग स्काईफोजोआ)।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (निडेरिया)"}, {"id": 16, "num": "Q16", "year": "1989", "tag": "PYQ • 1989", "highYield2027": false, "q": "टीनियस द्वितीयक पोषक में किस अवस्था में पहुंचता है-", "options": ["आन्कोस्फीयर", "सिस्टीसरकस", "मोरूला", "अंडा"], "ans": 0, "changed": false, "reason": "", "ncert": "प्लेटीहेल्मिन्थीस के परजीवियों में जटिल लारवा अवस्थाएं पाई जाती हैं; टीनिया में आन्कोस्फीयर अवस्था महत्वपूर्ण है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (प्लेटीहेल्मिन्थीस)"}, {"id": 17, "num": "Q17", "year": "1989", "tag": "PYQ • 1989", "highYield2027": false, "q": "एक कशेरुकी गुण है-", "options": ["गिल", "स्पाईराकिल्स (वायु द्वार)", "पश्च गुद पुच्छ", "काईटिन का बाह्य कंकाल"], "ans": 2, "changed": false, "reason": "", "ncert": "कशेरुकी/रज्जुकी प्राणियों में पृष्ठ रज्जु, पृष्ठीय खोखला तंत्रिका रज्जु, ग्रसनीय क्लोम छिद्र व पश्च गुद पुच्छ पाए जाते हैं।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (कॉर्डेटा)"}, {"id": 18, "num": "Q18", "year": "1989", "tag": "PYQ • 1989", "highYield2027": false, "q": "पक्षियों में उड़न पेशियां जुड़ी होती हैं-", "options": ["क्लेविकिल से", "स्टर्नम की कील से", "स्केपुला से (कंधे की हड्डी से)", "कोराकाइड से"], "ans": 1, "changed": false, "reason": "", "ncert": "पक्षियों में उरोस्थि (स्टर्नम) पर कील विकसित होती है जहाँ उड़न पेशियां संलग्न रहती हैं।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (एवीज़)"}, {"id": 19, "num": "Q19", "year": "1989", "tag": "PYQ • 1989", "highYield2027": false, "q": "पक्षियों में 'विश अस्थि' होती है-", "options": ["श्रोणी मेखला", "करोटी से", "पश्च पादों से", "अंश मेखला/क्लेविकिल्स से"], "ans": 3, "changed": false, "reason": "", "ncert": "पक्षियों की अंश मेखला में जत्रुक (क्लेविकिल) जुड़कर फरकुला (विश बोन) बनाती है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (एवीज़)"}, {"id": 20, "num": "Q20", "year": "1989", "tag": "PYQ • 1989", "highYield2027": true, "q": "यूथेरियन्स को चिन्हित किया जाता है-", "options": ["रोम युक्त त्वचा से", "सत्य प्लेसेन्टेसन (अपराकरण)", "अण्डजरायुजता", "ग्रन्थित त्वचा से"], "ans": 1, "changed": false, "reason": "", "ncert": "स्तनधारियों का सबसे महत्वपूर्ण लक्षण दुग्ध ग्रंथियों की उपस्थिति है; उच्च स्तनधारियों में विकसित अपरा (प्लेसेन्टा) पाया जाता है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (मैमेलिया)"}, {"id": 21, "num": "Q21", "year": "1990", "tag": "PYQ • 1990", "highYield2027": false, "q": "ओन्कोस्फीयर पाया जाता है-", "options": ["एस्केरिस (गोल कृमि) में", "फेशिओला (यकृत कृमि) में", "टीनिया (फीताकृमि) में", "प्लेनेरिया में"], "ans": 2, "changed": false, "reason": "", "ncert": "फीताकृमि (टीनिया) संघ प्लेटीहेल्मिन्थीस का अंतःपरजीवी है जिसके जीवन चक्र में आन्कोस्फीयर लारवा अवस्था पाई जाती है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (प्लेटीहेल्मिन्थीस)"}, {"id": 22, "num": "Q22", "year": "1990", "tag": "PYQ • 1990", "highYield2027": false, "q": "टीनिया सेजीनेटा, टीनिया सोलियम से भिन्न होता है-", "options": ["इसमें स्कोलेक्स (सिर) हुक्स नहीं पाये जाते", "स्कोलैक्स हुक व यूटेराइन वाहिनी अनुपस्थित होती है", "स्कोलेक्स हुक्स अनुपस्थित होते हैं जबकि नर व मादा जननांग पाये जाते हैं", "स्कोलेक्स हुक्स की उपस्थिति"], "ans": 1, "changed": false, "reason": "", "ncert": "टीनिया की परजीवी जातियों में स्कोलेक्स के हुक व चूषक पोषक से चिपकने में सहायक होते हैं; सेजीनेटा में हुक्स नहीं होते।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (प्लेटीहेल्मिन्थीस)"}, {"id": 23, "num": "Q23", "year": "1990", "tag": "PYQ • 1990", "highYield2027": false, "q": "मेलपीगियन नलिकाएं होती हैं-", "options": ["कीटों के उत्सर्जी अंग", "ऐनेलिड्स के उत्सर्जी अंग", "कीटों के श्वसन अंग", "ऐनेलिड्स के श्वसन अंग"], "ans": 0, "changed": false, "reason": "", "ncert": "संघ आर्थ्रोपोडा (कीटों) में उत्सर्जन मुख्यतः मेलपीगियन नलिकाओं द्वारा होता है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (आर्थ्रोपोडा)"}, {"id": 24, "num": "Q24", "year": "1990", "tag": "PYQ • 1990", "highYield2027": false, "q": "पेन्गिवन पाये जाते हैं-", "options": ["आस्ट्रेलिया में", "एन्टार्कटिका में", "अफ्रीका में", "अमेरिका में"], "ans": 1, "changed": false, "reason": "", "ncert": "पेंग्विन (एप्टेनोडाइट्स) एक उड़ानरहित पक्षी है जो मुख्यतः अंटार्कटिका जैसे ठंडे क्षेत्रों में पाया जाता है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (एवीज़)"}, {"id": 25, "num": "Q25", "year": "1990", "tag": "PYQ • 1990", "highYield2027": false, "q": "त्वचा श्वसन अंग की तरह कार्य करती है-", "options": ["छिपकली में", "पक्षियों में", "आदिम स्तनधारियों में", "मेंढक में"], "ans": 3, "changed": false, "reason": "", "ncert": "उभयचरों (जैसे मेंढक) में श्वसन क्लोम, फेफड़े और नम त्वचा द्वारा होता है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (एम्फीबिया)"}, {"id": 26, "num": "Q26", "year": "1991", "tag": "PYQ • 1991", "highYield2027": false, "q": "ब्लैडर वर्म/सिस्टीसरकस लार्वा की अवस्था होती है-", "options": ["फीता कृमि की", "गोल कृमि की", "पिन कृमि की", "यकृत कृमि की"], "ans": 0, "changed": false, "reason": "", "ncert": "फीताकृमि (टीनिया) में सिस्टीसरकस या ब्लैडर वर्म लारवा अवस्था पाई जाती है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (प्लेटीहेल्मिन्थीस)"}, {"id": 27, "num": "Q27", "year": "1991", "tag": "PYQ • 1991", "highYield2027": true, "q": "चपटे कृमि/टीनिया की उत्सर्जी रचनाएं हैं-", "options": ["ज्वाला कोशिकाएं", "प्रोटो नेफ्रीडिया", "मेलपीघियन नलिकाएं", "ग्रीन ग्रंथियां"], "ans": 0, "changed": false, "reason": "", "ncert": "प्लेटीहेल्मिन्थीस (चपटे कृमियों) में ज्वाला कोशिकाएं परासरण नियंत्रण तथा उत्सर्जन में सहायता करती हैं।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (प्लेटीहेल्मिन्थीस)"}, {"id": 28, "num": "Q28", "year": "1991", "tag": "PYQ • 1991", "highYield2027": true, "q": "पोरीफेरा का वर्गीकरण आधारित होता है-", "options": ["शाखान्वन पर", "कटिकाओं पर", "प्रजनन पर", "सममिति पर"], "ans": 1, "changed": false, "reason": "", "ncert": "स्पंजों का कंकाल कंटिकाओं तथा स्पंजिन तंतुओं का बना होता है, जिसके आधार पर पोरीफेरा का वर्गीकरण होता है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (पोरीफेरा)"}, {"id": 29, "num": "Q29", "year": "1991", "tag": "PYQ • 1991", "highYield2027": false, "q": "कीटों में कायान्तरण का नियमन होता है-", "options": ["फेरोमोन द्वारा", "थाइराक्सिन द्वारा", "एक्डीसोन द्वारा", "उपर्युक्त सभी"], "ans": 2, "changed": false, "reason": "", "ncert": "कीटों में निर्मोचन व कायांतरण एक्डीसोन हार्मोन के नियंत्रण में होता है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (आर्थ्रोपोडा)"}, {"id": 30, "num": "Q30", "year": "1991", "tag": "PYQ • 1991", "highYield2027": true, "q": "निम्न में से कौन इकाइनोडर्मेटा में पाया जाता है-", "options": ["द्विपार्श्व सममिति", "अरीय सममिति", "छिद्रित शरीर", "नर्म त्वचा"], "ans": 1, "changed": false, "reason": "", "ncert": "वयस्क इकाइनोडर्म अरीय रूप से सममित होते हैं जबकि लारवा द्विपार्श्व रूप से सममित होते हैं।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (इकाइनोडर्मेटा)"}, {"id": 31, "num": "Q31", "year": "1992", "tag": "PYQ • 1992", "highYield2027": true, "q": "एक अण्डे देने वाला स्तनी है-", "options": ["कंगारू", "प्लेटीपस", "कोएला", "व्हेल"], "ans": 1, "changed": false, "reason": "", "ncert": "स्तनधारी सामान्यतः सजीवप्रजक होते हैं, परंतु ओर्निथोरिंकस (प्लेटीपस) अंडप्रजक स्तनी है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (मैमेलिया)"}, {"id": 32, "num": "Q32", "year": "1992", "tag": "PYQ • 1992", "highYield2027": false, "q": "पोरीफेरा में पाया जाने वाला सबसे साधारण प्रकार का नाल तंत्र है-", "options": ["एस्कन प्रकार का", "ल्यूकन प्रकार का", "साइकन प्रकार का", "रेडियल प्रकार का"], "ans": 0, "changed": false, "reason": "", "ncert": "स्पंजों में जल परिवहन या नाल तंत्र पाया जाता है; सबसे सरल रूप एस्कन प्रकार का होता है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (पोरीफेरा)"}, {"id": 33, "num": "Q33", "year": "1992", "tag": "PYQ • 1992", "highYield2027": false, "q": "एस्केरिस का लारवा कहलाता है-", "options": ["सिस्टीसरकस", "रेबडीटीफार्म", "हैक्साकेन्थ", "आन्कोस्फीयर"], "ans": 1, "changed": false, "reason": "", "ncert": "एस्केरिस (गोल कृमि) में रेबडीटीफार्म लारवा अवस्था पाई जाती है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (एस्कहेल्मिन्थीस)"}, {"id": 34, "num": "Q34", "year": "1992", "tag": "PYQ • 1992", "highYield2027": false, "q": "पक्षियों का ध्वनि यंत्र कहलाता है-", "options": ["पाइगोस्टाइल", "लेरिंक्स", "सिरिंक्स", "साइनेसेक्रम"], "ans": 2, "changed": false, "reason": "", "ncert": "पक्षियों में ध्वनि उत्पन्न करने वाला अंग सिरिंक्स होता है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (एवीज़)"}, {"id": 35, "num": "Q35", "year": "1992", "tag": "PYQ • 1992", "highYield2027": false, "q": "कौन सा मोलस्कन वर्ग है जिनमें नेत्र, कशेरूकियों के नेत्रों के समान होते हैं-", "options": ["बाइवेलविया", "गेस्ट्रोपोडा", "पेलेसाइपोडा", "सिफेलोपोडा"], "ans": 3, "changed": false, "reason": "", "ncert": "संघ मोलस्का के वर्ग सिफेलोपोडा (जैसे ऑक्टोपस, सीपिया) में सुविकसित नेत्र पाए जाते हैं।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (मोलस्का)"}, {"id": 36, "num": "Q36", "year": "1992", "tag": "PYQ • 1992", "highYield2027": false, "q": "तारामीन संबंधित है-", "options": ["एस्टीराइडिया वर्ग से", "ऑफीयूरीडिया वर्ग से", "होलोथूरीडिया वर्ग से", "क्रिनायडिया से"], "ans": 0, "changed": false, "reason": "", "ncert": "एस्टीरियास (तारामीन) संघ इकाइनोडर्मेटा के वर्ग एस्टीराइडिया से संबंधित है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (इकाइनोडर्मेटा)"}, {"id": 37, "num": "Q37", "year": "1992", "tag": "PYQ • 1992", "highYield2027": false, "q": "अरस्तू की लालटेन निम्न वर्ग में पायी जाती है-", "options": ["इकाईनोएडिया", "ऐस्टीरीडिया", "होलोयूरीडिया", "ऑफीयूरीडिया"], "ans": 0, "changed": false, "reason": "", "ncert": "समुद्री अर्चिन (इकाइनोडर्मेटा, वर्ग इकाइनोइडिया) में चबाने का उपकरण 'अरस्तू की लालटेन' पाया जाता है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (इकाइनोडर्मेटा)"}, {"id": 38, "num": "Q38", "year": "1993", "tag": "PYQ • 1993", "highYield2027": false, "q": "मनुष्यों की ग्रीवा कशेरूकाएं होती हैं-", "options": ["व्हेल के समान ही", "खरगोशों से अधिक", "घोड़ों से अधिक", "जिराफ से कम"], "ans": 0, "changed": false, "reason": "", "ncert": "लगभग सभी स्तनधारियों (मनुष्य, व्हेल, जिराफ आदि) में ग्रीवा कशेरुकाओं की संख्या 7 होती है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (मैमेलिया)"}, {"id": 39, "num": "Q39", "year": "1993", "tag": "PYQ • 1993", "highYield2027": true, "q": "व्हेल, चमगादड़ व चूहे में क्या समानता है-", "options": ["ग्रीवा की अनुपस्थिति", "वक्ष व उदर के मध्य पेशीय डायफ्राम", "शरीर के उच्चताप से बचने के लिए बाह्य उदरीय वृषण", "बाह्य कर्णों की उपस्थिति"], "ans": 1, "changed": false, "reason": "", "ncert": "स्तनधारियों में वक्ष एवं उदर गुहा के मध्य पेशीय डायफ्राम (मध्यपट) की उपस्थिति एक विशिष्ट लक्षण है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (मैमेलिया)"}, {"id": 40, "num": "Q40", "year": "1993", "tag": "PYQ • 1993", "highYield2027": true, "q": "सभी कशेरूकियों में पाया जाता है-", "options": ["वृक्क निवाहिका तंत्र", "पृष्ठीय खोखला केन्द्रीय तंत्रिका तंत्र", "चार कोष्ठीय अधर हृदय", "ग्रसनीय गिल दरारें"], "ans": 1, "changed": false, "reason": "", "ncert": "संघ कॉर्डेटा के मूल लक्षणों में पृष्ठीय, खोखला एवं एकल केंद्रीय तंत्रिका तंत्र शामिल है।", "ref": "NCERT जीव विज्ञान कक्षा 11 — अध्याय 4: प्राणी जगत (कॉर्डेटा)"}];
+let idx = 0;
+let mode = 'Revision';
+let testSubmitted = false;
+let muted = true;
+let rate = 1.0;
+let voices = [];
+let ttsTimer = null;
+let selectedMap = {};
+let remainingSec = QUESTIONS.length * 60;
+let timerInterval = null;
+
+function highlightKeyHindi(text) {
+  const keys = ['प्लवक', 'सहभोजिता', 'सहजीविता', 'परभक्षिता', 'परजीविता', 'गेम्बुसिया', 'जेलीफिश', 'प्लेसेन्टा'];
+  let out = text;
+  let count = 0;
+  for (const k of keys) {
+    if (count >= 2) break;
+    if (out.includes(k)) {
+      out = out.replace(k, `<span class="hl">${k}</span>`);
+      count++;
+    }
+  }
+  return out;
+}
+
+function refreshVoices() {
+  if (!('speechSynthesis' in window)) return;
+  voices = window.speechSynthesis.getVoices() || [];
+}
+
+function pickVoice() {
+  const prio = ['hi-IN', 'hi', 'Hindi', 'en-IN', 'en'];
+  for (const p of prio) {
+    const v = voices.find(x => (x.lang && x.lang.includes(p)) || (x.name && x.name.includes(p)));
+    if (v) return v;
+  }
+  return voices[0] || null;
+}
+
+function stopTTS() {
+  if (ttsTimer) { clearTimeout(ttsTimer); ttsTimer = null; }
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  setTTSStatus('TTS: Stopped');
+}
+
+function setTTSStatus(msg) {
+  const el = document.getElementById('ttsStatus');
+  if (el) el.textContent = msg;
+}
+
+function speakHindi(text) {
+  if (muted || !('speechSynthesis' in window)) return;
+  stopTTS();
+  ttsTimer = setTimeout(() => {
+    try {
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'hi-IN';
+      u.rate = rate;
+      const v = pickVoice();
+      if (v) u.voice = v;
+      u.onstart = () => setTTSStatus('TTS: Speaking');
+      u.onend = () => setTTSStatus('TTS: Done');
+      u.onerror = () => setTTSStatus('TTS: Unavailable');
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      setTTSStatus('TTS: Error');
+    }
+  }, 90);
+}
+
+function toggleMute() {
+  muted = !muted;
+  const btn = document.getElementById('muteBtn');
+  btn.textContent = muted ? 'Unmute' : 'Mute';
+  btn.setAttribute('aria-pressed', String(!muted));
+  refreshVoices();
+  if (muted) stopTTS();
+  else setTTSStatus('TTS: Active');
+}
+
+function updateSpeed() {
+  rate = parseFloat(document.getElementById('speedSel').value) || 1.0;
+}
+
+function toggleControlBar() {
+  const room = document.getElementById('controlRoom');
+  const note = document.getElementById('filterNote');
+  const btn = document.getElementById('toggleBarBtn');
+  const hide = !room.classList.contains('hidden');
+  room.classList.toggle('hidden', hide);
+  note.classList.toggle('hidden', hide);
+  if (hide) {
+    let showBtn = document.getElementById('floatingShowBtn');
+    if (!showBtn) {
+      showBtn = document.createElement('button');
+      showBtn.id = 'floatingShowBtn';
+      showBtn.textContent = 'Show';
+      showBtn.style.position = 'fixed';
+      showBtn.style.top = '10px';
+      showBtn.style.right = '10px';
+      showBtn.style.zIndex = '50';
+      showBtn.onclick = toggleControlBar;
+      document.body.appendChild(showBtn);
+    }
+    showBtn.classList.remove('hidden');
+  } else {
+    const showBtn = document.getElementById('floatingShowBtn');
+    if (showBtn) showBtn.classList.add('hidden');
+  }
+  btn.textContent = hide ? 'Show' : 'Hide';
+}
+
+function focusQuestion() {
+  document.getElementById('qCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  updateTimerBadge();
+  timerInterval = setInterval(() => {
+    if (mode !== 'Test' || testSubmitted) return;
+    remainingSec--;
+    if (remainingSec <= 0) {
+      remainingSec = 0;
+      updateTimerBadge();
+      submitTest();
+    } else {
+      updateTimerBadge();
+    }
+  }, 1000);
+}
+
+function updateTimerBadge() {
+  const m = String(Math.floor(remainingSec / 60)).padStart(2, '0');
+  const s = String(remainingSec % 60).padStart(2, '0');
+  document.getElementById('timerBadge').textContent = `Time: ${m}:${s}`;
+}
+
+function setMode(newMode) {
+  stopTTS();
+  mode = newMode;
+  document.getElementById('modeRev').classList.toggle('active', mode === 'Revision');
+  document.getElementById('modeTest').classList.toggle('active', mode === 'Test');
+  document.getElementById('submitBtn').classList.toggle('hidden', mode !== 'Test' || testSubmitted);
+  if (mode === 'Test' && !testSubmitted) {
+    remainingSec = QUESTIONS.length * 60;
+    startTimer();
+  } else {
+    clearInterval(timerInterval);
+  }
+  render();
+}
+
+function selectOption(optIdx) {
+  const q = QUESTIONS[idx];
+  selectedMap[q.id] = optIdx;
+  if (mode === 'Revision') {
+    const isRight = optIdx === q.ans;
+    const prefix = isRight ? '' : 'गलत। ';
+    const correctText = q.options[q.ans];
+    speakHindi(`${prefix}प्रश्न: ${q.q} सही उत्तर: ${correctText}। ${q.ncert}`);
+  }
+  render();
+}
+
+function submitTest() {
+  stopTTS();
+  testSubmitted = true;
+  clearInterval(timerInterval);
+  document.getElementById('submitBtn').classList.add('hidden');
+  let right = 0, wrong = 0, unatt = 0;
+  for (const q of QUESTIONS) {
+    const sel = selectedMap[q.id];
+    if (sel === undefined) unatt++;
+    else if (sel === q.ans) right++;
+    else wrong++;
+  }
+  const score = right * 4 - wrong * 1;
+  const sb = document.getElementById('summaryBox');
+  sb.classList.remove('hidden');
+  sb.innerHTML = `<h3>Test Result (NEET CBT +4 / -1)</h3>
+    <p><strong>Number / Score:</strong> ${score} / ${QUESTIONS.length * 4}</p>
+    <p>सही: ${right} | गलत: ${wrong} | अनुत्तरित: ${unatt}</p>`;
+  render();
+}
+
+function restartSet() {
+  stopTTS();
+  selectedMap = {};
+  testSubmitted = false;
+  idx = 0;
+  remainingSec = QUESTIONS.length * 60;
+  document.getElementById('summaryBox').classList.add('hidden');
+  if (mode === 'Test') startTimer();
+  render();
+}
+
+function prevQ() { stopTTS(); if (idx > 0) { idx--; render(); } }
+function nextQ() { stopTTS(); if (idx < QUESTIONS.length - 1) { idx++; render(); } }
+function jumpTo(val) { stopTTS(); idx = Number(val); render(); }
+
+function render() {
+  const q = QUESTIONS[idx];
+  document.getElementById('qNumBadge').textContent = `${q.num} (${idx + 1}/${QUESTIONS.length})`;
+  document.getElementById('qPyqBadge').textContent = q.tag;
+  document.getElementById('q2027Badge').classList.toggle('hidden', !q.highYield2027);
+  document.getElementById('qText').innerHTML = highlightKeyHindi(q.q);
+
+  const optsWrap = document.getElementById('optsWrap');
+  optsWrap.innerHTML = '';
+  const sel = selectedMap[q.id];
+  const reveal = (mode === 'Revision' && sel !== undefined) || (mode === 'Test' && testSubmitted);
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    if (sel === i) btn.classList.add('selected');
+    if (reveal) {
+      if (i === q.ans) btn.classList.add('correct');
+      else if (sel === i && i !== q.ans) btn.classList.add('wrong');
+    }
+    const letter = ['(a)', '(b)', '(c)', '(d)'][i];
+    btn.innerHTML = `<span>${letter}</span><span>${opt}</span>`;
+    btn.onclick = () => selectOption(i);
+    optsWrap.appendChild(btn);
+  });
+
+  const fb = document.getElementById('feedbackWrap');
+  if (reveal) {
+    fb.classList.remove('hidden');
+    const changedTxt = q.changed ? ` <em>(उत्तर बदला गया: ${q.reason})</em>` : '';
+    document.getElementById('ansBox').innerHTML = `<strong>Answer:</strong> ${['(a)','(b)','(c)','(d)'][q.ans]} - ${q.options[q.ans]}${changedTxt}`;
+    document.getElementById('ncertBox').innerHTML = `<div><strong>NCERT Line:</strong> ${q.ncert}</div><div class="ref-line"><strong>Reference:</strong> ${q.ref}</div>`;
+  } else {
+    fb.classList.add('hidden');
+  }
+
+  const jumpSel = document.getElementById('jumpSel');
+  jumpSel.innerHTML = QUESTIONS.map((item, i) => `<option value="${i}" ${i===idx?'selected':''}>${item.num}</option>`).join('');
+  document.getElementById('prevBtn').disabled = idx === 0;
+  document.getElementById('nextBtn').disabled = idx === QUESTIONS.length - 1;
+}
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = refreshVoices;
+  document.addEventListener('touchstart', refreshVoices, { once: true });
+}
+refreshVoices();
+updateTimerBadge();
+render();
+</script>
+</body>
+</html>

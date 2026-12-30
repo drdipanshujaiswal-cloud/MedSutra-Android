@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anatomy: Osteology of Head and Neck — Stage 2 Master (MBBS Exam Notes Master)</title>
+<style>
+  :root {
+    --bg: #faf7f0;
+    --page: #ffffff;
+    --text: #1f2937;
+    --header: #f3efe6;
+    --border: #d6cfc2;
+    --imp: #fef08a;
+    --hi-active: #e0f2fe;
+    --resume-bg: #ffedd5;
+    --resume-border: #ea580c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    line-height: 1.75;
+    font-size: 16px;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--header);
+    border-bottom: 2px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .brand { font-weight: 700; font-size: 14px; color: #111827; margin-right: 8px; }
+  button, select {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  button:hover, select:hover { background: #ebe5d8; }
+  button.active { background: #1f2937; color: #ffffff; border-color: #1f2937; }
+  button.primary { background: #1d4ed8; color: #ffffff; border-color: #1e40af; }
+  button.danger { background: #b91c1c; color: #ffffff; border-color: #991b1b; }
+  .status-pill {
+    font-size: 12px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 4px;
+    color: #374151;
+  }
+  .book-container {
+    max-width: 920px;
+    margin: 20px auto;
+    background: var(--page);
+    border: 1px solid var(--border);
+    padding: 28px 34px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  @media (max-width: 640px) { .book-container { padding: 16px; margin: 8px; } }
+  h1, h2, h3 {
+    color: #111827;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+    margin-top: 26px;
+  }
+  h1 { font-size: 25px; text-align: center; border-bottom: 2px solid var(--border); }
+  h2 { font-size: 20px; background: var(--header); padding: 6px 10px; border-left: 4px solid #1f2937; }
+  h3 { font-size: 17px; }
+  .meta-bar { text-align: center; font-size: 13px; color: #4b5563; margin-bottom: 18px; }
+  .line {
+    display: block;
+    padding: 5px 8px;
+    margin: 3px 0;
+    border-left: 3px solid transparent;
+    border-radius: 2px;
+    scroll-margin-top: 90px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .line:hover { background: #f5f2eb; border-left-color: #9ca3af; }
+  .line.reading { background: var(--hi-active); border-left-color: #0284c7; }
+  .line.resume-point { background: var(--resume-bg); border-left-color: var(--resume-border); }
+  .line-num { font-size: 11px; color: #6b7280; font-family: monospace; margin-right: 6px; user-select: none; }
+  .en-lock { color: #0f172a; font-weight: 600; }
+  .imp { background: var(--imp); padding: 1px 4px; border-radius: 2px; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--header); font-weight: 700; }
+  .svg-box { border: 1px solid var(--border); background: #ffffff; padding: 12px; margin: 16px 0; text-align: center; }
+  .svg-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .svg-caption { margin-top: 8px; font-size: 13px; text-align: left; background: var(--header); padding: 6px 10px; border-top: 1px solid var(--border); }
+  details {
+    border: 1px solid var(--border);
+    background: #fdfbf7;
+    padding: 10px 14px;
+    margin-top: 24px;
+  }
+  summary { font-weight: 700; cursor: pointer; color: #111827; }
+  .viva-box { border-left: 4px solid #b45309; background: #fffdfa; padding: 8px 12px; margin: 10px 0; }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-group">
+    <span class="brand">📗 Anatomy Ch.1 — Stage 2 Master (MBBS Exam Notes Master)</span>
+    <button id="btnVoice" class="active">🔊 Voice On</button>
+    <select id="selLang" title="Reading Language">
+      <option value="both" selected>Lang: Both (HI→EN)</option>
+      <option value="hi">Lang: HI Only</option>
+      <option value="en">Lang: EN Only</option>
+    </select>
+    <select id="selSpeed" title="Speech Speed">
+      <option value="0.75">0.75x</option>
+      <option value="1.0" selected>1.0x</option>
+      <option value="1.25">1.25x</option>
+      <option value="1.5">1.5x</option>
+      <option value="1.75">1.75x</option>
+      <option value="2.0">2.0x</option>
+      <option value="2.5">2.5x</option>
+      <option value="3.0">3.0x</option>
+    </select>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnRead" class="primary">▶ Read Full Chapter</button>
+    <button id="btnRestart">↺ Restart</button>
+    <button id="btnAutoScroll" class="active">Auto-Scroll: ON</button>
+    <button id="btnStop" class="danger">■ Stop</button>
+    <span class="status-pill" id="statusPill">Ready • Resume: Line 1</span>
+  </div>
+</div>
+
+<div class="book-container">
+
+  <h1>MBBS Exam Notes Master — Batch 1<br><span style="font-size:18px;font-weight:600;">Osteology of Head &amp; Neck: Intro, Skull, Emissary Veins, Verticalis, Occipitalis &amp; Frontalis</span></h1>
+  <div class="meta-bar">Stage 2 — Notes Batch 1 • Hindi-First + English-Term Lock • LAQ/SAQ • Inline SVG • Zero-Skip Refs</div>
+
+  <!-- MIND MAP -->
+  <div class="svg-box">
+    <svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 2 Batch 1 Mind Map">
+      <line x1="400" y1="110" x2="130" y2="50" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>
+      <line x1="400" y1="110" x2="670" y2="50" stroke="#ca8a04" stroke-width="2" stroke-dasharray="5,4"/>
+      <line x1="400" y1="110" x2="130" y2="170" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,4"/>
+      <line x1="400" y1="110" x2="670" y2="170" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>
+      <rect x="305" y="80" width="190" height="60" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+      <text x="400" y="106" text-anchor="middle" font-size="13" font-weight="bold">Exam Notes Batch 1</text>
+      <text x="400" y="125" text-anchor="middle" font-size="11">AN26.1 • AN26.2 • AN27.2</text>
+      <rect x="20" y="22" width="220" height="52" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="130" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Skull &amp; Joints (28 Bones)</text>
+      <text x="130" y="63" text-anchor="middle" font-size="10">Frankfurt's Plane • Sutures</text>
+      <rect x="560" y="22" width="220" height="52" rx="5" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+      <text x="670" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">Verticalis &amp; Occipitalis</text>
+      <text x="670" y="63" text-anchor="middle" font-size="10">Bregma • Lambda • Inion</text>
+      <rect x="20" y="144" width="220" height="52" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+      <text x="130" y="167" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">Regions &amp; Functions</text>
+      <text x="130" y="185" text-anchor="middle" font-size="10">Protection • Passage • Voice</text>
+      <rect x="560" y="144" width="220" height="52" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="670" y="167" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Emissary Veins &amp; Frontalis</text>
+      <text x="670" y="185" text-anchor="middle" font-size="10">Valveless • Supra/Infraorbital</text>
+    </svg>
+    <div class="svg-caption">
+      <span class="line" data-id="N001"><span class="line-num">N01</span><strong>Mind Map (Batch 1):</strong> खोपड़ी की संरचना, संधियाँ, एमिसरी शिराएँ और फ्रंटल/वर्टिकल/ऑक्सीपिटल नॉर्मा। <span class="en-lock">Mind map covering skull bones, joints, emissary veins, and normae.</span></span>
+    </div>
+  </div>
+
+  <!-- LAQ / SAQ SECTION 1 -->
+  <h2>SAQ / LAQ 1: खोपड़ी की संरचना, संधियाँ व शारीरिक स्थिति (Skull, Sutures &amp; Frankfurt's Plane)</h2>
+  <span class="line" data-id="N002"><span class="line-num">N02</span>खोपड़ी में कुल <span class="imp">28 bones</span> होती हैं (6 <span class="en-lock">ear ossicles</span> सहित): <span class="en-lock">calvaria</span> (14) और <span class="en-lock">facial skeleton</span> (14)। <span class="en-lock">Skull comprises 28 bones including 6 ear ossicles: 14 in calvaria and 14 in facial skeleton.</span></span>
+  <span class="line" data-id="N003"><span class="line-num">N03</span><strong>Frankfurt's Plane:</strong> ऑर्बिट के निचले किनारे और <span class="en-lock">external acoustic meatus</span> के ऊपरी किनारे को जोड़ने वाला क्षैतिज तल; <span class="en-lock">Reid's base line</span> केंद्र से जुड़ती है। <span class="en-lock">Frankfurt's plane connects lower orbital margin to upper margin of external acoustic meatus.</span></span>
+
+  <table>
+    <thead>
+      <tr><th>वर्ग (Category)</th><th>मुख्य प्रकार / उदाहरण (Types / Examples)</th><th>परीक्षा बिंदु (Exam Lock)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Sutures</strong></td><td><span class="en-lock">Plane</span> (internasal), <span class="en-lock">Serrate</span> (coronal), <span class="en-lock">Denticulate</span> (lambdoid), <span class="en-lock">Squamous</span>, <span class="en-lock">Schindylesis</span></td><td>Fibrous joints of vault</td></tr>
+      <tr><td><strong>Synovial Joints</strong></td><td>2 pairs middle ear ossicles + 1 pair <span class="imp">TMJ</span></td><td>Largest movable skull joint</td></tr>
+      <tr><td><strong>Ossification</strong></td><td>Vault = <span class="imp">intramembranous</span>; Base = <span class="imp">intracartilaginous</span></td><td>Diploe forms by ~4 years</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SAQ / LAQ 2: EMISSARY VEINS -->
+  <h2>SAQ 2: एमिसरी शिराएँ व संक्रमण का मार्ग (Emissary Veins — AN27.2)</h2>
+  <span class="line" data-id="N004"><span class="line-num">N04</span>एमिसरी शिराएँ <span class="imp">valveless</span> (वाल्वरहित) होती हैं; ये बाहरी शिराओं को <span class="en-lock">intracranial venous sinuses</span> से जोड़ती हैं और संक्रमण फैला सकती हैं। <span class="en-lock">Emissary veins are valveless and transmit infection from extracranial veins to intracranial venous sinuses.</span></span>
+  <table>
+    <thead>
+      <tr><th>Emissary Vein</th><th>Foramen</th><th>Extracranial Link</th><th>Sinus</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="en-lock">Parietal</span></td><td><span class="en-lock">Parietal foramen</span></td><td>Scalp veins</td><td><span class="imp">Superior sagittal sinus</span></td></tr>
+      <tr><td><span class="en-lock">Mastoid</span></td><td><span class="en-lock">Mastoid foramen</span></td><td>Scalp veins</td><td><span class="imp">Sigmoid sinus</span></td></tr>
+      <tr><td><span class="en-lock">Condylar</span></td><td><span class="en-lock">Posterior condylar foramen</span></td><td>Suboccipital plexus</td><td><span class="imp">Sigmoid sinus</span></td></tr>
+      <tr><td><span class="en-lock">Foramen ovale / lacerum</span></td><td>Ovale / Lacerum</td><td>Pterygoid / Pharyngeal plexus</td><td><span class="imp">Cavernous sinus</span></td></tr>
+    </tbody>
+  </table>
+
+  <!-- LAQ 3: NORMAE (VERTICALIS, OCCIPITALIS, FRONTALIS) -->
+  <h2>LAQ 3: नॉर्मा वर्टिकैलिस, ऑक्सीपिटैलिस व फ्रंटैलिस (Exterior Normae — AN26.2)</h2>
+  <span class="line" data-id="N005"><span class="line-num">N05</span><strong>Norma Verticalis:</strong> <span class="imp">Bregma</span> (anterior fontanelle, 18–24 माह), <span class="imp">Lambda</span> (posterior fontanelle, 2–3 माह), <span class="en-lock">Obelion</span>, <span class="en-lock">Metopic suture</span> (3–8%)। <span class="en-lock">Key landmarks: bregma, lambda, obelion, and metopic suture.</span></span>
+  <span class="line" data-id="N006"><span class="line-num">006</span><strong>Norma Occipitalis:</strong> <span class="imp">Inion</span> (EOP), <span class="en-lock">nuchal lines</span>, <span class="en-lock">wormian bones</span>, <span class="en-lock">mastoid foramen</span> (emissary vein + meningeal br. occipital a.)। <span class="en-lock">Key landmarks: inion, nuchal lines, wormian bones, and mastoid foramen.</span></span>
+  <span class="line" data-id="N007"><span class="line-num">007</span><strong>Norma Frontalis:</strong> <span class="en-lock">Glabella, nasion, rhinion</span>; <span class="imp">supraorbital</span>, <span class="imp">infraorbital</span>, <span class="imp">mental foramina</span>; <span class="imp">nasal bone</span> सबसे अधिक फ्रैक्चर होती है। <span class="en-lock">Nasal bone is most commonly fractured facial bone.</span></span>
+
+  <!-- SVG Diagram: Foramina Summary -->
+  <div class="svg-box">
+    <svg viewBox="0 0 600 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Frontalis foramina diagram">
+      <rect x="30" y="22" width="165" height="86" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+      <text x="112" y="52" text-anchor="middle" font-size="12" font-weight="bold">Supraorbital Foramen</text>
+      <text x="112" y="76" text-anchor="middle" font-size="10">Supraorbital nerve &amp; vessels</text>
+      <rect x="217" y="22" width="166" height="86" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+      <text x="300" y="52" text-anchor="middle" font-size="12" font-weight="bold">Infraorbital Foramen</text>
+      <text x="300" y="76" text-anchor="middle" font-size="10">1 cm below margin • V2 branch</text>
+      <rect x="405" y="22" width="165" height="86" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+      <text x="487" y="52" text-anchor="middle" font-size="12" font-weight="bold">Mental Foramen</text>
+      <text x="487" y="76" text-anchor="middle" font-size="10">Between premolars • V3 branch</text>
+    </svg>
+    <div class="svg-caption">
+      <span class="line" data-id="N008"><span class="line-num">N08</span><strong>Viva / Spotter:</strong> चेहरे के तीन मुख्य संवेदी छिद्र (<span class="en-lock">Supraorbital, Infraorbital, Mental</span>)। <span class="en-lock">Spotter summary of supraorbital, infraorbital, and mental foramina.</span></span>
+    </div>
+  </div>
+
+  <div class="viva-box">
+    <strong>Viva / Spotter Points:</strong> (1) सबसे घनी अस्थि: <span class="imp">Petrous temporal</span>; (2) <span class="en-lock">Inca bone</span>: अविकसित मेम्ब्रेनस ऑक्सीपिटल; (3) <span class="en-lock">Diploe</span> में लाल मज्जा से RBC/WBC/platelets बनते हैं।
+  </div>
+
+  <!-- ZERO-SKIP SECURITY DETAILS -->
+  <details>
+    <summary>Zero-Skip Security: Stage 1 Batch 1 Line References (L001–L093)</summary>
+    <p style="font-size:13px;color:#374151;">
+      यह बैच Stage 1 Batch 1 की सभी पंक्तियों से संरेखित है: <strong>L001–L027</strong> (Intro, Functions, Regions), <strong>L028–L041</strong> (Skull, 28 bones, Joints, Frankfurt's plane), <strong>L042–L059</strong> (Peculiarities &amp; Table 1.1 Emissary veins), <strong>L060–L074</strong> (Norma verticalis), <strong>L075–L083</strong> (Norma occipitalis), <strong>L084–L093</strong> (Norma frontalis)।
+    </p>
+  </details>
+
+  <hr style="border:0;border-top:2px dashed #d6cfc2;margin:32px 0;">
+
+  <h1>MBBS Exam Notes Master — Batch 2<br><span style="font-size:18px;font-weight:600;">Norma Lateralis, Pterion, Norma Basalis &amp; Skull Base Foramina</span></h1>
+  <div class="meta-bar">Stage 2 — Notes Batch 2 • Hindi-First + English-Term Lock • LAQ/SAQ • Inline SVG • Zero-Skip Refs</div>
+
+  <!-- MIND MAP -->
+  <div class="svg-box">
+    <svg viewBox="0 0 800 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 2 Batch 2 Mind Map">
+      <line x1="400" y1="105" x2="140" y2="50" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>
+      <line x1="400" y1="105" x2="660" y2="50" stroke="#ca8a04" stroke-width="2" stroke-dasharray="5,4"/>
+      <line x1="400" y1="105" x2="140" y2="160" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,4"/>
+      <line x1="400" y1="105" x2="660" y2="160" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>
+      <rect x="300" y="75" width="200" height="60" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+      <text x="400" y="101" text-anchor="middle" font-size="13" font-weight="bold">Exam Notes Batch 2</text>
+      <text x="400" y="120" text-anchor="middle" font-size="11">Lateralis • Basalis • Foramina</text>
+      <rect x="20" y="22" width="220" height="52" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="130" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Pterion &amp; EDH</text>
+      <text x="130" y="63" text-anchor="middle" font-size="10">Ant. div. MMA • 4 bones</text>
+      <rect x="560" y="22" width="220" height="52" rx="5" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+      <text x="670" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">Suprameatal Triangle</text>
+      <text x="670" y="63" text-anchor="middle" font-size="10">MacEwen • 1.25 cm deep antrum</text>
+      <rect x="20" y="134" width="220" height="52" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+      <text x="130" y="157" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">Norma Basalis (3 Parts)</text>
+      <text x="130" y="175" text-anchor="middle" font-size="10">Anterior • Middle • Posterior</text>
+      <rect x="560" y="134" width="220" height="52" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="670" y="157" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Jugular &amp; Foramen Magnum</text>
+      <text x="670" y="175" text-anchor="middle" font-size="10">IX, X, XI • IJV • Medulla</text>
+    </svg>
+    <div class="svg-caption">
+      <span class="line" data-id="N001"><span class="line-num">N01</span><strong>Mind Map (Batch 2):</strong> टेम्पोरल फोसा, टेरियन, मैकइवेन त्रिकोण, नॉर्मा बेसेलिस और खोपड़ी के आधार के प्रमुख छिद्र। <span class="en-lock">Mind map covering pterion, MacEwen's triangle, norma basalis, and major skull base foramina.</span></span>
+    </div>
+  </div>
+
+  <!-- SAQ / LAQ 1: PTERION & SUPRAMEATAL TRIANGLE -->
+  <h2>SAQ / LAQ 4: नॉर्मा लेटरलिस — टेरियन व सुप्रामीटल त्रिकोण (Pterion &amp; MacEwen's Triangle)</h2>
+  <span class="line" data-id="N002"><span class="line-num">N02</span><strong>Pterion:</strong> टेम्पोरल फोसा के फ़्लोर में H-आकार का सूचर जहाँ 4 अस्थियाँ (<span class="en-lock">frontal, parietal, greater wing of sphenoid, temporal</span>) मिलती हैं; जाइगोमैटिक आर्क के मध्य से <span class="imp">4 cm ऊपर</span>। <span class="en-lock">Pterion is an H-shaped suture 4 cm above the midpoint of zygomatic arch where four bones meet.</span></span>
+  <span class="line" data-id="N003"><span class="line-num">N03</span><strong>Applied Anatomy (EDH):</strong> टेरियन पर चोट से <span class="imp">anterior division of middle meningeal artery</span> फट सकती है, जिससे <span class="imp">extradural haemorrhage (EDH)</span> होता है; आपात <span class="en-lock">trephining/craniotomy</span> आवश्यक। <span class="en-lock">Rupture of anterior division of middle meningeal artery causes extradural haemorrhage requiring urgent craniotomy.</span></span>
+  <span class="line" data-id="N004"><span class="line-num">N04</span><strong>Suprameatal Triangle (MacEwen's):</strong> इसके <span class="imp">1.25 cm</span> गहराई में <span class="en-lock">mastoid/tympanic antrum</span> होता है; यह <span class="en-lock">cortical mastoidectomy</span> का प्रमुख सर्जिकल लैंडमार्क है। <span class="en-lock">Mastoid antrum lies 1.25 cm deep to MacEwen's triangle; landmark for cortical mastoidectomy.</span></span>
+
+  <!-- LAQ 2: FORAMINA SUMMARY TABLE -->
+  <h2>LAQ 5: नॉर्मा बेसेलिस के प्रमुख छिद्र (Skull Base Foramina — High-Yield Table)</h2>
+  <span class="line" data-id="N005"><span class="line-num">N05</span>नॉर्मा बेसेलिस दो काल्पनिक रेखाओं से 3 भागों (<span class="en-lock">anterior, middle, posterior</span>) में बँटता है। <span class="en-lock">Norma basalis is divided into anterior, middle, and posterior parts by two transverse lines.</span></span>
+
+  <table>
+    <thead>
+      <tr><th>छिद्र (Foramen)</th><th>प्रमुख संरचनाएँ (Structures Passing Through)</th><th>Mnemonic / Exam Key</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="imp">Foramen ovale</span></td><td><span class="en-lock">Mandibular nerve (V3), Accessory meningeal a., Lesser petrosal n., Emissary v.</span></td><td><span class="imp">MALE</span></td></tr>
+      <tr><td><span class="imp">Foramen spinosum</span></td><td><span class="en-lock">Middle meningeal a., Nervus spinosus, Post. trunk of MMV</span></td><td>Runs to pterion</td></tr>
+      <tr><td><span class="en-lock">Foramen lacerum</span></td><td>Upper: <span class="en-lock">ICA</span>; Lower: cartilage; Ant.: <span class="imp">Vidian's nerve</span></td><td>No major vertical trunk</td></tr>
+      <tr><td><span class="imp">Foramen magnum</span></td><td>Medulla, meninges, XI spinal roots, vertebral &amp; spinal arteries</td><td>Largest skull foramen</td></tr>
+      <tr><td><span class="imp">Jugular foramen</span></td><td>Ant.: <span class="en-lock">Inf. petrosal sinus</span>; Mid.: <span class="en-lock">IX, X, XI</span>; Post.: <span class="en-lock">IJV</span></td><td>3 compartments</td></tr>
+      <tr><td><span class="en-lock">Stylomastoid foramen</span></td><td><span class="imp">Facial nerve (VII)</span> + stylomastoid branch of post. auricular a.</td><td>Exposed in infants</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SVG Diagram: Pterion & EDH -->
+  <div class="svg-box">
+    <svg viewBox="0 0 600 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pterion and EDH flow diagram">
+      <rect x="20" y="30" width="125" height="72" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+      <text x="82" y="61" text-anchor="middle" font-size="11" font-weight="bold">Trauma to Pterion</text>
+      <text x="82" y="79" text-anchor="middle" font-size="10">(Thin bone)</text>
+      <line x1="145" y1="66" x2="170" y2="66" stroke="#dc2626" stroke-width="2"/>
+      <rect x="170" y="30" width="135" height="72" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="237" y="61" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">Rupture of MMA</text>
+      <text x="237" y="79" text-anchor="middle" font-size="10">(Anterior division)</text>
+      <line x1="305" y1="66" x2="330" y2="66" stroke="#dc2626" stroke-width="2"/>
+      <rect x="330" y="30" width="125" height="72" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="392" y="61" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">EDH Clot</text>
+      <text x="392" y="79" text-anchor="middle" font-size="10">Motor cortex press</text>
+      <line x1="455" y1="66" x2="480" y2="66" stroke="#166534" stroke-width="2"/>
+      <rect x="480" y="30" width="100" height="72" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+      <text x="530" y="61" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">Craniotomy</text>
+      <text x="530" y="79" text-anchor="middle" font-size="10">Trephining</text>
+    </svg>
+    <div class="svg-caption">
+      <span class="line" data-id="N006"><span class="line-num">N06</span><strong>Clinical Flow:</strong> टेरियन फ्रैक्चर से <span class="en-lock">Extradural haemorrhage</span> व उपचार। <span class="en-lock">Clinical pathway from pterion fracture to extradural haemorrhage and craniotomy.</span></span>
+    </div>
+  </div>
+
+  <div class="viva-box">
+    <strong>Viva / Spotter Points:</strong> (1) <span class="en-lock">Zygomatic arch</span> = anterior 1/3 zygomatic + posterior 2/3 temporal; (2) <span class="en-lock">Asterion</span> पर <span class="en-lock">posterolateral fontanelle</span> 12 माह में बंद होता है; (3) <span class="en-lock">Petrotympanic fissure</span> से <span class="imp">chorda tympani nerve</span> गुजरती है।
+  </div>
+
+  <!-- ZERO-SKIP SECURITY DETAILS -->
+  <details>
+    <summary>Zero-Skip Security: Stage 1 Batch 2 Line References (L001–L029)</summary>
+    <p style="font-size:13px;color:#374151;">
+      यह बैच Stage 1 Batch 2 की सभी पंक्तियों से संरेखित है: <strong>L001–L010</strong> (Norma lateralis, Zygomatic arch, MacEwen's triangle, Asterion, Pterion &amp; EDH), <strong>L011–L016</strong> (Norma basalis 3 divisions &amp; Fig. 1.10), <strong>L017–L028</strong> (Table 1.2 Foramina), <strong>L029</strong> (Fig. 1.15 Jugular foramen compartments)।
+    </p>
+  </details>
+
+  <hr style="border:0;border-top:2px dashed #d6cfc2;margin:32px 0;">
+
+  <h1>MBBS Exam Notes Master — Batch 3<br><span style="font-size:18px;font-weight:600;">Cranial Fossae, Foetal Skull, Mandible, Bones, Hyoid &amp; Cervical Vertebrae</span></h1>
+  <div class="meta-bar">Stage 2 — Notes Batch 3 • Hindi-First + English-Term Lock • LAQ/SAQ • Inline SVG • Zero-Skip Refs</div>
+
+  <!-- MIND MAP -->
+  <div class="svg-box">
+    <svg viewBox="0 0 800 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 2 Batch 3 Mind Map">
+      <line x1="400" y1="105" x2="140" y2="50" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>
+      <line x1="400" y1="105" x2="660" y2="50" stroke="#ca8a04" stroke-width="2" stroke-dasharray="5,4"/>
+      <line x1="400" y1="105" x2="140" y2="160" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,4"/>
+      <line x1="400" y1="105" x2="660" y2="160" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>
+      <rect x="300" y="75" width="200" height="60" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+      <text x="400" y="101" text-anchor="middle" font-size="13" font-weight="bold">Exam Notes Batch 3</text>
+      <text x="400" y="120" text-anchor="middle" font-size="11">Fossae • Mandible • Vertebrae</text>
+      <rect x="20" y="22" width="220" height="52" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="130" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Cranial Fossae (ACF/MCF/PCF)</text>
+      <text x="130" y="63" text-anchor="middle" font-size="10">Optic Canal • SOF • IAM</text>
+      <rect x="560" y="22" width="220" height="52" rx="5" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+      <text x="670" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">Foetal Skull &amp; Craniometry</text>
+      <text x="670" y="63" text-anchor="middle" font-size="10">6 Fontanelles • Cephalic Index</text>
+      <rect x="20" y="134" width="220" height="52" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+      <text x="130" y="157" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">Mandible (AN26.4)</text>
+      <text x="130" y="175" text-anchor="middle" font-size="10">Age 140°→110°→140°</text>
+      <rect x="560" y="134" width="220" height="52" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="670" y="157" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Hyoid &amp; Cervical Spine</text>
+      <text x="670" y="175" text-anchor="middle" font-size="10">C1 Atlas • C2 Axis • C7</text>
+    </svg>
+    <div class="svg-caption">
+      <span class="line" data-id="N001"><span class="line-num">N01</span><strong>Mind Map (Batch 3):</strong> कपाल फोसा, भ्रूणीय खोपड़ी, मैंडिबल, हायॉइड और ग्रीवा कशेरुकाओं का सारांश। <span class="en-lock">Mind map covering cranial fossae, foetal skull, mandible, hyoid, and cervical vertebrae.</span></span>
+    </div>
+  </div>
+
+  <!-- LAQ 6: CRANIAL FOSSAE -->
+  <h2>LAQ 6: कपाल फोसा व फ्रैक्चर के लक्षण (Cranial Fossae &amp; Fractures — AN26.3, AN30.1)</h2>
+  <span class="line" data-id="N002"><span class="line-num">N02</span>कपाल आधार के तीन फोसा में फ्रैक्चर के विशिष्ट चिह्न मिलते हैं: <span class="imp">ACF</span> (CSF rhinorrhoea, black eye), <span class="imp">MCF</span> (CSF otorrhoea, VII/VIII palsy, vertigo), <span class="imp">PCF</span> (mastoid bruising)। <span class="en-lock">Cranial fossa fractures present with distinct clinical signs: rhinorrhoea, otorrhoea, and mastoid bruising.</span></span>
+
+  <table>
+    <thead>
+      <tr><th>Fossa</th><th>Key Landmarks / Foramina</th><th>Transmitted Structures</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Anterior CF</strong></td><td><span class="en-lock">Cribriform plate, Optic canal</span></td><td>Olfactory rootlets; II nerve + ophthalmic a.</td></tr>
+      <tr><td><strong>Middle CF</strong></td><td><span class="en-lock">Sella turcica, SOF, Rotundum, Ovale, Spinosum</span></td><td>Pituitary; III, IV, V1, V2, V3, VI, MMA</td></tr>
+      <tr><td><strong>Posterior CF</strong></td><td><span class="en-lock">Clivus, IAM, Jugular foramen, Hypoglossal canal</span></td><td>VII, VIII; IX, X, XI, IJV; XII nerve</td></tr>
+    </tbody>
+  </table>
+
+  <!-- LAQ 7: MANDIBLE & AGE CHANGES -->
+  <h2>LAQ 7: मैंडिबल व आयु के साथ परिवर्तन (Mandible &amp; Age Changes — AN26.4)</h2>
+  <span class="line" data-id="N003"><span class="line-num">N03</span>मैंडिबल में <span class="en-lock">body</span> और दो <span class="en-lock">rami</span> होते हैं; मुख्य तंत्रिकाएँ <span class="imp">M³LIA</span> और धमनियाँ <span class="imp">MIFS</span> हैं। <span class="en-lock">Mandible nerves mnemonic M3LIA and arteries mnemonic MIFS.</span></span>
+  <table>
+    <thead>
+      <tr><th>Feature</th><th>Child</th><th>Adult</th><th>Old Age</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Angle</strong></td><td><span class="imp">140°</span></td><td><span class="imp">110°</span></td><td><span class="imp">140°</span></td></tr>
+      <tr><td><strong>Mental foramen</strong></td><td>Near inferior border</td><td>Midway</td><td>Near superior border</td></tr>
+      <tr><td><strong>Teeth</strong></td><td>10 deciduous</td><td>16 permanent</td><td>Edentulous</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SAQ 3: HYOID & CERVICAL VERTEBRAE -->
+  <h2>SAQ 3: हायॉइड अस्थि व ग्रीवा कशेरुकाएँ (Hyoid &amp; C1–C7 — AN26.5, AN26.7)</h2>
+  <span class="line" data-id="N004"><span class="line-num">N04</span><strong>Hyoid:</strong> <span class="en-lock">C3</span> स्तर पर; <span class="imp">throttling/strangulation</span> में फ्रैक्चर। <span class="en-lock">Hyoid bone lies at C3 and fractures in throttling/strangulation.</span></span>
+  <span class="line" data-id="N005"><span class="line-num">N05</span><strong>Cervical Vertebrae:</strong> <span class="imp">C1 Atlas</span> (no body/spine), <span class="imp">C2 Axis</span> (dens; <span class="en-lock">hangman's fracture</span> = pedicles), <span class="en-lock">C3–C6</span> (foramen transversarium, C6 carotid tubercle), <span class="imp">C7</span> (vertebra prominens, <span class="en-lock">cervical rib</span>)। <span class="en-lock">Atlas, axis, typical C3–C6, and C7 vertebra prominens.</span></span>
+
+  <!-- SVG Diagram: Cervical Spine Key -->
+  <div class="svg-box">
+    <svg viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cervical vertebrae summary">
+      <rect x="25" y="20" width="125" height="80" rx="6" fill="#dcfce7" stroke="#166534" stroke-width="1.8"/>
+      <text x="87" y="50" text-anchor="middle" font-size="12" font-weight="bold">C1 Atlas</text>
+      <text x="87" y="74" text-anchor="middle" font-size="10">Ring • No body/spine</text>
+      <rect x="170" y="20" width="130" height="80" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+      <text x="235" y="50" text-anchor="middle" font-size="12" font-weight="bold">C2 Axis</text>
+      <text x="235" y="74" text-anchor="middle" font-size="10">Dens • Hangman fracture</text>
+      <rect x="320" y="20" width="130" height="80" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+      <text x="385" y="50" text-anchor="middle" font-size="12" font-weight="bold">C3–C6 Typical</text>
+      <text x="385" y="74" text-anchor="middle" font-size="10">Bifid • C6 Carotid tub.</text>
+      <rect x="470" y="20" width="105" height="80" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="522" y="50" text-anchor="middle" font-size="12" font-weight="bold">C7 Prominent</text>
+      <text x="522" y="74" text-anchor="middle" font-size="10">Cervical rib</text>
+    </svg>
+    <div class="svg-caption">
+      <span class="line" data-id="N006"><span class="line-num">N06</span><strong>Spotter Key:</strong> ग्रीवा कशेरुकाओं (<span class="en-lock">C1, C2, C3–C6, C7</span>) की पहचान। <span class="en-lock">Identification summary of C1, C2, typical C3–C6, and C7 vertebrae.</span></span>
+    </div>
+  </div>
+
+  <div class="viva-box">
+    <strong>Viva / Spotter Points:</strong> (1) दाँत-मसूड़े की संधि: <span class="imp">gomphosis</span>; (2) <span class="en-lock">Luschka's joints</span> के ऑस्टियोफ़ाइट्स से वर्टीब्रल धमनी दब सकती है; (3) भ्रूण में फेशियल स्केलेटन कैल्वेरिया का <span class="imp">1/7th</span> होता है।
+  </div>
+
+  <!-- ZERO-SKIP SECURITY DETAILS -->
+  <details>
+    <summary>Zero-Skip Security: Stage 1 Batch 3 Line References (L001–L024)</summary>
+    <p style="font-size:13px;color:#374151;">
+      यह बैच Stage 1 Batch 3 की सभी पंक्तियों से संरेखित है: <strong>L001–L008</strong> (Interior of skull, Cranial fossae, Tables 1.3–1.4), <strong>L009–L012</strong> (Foetal skull, Fontanelles, Table 1.5, Craniometry), <strong>L013–L017</strong> (Mandible &amp; Table 1.6), <strong>L018–L024</strong> (Other bones, Hyoid, Cervical vertebrae, Facts to remember)।
+    </p>
+  </details>
+
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'sonic_osteo_hn_s2_master_idx';
+  const lines = Array.from(document.querySelectorAll('.line'));
+  const btnVoice = document.getElementById('btnVoice');
+  const selLang = document.getElementById('selLang');
+  const selSpeed = document.getElementById('selSpeed');
+  const btnRead = document.getElementById('btnRead');
+  const btnRestart = document.getElementById('btnRestart');
+  const btnAutoScroll = document.getElementById('btnAutoScroll');
+  const btnStop = document.getElementById('btnStop');
+  const statusPill = document.getElementById('statusPill');
+
+  let voiceOn = true, autoScroll = true, isPlaying = false;
+  let currentIndex = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10);
+  if (isNaN(currentIndex) || currentIndex < 0 || currentIndex >= lines.length) currentIndex = 0;
+
+  let manualScrollPauseUntil = 0;
+  ['wheel', 'touchstart', 'pointerdown'].forEach(ev => {
+    window.addEventListener(ev, () => { manualScrollPauseUntil = Date.now() + 4500; }, { passive: true });
+  });
+
+  function updateStatus() {
+    statusPill.textContent = (isPlaying ? 'Reading' : 'Paused') + ' • Line ' + (currentIndex + 1) + '/' + lines.length;
+  }
+  function markResumePoint(idx) {
+    lines.forEach(l => l.classList.remove('resume-point'));
+    if (lines[idx]) lines[idx].classList.add('resume-point');
+    localStorage.setItem(STORAGE_KEY, String(idx));
+    updateStatus();
+  }
+  markResumePoint(currentIndex);
+
+  function extractHiEn(el) {
+    const clone = el.cloneNode(true);
+    const numSpan = clone.querySelector('.line-num');
+    if (numSpan) numSpan.remove();
+    const enSpans = Array.from(clone.querySelectorAll('.en-lock'));
+    const enText = enSpans.length > 0 ? enSpans[enSpans.length - 1].textContent.trim() : '';
+    const fullText = clone.textContent.trim();
+    const hiText = fullText.replace(enText, '').trim();
+    return { hi: hiText || fullText, en: enText || fullText };
+  }
+
+  function speakText(text, lang, onEnd) {
+    if (!voiceOn || !('speechSynthesis' in window) || !text) { setTimeout(onEnd, 150); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    u.rate = parseFloat(selSpeed.value) || 1.0;
+    u.onend = onEnd;
+    u.onerror = onEnd;
+    window.speechSynthesis.speak(u);
+  }
+
+  function playLine(idx) {
+    if (!isPlaying || idx >= lines.length) {
+      isPlaying = false;
+      lines.forEach(l => l.classList.remove('reading'));
+      markResumePoint(Math.min(idx, lines.length - 1));
+      return;
+    }
+    currentIndex = idx;
+    localStorage.setItem(STORAGE_KEY, String(idx));
+    lines.forEach(l => l.classList.remove('reading', 'resume-point'));
+    const el = lines[idx];
+    el.classList.add('reading');
+    if (autoScroll && Date.now() > manualScrollPauseUntil) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    updateStatus();
+
+    const { hi, en } = extractHiEn(el);
+    const mode = selLang.value;
+    if (mode === 'both') {
+      speakText(hi, 'hi-IN', () => { if (isPlaying) speakText(en, 'en-IN', () => { if (isPlaying) playLine(idx + 1); }); });
+    } else if (mode === 'hi') {
+      speakText(hi, 'hi-IN', () => { if (isPlaying) playLine(idx + 1); });
+    } else {
+      speakText(en, 'en-IN', () => { if (isPlaying) playLine(idx + 1); });
+    }
+  }
+
+  btnVoice.addEventListener('click', () => { voiceOn = !voiceOn; btnVoice.textContent = voiceOn ? '🔊 Voice On' : '🔇 Muted'; btnVoice.classList.toggle('active', voiceOn); if (!voiceOn) window.speechSynthesis.cancel(); });
+  btnAutoScroll.addEventListener('click', () => { autoScroll = !autoScroll; btnAutoScroll.textContent = autoScroll ? 'Auto-Scroll: ON' : 'Auto-Scroll: OFF'; btnAutoScroll.classList.toggle('active', autoScroll); });
+  btnRead.addEventListener('click', () => { window.speechSynthesis.cancel(); isPlaying = true; playLine(currentIndex); });
+  btnRestart.addEventListener('click', () => { window.speechSynthesis.cancel(); currentIndex = 0; localStorage.setItem(STORAGE_KEY, '0'); isPlaying = true; playLine(0); });
+  btnStop.addEventListener('click', () => { isPlaying = false; window.speechSynthesis.cancel(); lines.forEach(l => l.classList.remove('reading')); markResumePoint(currentIndex); });
+  lines.forEach((el, idx) => { el.addEventListener('click', () => { window.speechSynthesis.cancel(); isPlaying = true; playLine(idx); }); });
+})();
+</script>
+</body>
+</html>

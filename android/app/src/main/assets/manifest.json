@@ -1,0 +1,19 @@
+{
+  "name": "MedSutra Core",
+  "short_name": "MedSutra Core",
+  "description": "MedSutra Core — CCH, NEET (6 Sections), and MBBS study hub",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#06060d",
+  "theme_color": "#06060d",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

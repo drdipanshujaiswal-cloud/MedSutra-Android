@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>LINE_Master — प्राणि जगत (NCERT_FLOW)</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --primary: #1d4ed8;
+    --primary-text: #ffffff;
+    --hl-bg: #fef3c7;
+    --hl-text: #78350f;
+    --ncert-bg: #dcfce7;
+    --ncert-text: #166534;
+    --pyq: #d91c24;
+    --upcoming: #b45309;
+    --bar-h: 72px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Noto Sans Devanagari", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  body { padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 16px); }
+  header.topbar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 14px; }
+  .topbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; max-width: 1120px; margin: 0 auto; }
+  .brand { font-weight: 700; font-size: 1rem; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  button, select { min-height: 42px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.9rem; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+  button.primary { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .details-panel { max-width: 1120px; margin: 10px auto 0; padding: 10px 12px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; font-size: 0.9rem; color: #1e3a8a; }
+  .details-panel.hidden { display: none; }
+  main { max-width: 1120px; margin: 14px auto; padding: 0 14px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .card.dimmed { opacity: 0.35; }
+  .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+  .tag { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; color: #fff; }
+  .tag.pyq { background: var(--pyq); }
+  .tag.upcoming { background: var(--upcoming); }
+  .cue { font-size: 1.08rem; font-weight: 700; padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+  .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .body-panel { display: none; flex-direction: column; gap: 8px; }
+  .body-panel.open { display: flex; }
+  .answer-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 10px 12px; border-radius: 6px; }
+  .hl { background: var(--hl-bg); color: var(--hl-text); padding: 0 4px; border-radius: 4px; font-weight: 700; }
+  .ncert-box { background: var(--ncert-bg); color: var(--ncert-text); padding: 10px 12px; border-radius: 8px; font-size: 0.92rem; }
+  .ref-box { font-size: 0.84rem; color: var(--muted); }
+  nav.bottombar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; min-height: var(--bar-h); padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .page-info { font-weight: 700; font-size: 0.92rem; text-align: center; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="brand">Control Room • LINE_Master (32 Cards)</div>
+    <div class="controls">
+      <button id="muteBtn" type="button" aria-pressed="true">Unmute</button>
+      <label for="speedSel" style="font-size:0.85rem;font-weight:700;">Speed</label>
+      <select id="speedSel">
+        <option value="0.75">0.75x</option>
+        <option value="1" selected>1.0x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2.0x</option>
+        <option value="3">3.0x</option>
+      </select>
+      <button id="focusBtn" type="button" aria-pressed="false">Focus Question</button>
+      <button id="detailsBtn" type="button" aria-pressed="false">Hide Details</button>
+      <button id="restartBtn" type="button">Restart</button>
+    </div>
+  </div>
+  <div id="detailsPanel" class="details-panel"><strong>अध्याय 4: प्राणि जगत</strong> — NCERT Reprint 2026-27 (LINE Master Track).</div>
+</header>
+<main><div id="cardGrid" class="grid"></div></main>
+<nav class="bottombar" aria-label="Pagination">
+  <button id="prevBtn" type="button">Previous Page</button>
+  <div id="pageInfo" class="page-info">Page 1 / 8</div>
+  <button id="nextBtn" type="button" class="primary">Next Page</button>
+</nav>
+<script id="cards-data" type="application/json">
+[{"id": 1, "tagType": "pyq", "tagText": "PYQ • 2023 • पहले आया हो", "cue": "कोशिकीय से अंगतंत्र संगठन", "answer": "स्पंज में <span class=\"hl\">कोशिकीय स्तर</span>, सीलेंटरेट में ऊतक, प्लेटीहेल्मिंथीज में अंग तथा ऐनेलिड, आर्थोपोड, मोलस्क, एकाइनोडर्म व रज्जुकी में अंगतंत्र संगठन होता है।", "ncertLine": "यद्यपि प्राणि जगत के सभी सदस्य बहुकोशिक हैं, लेकिन स्पंज में कोशिकाएं बिखरे समूहों में होकर कोशिकीय स्तर का संगठन दर्शाती हैं, जबकि उच्च संघों में ऊतक व अंग मिलकर तंत्र बनाते हैं।", "reference": "NCERT अध्याय 4, अनुभाग 4.1.1 (पृष्ठ 37–38)"}, {"id": 2, "tagType": "pyq", "tagText": "PYQ • 2022 • पहले आया हो", "cue": "अपूर्ण व पूर्ण पाचन तंत्र", "answer": "अपूर्ण पाचन तंत्र में एक ही बाह्य द्वार (मुख व गुदा दोनों) होता है जैसे <span class=\"hl\">प्लेटीहेल्मिंथीज</span>; पूर्ण में मुख व गुदा अलग होते हैं।", "ncertLine": "अपूर्ण पाचन तंत्र में एक ही बाह्य द्वार होता है, जो मुख तथा गुदा दोनों का कार्य करता है, जैसे प्लेटीहेल्मिंथीज; पूर्ण पाचन तंत्र में दो बाह्य द्वार होते हैं।", "reference": "NCERT अध्याय 4, अनुभाग 4.1.1 (पृष्ठ 38)"}, {"id": 3, "tagType": "upcoming", "tagText": "2027 • आगे आना हो", "cue": "खुला व बंद परिसंचरण-तंत्र", "answer": "खुले तंत्र में रक्त सीधे हृदय से बाहर जाता है और कोशिकाएं/ऊतक डूबे रहते हैं; बंद तंत्र में <span class=\"hl\">धमनी, शिरा व कोशिकाओं</span> से संचार होता है।", "ncertLine": "खुले परिसंचरण-तंत्र में रक्त का बहाव हृदय से सीधे बाहर भेजा जाता है तथा बंद परिसंचरण-तंत्र में रक्त का संचार भिन्न-भिन्न व्यास की वाहिकाओं द्वारा होता है।", "reference": "NCERT अध्याय 4, अनुभाग 4.1.1 (पृष्ठ 38)"}, {"id": 4, "tagType": "pyq", "tagText": "PYQ • 2024 • पहले आया हो", "cue": "अरीय व द्विपार्श्व सममिति", "answer": "स्पंज असममिति; सीलेंटरेट, टीनोफोर व <span class=\"hl\">एकाइनोडर्म</span> (वयस्क) अरीय; ऐनेलिड व आर्थोपोड द्विपार्श्व सममिति दर्शाते हैं।", "ncertLine": "जब किसी भी केंद्रीय अक्ष से गुजरने वाली रेखा शरीर को दो समरूप भागों में बाँटे तो अरीय सममिति और एक ही अक्ष से दाएं-बाएं बाँटे तो द्विपार्श्व सममिति होती है।", "reference": "NCERT अध्याय 4, अनुभाग 4.1.2 (पृष्ठ 38)"}, {"id": 5, "tagType": "upcoming", "tagText": "2027 • आगे आना हो", "cue": "द्विकोरिक व त्रिकोरकी भ्रूण", "answer": "बाह्य एक्टोडर्म व आंतरिक एंडोडर्म वाले <span class=\"hl\">द्विकोरिक</span> (सीलेंटरेट); तृतीय स्तर मीजोडर्म वाले त्रिकोरकी (प्लेटीहेल्मिंथीज से रज्जुकी)।", "ncertLine": "जिन प्राणियों में कोशिकाएं दो भ्रूणीय स्तरों में व्यवस्थित होती हैं वे द्विकोरिक और जिनमें तृतीय स्तर मीजोडर्म होता है वे त्रिकोरकी कहलाते हैं।", "reference": "NCERT अध्याय 4, अनुभाग 4.1.3 (पृष्ठ 38)"}, {"id": 6, "tagType": "pyq", "tagText": "PYQ • 2021 • पहले आया हो", "cue": "प्रगुही, कूटगुहिक व अगुहीय", "answer": "मीजोडर्म आच्छादित गुहा वाले प्रगुही; बिखरी थैली वाले <span class=\"hl\">कूटगुहिक</span> (ऐस्केल्मिंथीज); गुहारहित अगुहीय (प्लेटीहेल्मिंथीज)।", "ncertLine": "मीजोडर्म से आच्छादित शरीर गुहा को देहगुहा कहते हैं; ऐस्केल्मिंथीज कूटगुहिक और प्लेटीहेल्मिंथीज अगुहीय होते हैं।", "reference": "NCERT अध्याय 4, अनुभाग 4.1.4 (पृष्ठ 39)"}, {"id": 7, "tagType": "upcoming", "tagText": "2027 • आगे आना हो", "cue": "विखंडी खंडीभवन (मेटामेरिज्म)", "answer": "शरीर बाह्य व आंतरिक रूप से खंडों में बँटा हो तथा अंगों की क्रमिक पुनरावृति हो; उदाहरण <span class=\"hl\">केंचुआ</span>।", "ncertLine": "कुछ प्राणियों में शरीर बाह्य तथा आंतरिक दोनों ओर श्रेणीबद्ध खंडों में विभाजित रहता है; केंचुए में विखंडी खंडीभवन होता है।", "reference": "NCERT अध्याय 4, अनुभाग 4.1.5 (पृष्ठ 39)"}, {"id": 8, "tagType": "pyq", "tagText": "PYQ • 2020 • पहले आया हो", "cue": "पृष्ठरज्जु व नाल-तंत्र (पोरीफेरा)", "answer": "मध्यांश/मीजोडर्म से बनी पृष्ठरज्जु (रज्जुकी); पोरीफेरा में ऑस्टिया → स्पंजोशील → ऑस्कुलम <span class=\"hl\">नाल-तंत्र</span> व कोएनोसाइट होती हैं।", "ncertLine": "शलाका रूपी पृष्ठरज्जु मध्यत्वचा से उत्पन्न होती है; स्पंजों में जल सूक्ष्म रंध्र ऑस्टिया द्वारा प्रवेश कर ऑस्कुलम से बाहर निकलता है।", "reference": "NCERT अध्याय 4, अनुभाग 4.1.6 व 4.2.1 (पृष्ठ 39–40)"}, {"id": 9, "tagType": "pyq", "tagText": "PYQ • 2023 • पहले आया हो", "cue": "नाइडोब्लास्ट व मेटाजनेसिस", "answer": "सीलेंटरेट में दंश कोशिका <span class=\"hl\">नाइडोब्लास्ट</span>; पॉलिप व मेडुसा का पीढ़ी एकांतरण (मेटाजनेसिस) ओबेलिया में मिलता है।", "ncertLine": "नाइडेरिया नाम दंश कोशिका नाइडोब्लास्ट से बना है; ओबेलिया में पॉलिप अलैंगिक जनन से मेडुसा व मेडुसा लैंगिक से पॉलिप बनाता है।", "reference": "NCERT अध्याय 4, अनुभाग 4.2.2 (पृष्ठ 40–41)"}, {"id": 10, "tagType": "upcoming", "tagText": "2027 • आगे आना हो", "cue": "कंकत पट्टिका व जीवसंदीप्ति", "answer": "टीनोफोर में 8 बाह्य पक्ष्माभी कंकत पट्टिकाएं चलन में सहायक हैं; <span class=\"hl\">जीवसंदीप्ति</span> मुख्य लक्षण है (प्लूरोग्रेकिआ, टीनोप्लाना)।", "ncertLine": "टीनोफोर के शरीर में आठ बाह्य पक्ष्माभी कंकत पट्टिका होती हैं तथा जीवसंदीप्ति इसकी मुख्य विशेषता है; जनन केवल लैंगिक होता है।", "reference": "NCERT अध्याय 4, अनुभाग 4.2.3 (पृष्ठ 41–42)"}, {"id": 11, "tagType": "pyq", "tagText": "PYQ • 2022 • पहले आया हो", "cue": "ज्वाला कोशिकाएं व पुनरुद्भवन", "answer": "प्लेटीहेल्मिंथीज में परासरण नियंत्रण व उत्सर्जन हेतु <span class=\"hl\">ज्वाला कोशिकाएं</span>; प्लैनेरिया में पुनरुद्भवन की असीम क्षमता होती है।", "ncertLine": "चपटे कृमि द्विपार्श्व सममिति, त्रिकोरकी व अप्रगुही होते हैं; ज्वाला कोशिकाएं परासरण नियंत्रण तथा उत्सर्जन में सहायता करती हैं।", "reference": "NCERT अध्याय 4, अनुभाग 4.2.4 (पृष्ठ 42)"}, {"id": 12, "tagType": "upcoming", "tagText": "2027 • आगे आना हो", "cue": "ऐस्केल्मिंथीज लैंगिक द्विरूपता", "answer": "गोलकृमि एकलिंगाश्रयी होते हैं; प्रायः <span class=\"hl\">मादा नर से बड़ी</span> होती है (ऐस्केरिस, वुचेरेरिया, एनसाइलोस्टोमा)।", "ncertLine": "ऐस्केलमिंथीज में आहार नाल पूर्ण व पेशीय ग्रसनी युक्त होती है; नर तथा मादा एकलिंगाश्रयी होते हैं और प्रायः मादा नर से बड़ी होती है।", "reference": "NCERT अध्याय 4, अनुभाग 4.2.5 (पृष्ठ 42–43)"}, {"id": 13, "tagType": "pyq", "tagText": "PYQ • 2024 • पहले आया हो", "cue": "पैरापोडिया व नेफ्रिडियम", "answer": "ऐनेलिडा में बंद परिसंचरण, <span class=\"hl\">नेफ्रिडियम</span> उत्सर्जन व नेरिस में तैरने हेतु पैरापोडिया; केंचुआ व जोंक उभयलिंगाश्रयी हैं।", "ncertLine": "जलीय एनेलिडा नेरिस में पार्श्वपाद पैरापोडिया तैरने में सहायता करते हैं; वृक्कक परासरण नियमन तथा उत्सर्जन में सहायक हैं।", "reference": "NCERT अध्याय 4, अनुभाग 4.2.6 (पृष्ठ 43)"}, {"id": 14, "tagType": "pyq", "tagText": "PYQ • 2023 • पहले आया हो", "cue": "काइटीनी बहिंकंकाल व मैलपिगी नलिका", "answer": "आर्थोपोडा सबसे बड़ा संघ (~2/3 जातियां); <span class=\"hl\">मैलपिगी नलिका</span> उत्सर्जन, संधियुक्त पाद व लिमूलस जीवित जीवाश्म।", "ncertLine": "आर्थोपोडा का शरीर काइटीनी बहिंकंकाल से ढका रहता है, उत्सर्जन मैलपिगी नलिका द्वारा होता है और लिमूलस जीवित जीवाश्म है।", "reference": "NCERT अध्याय 4, अनुभाग 4.2.7 (पृष्ठ 43–44)"}, {"id": 15, "tagType": "upcoming", "tagText": "2027 • आगे आना हो", "cue": "प्रावार गुहा व रेडुला", "answer": "मोलस्का दूसरा सबसे बड़ा संघ; ककुद व प्रावार के बीच गुहा तथा घिसने का अंग <span class=\"hl\">रेडुला</span> पाया जाता है।", "ncertLine": "मोलस्का में ककुद तथा प्रावार के बीच के स्थान को प्रावार गुहा कहते हैं और मुख में भोजन के लिए रेती के समान रेडुला होता है।", "reference": "NCERT अध्याय 4, अनुभाग 4.2.8 (पृष्ठ 44–45)"}, {"id": 16, "tagType": "pyq", "tagText": "PYQ • 2021 • पहले आया हो", "cue": "जल संवहन-तंत्र व स्टोमोकार्ड", "answer": "एकाइनोडर्मेटा में <span class=\"hl\">जल संवहन-तंत्र</span>; हेमीकॉर्डेटा में शुंड ग्रंथि उत्सर्जी अंग व कॉलर में स्टोमोकार्ड होता है।", "ncertLine": "जल संवहन-तंत्र एकाइनोडर्मेटा की विशिष्टता है; हेमीकॉर्डेटा के कॉलर क्षेत्र में स्टोमोकार्ड होता है और शुंड ग्रंथि उत्सर्जी अंग है।", "reference": "NCERT अध्याय 4, अनुभाग 4.2.9–4.2.10 (पृष्ठ 45)"}, {"id": 17, "tagType": "pyq", "tagText": "PYQ • 2024 • पहले आया हो", "cue": "कॉर्डेटा के तीन मूलभूत लक्षण", "answer": "पृष्ठरज्जु, पृष्ठ खोखली तंत्रिका-रज्जु तथा युग्मित ग्रसनी <span class=\"hl\">क्लोम छिद्र</span>; साथ ही गुदा-पश्च पुच्छ व बंद परिसंचरण।", "ncertLine": "कॉर्डेटा संघ के प्राणियों में तीन मूलभूत लक्षण — पृष्ठरज्जु, पृष्ठ खोखली तंत्रिका-रज्जु तथा युग्मित ग्रसनी क्लोम छिद्र पाए जाते हैं।", "reference": "NCERT अध्याय 4, अनुभाग 4.2.11 (पृष्ठ 46)"}, {"id": 18, "tagType": "upcoming", "tagText": "2027 • आगे आना हो", "cue": "रज्जुकी बनाम अरज्जुकी तुलना", "answer": "रज्जुकी में पृष्ठरज्जु, पृष्ठीय खोखला एकल तंत्रिका तंत्र व अधर हृदय; अरज्जुकी में <span class=\"hl\">अधर ठोस दोहरा</span> तंत्रिका तंत्र व पृष्ठ हृदय।", "ncertLine": "अरज्जुकी में केंद्रीय तंत्रिका तंत्र अधरतल में, ठोस एवं दोहरा होता है तथा हृदय पृष्ठ भाग में होता है, जबकि रज्जुकी में इसके विपरीत व्यवस्था होती है।", "reference": "NCERT अध्याय 4, सारणी 4.1 (पृष्ठ 46)"}, {"id": 19, "tagType": "pyq", "tagText": "PYQ • 2023 • पहले आया हो", "cue": "प्रोटोकॉर्डेटा उपसंघ भेद", "answer": "यूरोकॉर्डेटा में पृष्ठरज्जु केवल लार्वा पूंछ में (ऐसिडिया, सैल्पा, डोलिओलम); <span class=\"hl\">सेफैलोकॉर्डेटा</span> में सिर से पूंछ तक जीवनभर (ब्रैंकियोस्टोमा)।", "ncertLine": "यूरोकॉर्डेटा में पृष्ठरज्जु केवल लार्वा की पूंछ में पाई जाती है, जबकि सेफैलोकॉर्डेटा में पृष्ठरज्जु सिर से पूंछ तक फैली रहती है जो जीवन के अंत तक बनी रहती है।", "reference": "NCERT अध्याय 4, अनुभाग 4.2.11 (पृष्ठ 46)"}, {"id": 20, "tagType": "upcoming", "tagText": "2027 • आगे आना हो", "cue": "वर्टीब्रेटा का मूल सिद्धांत", "answer": "भ्रूणीय पृष्ठरज्जु वयस्क में मेरुदंड में बदलती है; <span class=\"hl\">सभी कशेरुकी रज्जुकी</span> हैं, किंतु सभी रज्जुकी कशेरुकी नहीं होते।", "ncertLine": "कशेरुकी संघ के प्राणियों में पृष्ठरज्जु भ्रूणीय अवस्था में पाई जाती है; वयस्क अवस्था में पृष्ठरज्जु अस्थिल अथवा उपास्थिल मेरुदंड में परिवर्तित हो जाती है।", "reference": "NCERT अध्याय 4, अनुभाग 4.2.11 (पृष्ठ 46–47)"}, {"id": 21, "tagType": "pyq", "tagText": "PYQ • 2022 • पहले आया हो", "cue": "अनैथोस्टोमाटा व नैथोस्टोमेटा", "answer": "अनैथोस्टोमाटा (जबड़ों का अभाव) में साइक्लोस्टोमेटा; नैथोस्टोमेटा (जबड़े उपस्थित) में <span class=\"hl\">पिसीज व टेट्रापोडा</span> आते हैं।", "ncertLine": "उपसंघ वर्टीब्रेटा को अनैथोस्टोमाटा (जबड़ों का अभाव — साइक्लोस्टोमेटा) तथा नैथोस्टोमेटा (जबड़े उपस्थित — पिसीज व टेट्रापोडा) में विभाजित किया गया है।", "reference": "NCERT अध्याय 4, अनुभाग 4.2.11 (पृष्ठ 47)"}, {"id": 22, "tagType": "pyq", "tagText": "PYQ • 2024 • पहले आया हो", "cue": "साइक्लोस्टोमेटा प्रवास व लक्षण", "answer": "6–15 जोड़ी क्लोम छिद्र, चूषक वृत्ताकार मुख, शल्क व युग्मित पख अनुपस्थित; जनन हेतु <span class=\"hl\">अलवणीय जल</span> में प्रवास (पेट्रोमाइजॉन, मिक्सीन)।", "ncertLine": "साइक्लोस्टोम समुद्री होते हैं; किंतु जनन के लिए अलवणीय जल में प्रवास करते हैं और जनन के कुछ दिन बाद मर जाते हैं।", "reference": "NCERT अध्याय 4, अनुभाग 4.2.11.1 (पृष्ठ 47)"}, {"id": 23, "tagType": "pyq", "tagText": "PYQ • 2023 • पहले आया हो", "cue": "कांड्रीक्थीज के विशेष लक्षण", "answer": "उपास्थिल अंतःकंकाल, अधर मुख, ऑपरकुलम अनुपस्थित, वायुकोष नहीं, <span class=\"hl\">क्लेस्पर</span> व जरायुज (स्कॉलियोडोन, प्रीस्टिस, टॉरपीडो, ट्रायगोन)।", "ncertLine": "कांड्रीक्थीज में वायुकोष की अनुपस्थिति के कारण ये डूबने से बचने के लिए लगातार तैरते रहते हैं तथा नर में श्रोणि पख में आलिंगक (क्लेस्पर) पाए जाते हैं।", "reference": "NCERT अध्याय 4, अनुभाग 4.2.11.2 (पृष्ठ 47–48)"}, {"id": 24, "tagType": "upcoming", "tagText": "2027 • आगे आना हो", "cue": "ओस्टिक्थीज के विशेष लक्षण", "answer": "अस्थिल अंतःकंकाल, 4 जोड़ी क्लोम प्रच्छद ढके, <span class=\"hl\">वायुकोष</span> उपस्थित, अंडज व बाह्य निषेचन (एक्सोसिटस, हिप्पोकैम्पस, लेबिओ, कतला)।", "ncertLine": "ओस्टिक्थीज में चार जोड़ी क्लोम छिद्र दोनों ओर प्रच्छद से ढके रहते हैं तथा वायुकोष उपस्थित होता है जो उत्पलावन में सहायक है।", "reference": "NCERT अध्याय 4, अनुभाग 4.2.11.3 (पृष्ठ 48)"}, {"id": 25, "tagType": "pyq", "tagText": "PYQ • 2021 • पहले आया हो", "cue": "एम्फीबिया के मुख्य लक्षण", "answer": "नम शल्क रहित त्वचा, कर्णपटल, <span class=\"hl\">अवस्कर</span> (आहार, मूत्र व जनन पथ का उभय कोष्ठ), 3-प्रकोष्ठीय हृदय, असमतापी (बूफो, राना, हायला, इक्थियोफिस)।", "ncertLine": "उभयचर की त्वचा नम व शल्क रहित होती है; आहार नाल, मूत्राशय तथा जनन पथ अवस्कर नामक एक कोष्ठ में खुलते हैं।", "reference": "NCERT अध्याय 4, अनुभाग 4.2.11.4 (पृष्ठ 48–49)"}, {"id": 26, "tagType": "pyq", "tagText": "PYQ • 2024 • पहले आया हो", "cue": "रेप्टिलिया हृदय अपवाद व त्वचा", "answer": "शुष्क किरेटिनित शल्क/प्रशल्क, असमतापी, सामान्यतः 3-प्रकोष्ठीय हृदय पर <span class=\"hl\">मगरमच्छ में 4-प्रकोष्ठीय</span> (किलोन, टेस्ट्यूडो, केमेलियॉन, नाजा)।", "ncertLine": "सरीसृपों में हृदय सामान्यतः तीन प्रकोष्ठ का होता है, लेकिन मगरमच्छ में चार प्रकोष्ठ का होता है; निषेचन आंतरिक व परिवर्धन प्रत्यक्ष होता है।", "reference": "NCERT अध्याय 4, अनुभाग 4.2.11.5 (पृष्ठ 49)"}, {"id": 27, "tagType": "upcoming", "tagText": "2027 • आगे आना हो", "cue": "एवीज उड़ान अनुकूलन", "answer": "पंख, चोंच, पूंछ में तेल ग्रंथि, वायवीय खोखली अस्थियां, क्रॉप व पेषणी, <span class=\"hl\">समतापी</span>, 4-प्रकोष्ठीय हृदय (कॉर्वस, कोलंबा, स्ट्रूथियो, पैवो)।", "ncertLine": "एवीज की लंबी अस्थियाँ खोखली व वायुकोष युक्त होती हैं; वायुकोष फुप्फुस से जुड़कर सहायक श्वसन अंग का निर्माण करते हैं।", "reference": "NCERT अध्याय 4, अनुभाग 4.2.11.6 (पृष्ठ 50)"}, {"id": 28, "tagType": "pyq", "tagText": "PYQ • 2022 • पहले आया हो", "cue": "स्तनधारी के विशिष्ट लक्षण", "answer": "स्तन ग्रंथि, त्वचा पर रोम, बाह्य कर्णपल्लव, गर्तदंती दांत, <span class=\"hl\">पेशीय डायफ्राम</span>, 4-प्रकोष्ठीय हृदय (ऑर्निथोरिंकस अंडज; मैक्रोपस, टेरोपस, व्हेल)।", "ncertLine": "स्तनधारियों का सबसे मुख्य लक्षण स्तन ग्रंथि है; त्वचा पर रोम, बाह्य कर्णपल्लव तथा श्वसन हेतु पेशीय डायफ्राम पाया जाता है।", "reference": "NCERT अध्याय 4, अनुभाग 4.2.11.7 (पृष्ठ 50–51)"}, {"id": 29, "tagType": "upcoming", "tagText": "2027 • आगे आना हो", "cue": "आर्थोपोडा व मोलस्का तुलना", "answer": "आर्थोपोडा में काइटीनी बहिंकंकाल व <span class=\"hl\">विखंडित</span> शरीर; मोलस्का में कैल्सियमी कवच व अखंडित शरीर (ककुद, पेशीय पाद, सिर)।", "ncertLine": "सारणी 4.2 के अनुसार आर्थोपोडा में खंडीभवन उपस्थित व काइटीनी बाह्य कंकाल होता है, जबकि मोलस्का में खंडीभवन अनुपस्थित व कवच प्रायः उपस्थित होता है।", "reference": "NCERT अध्याय 4, सारणी 4.2 (पृष्ठ 51–52)"}, {"id": 30, "tagType": "pyq", "tagText": "PYQ • 2023 • पहले आया हो", "cue": "असमतापी बनाम समतापी वर्ग", "answer": "मछलियां (कांड्रीक्थीज, ओस्टिक्थीज), उभयचर व सरीसृप <span class=\"hl\">असमतापी</span> होते हैं; एवीज व स्तनधारी समतापी होते हैं।", "ncertLine": "सारांश के अनुसार मछलियाँ, उभयचर तथा सरीसृप असमतापी (अनियततापी) हैं, जबकि पक्षी व स्तनधारी समतापी जीव होते हैं।", "reference": "NCERT अध्याय 4, सारांश (पृष्ठ 52–53)"}, {"id": 31, "tagType": "upcoming", "tagText": "2027 • आगे आना हो", "cue": "अभ्यास मिलान: संरचना व संघ", "answer": "कोएनोसाइट → पोरीफेरा; कंकत पट्टिका → टीनोफोरा; पार्श्वपाद → ऐनेलिडा; <span class=\"hl\">रेडुला</span> → मोलस्का; प्रच्छद → ओस्टिक्थीज।", "ncertLine": "अभ्यास प्रश्न 14 के मिलान के अनुसार कीपकोशिका पोरीफेरा, कंकत पट्टिका टीनोफोरा, पार्श्वपाद ऐनेलिडा, रेडुला मोलस्का व प्रच्छद ओस्टिक्थीज से संबंधित हैं।", "reference": "NCERT अध्याय 4, अभ्यास (पृष्ठ 53)"}, {"id": 32, "tagType": "pyq", "tagText": "PYQ • 2021 • पहले आया हो", "cue": "शारीरिक खंडीभवन की शुरुआत", "answer": "प्राणि जगत में स्पष्ट शारीरिक विखंडी खंडीभवन सबसे पहले <span class=\"hl\">ऐनेलिडा</span> में देखा गया है।", "ncertLine": "ऐनेलिड प्राणी विखंडतः खंडित होते हैं जिनमें प्रगुहा होती है; केंचुए में बाह्य व आंतरिक खंडों की क्रमिक पुनरावृति मिलती है।", "reference": "NCERT अध्याय 4, अनुभाग 4.1.5 व अभ्यास (पृष्ठ 39, 53)"}]
+</script>
+<script>
+(function () {
+  const CARDS = JSON.parse(document.getElementById("cards-data").textContent);
+  const PER_PAGE = 4;
+  const TOTAL_PAGES = Math.ceil(CARDS.length / PER_PAGE);
+  let page = 0, muted = true, focusId = null, speechTimer = null;
+  const openSet = new Set();
+  const grid = document.getElementById("cardGrid"), pageInfo = document.getElementById("pageInfo");
+  const prevBtn = document.getElementById("prevBtn"), nextBtn = document.getElementById("nextBtn");
+  const muteBtn = document.getElementById("muteBtn"), speedSel = document.getElementById("speedSel");
+  const focusBtn = document.getElementById("focusBtn"), detailsBtn = document.getElementById("detailsBtn");
+  const detailsPanel = document.getElementById("detailsPanel"), restartBtn = document.getElementById("restartBtn");
+
+  function stopSpeech() {
+    if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  }
+  function pickVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    for (const p of ["hi-IN", "hi", "en-IN", "en"]) {
+      const m = voices.find(v => (v.lang || "").toLowerCase().startsWith(p.toLowerCase()));
+      if (m) return m;
+    }
+    return null;
+  }
+  function speakCard(card) {
+    stopSpeech();
+    if (muted || !("speechSynthesis" in window)) return;
+    const text = `${card.cue}। उत्तर: ${card.answer.replace(/<[^>]+>/g, "")}। एनसीईआरटी पंक्ति: ${card.ncertLine}। संदर्भ: ${card.reference}`;
+    speechTimer = setTimeout(() => {
+      const u = new SpeechSynthesisUtterance(text);
+      const v = pickVoice();
+      if (v) u.voice = v;
+      u.lang = v ? v.lang : "hi-IN";
+      u.rate = parseFloat(speedSel.value) || 1.0;
+      u.onend = () => { speechTimer = null; };
+      u.onerror = () => { speechTimer = null; };
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    }, 90);
+  }
+  function render() {
+    const slice = CARDS.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE);
+    grid.innerHTML = "";
+    slice.forEach(card => {
+      const isOpen = openSet.has(card.id);
+      const article = document.createElement("article");
+      article.className = "card" + (focusId !== null && focusId !== card.id ? " dimmed" : "");
+      article.innerHTML = `
+        <div class="card-head">
+          <span class="tag ${card.tagType}">${card.tagText}</span>
+          <span style="font-size:0.85rem;font-weight:700;">#${card.id}</span>
+        </div>
+      `;
+      const cue = document.createElement("div");
+      cue.className = "cue";
+      cue.textContent = card.cue;
+      cue.addEventListener("click", () => toggleCard(card));
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = isOpen ? "Close" : "Open";
+      btn.addEventListener("click", () => toggleCard(card));
+      actions.appendChild(btn);
+      const body = document.createElement("div");
+      body.className = "body-panel" + (isOpen ? " open" : "");
+      body.innerHTML = `
+        <div class="answer-box"><strong>Answer:</strong> ${card.answer}</div>
+        <div class="ncert-box"><strong>NCERT Line:</strong> ${card.ncertLine}</div>
+        <div class="ref-box"><strong>Reference:</strong> ${card.reference}</div>
+      `;
+      article.append(cue, actions, body);
+      grid.appendChild(article);
+    });
+    pageInfo.textContent = `Page ${page + 1} / ${TOTAL_PAGES}`;
+    prevBtn.disabled = page === 0;
+    nextBtn.disabled = page >= TOTAL_PAGES - 1;
+  }
+  function toggleCard(card) {
+    if (openSet.has(card.id)) { openSet.delete(card.id); stopSpeech(); }
+    else { openSet.add(card.id); speakCard(card); }
+    render();
+  }
+  muteBtn.addEventListener("click", () => {
+    muted = !muted;
+    muteBtn.textContent = muted ? "Unmute" : "Mute";
+    muteBtn.setAttribute("aria-pressed", String(!muted));
+    if (muted) stopSpeech();
+  });
+  focusBtn.addEventListener("click", () => {
+    focusId = focusId !== null ? null : (CARDS[page * PER_PAGE]?.id ?? null);
+    focusBtn.setAttribute("aria-pressed", String(focusId !== null));
+    render();
+  });
+  detailsBtn.addEventListener("click", () => {
+    const hidden = detailsPanel.classList.toggle("hidden");
+    detailsBtn.textContent = hidden ? "Show Details" : "Hide Details";
+    detailsBtn.setAttribute("aria-pressed", String(hidden));
+  });
+  restartBtn.addEventListener("click", () => {
+    stopSpeech(); page = 0; focusId = null; openSet.clear();
+    focusBtn.setAttribute("aria-pressed", "false"); render();
+  });
+  prevBtn.addEventListener("click", () => { if (page > 0) { stopSpeech(); page--; render(); } });
+  nextBtn.addEventListener("click", () => { if (page < TOTAL_PAGES - 1) { stopSpeech(); page++; render(); } });
+  if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = () => pickVoice();
+  render();
+})();
+</script>
+</body>
+</html>
