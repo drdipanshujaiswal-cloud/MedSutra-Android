@@ -80,7 +80,7 @@ import java.util.Set;
 public class MainActivity extends AppCompatActivity {
 
     private static final String PREFS_NAME = "medsutra_online_only";
-    private static final String KEY_HARD_PURGE_V1 = "hard_purge_done_v1";
+    private static final String KEY_HARD_PURGE_V2 = "hard_purge_done_v2";
 
     private WebView webView;
     private ProgressBar loadingSpinner;
@@ -100,18 +100,26 @@ public class MainActivity extends AppCompatActivity {
     /**
      * Injected into the live hub origin to enforce strict online-only rules:
      * 1) Block & unregister all Service Workers.
-     * 2) Delete all Cache Storage buckets & legacy offline IndexedDB databases.
+     * 2) Delete all Cache Storage buckets, block future caches.open(), & delete legacy offline IndexedDB.
      * 3) Remove legacy offline/pre-seeded localStorage keys.
-     * 4) Attach an explicit HTML-only Download button onto QUESTION/TOOL .html items
-     *    (zero pre-saved READY state, zero PDF download button).
+     * 4) Keep Home minimal: existing Midnight Indigo layout/theme showing ONLY subject names.
+     * 5) Attach an explicit on-demand HTML-only Download button onto TOOL (.html) items
+     *    (zero pre-saved/offline-ready state, zero PDF download or auto-caching).
      */
     private static final String ONLINE_ONLY_GUARD_JS =
             "(function(){" +
             "  if (window.__medsutraOnlineOnlyGuard) return;" +
             "  window.__medsutraOnlineOnlyGuard = true;" +
             "  try {" +
+            "    if (!document.getElementById('ms-online-only-home-css')) {" +
+            "      var st = document.createElement('style');" +
+            "      st.id = 'ms-online-only-home-css';" +
+            "      st.textContent = '.ms-view:has(.ms-tracks-grid) .ms-marks-card,.ms-view:has(.ms-tracks-grid) .ms-section-head,.ms-tracks-grid .ms-track-sub{display:none!important;}';" +
+            "      (document.head || document.documentElement).appendChild(st);" +
+            "    }" +
+            "  } catch(e) {}" +
+            "  try {" +
             "    if (navigator.serviceWorker) {" +
-            "      var origReg = navigator.serviceWorker.register;" +
             "      navigator.serviceWorker.register = function() {" +
             "        return Promise.reject(new Error('Service Workers disabled in online-only mode'));" +
             "      };" +
@@ -121,10 +129,15 @@ public class MainActivity extends AppCompatActivity {
             "    }" +
             "  } catch(e) {}" +
             "  try {" +
-            "    if (window.caches && caches.keys) {" +
-            "      caches.keys().then(function(keys) {" +
-            "        keys.forEach(function(k) { caches.delete(k).catch(function(){}); });" +
-            "      }).catch(function(){});" +
+            "    if (window.caches) {" +
+            "      if (caches.keys) {" +
+            "        caches.keys().then(function(keys) {" +
+            "          keys.forEach(function(k) { caches.delete(k).catch(function(){}); });" +
+            "        }).catch(function(){});" +
+            "      }" +
+            "      caches.open = function() {" +
+            "        return Promise.reject(new Error('Cache Storage disabled in online-only mode'));" +
+            "      };" +
             "    }" +
             "  } catch(e) {}" +
             "  try {" +
@@ -148,6 +161,17 @@ public class MainActivity extends AppCompatActivity {
             "    drop.forEach(function(k) { localStorage.removeItem(k); });" +
             "  } catch(e) {}" +
             "  try {" +
+            "    function simplifyHomeView() {" +
+            "      var grid = document.querySelector('.ms-tracks-grid');" +
+            "      if (!grid) return;" +
+            "      var view = grid.closest('.ms-view') || document;" +
+            "      view.querySelectorAll('.ms-marks-card,.ms-section-head').forEach(function(el) {" +
+            "        el.style.display = 'none';" +
+            "      });" +
+            "      grid.querySelectorAll('.ms-track-sub').forEach(function(el) {" +
+            "        el.style.display = 'none';" +
+            "      });" +
+            "    }" +
             "    var htmlMap = null;" +
             "    var mapPromise = null;" +
             "    function loadLiveHtmlMap() {" +
@@ -201,9 +225,9 @@ public class MainActivity extends AppCompatActivity {
             "          dl.setAttribute('role', 'button');" +
             "          dl.setAttribute('tabindex', '0');" +
             "          dl.setAttribute('data-ms-html-dl', '1');" +
-            "          dl.textContent = '↓ HTML';" +
+            "          dl.textContent = '↓ Download';" +
             "          dl.style.cssText = 'display:inline-flex;align-items:center;padding:4px 8px;margin-top:4px;border-radius:8px;font-size:11px;font-weight:800;color:#67e8f9;background:rgba(6,182,212,0.16);border:1px solid rgba(34,211,238,0.4);cursor:pointer;white-space:nowrap;';" +
-            "          dl.addEventListener('click', function(ev) {" +
+            "          function triggerDl(ev) {" +
             "            ev.stopPropagation();" +
             "            ev.preventDefault();" +
             "            dl.textContent = '...';" +
@@ -218,22 +242,30 @@ public class MainActivity extends AppCompatActivity {
             "                  window.AndroidApp.saveHtmlFile(fname, html);" +
             "                }" +
             "              })" +
-            "              .catch(function() { if (window.AndroidApp && window.AndroidApp.toast) window.AndroidApp.toast('HTML download failed'); })" +
-            "              .finally(function() { dl.textContent = '↓ HTML'; });" +
+            "              .catch(function() { if (window.AndroidApp && window.AndroidApp.toast) window.AndroidApp.toast('Download failed — check connection'); })" +
+            "              .finally(function() { dl.textContent = '↓ Download'; });" +
+            "          }" +
+            "          dl.addEventListener('click', triggerDl);" +
+            "          dl.addEventListener('keydown', function(ev) {" +
+            "            if (ev.key === 'Enter' || ev.key === ' ') triggerDl(ev);" +
             "          });" +
             "          right.appendChild(dl);" +
             "        });" +
             "      });" +
             "    }" +
+            "    function decorateView() {" +
+            "      simplifyHomeView();" +
+            "      decorateHtmlButtons();" +
+            "    }" +
             "    var obsTimer = null;" +
             "    var mo = new MutationObserver(function() {" +
             "      if (obsTimer) clearTimeout(obsTimer);" +
-            "      obsTimer = setTimeout(decorateHtmlButtons, 60);" +
+            "      obsTimer = setTimeout(decorateView, 40);" +
             "    });" +
             "    function startObserver() {" +
             "      var root = document.getElementById('appView') || document.body;" +
             "      if (root) mo.observe(root, { childList: true, subtree: true });" +
-            "      decorateHtmlButtons();" +
+            "      decorateView();" +
             "    }" +
             "    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startObserver);" +
             "    else startObserver();" +
@@ -324,9 +356,9 @@ public class MainActivity extends AppCompatActivity {
 
     private void runOneTimeUpgradePurgeIfNeeded() {
         SharedPreferences prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        if (!prefs.getBoolean(KEY_HARD_PURGE_V1, false)) {
+        if (!prefs.getBoolean(KEY_HARD_PURGE_V2, false)) {
             performFullReset();
-            prefs.edit().putBoolean(KEY_HARD_PURGE_V1, true).apply();
+            prefs.edit().putBoolean(KEY_HARD_PURGE_V2, true).apply();
         } else {
             // Always clear HTTP cache on startup in strict online-only mode
             webView.clearCache(true);
@@ -737,6 +769,14 @@ public class MainActivity extends AppCompatActivity {
                 return false;
             }
             if ("http".equals(scheme) || "https".equals(scheme)) {
+                if (request.isForMainFrame() && !isNetworkAvailable()) {
+                    mainFrameFailed = true;
+                    showErrorOverlay(
+                            getString(R.string.offline_title),
+                            getString(R.string.offline_message)
+                    );
+                    return true;
+                }
                 if (!request.isForMainFrame() || host.equals(allowedHost)) {
                     return false;
                 }
@@ -750,6 +790,15 @@ public class MainActivity extends AppCompatActivity {
         @Override
         public void onPageStarted(WebView view, String url, Bitmap favicon) {
             super.onPageStarted(view, url, favicon);
+            if (url != null && url.startsWith("https://") && !isNetworkAvailable()) {
+                mainFrameFailed = true;
+                view.stopLoading();
+                showErrorOverlay(
+                        getString(R.string.offline_title),
+                        getString(R.string.offline_message)
+                );
+                return;
+            }
             mainFrameFailed = false;
             if (url != null && url.startsWith(allowedOrigin)) {
                 loadingSpinner.setVisibility(View.VISIBLE);
