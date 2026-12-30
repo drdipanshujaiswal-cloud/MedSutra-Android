@@ -1,7 +1,7 @@
 {
   "name": "MedSutra Core",
   "short_name": "MedSutra Core",
-  "description": "MedSutra Core — CCH, NEET (6 Sections), and MBBS study hub",
+  "description": "MedSutra Core — Class 12 Biology (CH20–CH32) study hub",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

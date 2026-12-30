@@ -24,13 +24,9 @@
       --violet-light: #8b5cf6;
       --cyan: #06b6d4;
       --cyan-light: #22d3ee;
-      --amber: #f59e0b;
-      --danger: #ef4444;
-      --success: #10b981;
       --topbar-h: 56px;
       --bottombar-h: 62px;
       --radius: 16px;
-      --radius-sm: 11px;
     }
 
     * {
@@ -217,15 +213,8 @@
       border: 1px solid rgba(139, 92, 246, 0.35);
     }
 
-    .section-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
     .subject-card {
-      position: relative;
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -235,10 +224,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .subject-card.full {
-      grid-column: 1 / -1;
+      margin-bottom: 12px;
     }
 
     .subject-card:active {
@@ -256,22 +242,16 @@
     }
 
     .subject-badge {
-      width: 38px;
-      height: 38px;
+      padding: 7px 12px;
       border-radius: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.8rem;
-      background: linear-gradient(135deg, rgba(124, 58, 237, 0.32), rgba(6, 182, 212, 0.22));
-      border: 1px solid rgba(139, 92, 246, 0.35);
+      font-size: 0.76rem;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.32), rgba(124, 58, 237, 0.22));
+      border: 1px solid rgba(34, 211, 238, 0.4);
       color: #f8fafc;
-    }
-
-    .subject-card.cyan .subject-badge {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.32), rgba(124, 58, 237, 0.18));
-      border-color: rgba(34, 211, 238, 0.4);
     }
 
     .chev {
@@ -281,13 +261,13 @@
     }
 
     .subject-name {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 800;
       margin-bottom: 4px;
     }
 
     .subject-meta {
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       color: var(--muted);
@@ -295,12 +275,12 @@
 
     .subject-stat {
       margin-top: 8px;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--cyan-light);
     }
 
-    /* Recent / Resume Card on Home */
+    /* Recent Card on Home */
     .recent-card {
       width: 100%;
       display: flex;
@@ -312,7 +292,7 @@
       background: var(--card);
       border: 1px solid rgba(34, 211, 238, 0.28);
       text-align: left;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     .recent-card:active {
@@ -338,7 +318,7 @@
       margin-top: 2px;
     }
 
-    /* Subject Header */
+    /* Index Header */
     .view-head {
       display: flex;
       flex-wrap: wrap;
@@ -379,85 +359,6 @@
 
     .search-box:focus {
       border-color: var(--cyan-light);
-    }
-
-    /* Pills */
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .pill {
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.14s ease;
-    }
-
-    .pill.active {
-      color: #f8fafc;
-      background: linear-gradient(135deg, var(--violet), #0891b2);
-      border-color: rgba(255, 255, 255, 0.18);
-      box-shadow: 0 3px 12px rgba(124, 58, 237, 0.35);
-    }
-
-    .pill-count {
-      font-size: 0.68rem;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: rgba(6, 6, 13, 0.45);
-      color: #e2e8f0;
-    }
-
-    /* NEET 6-Section Grid */
-    .neet-sections {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 520px) {
-      .neet-sections {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .neet-sec-btn {
-      padding: 11px 12px;
-      border-radius: 13px;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      text-align: left;
-      transition: all 0.14s ease;
-    }
-
-    .neet-sec-btn.active {
-      background: linear-gradient(135deg, rgba(124, 58, 237, 0.36), rgba(6, 182, 212, 0.25));
-      border-color: var(--cyan-light);
-      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.28);
-    }
-
-    .neet-sec-name {
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 3px;
-    }
-
-    .neet-sec-meta {
-      font-size: 0.69rem;
-      color: var(--muted);
-      font-weight: 600;
     }
 
     /* Chapter Rows */
@@ -730,24 +631,9 @@
       padding: 2px 7px;
       border-radius: 6px;
       text-transform: uppercase;
-    }
-
-    .kind-badge.html {
-      color: #67e8f9;
-      background: rgba(6, 182, 212, 0.16);
-      border: 1px solid rgba(34, 211, 238, 0.32);
-    }
-
-    .kind-badge.pdf {
       color: #c4b5fd;
       background: rgba(124, 58, 237, 0.2);
       border: 1px solid rgba(139, 92, 246, 0.35);
-    }
-
-    .kind-badge.video {
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(248, 113, 113, 0.32);
     }
 
     .done-pill {
@@ -786,7 +672,7 @@
       background: linear-gradient(135deg, rgba(124, 58, 237, 0.75), rgba(6, 182, 212, 0.65));
     }
 
-    /* Fixed 4-Tab Bottom Bar */
+    /* Fixed Bottom Bar — ONLY active Class 12 Biology tabs (empty/removed tabs hidden) */
     .bottombar {
       position: fixed;
       left: 0;
@@ -795,7 +681,7 @@
       z-index: 45;
       height: var(--bottombar-h);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       background: rgba(6, 6, 13, 0.96);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -809,7 +695,7 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-size: 0.69rem;
+      font-size: 0.71rem;
       font-weight: 700;
       color: var(--muted);
       padding: 6px 4px;
@@ -823,8 +709,8 @@
       content: "";
       position: absolute;
       top: 0;
-      left: 22%;
-      right: 22%;
+      left: 26%;
+      right: 26%;
       height: 3px;
       border-radius: 0 0 999px 999px;
       background: linear-gradient(90deg, var(--violet-light), var(--cyan-light));
@@ -1120,7 +1006,7 @@
       cursor: crosshair;
     }
 
-    /* Slim Reader Footer with compact right-aligned "सबमिट करें" */
+    /* Slim Reader Footer */
     .reader-footer {
       height: 50px;
       padding: 0 12px;
@@ -1252,17 +1138,9 @@
       <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
       <span>Home</span>
     </button>
-    <button class="nav-tab" data-tab="cch" type="button">
-      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
-      <span>CCH</span>
-    </button>
-    <button class="nav-tab" data-tab="neet" type="button">
+    <button class="nav-tab" data-tab="bio12" type="button">
       <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
-      <span>NEET</span>
-    </button>
-    <button class="nav-tab" data-tab="mbbs" type="button">
-      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v7a6 6 0 0012 0V3"/><path d="M12 16v5M9 21h6"/></svg>
-      <span>MBBS</span>
+      <span>जीव विज्ञान 12</span>
     </button>
   </nav>
 
@@ -1303,13 +1181,13 @@
           <iframe
             id="reader-frame"
             class="reader-frame"
-            title="Study Content"
+            title="Study PDF"
             allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
             allowfullscreen
           ></iframe>
           <div id="reader-offline" class="reader-offline hidden">
             <strong>इंटरनेट कनेक्शन उपलब्ध नहीं है</strong>
-            <span>यह सामग्री ऑनलाइन लोड होती है। कृपया नेटवर्क चालू करें और Reload दबाएँ।</span>
+            <span>यह PDF ऑनलाइन लोड होती है। कृपया नेटवर्क चालू करें और Reload दबाएँ।</span>
           </div>
           <canvas id="draw-canvas" class="draw-canvas"></canvas>
           <canvas id="laser-canvas" class="laser-canvas"></canvas>
@@ -1344,6 +1222,9 @@
       const CANVAS_PREFIX = 'medsutra_canvas_';
       const LEGACY_ANNOTATIONS_KEY = 'medsutra_annotations_v1';
       const LAST_OPENED_KEY = 'medsutra_last_opened_v1';
+      const CATALOG_LOCK_KEY = 'medsutra_catalog_lock_v1';
+      const CATALOG_LOCK_VERSION = 'bio12-only-v5';
+      const BIO12_MAX_MARKS = 180;
       const LASER_TTL_MS = 2200;
       const ZOOM_MIN = 0.75;
       const ZOOM_MAX = 2.0;
@@ -1357,140 +1238,11 @@
         { id: 'white', value: '#f8fafc', label: 'White' }
       ];
 
-      const NEET_SECTIONS = [
-        { id: 'phy11', label: 'भौतिकी 11', marks: 90 },
-        { id: 'chem11', label: 'रसायन विज्ञान 11', marks: 90 },
-        { id: 'bio11', label: 'जीव विज्ञान 11', marks: 180 },
-        { id: 'phy12', label: 'भौतिकी 12', marks: 90 },
-        { id: 'chem12', label: 'रसायन विज्ञान 12', marks: 90 },
-        { id: 'bio12', label: 'जीव विज्ञान 12', marks: 180 }
-      ];
-
-      const SUBJECT_TRACKS = {
-        cch: [
-          'All Tracks',
-          'Basic Life Sciences',
-          'Maternal & Child Health Care',
-          'Prevention & Management of Diseases and Emergency'
-        ],
-        mbbs: ['All Tracks', 'Anatomy', 'Physiology', 'Biochemistry']
-      };
-
+      // LOCKED SINGLE SOURCE OF TRUTH: ONLY Class 12 Biology (CH20–CH32) PDFs
+      // Future additions/removals happen ONLY inside Antigravity.
       const CATALOG = [
-        // CCH
-        {
-          id: 'cch-449-01',
-          subject: 'cch',
-          track: 'Basic Life Sciences',
-          code: '449',
-          title: 'Human Anatomy and Physiology',
-          items: [
-            { id: 'cch-449-01-linelens', title: 'LineLens', kind: 'html', url: './Chapters/1.-Human-Anatomy-and-Physiology/Human_Anatomy_and_Physiology_LineLens.html' },
-            { id: 'cch-449-01-memokey', title: 'MemoKey', kind: 'html', url: './Chapters/1.-Human-Anatomy-and-Physiology/Human_Anatomy_and_Physiology_MemoKey.html' },
-            { id: 'cch-449-01-sonicbook', title: 'SonicBook', kind: 'html', url: './Chapters/1.-Human-Anatomy-and-Physiology/Human_Anatomy_and_Physiology_sonic_book.html' },
-            { id: 'cch-449-01-vid-main', title: 'Human Anatomy and Physiology', kind: 'video', url: 'https://www.youtube.com/embed/RVhl3r012SU' }
-          ]
-        },
-
-        // NEET — जीव विज्ञान 11 (CH01–CH04)
-        {
-          id: 'bio-ch01',
-          subject: 'neet',
-          section: 'bio11',
-          code: 'CH01',
-          title: 'जीव जगत',
-          items: [
-            { id: 'bio-ch01-biocode', title: 'BioCode', kind: 'html', url: './Chapters/CH01/CH01_Jeev_Jagat_BioCode.html' },
-            { id: 'bio-ch01-sonicbook', title: 'SonicBook', kind: 'html', url: './Chapters/CH01/CH01_Jeev_Jagat_SonicBook.html' },
-            { id: 'bio-ch01-examarena', title: 'ExamArena', kind: 'html', url: './Chapters/CH01/CH01_Jeev_Jagat_ExamArena.html' },
-            { id: 'bio-ch01-linelens', title: 'LineLens', kind: 'html', url: './Chapters/CH01/CH01_Jeev_Jagat_LineLens.html' },
-            { id: 'bio-ch01-memokey', title: 'MemoKey', kind: 'html', url: './Chapters/CH01/CH01_Jeev_Jagat_MemoKey.html' },
-            { id: 'bio-ch01-pyqvault', title: 'PYQVault', kind: 'html', url: './Chapters/CH01/CH01_Jeev_Jagat_PYQVault.html' },
-            { id: 'bio-ch01-pdf-ncert', title: 'NcertVault', kind: 'pdf', url: 'https://drive.google.com/file/d/1ni0JSvOzHLNy4-wp_rVwsqjK5frbYFN5/preview' },
-            { id: 'bio-ch01-pdf-note', title: 'NoteCraft', kind: 'pdf', url: 'https://drive.google.com/file/d/1Tg2AI_WH2Dp42HWTF9ovi9N8_udJlsS4/preview' },
-            { id: 'bio-ch01-pdf-biocodesol', title: 'BioCodeSol', kind: 'pdf', url: 'https://drive.google.com/file/d/1l3F9RdntkEDZQhnlx7LL-QQtheWQ6ZLS/preview' },
-            { id: 'bio-ch01-pdf-examsol', title: 'ExamArenaSol', kind: 'pdf', url: 'https://drive.google.com/file/d/1x_8yDKd3c83bB6bwXFo1Q-Cfvnl4eQRF/preview' },
-            { id: 'bio-ch01-pdf-pyqsol', title: 'PYQVaultSol', kind: 'pdf', url: 'https://drive.google.com/file/d/1aNtQIFNyDOSgHDcSNlpYWT6ZHMjLjAyz/preview' },
-            { id: 'bio-ch01-vid-lbl', title: 'NCERT Line by Line', kind: 'video', url: 'https://www.youtube.com/embed/Ob7phHg4Tu0' },
-            { id: 'bio-ch01-vid-pod', title: 'Podcast', kind: 'video', url: 'https://www.youtube.com/embed/-f-a0XgN5bY' },
-            { id: 'bio-ch01-vid-one', title: 'One Shot', kind: 'video', url: 'https://www.youtube.com/embed/KMsANhsyFKU' }
-          ]
-        },
-        {
-          id: 'bio-ch02',
-          subject: 'neet',
-          section: 'bio11',
-          code: 'CH02',
-          title: 'जीव जगत का वर्गीकरण',
-          items: [
-            { id: 'bio-ch02-biocode', title: 'BioCode', kind: 'html', url: './Chapters/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_BioCode.html' },
-            { id: 'bio-ch02-sonicbook', title: 'SonicBook', kind: 'html', url: './Chapters/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_SonicBook.html' },
-            { id: 'bio-ch02-examarena', title: 'ExamArena', kind: 'html', url: './Chapters/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_ExamArena.html' },
-            { id: 'bio-ch02-linelens', title: 'LineLens', kind: 'html', url: './Chapters/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_LineLens.html' },
-            { id: 'bio-ch02-memokey', title: 'MemoKey', kind: 'html', url: './Chapters/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_MemoKey.html' },
-            { id: 'bio-ch02-pyqvault', title: 'PYQVault', kind: 'html', url: './Chapters/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_PYQVault.html' },
-            { id: 'bio-ch02-pdf-ncert', title: 'NcertVault', kind: 'pdf', url: 'https://drive.google.com/file/d/1Lu0nWOBMlLFjifaB0IIQIdM_ckZeqxVy/preview' },
-            { id: 'bio-ch02-pdf-note', title: 'NoteCraft', kind: 'pdf', url: 'https://drive.google.com/file/d/18b6nTAtvMuKVvq2f8bCJzWgxTzwqUzil/preview' },
-            { id: 'bio-ch02-pdf-biocodesol', title: 'BioCodeSol', kind: 'pdf', url: 'https://drive.google.com/file/d/1TUwF_W47QO3ZAlDOKzanMRIPW7B0UIRt/preview' },
-            { id: 'bio-ch02-pdf-examsol', title: 'ExamArenaSol', kind: 'pdf', url: 'https://drive.google.com/file/d/1ulOFkXgSpsf-WHitZXlYCjt8zb635rk9/preview' },
-            { id: 'bio-ch02-pdf-pyqsol', title: 'PYQVaultSol', kind: 'pdf', url: 'https://drive.google.com/file/d/1400C9M0L-AuwwVC5DtZEeqk5mJgvFSA3/preview' },
-            { id: 'bio-ch02-vid-lbl', title: 'NCERT Line by Line', kind: 'video', url: 'https://www.youtube.com/embed/jemg21wH9vk' },
-            { id: 'bio-ch02-vid-pod', title: 'Podcast', kind: 'video', url: 'https://www.youtube.com/embed/bQ4WIHMx3AI' },
-            { id: 'bio-ch02-vid-one', title: 'One Shot', kind: 'video', url: 'https://www.youtube.com/embed/TBKhPo7rcoY' }
-          ]
-        },
-        {
-          id: 'bio-ch03',
-          subject: 'neet',
-          section: 'bio11',
-          code: 'CH03',
-          title: 'वनस्पति जगत',
-          items: [
-            { id: 'bio-ch03-biocode', title: 'BioCode', kind: 'html', url: './Chapters/CH03/Plant_Kingdom_BioCode.html' },
-            { id: 'bio-ch03-sonicbook', title: 'SonicBook', kind: 'html', url: './Chapters/CH03/Plant_Kingdom_sonicbook.html' },
-            { id: 'bio-ch03-examarena', title: 'ExamArena', kind: 'html', url: './Chapters/CH03/Plant_Kingdom_ExamArena.html' },
-            { id: 'bio-ch03-linelens', title: 'LineLens', kind: 'html', url: './Chapters/CH03/Plant_Kingdom_LineLens.html' },
-            { id: 'bio-ch03-memokey', title: 'MemoKey', kind: 'html', url: './Chapters/CH03/Plant_Kingdom_MemoKey.html' },
-            { id: 'bio-ch03-pyqvault', title: 'PYQVault', kind: 'html', url: './Chapters/CH03/Plant_Kingdom_PYQVault.html' },
-            { id: 'bio-ch03-pdf-ncert', title: 'NcertVault', kind: 'pdf', url: 'https://drive.google.com/file/d/1nYtyXEKBgLhgnGOq_BqzRXbHkVvEabR3/preview' },
-            { id: 'bio-ch03-pdf-note', title: 'NoteCraft', kind: 'pdf', url: 'https://drive.google.com/file/d/1JfdFENEkXvTnCjmweYMl3TmHnQrQ_NlY/preview' },
-            { id: 'bio-ch03-pdf-biocodesol', title: 'BioCodeSol', kind: 'pdf', url: 'https://drive.google.com/file/d/1CvF_Py1M2p28xE72kdlXATNZiXjPK_Ws/preview' },
-            { id: 'bio-ch03-pdf-examsol', title: 'ExamArenaSol', kind: 'pdf', url: 'https://drive.google.com/file/d/1HIg4QqyTKoA0jmNCYN_vF18sLU2BzEEA/preview' },
-            { id: 'bio-ch03-pdf-pyqsol', title: 'PYQVaultSol', kind: 'pdf', url: 'https://drive.google.com/file/d/1hKRQMkIvb5KHrsiyhbR-m2Vl28Ps9R7i/preview' },
-            { id: 'bio-ch03-vid-lbl', title: 'NCERT Line by Line', kind: 'video', url: 'https://www.youtube.com/embed/-DF8zl2SqPU' },
-            { id: 'bio-ch03-vid-pod', title: 'Podcast', kind: 'video', url: 'https://www.youtube.com/embed/TUHQ6nYz_is' },
-            { id: 'bio-ch03-vid-one', title: 'One Shot', kind: 'video', url: 'https://www.youtube.com/embed/QXITSKxpxqA' }
-          ]
-        },
-        {
-          id: 'bio-ch04',
-          subject: 'neet',
-          section: 'bio11',
-          code: 'CH04',
-          title: 'प्राणी जगत',
-          items: [
-            { id: 'bio-ch04-biocode', title: 'BioCode', kind: 'html', url: './Chapters/CH04/Biology_Animal_Kingdom_BioCode.html' },
-            { id: 'bio-ch04-sonicbook', title: 'SonicBook', kind: 'html', url: './Chapters/CH04/Animal_Kingdom_sonic_book.html' },
-            { id: 'bio-ch04-examarena', title: 'ExamArena', kind: 'html', url: './Chapters/CH04/Animal_Kingdom_ExamArena.html' },
-            { id: 'bio-ch04-linelens', title: 'LineLens', kind: 'html', url: './Chapters/CH04/Animal_Kingdom_LineLens.html' },
-            { id: 'bio-ch04-memokey', title: 'MemoKey', kind: 'html', url: './Chapters/CH04/Animal_Kingdom_MemoKey.html' },
-            { id: 'bio-ch04-pyqvault', title: 'PYQVault', kind: 'html', url: './Chapters/CH04/Animal_Kingdom_PYQVault.html' },
-            { id: 'bio-ch04-pdf-ncert', title: 'NcertVault', kind: 'pdf', url: 'https://drive.google.com/file/d/118JDF_Axtpb-vd38IveLy2Q2FWG1_tdX/preview' },
-            { id: 'bio-ch04-pdf-note', title: 'NoteCraft', kind: 'pdf', url: 'https://drive.google.com/file/d/1PgK4R_c_Nd8AdG1_pJNagExKq8eQK7q/preview' },
-            { id: 'bio-ch04-pdf-biocodesol', title: 'BioCodeSol', kind: 'pdf', url: 'https://drive.google.com/file/d/1spmKBm4RR3P6AG1w2f5aZDi4CM-qTDR8/preview' },
-            { id: 'bio-ch04-pdf-examsol', title: 'ExamArenaSol', kind: 'pdf', url: 'https://drive.google.com/file/d/1NsRiCDFNbTAHwi3Lv3kZbJ8MSCioJCm3/preview' },
-            { id: 'bio-ch04-pdf-pyqsol', title: 'PYQVaultSol', kind: 'pdf', url: 'https://drive.google.com/file/d/1jrjUBsvTkYvkWcU0TSVUKKFuaVP1fYtj/preview' },
-            { id: 'bio-ch04-vid-mind', title: 'Mind Map', kind: 'video', url: 'https://www.youtube.com/embed/i3d0FgFfGw8' },
-            { id: 'bio-ch04-vid-lbl', title: 'NCERT Line by Line', kind: 'video', url: 'https://www.youtube.com/embed/xVUxkMdovus' },
-            { id: 'bio-ch04-vid-one', title: 'One Shot', kind: 'video', url: 'https://www.youtube.com/embed/-ZLjAIHR9hM' }
-          ]
-        },
-
-        // NEET — जीव विज्ञान 12 (CH20–CH32, Read-Only Drive /preview PDFs)
         {
           id: 'neet-bio-20',
-          subject: 'neet',
-          section: 'bio12',
           code: 'CH20',
           title: 'पुष्पी पादपों में लैंगिक जनन',
           items: [
@@ -1499,8 +1251,6 @@
         },
         {
           id: 'neet-bio-21',
-          subject: 'neet',
-          section: 'bio12',
           code: 'CH21',
           title: 'मानव जनन',
           items: [
@@ -1509,8 +1259,6 @@
         },
         {
           id: 'neet-bio-22',
-          subject: 'neet',
-          section: 'bio12',
           code: 'CH22',
           title: 'जनन स्वास्थ्य',
           items: [
@@ -1519,8 +1267,6 @@
         },
         {
           id: 'neet-bio-23',
-          subject: 'neet',
-          section: 'bio12',
           code: 'CH23',
           title: 'वंशागति तथा विविधता के सिद्धांत',
           items: [
@@ -1529,8 +1275,6 @@
         },
         {
           id: 'neet-bio-24',
-          subject: 'neet',
-          section: 'bio12',
           code: 'CH24',
           title: 'वंशागति के आण्विक आधार',
           items: [
@@ -1539,8 +1283,6 @@
         },
         {
           id: 'neet-bio-25',
-          subject: 'neet',
-          section: 'bio12',
           code: 'CH25',
           title: 'विकास',
           items: [
@@ -1549,8 +1291,6 @@
         },
         {
           id: 'neet-bio-26',
-          subject: 'neet',
-          section: 'bio12',
           code: 'CH26',
           title: 'मानव स्वास्थ्य तथा रोग',
           items: [
@@ -1559,8 +1299,6 @@
         },
         {
           id: 'neet-bio-27',
-          subject: 'neet',
-          section: 'bio12',
           code: 'CH27',
           title: 'मानव कल्याण में सूक्ष्मजीव',
           items: [
@@ -1569,8 +1307,6 @@
         },
         {
           id: 'neet-bio-28',
-          subject: 'neet',
-          section: 'bio12',
           code: 'CH28',
           title: 'जैव प्रौद्योगिकी — सिद्धांत व प्रक्रम',
           items: [
@@ -1579,8 +1315,6 @@
         },
         {
           id: 'neet-bio-29',
-          subject: 'neet',
-          section: 'bio12',
           code: 'CH29',
           title: 'जैव प्रौद्योगिकी एवं उसके उपयोग',
           items: [
@@ -1589,8 +1323,6 @@
         },
         {
           id: 'neet-bio-30',
-          subject: 'neet',
-          section: 'bio12',
           code: 'CH30',
           title: 'जीव और समष्टियाँ',
           items: [
@@ -1599,8 +1331,6 @@
         },
         {
           id: 'neet-bio-31',
-          subject: 'neet',
-          section: 'bio12',
           code: 'CH31',
           title: 'पारितन्त्र',
           items: [
@@ -1609,26 +1339,10 @@
         },
         {
           id: 'neet-bio-32',
-          subject: 'neet',
-          section: 'bio12',
           code: 'CH32',
           title: 'जैव-विविधता एवं संरक्षण',
           items: [
             { id: 'neet-bio-32-pdf', title: 'जैव-विविधता एवं संरक्षण', kind: 'pdf', url: 'https://drive.google.com/file/d/1Ypfgg4SbJL1LE31wzquWnnc1mdv9RoBj/preview' }
-          ]
-        },
-
-        // MBBS
-        {
-          id: 'mbbs-ch01',
-          subject: 'mbbs',
-          track: 'Anatomy',
-          code: 'CH01',
-          title: 'Osteology of Head and Neck',
-          items: [
-            { id: 'mbbs-ch01-sonicbook', title: 'SonicBook', kind: 'html', url: './Osteology_of_Head_and_NeckSonicBook.html' },
-            { id: 'mbbs-ch01-sonicnotes', title: 'SonicNotes', kind: 'html', url: './Osteology_of_Head_and_NeckSonicNotes.html' },
-            { id: 'mbbs-ch01-vid-main', title: 'Osteology of Head and Neck', kind: 'video', url: 'https://www.youtube.com/embed/XhJytwUZX18' }
           ]
         }
       ];
@@ -1645,13 +1359,10 @@
       }
 
       const state = {
-        tab: 'home',
-        neetSection: 'phy11', // default active per spec
-        trackFilter: 'All Tracks',
+        tab: 'home', // 'home' | 'bio12'
         search: '',
         chapterId: null,
         folderOpen: true,
-        // Reader state
         readerOpen: false,
         activeChapterId: null,
         activeItemId: null,
@@ -1710,7 +1421,6 @@
       const drawCtx = drawCanvas.getContext('2d');
       const laserCtx = laserCanvas.getContext('2d');
 
-      // Storage helpers
       function readJson(key, fallback) {
         try {
           const raw = localStorage.getItem(key);
@@ -1725,9 +1435,7 @@
       function writeJson(key, value) {
         try {
           localStorage.setItem(key, JSON.stringify(value));
-        } catch (e) {
-          // silent quota guard
-        }
+        } catch (e) {}
       }
 
       function canvasKey(itemId) {
@@ -1754,9 +1462,63 @@
             }
           }
           localStorage.removeItem(LEGACY_ANNOTATIONS_KEY);
-        } catch (e) {
-          // silent guard
+        } catch (e) {}
+      }
+
+      function purgeStaleDataAndCaches() {
+        migrateLegacyAnnotations();
+
+        // Purge non-Bio12 entries from medsutra_auto_tracker_v1
+        const tracker = getTracker();
+        let trackerDirty = false;
+        for (const k of Object.keys(tracker)) {
+          if (!validItemIds.has(k)) {
+            delete tracker[k];
+            trackerDirty = true;
+          }
         }
+        if (trackerDirty) writeJson(TRACKER_KEY, tracker);
+
+        // Purge orphaned canvas entries & stale legacy keys
+        try {
+          const removeKeys = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (!k) continue;
+            if (k.startsWith(CANVAS_PREFIX)) {
+              const id = k.slice(CANVAS_PREFIX.length);
+              if (!validItemIds.has(id)) removeKeys.push(k);
+            } else if (/^neet_study_hub_v1|^medsutra_home_open_time|^medsutra_zoom_|^medsutra_saved|^medsutra_catalog_cache/i.test(k)) {
+              removeKeys.push(k);
+            }
+          }
+          for (const k of removeKeys) {
+            localStorage.removeItem(k);
+          }
+        } catch (e) {}
+
+        // Purge invalid lastOpened
+        const last = readJson(LAST_OPENED_KEY, null);
+        if (last && !validItemIds.has(last.itemId)) {
+          try {
+            localStorage.removeItem(LAST_OPENED_KEY);
+          } catch (e) {}
+        }
+
+        // Purge old Cache Storage versions when version key changes
+        try {
+          const prevLock = localStorage.getItem(CATALOG_LOCK_KEY);
+          if (prevLock !== CATALOG_LOCK_VERSION) {
+            if ('caches' in window && caches.keys) {
+              caches.keys().then((keys) => {
+                keys
+                  .filter((k) => k !== 'medsutra-core-bio12-v5')
+                  .forEach((k) => caches.delete(k).catch(() => {}));
+              }).catch(() => {});
+            }
+            localStorage.setItem(CATALOG_LOCK_KEY, CATALOG_LOCK_VERSION);
+          }
+        } catch (e) {}
       }
 
       function getItemRecord(itemId) {
@@ -1783,43 +1545,6 @@
       function setLastOpened(chapterId, itemId) {
         writeJson(LAST_OPENED_KEY, { chapterId, itemId, openedAt: new Date().toISOString() });
         updateResumeButton();
-      }
-
-      function purgeDeletedChapters() {
-        migrateLegacyAnnotations();
-
-        const tracker = getTracker();
-        let trackerDirty = false;
-        for (const k of Object.keys(tracker)) {
-          if (!validItemIds.has(k)) {
-            delete tracker[k];
-            trackerDirty = true;
-          }
-        }
-        if (trackerDirty) writeJson(TRACKER_KEY, tracker);
-
-        try {
-          const orphanKeys = [];
-          for (let i = 0; i < localStorage.length; i++) {
-            const k = localStorage.key(i);
-            if (k && k.startsWith(CANVAS_PREFIX)) {
-              const id = k.slice(CANVAS_PREFIX.length);
-              if (!validItemIds.has(id)) {
-                orphanKeys.push(k);
-              }
-            }
-          }
-          for (const k of orphanKeys) {
-            localStorage.removeItem(k);
-          }
-        } catch (e) {}
-
-        const last = readJson(LAST_OPENED_KEY, null);
-        if (last && !validItemIds.has(last.itemId)) {
-          try {
-            localStorage.removeItem(LAST_OPENED_KEY);
-          } catch (e) {}
-        }
       }
 
       function isOnline() {
@@ -1865,35 +1590,16 @@
         return { done, total, remaining: Math.max(0, total - done) };
       }
 
-      function getSubjectStats(subject) {
-        const chapters = CATALOG.filter((c) => c.subject === subject);
+      function getBio12Stats() {
         let done = 0;
         let total = 0;
-        for (const ch of chapters) {
+        for (const ch of CATALOG) {
           const p = getChapterProgress(ch);
           done += p.done;
           total += p.total;
         }
-        return { chapterCount: chapters.length, done, total };
-      }
-
-      function getNeetMarksCovered() {
-        let totalMarks = 0;
-        const breakdown = [];
-        for (const sec of NEET_SECTIONS) {
-          const chapters = CATALOG.filter((c) => c.subject === 'neet' && c.section === sec.id);
-          let done = 0;
-          let total = 0;
-          for (const ch of chapters) {
-            const p = getChapterProgress(ch);
-            done += p.done;
-            total += p.total;
-          }
-          const covered = total > 0 ? Math.round((done / total) * sec.marks) : 0;
-          totalMarks += covered;
-          breakdown.push({ id: sec.id, label: sec.label, marks: sec.marks, covered, done, total, chapterCount: chapters.length });
-        }
-        return { totalMarks: Math.min(720, totalMarks), breakdown };
+        const marks = total > 0 ? Math.round((done / total) * BIO12_MAX_MARKS) : 0;
+        return { chapterCount: CATALOG.length, done, total, remaining: Math.max(0, total - done), marks };
       }
 
       function updateResumeButton() {
@@ -1908,7 +1614,6 @@
         }
       }
 
-      // Renderers
       function render() {
         updateBottomNav();
         updateResumeButton();
@@ -1917,117 +1622,77 @@
           return;
         }
         if (state.tab === 'home') renderHome();
-        else if (state.tab === 'neet') renderNeet();
-        else renderSubject(state.tab);
+        else renderBio12();
       }
 
       function renderHome() {
-        const cch = getSubjectStats('cch');
-        const neet = getSubjectStats('neet');
-        const mbbs = getSubjectStats('mbbs');
-        const marks = getNeetMarksCovered();
+        const stats = getBio12Stats();
         const last = getLastOpened();
         const lastEntry = last ? itemIndex.get(last.itemId) : null;
 
         mainEl.innerHTML = `
           <section class="hero-card">
-            <div class="eyebrow">Study Hub · Locked Catalog</div>
+            <div class="eyebrow">Locked Catalog · Class 12 Biology</div>
             <h1 class="hero-title">MedSutra Core</h1>
-            <p class="hero-sub">CCH, NEET (6 Sections) और MBBS अध्ययन सामग्री — बिना अतिरिक्त पॉपअप या मैन्युअल चेकबॉक्स के साफ़ अध्ययन अनुभव।</p>
+            <p class="hero-sub">केवल कक्षा 12 जीव विज्ञान (CH20–CH32) PDF अध्याय — बिना अतिरिक्त क्लटर के साफ़ अध्ययन अनुभव।</p>
             <div class="marks-banner">
               <div>
-                <div class="marks-label">NEET लाइव प्रगति</div>
-                <div class="marks-value">${marks.totalMarks} / 720 अंक कवर (अनुमानित)</div>
+                <div class="marks-label">जीव विज्ञान 12 प्रगति</div>
+                <div class="marks-value">${stats.marks} / ${BIO12_MAX_MARKS} अंक कवर (अनुमानित)</div>
               </div>
-              <span class="marks-chip">${neet.done} / ${neet.total} पूर्ण</span>
+              <span class="marks-chip">${stats.done} / ${stats.total} पूर्ण</span>
             </div>
           </section>
 
-          <section class="section-grid">
-            <button class="subject-card" data-open-tab="cch" type="button">
-              <div class="subject-card-top">
-                <span class="subject-badge">CCH</span>
-                <span class="chev">›</span>
-              </div>
-              <div class="subject-name">CCH</div>
-              <div class="subject-meta">449 · ${cch.chapterCount} CHAPTER · ${cch.total} ITEMS</div>
-              <div class="subject-stat">${cch.done} / ${cch.total} पूर्ण</div>
-            </button>
-
-            <button class="subject-card cyan" data-open-tab="neet" type="button">
-              <div class="subject-card-top">
-                <span class="subject-badge">NEET</span>
-                <span class="chev">›</span>
-              </div>
-              <div class="subject-name">NEET</div>
-              <div class="subject-meta">6 SECTIONS · ${neet.chapterCount} CHAPTERS</div>
-              <div class="subject-stat">${marks.totalMarks} / 720 अंक कवर</div>
-            </button>
-
-            <button class="subject-card full" data-open-tab="mbbs" type="button">
-              <div class="subject-card-top">
-                <span class="subject-badge">MBBS</span>
-                <span class="chev">›</span>
-              </div>
-              <div class="subject-name">MBBS</div>
-              <div class="subject-meta">${mbbs.chapterCount} CHAPTER · ${mbbs.total} ITEMS</div>
-              <div class="subject-stat">${mbbs.done} / ${mbbs.total} पूर्ण</div>
-            </button>
-          </section>
+          <button class="subject-card" id="home-open-bio12" type="button">
+            <div class="subject-card-top">
+              <span class="subject-badge">BIO 12</span>
+              <span class="chev">›</span>
+            </div>
+            <div class="subject-name">जीव विज्ञान 12</div>
+            <div class="subject-meta">CH20–CH32 · ${stats.chapterCount} CHAPTERS · PDF PREVIEW</div>
+            <div class="subject-stat">${stats.done} / ${stats.total} पूर्ण · बाक़ी: ${stats.remaining}</div>
+          </button>
 
           ${lastEntry ? `
             <button class="recent-card" id="home-recent-btn" type="button">
               <div class="recent-info">
                 <div class="eyebrow" style="margin-bottom:2px">अंतिम खोला गया</div>
                 <div class="recent-title">${esc(lastEntry.chapter.code)} · ${esc(lastEntry.item.title)}</div>
-                <div class="recent-sub">${esc(lastEntry.chapter.title)}</div>
               </div>
               <span class="open-pill">खोलें</span>
             </button>
           ` : ''}
         `;
 
-        mainEl.querySelectorAll('[data-open-tab]').forEach((btn) => {
-          btn.addEventListener('click', () => switchTab(btn.dataset.openTab));
-        });
+        document.getElementById('home-open-bio12').addEventListener('click', () => switchTab('bio12'));
         const recentBtn = document.getElementById('home-recent-btn');
         if (recentBtn && lastEntry) {
           recentBtn.addEventListener('click', () => openReader(lastEntry.chapter.id, lastEntry.item.id));
         }
       }
 
-      function renderNeet() {
-        const marks = getNeetMarksCovered();
-        const activeMeta = marks.breakdown.find((b) => b.id === state.neetSection) || marks.breakdown[0];
+      function renderBio12() {
+        const stats = getBio12Stats();
         const q = state.search.trim().toLowerCase();
-        const chapters = CATALOG.filter((c) => c.subject === 'neet' && c.section === state.neetSection)
-          .filter((c) => !q || `${c.code} ${c.title}`.toLowerCase().includes(q));
+        const chapters = CATALOG.filter((c) => !q || `${c.code} ${c.title}`.toLowerCase().includes(q));
 
         mainEl.innerHTML = `
           <div class="hero-card" style="padding:14px 16px;">
             <div class="marks-banner" style="border-color:rgba(139,92,246,0.32)">
               <div>
-                <div class="marks-label">सभी 6 सेक्शन सिंक्ड</div>
-                <div class="marks-value">${marks.totalMarks} / 720 अंक कवर (अनुमानित)</div>
+                <div class="marks-label">कक्षा 12 जीव विज्ञान · CH20–CH32</div>
+                <div class="marks-value">${stats.marks} / ${BIO12_MAX_MARKS} अंक कवर (अनुमानित)</div>
               </div>
-              <span class="marks-chip">${esc(activeMeta.label)} · ${activeMeta.covered}/${activeMeta.marks}</span>
+              <span class="marks-chip">${stats.done} / ${stats.total} पूर्ण</span>
             </div>
-          </div>
-
-          <div class="neet-sections" role="tablist" aria-label="NEET Sections">
-            ${marks.breakdown.map((sec) => `
-              <button class="neet-sec-btn ${sec.id === state.neetSection ? 'active' : ''}" data-neet-sec="${sec.id}" type="button">
-                <div class="neet-sec-name">${esc(sec.label)}</div>
-                <div class="neet-sec-meta">${sec.chapterCount} अध्याय · ${sec.covered}/${sec.marks} अंक</div>
-              </button>
-            `).join('')}
           </div>
 
           <div class="view-head">
             <div class="view-title-wrap">
-              <div class="eyebrow">NEET Section</div>
-              <h2 class="view-title">${esc(activeMeta.label)}</h2>
-              <p class="view-sub">${activeMeta.done} / ${activeMeta.total} सामग्री पूर्ण · बाक़ी: ${Math.max(0, activeMeta.total - activeMeta.done)}</p>
+              <div class="eyebrow">Locked Section</div>
+              <h2 class="view-title">जीव विज्ञान 12</h2>
+              <p class="view-sub">${stats.chapterCount} अध्याय · बाक़ी: ${stats.remaining}</p>
             </div>
             <input id="search-input" class="search-box" type="search" placeholder="अध्याय खोजें..." value="${esc(state.search)}" />
           </div>
@@ -2053,161 +1718,13 @@
             </div>
           ` : `
             <div class="empty-card">
-              <div class="empty-title">${q ? 'कोई मिलता हुआ अध्याय नहीं मिला' : `${esc(activeMeta.label)} में अभी कोई अध्याय नहीं जोड़ा गया है`}</div>
-              <div class="empty-sub">${q ? 'खोज शब्द साफ़ करके पुनः प्रयास करें।' : 'अध्याय केवल Antigravity के माध्यम से जोड़े जाते हैं।'}</div>
-              ${q ? `<button class="btn-ghost" id="clear-search-btn" type="button">खोज साफ़ करें</button>` : ''}
+              <div class="empty-title">कोई मिलता हुआ अध्याय नहीं मिला</div>
+              <div class="empty-sub">खोज शब्द साफ़ करके पुनः प्रयास करें।</div>
+              <button class="btn-ghost" id="clear-search-btn" type="button">खोज साफ़ करें</button>
             </div>
           `}
         `;
 
-        mainEl.querySelectorAll('[data-neet-sec]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.neetSection = btn.dataset.neetSec;
-            state.search = '';
-            render();
-          });
-        });
-        bindSearchAndChapters();
-      }
-
-      function renderSubject(subject) {
-        const label = subject.toUpperCase();
-        const tracks = SUBJECT_TRACKS[subject] || ['All Tracks'];
-        const q = state.search.trim().toLowerCase();
-        const allChapters = CATALOG.filter((c) => c.subject === subject);
-        const filtered = allChapters
-          .filter((c) => state.trackFilter === 'All Tracks' || c.track === state.trackFilter)
-          .filter((c) => !q || `${c.code} ${c.title} ${c.track || ''}`.toLowerCase().includes(q));
-
-        mainEl.innerHTML = `
-          <div class="view-head">
-            <div class="view-title-wrap">
-              <div class="eyebrow">Subject Index</div>
-              <h2 class="view-title">${label}</h2>
-              <p class="view-sub">${allChapters.length} अध्याय उपलब्ध</p>
-            </div>
-            <input id="search-input" class="search-box" type="search" placeholder="Search ${label}..." value="${esc(state.search)}" />
-          </div>
-
-          <div class="pill-row">
-            ${tracks.map((tr) => `
-              <button class="pill ${state.trackFilter === tr ? 'active' : ''}" data-track="${esc(tr)}" type="button">${esc(tr)}</button>
-            `).join('')}
-          </div>
-
-          ${filtered.length > 0 ? `
-            <div class="chapter-list">
-              ${filtered.map((ch) => {
-                const p = getChapterProgress(ch);
-                return `
-                  <button class="chapter-row" data-open-ch="${ch.id}" type="button">
-                    <div class="chapter-row-main">
-                      <span class="chapter-code">${esc(ch.code)} · ${esc(ch.track || '')}</span>
-                      <div class="chapter-title">${esc(ch.title)}</div>
-                      <div class="chapter-stats">
-                        <span class="${p.done > 0 ? 'stat-done' : ''}">${p.done} / ${p.total} पूर्ण</span>
-                        <span class="stat-rem">बाक़ी: ${p.remaining}</span>
-                      </div>
-                    </div>
-                    <span class="chev">›</span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          ` : `
-            <div class="empty-card">
-              <div class="empty-title">इस ट्रैक में कोई अध्याय उपलब्ध नहीं है</div>
-              <div class="empty-sub">सभी अध्याय देखने के लिए Show All Tracks चुनें।</div>
-              <button class="btn-ghost" id="show-all-tracks" type="button">Show All Tracks</button>
-            </div>
-          `}
-        `;
-
-        mainEl.querySelectorAll('[data-track]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.trackFilter = btn.dataset.track;
-            render();
-          });
-        });
-        const showAllBtn = document.getElementById('show-all-tracks');
-        if (showAllBtn) {
-          showAllBtn.addEventListener('click', () => {
-            state.trackFilter = 'All Tracks';
-            state.search = '';
-            render();
-          });
-        }
-        bindSearchAndChapters();
-      }
-
-      function renderChapterDetail(ch) {
-        const p = getChapterProgress(ch);
-        const secMeta = ch.section ? NEET_SECTIONS.find((s) => s.id === ch.section) : null;
-        const backLabel = secMeta ? secMeta.label : ch.subject.toUpperCase();
-
-        mainEl.innerHTML = `
-          <button id="ch-back-btn" class="back-link" type="button">← ${esc(backLabel)}</button>
-
-          <section class="chapter-hero">
-            <span class="chapter-code">${esc(ch.code)}${ch.track ? ' · ' + esc(ch.track) : ''}</span>
-            <h2 class="chapter-hero-title">${esc(ch.title)}</h2>
-            <div class="chip-row">
-              <span class="info-chip done">${p.done} / ${p.total} पूर्ण</span>
-              <span class="info-chip rem">बाक़ी: ${p.remaining}</span>
-            </div>
-          </section>
-
-          <section class="folder-card">
-            <button id="folder-toggle" class="folder-head" type="button" aria-expanded="${state.folderOpen ? 'true' : 'false'}">
-              <div class="folder-head-left">
-                <span class="folder-icon">📁</span>
-                <div>
-                  <div class="folder-title">क्लास नोट्स</div>
-                  <div class="folder-sub">${p.done} / ${p.total} पूर्ण · बाक़ी: ${p.remaining}</div>
-                </div>
-              </div>
-              <span class="chev" style="transform:rotate(${state.folderOpen ? '90deg' : '0deg'});transition:transform 0.15s ease">›</span>
-            </button>
-
-            <div class="folder-body ${state.folderOpen ? '' : 'closed'}">
-              ${ch.items.map((it) => {
-                const rec = getItemRecord(it.id);
-                const kindLabel = it.kind === 'html' ? 'HTML' : (it.kind === 'pdf' ? 'PDF' : 'VIDEO');
-                return `
-                  <button class="item-row ${rec.completed ? 'is-done' : ''}" data-open-item="${it.id}" type="button">
-                    <div class="item-left">
-                      <div class="item-top">
-                        <span class="kind-badge ${it.kind}">${kindLabel}</span>
-                        ${rec.completed && rec.completionCount > 0 ? `<span class="done-pill">${rec.completionCount}× पूर्ण</span>` : ''}
-                      </div>
-                      <div class="item-title">${esc(it.title)}</div>
-                      <div class="item-meta">
-                        <span>समय: ${formatDuration(rec.durationSeconds)}</span>
-                        <span>पूर्ण: ${rec.completionCount} बार</span>
-                      </div>
-                    </div>
-                    <span class="open-pill">खोलें</span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </section>
-        `;
-
-        document.getElementById('ch-back-btn').addEventListener('click', () => {
-          state.chapterId = null;
-          render();
-        });
-        document.getElementById('folder-toggle').addEventListener('click', () => {
-          state.folderOpen = !state.folderOpen;
-          render();
-        });
-        mainEl.querySelectorAll('[data-open-item]').forEach((btn) => {
-          btn.addEventListener('click', () => openReader(ch.id, btn.dataset.openItem));
-        });
-      }
-
-      function bindSearchAndChapters() {
         const searchInput = document.getElementById('search-input');
         if (searchInput) {
           searchInput.addEventListener('input', (e) => {
@@ -2237,18 +1754,79 @@
         });
       }
 
+      function renderChapterDetail(ch) {
+        const p = getChapterProgress(ch);
+
+        mainEl.innerHTML = `
+          <button id="ch-back-btn" class="back-link" type="button">← जीव विज्ञान 12</button>
+
+          <section class="chapter-hero">
+            <span class="chapter-code">${esc(ch.code)}</span>
+            <h2 class="chapter-hero-title">${esc(ch.title)}</h2>
+            <div class="chip-row">
+              <span class="info-chip done">${p.done} / ${p.total} पूर्ण</span>
+              <span class="info-chip rem">बाक़ी: ${p.remaining}</span>
+            </div>
+          </section>
+
+          <section class="folder-card">
+            <button id="folder-toggle" class="folder-head" type="button" aria-expanded="${state.folderOpen ? 'true' : 'false'}">
+              <div class="folder-head-left">
+                <span class="folder-icon">📁</span>
+                <div>
+                  <div class="folder-title">क्लास नोट्स</div>
+                  <div class="folder-sub">${p.done} / ${p.total} पूर्ण · बाक़ी: ${p.remaining}</div>
+                </div>
+              </div>
+              <span class="chev" style="transform:rotate(${state.folderOpen ? '90deg' : '0deg'});transition:transform 0.15s ease">›</span>
+            </button>
+
+            <div class="folder-body ${state.folderOpen ? '' : 'closed'}">
+              ${ch.items.map((it) => {
+                const rec = getItemRecord(it.id);
+                return `
+                  <button class="item-row ${rec.completed ? 'is-done' : ''}" data-open-item="${it.id}" type="button">
+                    <div class="item-left">
+                      <div class="item-top">
+                        <span class="kind-badge">PDF</span>
+                        ${rec.completed && rec.completionCount > 0 ? `<span class="done-pill">${rec.completionCount}× पूर्ण</span>` : ''}
+                      </div>
+                      <div class="item-title">${esc(it.title)}</div>
+                      <div class="item-meta">
+                        <span>समय: ${formatDuration(rec.durationSeconds)}</span>
+                        <span>पूर्ण: ${rec.completionCount} बार</span>
+                      </div>
+                    </div>
+                    <span class="open-pill">खोलें</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+
+        document.getElementById('ch-back-btn').addEventListener('click', () => {
+          state.chapterId = null;
+          render();
+        });
+        document.getElementById('folder-toggle').addEventListener('click', () => {
+          state.folderOpen = !state.folderOpen;
+          render();
+        });
+        mainEl.querySelectorAll('[data-open-item]').forEach((btn) => {
+          btn.addEventListener('click', () => openReader(ch.id, btn.dataset.openItem));
+        });
+      }
+
       function switchTab(tab) {
-        if (state.tab !== tab) {
-          state.trackFilter = 'All Tracks';
-          state.search = '';
-        }
+        if (state.tab !== tab) state.search = '';
         state.tab = tab;
         state.chapterId = null;
         render();
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
-      // Reader logic
+      // Reader & Zoom (75% .. 200%, step 25%; transform-origin: top center, zero clipping)
       function renderColorDots() {
         colorDotsEl.innerHTML = COLORS.map((c) => `
           <button
@@ -2268,8 +1846,7 @@
       }
 
       function loadItemFrame(item) {
-        const isExternal = /^https?:\/\//i.test(item.url);
-        if (isExternal && !isOnline()) {
+        if (!isOnline()) {
           readerFrame.classList.add('hidden');
           readerFrame.src = 'about:blank';
           readerOffline.classList.remove('hidden');
@@ -2298,7 +1875,6 @@
         }
       }
 
-      // Zoom helpers (75% .. 200%, step 25%; transform-origin: top center, zero clipping)
       function clampZoom(val) {
         return Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Math.round(val * 100) / 100));
       }
@@ -2319,16 +1895,13 @@
         const bw = state.baseStageW || sw;
         const bh = state.baseStageH || sh;
 
-        const prevScaledW = Math.max(1, Math.ceil(bw * prev));
-        const prevScaledH = Math.max(1, Math.ceil(bh * prev));
-        const prevSizerW = Math.max(sw, prevScaledW);
-        const prevSizerH = Math.max(sh, prevScaledH);
-
-        let centerXRatio = 0.5;
-        let centerYRatio = 0.5;
+        const prevSizerW = Math.max(sw, Math.ceil(bw * prev));
+        const prevSizerH = Math.max(sh, Math.ceil(bh * prev));
+        let cx = 0.5;
+        let cy = 0.5;
         if (preserveCenter && prev > 0) {
-          centerXRatio = (readerStage.scrollLeft + sw * 0.5) / prevSizerW;
-          centerYRatio = (readerStage.scrollTop + sh * 0.5) / prevSizerH;
+          cx = (readerStage.scrollLeft + sw * 0.5) / prevSizerW;
+          cy = (readerStage.scrollTop + sh * 0.5) / prevSizerH;
         }
 
         state.zoom = z;
@@ -2341,15 +1914,14 @@
         readerZoomSizer.style.height = `${sizerH}px`;
         readerZoomInner.style.width = `${bw}px`;
         readerZoomInner.style.height = `${bh}px`;
-        // Center unscaled box horizontally inside sizer so top-center scale never overflows left/right
         readerZoomInner.style.left = `${Math.round((sizerW - bw) / 2)}px`;
         readerZoomInner.style.top = '0px';
         readerZoomInner.style.transformOrigin = 'top center';
         readerZoomInner.style.transform = `scale(${z})`;
 
         if (preserveCenter) {
-          readerStage.scrollLeft = Math.max(0, centerXRatio * sizerW - sw * 0.5);
-          readerStage.scrollTop = Math.max(0, centerYRatio * sizerH - sh * 0.5);
+          readerStage.scrollLeft = Math.max(0, cx * sizerW - sw * 0.5);
+          readerStage.scrollTop = Math.max(0, cy * sizerH - sh * 0.5);
         } else if (Math.abs(z - 1) < 0.001) {
           readerStage.scrollLeft = 0;
           readerStage.scrollTop = 0;
@@ -2393,7 +1965,6 @@
         state.touchCount = 0;
 
         setLastOpened(chapterId, itemId);
-
         readerTitleEl.textContent = `${entry.chapter.code} · ${entry.item.title}`;
         syncOpenInNewTab(entry.item);
         annotateBar.classList.add('hidden');
@@ -2490,14 +2061,13 @@
         if (chapter) {
           const p = getChapterProgress(chapter);
           if (p.total > 0 && p.done === p.total) {
-            congratsText.textContent = `आपने "${chapter.code} · ${chapter.title}" की सभी ${p.total} सामग्री पूर्ण कर ली है!`;
+            congratsText.textContent = `आपने "${chapter.code} · ${chapter.title}" पूर्ण कर लिया है!`;
             congratsOverlay.classList.remove('hidden');
           }
         }
       }
 
       // Annotation Engine (5 colors, Pen, Hi, ~2.2s non-saved Laser, Erase, Undo, Clear)
-      // Persisted per item in localStorage under medsutra_canvas_<resourceId>
       function syncDrawUi() {
         btnDrawToggle.classList.toggle('draw-on', state.drawEnabled);
         btnDrawToggle.textContent = state.drawEnabled ? 'DRAW: ON' : 'DRAW';
@@ -2525,9 +2095,7 @@
           const key = canvasKey(state.activeItemId);
           if (strokes.length === 0) localStorage.removeItem(key);
           else localStorage.setItem(key, JSON.stringify(strokes));
-        } catch (e) {
-          // silent quota guard
-        }
+        } catch (e) {}
       }
 
       function resizeCanvases() {
@@ -2587,12 +2155,8 @@
         const h = state.baseStageH || drawCanvas.clientHeight;
         drawCtx.clearRect(0, 0, w, h);
         const strokes = getCurrentStrokes();
-        for (const s of strokes) {
-          drawStroke(drawCtx, s, w, h);
-        }
-        if (state.activeStroke) {
-          drawStroke(drawCtx, state.activeStroke, w, h);
-        }
+        for (const s of strokes) drawStroke(drawCtx, s, w, h);
+        if (state.activeStroke) drawStroke(drawCtx, state.activeStroke, w, h);
       }
 
       function clearLaserCanvas() {
@@ -2659,12 +2223,9 @@
       }
 
       function touchDistance(t1, t2) {
-        const dx = t1.clientX - t2.clientX;
-        const dy = t1.clientY - t2.clientY;
-        return Math.hypot(dx, dy);
+        return Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
       }
 
-      // Pinch-to-zoom on reader stage wrapper (cancels active single-finger stroke)
       readerStage.addEventListener('touchstart', (e) => {
         state.touchCount = e.touches.length;
         if (e.touches.length === 2) {
@@ -2681,26 +2242,20 @@
       readerStage.addEventListener('touchmove', (e) => {
         if (e.touches.length === 2 && state.pinchStartDist > 0) {
           e.preventDefault();
-          const dist = touchDistance(e.touches[0], e.touches[1]);
-          const ratio = dist / state.pinchStartDist;
-          applyZoom(state.pinchStartZoom * ratio, true);
+          applyZoom(state.pinchStartZoom * (touchDistance(e.touches[0], e.touches[1]) / state.pinchStartDist), true);
         }
       }, { passive: false });
 
       function endPinch(e) {
         state.touchCount = e.touches ? e.touches.length : 0;
-        if (state.touchCount < 2) {
-          state.pinchStartDist = 0;
-        }
+        if (state.touchCount < 2) state.pinchStartDist = 0;
       }
 
       readerStage.addEventListener('touchend', endPinch, { passive: true });
       readerStage.addEventListener('touchcancel', endPinch, { passive: true });
 
-      // Ctrl/Meta + wheel zoom on reader stage wrapper
       readerStage.addEventListener('wheel', (e) => {
-        if (!state.readerOpen) return;
-        if (e.ctrlKey || e.metaKey) {
+        if (state.readerOpen && (e.ctrlKey || e.metaKey)) {
           e.preventDefault();
           stepZoom(e.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP);
         }
@@ -2718,11 +2273,7 @@
           scheduleLaserLoop();
           return;
         }
-        state.activeStroke = {
-          tool: state.tool,
-          color: state.color,
-          points: [[x, y]]
-        };
+        state.activeStroke = { tool: state.tool, color: state.color, points: [[x, y]] };
         redrawStrokes();
       });
 
@@ -2762,19 +2313,12 @@
       drawCanvas.addEventListener('pointercancel', endPointer);
 
       // Events
-      navTabs.forEach((btn) => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-      });
-
+      navTabs.forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
       resumeBtn.addEventListener('click', () => {
         const last = getLastOpened();
-        if (last) {
-          openReader(last.chapterId, last.itemId);
-        }
+        if (last) openReader(last.chapterId, last.itemId);
       });
-
       readerBackBtn.addEventListener('click', closeReader);
-
       btnZoomOut.addEventListener('click', () => stepZoom(-ZOOM_STEP));
       btnZoomIn.addEventListener('click', () => stepZoom(ZOOM_STEP));
       btnZoomReset.addEventListener('click', resetZoom);
@@ -2785,10 +2329,7 @@
         annotateBar.classList.toggle('hidden', !state.annotateOpen);
         if (!state.annotateOpen) state.drawEnabled = false;
         syncDrawUi();
-        setTimeout(() => {
-          resizeCanvases();
-          redrawStrokes();
-        }, 20);
+        setTimeout(() => { resizeCanvases(); redrawStrokes(); }, 20);
       });
 
       btnDrawToggle.addEventListener('click', () => {
@@ -2806,7 +2347,7 @@
 
       btnUndo.addEventListener('click', () => {
         const strokes = getCurrentStrokes();
-        if (strokes.length === 0) return;
+        if (!strokes.length) return;
         strokes.pop();
         saveCurrentStrokes(strokes);
         redrawStrokes();
@@ -2829,10 +2370,7 @@
 
       btnFullscreen.addEventListener('click', toggleFullscreen);
       submitBtn.addEventListener('click', submitCurrentItem);
-
-      congratsClose.addEventListener('click', () => {
-        congratsOverlay.classList.add('hidden');
-      });
+      congratsClose.addEventListener('click', () => congratsOverlay.classList.add('hidden'));
 
       document.addEventListener('fullscreenchange', () => {
         if (!document.fullscreenElement && state.isFullscreen) {
@@ -2846,10 +2384,7 @@
       });
 
       window.addEventListener('resize', () => {
-        if (state.readerOpen) {
-          resizeCanvases();
-          redrawStrokes();
-        }
+        if (state.readerOpen) { resizeCanvases(); redrawStrokes(); }
       });
 
       if (typeof ResizeObserver === 'function') {
@@ -2866,18 +2401,14 @@
         ro.observe(readerStage);
       }
 
-      // Android hardware back button hook
       window.__medsutraHandleBack = function () {
         if (!congratsOverlay.classList.contains('hidden')) {
           congratsOverlay.classList.add('hidden');
           return true;
         }
         if (state.readerOpen) {
-          if (state.isFullscreen) {
-            exitFullscreenIfActive();
-          } else {
-            closeReader();
-          }
+          if (state.isFullscreen) exitFullscreenIfActive();
+          else closeReader();
           return true;
         }
         if (state.chapterId) {
@@ -2894,8 +2425,8 @@
         return false;
       };
 
-      // Boot
-      purgeDeletedChapters();
+      // Boot: purge stale legacy keys and old cache versions first
+      purgeStaleDataAndCaches();
       render();
 
       if ('serviceWorker' in navigator) {

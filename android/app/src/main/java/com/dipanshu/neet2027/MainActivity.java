@@ -97,6 +97,11 @@ public class MainActivity extends AppCompatActivity {
         setupWebView();
         setupBackNavigation();
 
+        android.content.SharedPreferences prefs = getSharedPreferences("medsutra_prefs", Context.MODE_PRIVATE);
+        if (!prefs.getBoolean("bio12_only_cache_reset_v5", false)) {
+            webView.clearCache(true);
+            prefs.edit().putBoolean("bio12_only_cache_reset_v5", true).apply();
+        }
         webView.loadUrl(LOCAL_HOME_URL);
     }
 
