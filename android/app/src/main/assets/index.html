@@ -1260,7 +1260,7 @@
       const LEGACY_ANNOTATIONS_KEY = 'medsutra_annotations_v1';
       const LAST_OPENED_KEY = 'medsutra_last_opened_v1';
       const CATALOG_LOCK_KEY = 'medsutra_catalog_lock_v1';
-      const CATALOG_LOCK_VERSION = 'bio12-only-v6';
+      const CATALOG_LOCK_VERSION = 'bio12-only-v7';
       const BIO12_MAX_MARKS = 180;
       const LASER_TTL_MS = 2200;
       const ZOOM_MIN = 0.75;
@@ -1284,6 +1284,7 @@
           title: 'पुष्पी पादपों में लैंगिक जनन',
           items: [
             { id: 'neet-bio-20-pdf', title: 'Class Notes', kind: 'pdf', url: 'https://drive.google.com/file/d/1fEev1_bPQ-G_iXjDugKDaJITW1o3tsyf/preview' },
+            { id: 'bio12-ch01-booktrack', title: 'BookTrack', kind: 'html', url: 'https://raw.githubusercontent.com/neetstudio2027/BIO12_CH01/main/BIO12_CH01_BookTrack.html' },
             { id: 'bio12-ch01-revisiontrack', title: 'RevisionTrack', kind: 'html', url: 'https://raw.githubusercontent.com/neetstudio2027/BIO12_CH01/main/BIO12_01_RevisionTrack.html' },
             { id: 'bio12-ch01-examarena', title: 'ExamArena', kind: 'html', url: 'https://raw.githubusercontent.com/neetstudio2027/BIO12_CH01/main/BIO12_CH01_ExamArena.html' },
             { id: 'bio12-ch01-pyqvault', title: 'PYQVault', kind: 'html', url: 'https://raw.githubusercontent.com/neetstudio2027/BIO12_CH01/main/BIO12_CH01_PYQVault.html' },
@@ -1557,7 +1558,7 @@
             if ('caches' in window && caches.keys) {
               caches.keys().then((keys) => {
                 keys
-                  .filter((k) => k !== 'medsutra-core-bio12-v6')
+                  .filter((k) => k !== 'medsutra-core-bio12-v7')
                   .forEach((k) => caches.delete(k).catch(() => {}));
               }).catch(() => {});
             }
@@ -1968,6 +1969,15 @@
           state.timerId = null;
         }
       }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!state.readerOpen) return;
+        if (document.hidden) {
+          stopReadingTimer();
+        } else {
+          startReadingTimer();
+        }
+      });
 
       function clampZoom(val) {
         return Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Math.round(val * 100) / 100));
