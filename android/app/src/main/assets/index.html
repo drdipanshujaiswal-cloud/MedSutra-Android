@@ -636,6 +636,12 @@
       border: 1px solid rgba(139, 92, 246, 0.35);
     }
 
+    .kind-badge.html {
+      color: #67e8f9;
+      background: rgba(6, 182, 212, 0.16);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+
     .done-pill {
       font-size: 0.62rem;
       font-weight: 800;
@@ -992,6 +998,33 @@
       margin-bottom: 6px;
     }
 
+    .reader-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: rgba(6, 6, 13, 0.94);
+      color: var(--cyan-light);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .reader-spinner {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 3px solid rgba(139, 92, 246, 0.25);
+      border-top-color: var(--cyan-light);
+      animation: msSpin 0.8s linear infinite;
+    }
+
+    @keyframes msSpin {
+      to { transform: rotate(360deg); }
+    }
+
     .draw-canvas, .laser-canvas {
       position: absolute;
       inset: 0;
@@ -1186,8 +1219,12 @@
             allowfullscreen
           ></iframe>
           <div id="reader-offline" class="reader-offline hidden">
-            <strong>इंटरनेट कनेक्शन उपलब्ध नहीं है</strong>
-            <span>यह PDF ऑनलाइन लोड होती है। कृपया नेटवर्क चालू करें और Reload दबाएँ।</span>
+            <strong id="reader-offline-title">इंटरनेट कनेक्शन उपलब्ध नहीं है</strong>
+            <span id="reader-offline-msg">यह सामग्री ऑनलाइन लोड होती है। कृपया नेटवर्क चालू करें और Reload दबाएँ।</span>
+          </div>
+          <div id="reader-loading" class="reader-loading hidden">
+            <div class="reader-spinner" aria-hidden="true"></div>
+            <span>लोड हो रहा है...</span>
           </div>
           <canvas id="draw-canvas" class="draw-canvas"></canvas>
           <canvas id="laser-canvas" class="laser-canvas"></canvas>
@@ -1223,7 +1260,7 @@
       const LEGACY_ANNOTATIONS_KEY = 'medsutra_annotations_v1';
       const LAST_OPENED_KEY = 'medsutra_last_opened_v1';
       const CATALOG_LOCK_KEY = 'medsutra_catalog_lock_v1';
-      const CATALOG_LOCK_VERSION = 'bio12-only-v5';
+      const CATALOG_LOCK_VERSION = 'bio12-only-v6';
       const BIO12_MAX_MARKS = 180;
       const LASER_TTL_MS = 2200;
       const ZOOM_MIN = 0.75;
@@ -1238,7 +1275,7 @@
         { id: 'white', value: '#f8fafc', label: 'White' }
       ];
 
-      // LOCKED SINGLE SOURCE OF TRUTH: ONLY Class 12 Biology (CH20–CH32) PDFs
+      // LOCKED SINGLE SOURCE OF TRUTH: ONLY Class 12 Biology (CH20–CH32)
       // Future additions/removals happen ONLY inside Antigravity.
       const CATALOG = [
         {
@@ -1246,7 +1283,11 @@
           code: 'CH20',
           title: 'पुष्पी पादपों में लैंगिक जनन',
           items: [
-            { id: 'neet-bio-20-pdf', title: 'पुष्पी पादपों में लैंगिक जनन', kind: 'pdf', url: 'https://drive.google.com/file/d/1fEev1_bPQ-G_iXjDugKDaJITW1o3tsyf/preview' }
+            { id: 'neet-bio-20-pdf', title: 'Class Notes', kind: 'pdf', url: 'https://drive.google.com/file/d/1fEev1_bPQ-G_iXjDugKDaJITW1o3tsyf/preview' },
+            { id: 'bio12-ch01-revisiontrack', title: 'RevisionTrack', kind: 'html', url: 'https://raw.githubusercontent.com/neetstudio2027/BIO12_CH01/main/BIO12_01_RevisionTrack.html' },
+            { id: 'bio12-ch01-examarena', title: 'ExamArena', kind: 'html', url: 'https://raw.githubusercontent.com/neetstudio2027/BIO12_CH01/main/BIO12_CH01_ExamArena.html' },
+            { id: 'bio12-ch01-pyqvault', title: 'PYQVault', kind: 'html', url: 'https://raw.githubusercontent.com/neetstudio2027/BIO12_CH01/main/BIO12_CH01_PYQVault.html' },
+            { id: 'bio12-ch01-biocode', title: 'BIOCODE', kind: 'html', url: 'https://raw.githubusercontent.com/neetstudio2027/BIO12_CH01/main/BIO12_CH02_BIOCODE.html' }
           ]
         },
         {
@@ -1382,7 +1423,8 @@
         baseStageH: 0,
         pinchStartDist: 0,
         pinchStartZoom: 1,
-        touchCount: 0
+        touchCount: 0,
+        loadSeq: 0
       };
 
       // DOM Refs
@@ -1408,6 +1450,9 @@
       const readerZoomInner = document.getElementById('reader-zoom-inner');
       const readerFrame = document.getElementById('reader-frame');
       const readerOffline = document.getElementById('reader-offline');
+      const readerOfflineTitle = document.getElementById('reader-offline-title');
+      const readerOfflineMsg = document.getElementById('reader-offline-msg');
+      const readerLoading = document.getElementById('reader-loading');
       const drawCanvas = document.getElementById('draw-canvas');
       const laserCanvas = document.getElementById('laser-canvas');
       const timerChip = document.getElementById('timer-chip');
@@ -1512,7 +1557,7 @@
             if ('caches' in window && caches.keys) {
               caches.keys().then((keys) => {
                 keys
-                  .filter((k) => k !== 'medsutra-core-bio12-v5')
+                  .filter((k) => k !== 'medsutra-core-bio12-v6')
                   .forEach((k) => caches.delete(k).catch(() => {}));
               }).catch(() => {});
             }
@@ -1784,11 +1829,12 @@
             <div class="folder-body ${state.folderOpen ? '' : 'closed'}">
               ${ch.items.map((it) => {
                 const rec = getItemRecord(it.id);
+                const isHtml = it.kind === 'html';
                 return `
                   <button class="item-row ${rec.completed ? 'is-done' : ''}" data-open-item="${it.id}" type="button">
                     <div class="item-left">
                       <div class="item-top">
-                        <span class="kind-badge">PDF</span>
+                        <span class="kind-badge ${isHtml ? 'html' : ''}">${isHtml ? 'HTML' : 'PDF'}</span>
                         ${rec.completed && rec.completionCount > 0 ? `<span class="done-pill">${rec.completionCount}× पूर्ण</span>` : ''}
                       </div>
                       <div class="item-title">${esc(it.title)}</div>
@@ -1845,16 +1891,64 @@
         });
       }
 
+      function showReaderError(title, msg) {
+        readerLoading.classList.add('hidden');
+        readerFrame.classList.add('hidden');
+        readerFrame.removeAttribute('srcdoc');
+        readerFrame.src = 'about:blank';
+        readerOfflineTitle.textContent = title;
+        readerOfflineMsg.textContent = msg;
+        readerOffline.classList.remove('hidden');
+      }
+
       function loadItemFrame(item) {
+        const seq = ++state.loadSeq;
         if (!isOnline()) {
-          readerFrame.classList.add('hidden');
-          readerFrame.src = 'about:blank';
-          readerOffline.classList.remove('hidden');
-        } else {
-          readerOffline.classList.add('hidden');
-          readerFrame.classList.remove('hidden');
-          readerFrame.src = item.url;
+          showReaderError(
+            'इंटरनेट कनेक्शन उपलब्ध नहीं है',
+            'यह सामग्री ऑनलाइन लोड होती है। कृपया नेटवर्क चालू करें और Reload दबाएँ।'
+          );
+          return;
         }
+
+        readerOffline.classList.add('hidden');
+
+        // Safe raw.githubusercontent.com HTML rendering via fetch + srcdoc
+        // (avoids text/plain MIME blocking and X-Frame-Options: DENY)
+        if (item.kind === 'html') {
+          readerLoading.classList.remove('hidden');
+          readerFrame.classList.add('hidden');
+          readerFrame.removeAttribute('src');
+          readerFrame.removeAttribute('srcdoc');
+
+          fetch(item.url, { cache: 'no-store' })
+            .then((res) => {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.text();
+            })
+            .then((html) => {
+              if (seq !== state.loadSeq || !state.readerOpen) return;
+              readerLoading.classList.add('hidden');
+              readerOffline.classList.add('hidden');
+              readerFrame.removeAttribute('src');
+              readerFrame.srcdoc = html;
+              readerFrame.classList.remove('hidden');
+            })
+            .catch((err) => {
+              if (seq !== state.loadSeq || !state.readerOpen) return;
+              showReaderError(
+                'HTML मॉड्यूल लोड नहीं हो सका',
+                `त्रुटि (${err && err.message ? err.message : 'Network error'})। कृपया इंटरनेट जाँचें और Reload दबाएँ।`
+              );
+            });
+          return;
+        }
+
+        // Google Drive PDF /preview inside same-tab iframe
+        readerLoading.classList.add('hidden');
+        readerFrame.removeAttribute('srcdoc');
+        readerFrame.classList.remove('hidden');
+        readerFrame.src = item.url;
       }
 
       function startReadingTimer() {
@@ -2016,6 +2110,7 @@
       }
 
       function closeReader() {
+        state.loadSeq += 1;
         stopReadingTimer();
         exitFullscreenIfActive();
         resetZoom();
@@ -2028,6 +2123,9 @@
         state.laserPoints = [];
         state.pinchStartDist = 0;
         state.touchCount = 0;
+        readerLoading.classList.add('hidden');
+        readerOffline.classList.add('hidden');
+        readerFrame.removeAttribute('srcdoc');
         readerFrame.src = 'about:blank';
         readerOverlay.classList.add('hidden');
         document.body.style.overflow = '';
@@ -2061,7 +2159,7 @@
         if (chapter) {
           const p = getChapterProgress(chapter);
           if (p.total > 0 && p.done === p.total) {
-            congratsText.textContent = `आपने "${chapter.code} · ${chapter.title}" पूर्ण कर लिया है!`;
+            congratsText.textContent = `आपने "${chapter.code} · ${chapter.title}" की सभी ${p.total} सामग्री पूर्ण कर ली है!`;
             congratsOverlay.classList.remove('hidden');
           }
         }
